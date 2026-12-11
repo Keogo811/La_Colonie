@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Colonie — Animations des personnages</title>
+<style>
+  body { margin: 0; background: #0e0d12; color: #e4dfe9; font-family: 'VT323', ui-monospace, Consolas, monospace; }
+  header { text-align: center; padding: 22px 12px 6px; }
+  h1 { font-weight: normal; letter-spacing: .3em; margin: 0; font-size: 28px; }
+  header p { color: #8d8896; font-size: 18px; margin: 6px auto 0; max-width: 760px; }
+  h2 { font-weight: normal; color: #b892ff; font-size: 22px; text-align: center; margin: 24px 0 8px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; max-width: 900px; margin: 0 auto; padding: 0 12px; }
+  figure { margin: 0; background: #16151c; border: 3px solid #2b2833; padding: 6px; }
+  canvas { display: block; width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+  figcaption { text-align: center; font-size: 18px; padding-top: 4px; color: #d8d2e2; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding-top: 5px; }
+  button { font-family: inherit; font-size: 15px; color: #b7b0c2; background: #23212c; border: 1px solid #4a4658; padding: 2px 6px; cursor: pointer; }
+  button:hover { color: #fff; border-color: #b892ff; }
+  footer { text-align: center; color: #6f6a78; font-size: 16px; padding: 24px 12px 36px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LA COLONIE</h1>
+  <p>4 images par seconde : respiration et clignements en continu. Toutes les 35 secondes, une animation propre au personnage. Les boutons servent à les voir tout de suite.</p>
+</header>
+<h2>Personnages</h2>
+<div class="grille" id="persos"></div>
+<h2>Figurants</h2>
+<div class="grille" id="figurants"></div>
+<footer>Seul le personnage bouge ; le décor reste fixe.</footer>
+<script src="../js/moteur.js"></script>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script src="../js/portraits-persos.js"></script>
+<script>
+  const LC = window.LA_COLONIE;
+  const NOMS_ADEL = { regard: 'Regard', baisse: 'Yeux baissés', soupir: 'Soupir', meche: 'Mèche' };
+  function carte(box, nom, anim, speciales, noms) {
+    const f = document.createElement('figure'), c = document.createElement('canvas');
+    f.appendChild(c); f.insertAdjacentHTML('beforeend', `<figcaption>${nom}</figcaption><div class="boutons"></div>`); box.appendChild(f);
+    const a = anim(c);
+    speciales.forEach(n => { const b = document.createElement('button'); b.textContent = noms[n]; b.onclick = () => a.jouer(n); f.querySelector('.boutons').appendChild(b); });
+  }
+  const persos = document.getElementById('persos'), fig = document.getElementById('figurants');
+  carte(persos, 'Adelheid (infiltrée)', c => LC.animerAdelheid(c, 'infiltree', 'etude', 'neutre'), LC.SPECIALES_ADELHEID, NOMS_ADEL);
+  carte(persos, 'Adelheid (Colonie)', c => LC.animerAdelheid(c, 'colonie', 'colonie', 'neutre'), LC.SPECIALES_ADELHEID.filter(n => n !== 'meche'), NOMS_ADEL);
+  Object.entries(LC.PERSONNAGES).forEach(([cle, P]) => {
+    const box = P.groupe === 'Figurants' ? fig : persos;
+    (P.variantes || [null]).forEach((v, i) => carte(box, v ? `${P.nom} · ${v}` : P.nom, c => LC.animerPersonnage(c, cle, undefined, i, 'neutre'), P.speciales || [], LC.NOMS_SPECIALES));
+  });
+</script>
+</body>
+</html>

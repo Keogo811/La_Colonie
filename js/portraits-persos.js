@@ -106,7 +106,7 @@
     triste:        { nom: 'Tristesse', sourcils: 'triste', yeux: { couvre: 1 }, bouche: 'triste' },
     larmes:        { nom: 'Larmes', sourcils: 'triste', yeux: { couvre: 1, larmes: true }, bouche: 'triste', rougeurs: true },
     colere:        { nom: 'Colère', sourcils: 'fronce', yeux: { couvre: 1 }, bouche: 'serree', ombre: 0.88 },
-    colereFroide:  { nom: 'Colère froide', sourcils: 'bas', yeux: { couvre: 1 }, bouche: 'pincee', ombre: 0.84 },
+    colereFroide:  { nom: 'Colère froide', sourcils: 'fronce-fort', yeux: { couvre: 1, plisse: true }, bouche: 'pincee-bas', ombre: 0.74 },
     peur:          { nom: 'Peur', sourcils: 'triste', yeux: { large: true, pupillePetite: true }, bouche: 'ouverte-petite', paleur: true },
     surprise:      { nom: 'Surprise', sourcils: 'haut', yeux: { large: true }, bouche: 'ouverte' },
     mepris:        { nom: 'Mépris', sourcils: 'bas', yeux: { couvre: 1, regardX: 1 }, bouche: 'narquois' },
@@ -120,10 +120,13 @@
     mefiance:      { nom: 'Méfiance', sourcils: 'fronce', yeux: { couvre: 1, regardX: -1 }, bouche: 'serree' },
     severe:        { nom: 'Sévérité', sourcils: 'bas', bouche: 'serree' },
     froide:        { nom: 'Froideur', yeux: { couvre: 1, sansReflet: true }, bouche: 'neutre' },
+    baille:        { nom: 'Bâillement', sourcils: 'triste', yeux: { fermes: true }, bouche: 'ouverte' },
+    grimace:       { nom: 'Grimace', sourcils: 'haut-un', yeux: { regardX: 1 }, bouche: 'langue' },
     colereCri:     { nom: 'Colère (crie)', sourcils: 'fronce', yeux: { couvre: 1 }, bouche: 'cri', ombre: 0.9 }
   };
   let EX = EXPRESSIONS.neutre;         // expression du portrait en cours de dessin
   let VISAGE = null;                   // dernier visage dessiné : palette, zone, yeux
+  let ANIM = {};                       // état de l'image d'animation en cours (respiration, clignement, vent…)
 
   function yeux(g, o, p) {
     const XY = EX.yeux || {};
@@ -142,6 +145,7 @@
         let dy = 0;
         if (s.forme === 'arque') dy = Math.abs(x - ex) >= 3 ? 1 : 0;
         if (s.forme === 'fronce') dy = pos < -1 ? 1 : 0;
+        if (s.forme === 'fronce-fort') dy = pos < -2 ? 2 : (pos < 1 ? 1 : 0);
         if (s.forme === 'bas') dy = 1;
         if (s.forme === 'triste') dy = pos < -1 ? -1 : (pos > 2 ? 1 : 0);
         if (s.forme === 'haut') dy = -1 + (Math.abs(x - ex) >= 4 ? 1 : 0);
@@ -170,7 +174,7 @@
       const sw = t === 'petit' ? 2 : 3;
       if (XY.large) for (let x = ex - sw + 1; x <= ex + sw - 1; x++) set(x, y, blanc);
       for (let yy = y + 1; yy <= y + rows - 1; yy++) { set(ex - sw, yy, blanc); set(ex + sw, yy, blanc); }
-      const ix = ex + Math.max(-1, Math.min(1, XY.regardX ? XY.regardX * side * 0 + XY.regardX : 0));
+      const ix = ex + Math.max(-1, Math.min(1, (XY.regardX || 0) + (ANIM.regard || 0)));
       const pal = { enfant: [E.D, E.M, E.M, E.L, E.L], grand: [E.D, E.M, E.M, E.L], normal: [E.D, E.M, E.L], petit: [E.D, E.M] }[t];
       const dy = XY.regardY || 0;
       pal.forEach((c, r) => {
@@ -187,12 +191,19 @@
       if (o.reflets >= 2 || XY.larmes) set(ix + 1, y + rows - 1, '#ffffff');
       if (o.lourd) for (let x = ex - sw; x <= ex + sw; x++) set(x, y + 1, lash);
       // paupière qui descend
-      const couvre = XY.couvre || 0;
+      const couvre = Math.min(3, (XY.couvre || 0) + (ANIM.bas ? 1 : 0) + (ANIM.cligne === 1 ? 1 : 0));
       for (let k = 0; k < couvre; k++) for (let x = ex - sw; x <= ex + sw; x++) set(x, L0 + 1 + k, k === couvre - 1 ? lash : p.S);
       for (let x = ex - 2; x <= ex + 2; x++) set(x, y + rows, p.S);
+      if (XY.plisse) for (let x = ex - 3; x <= ex + 3; x++) set(x, y + rows - 1, x === ex - 3 || x === ex + 3 ? lash : p.S);
       if (t === 'enfant' || t === 'grand') set(ex + side * 3, y + rows - 1, lash);
       if (o.rides) { set(ex + side * 5, y + 1, p.D); set(ex + side * 5, y + 3, p.D); set(ex + side * 6, y + 2, p.S); for (let x = ex - 2; x <= ex + 1; x++) set(x, y + rows + 1, p.S); }
       if (o.cerne || XY.cerne) { set(ex - 1, y + rows + 1, p.S); set(ex + 1, y + rows + 1, p.S); if (XY.cerne) set(ex, y + rows + 1, p.S); }
+      // yeux fermés (clignement, bâillement) : un trait
+      if (XY.fermes || ANIM.cligne === 2) {
+        for (let yy = L0 - 1; yy <= y + rows; yy++) for (let x = ex - 4; x <= ex + 4; x++) set(x, yy, yy <= L0 ? p.S : p.M);
+        for (let x = ex - 3; x <= ex + 3; x++) set(x, y + 2, lash);
+        set(ex - 4, y + 1, lash); set(ex + 4, y + 1, lash); set(ex + side * 3, y + 3, lash);
+      }
       // yeux fermés de joie : deux arcs
       if (XY.fermesJoie) {
         for (let yy = L0 - 1; yy <= y + rows; yy++) for (let x = ex - 4; x <= ex + 4; x++) set(x, yy, p.M);
@@ -227,14 +238,17 @@
     const forme = EX.bouche || o.forme || (o.sourire ? 'sourire' : 'neutre');
     const interieur = '#4a1e24', dents = '#f2ede6';
     switch (forme) {
-      case 'grand-sourire':
+      case 'grand-sourire': {
+        const l = Math.max(3, o.l || 3), D = nuance(o.D || '#9d6670', 0.78);
         for (let x = 48 - l - 1; x <= 48 + l + 1; x++) set(x, y, D);
         set(48 - l - 2, y - 1, D); set(48 + l + 2, y - 1, D);
         for (let x = 48 - l; x <= 48 + l; x++) set(x, y + 1, dents);
         for (let x = 48 - l + 1; x <= 48 + l - 1; x++) set(x, y + 2, interieur);
         for (let x = 48 - l + 2; x <= 48 + l - 2; x++) set(x, y + 3, M);
         set(48 - l, y + 2, D); set(48 + l, y + 2, D);
+        set(48 - l - 2, y - 2, p.S); set(48 + l + 2, y - 2, p.S);
         break;
+      }
       case 'triste':
         for (let x = 48 - l + 1; x <= 48 + l - 1; x++) set(x, y, D);
         set(48 - l, y + 1, D); set(48 + l, y + 1, D);
@@ -268,10 +282,25 @@
         if (o.levre !== false) for (let x = 48 - l + 2; x <= 48 + l - 1; x++) set(x, y + 1, M);
         break;
       case 'narquois-large':
-        for (let x = 48 - l; x <= 48 + l + 1; x++) set(x, y, D);
-        set(48 + l + 2, y - 1, D); set(48 + l + 3, y - 2, D);
-        for (let x = 48; x <= 48 + l; x++) set(x, y + 1, dents);
-        set(48 - l, y, p.S); set(48 + l + 1, y + 1, D);
+        // rictus moqueur : la bouche s'ouvre d'un côté sur les dents
+        for (let x = 48 - l; x <= 48 + l + 2; x++) set(x, y, D);
+        set(48 + l + 3, y - 1, D); set(48 + l + 4, y - 2, D); set(48 + l + 3, y - 2, p.S);
+        for (let x = 47; x <= 48 + l + 2; x++) set(x, y + 1, dents);
+        for (let x = 48; x <= 48 + l + 1; x++) set(x, y + 2, interieur);
+        for (let x = 48; x <= 48 + l + 1; x++) set(x, y + 3, D);
+        set(46, y + 1, D); set(48 + l + 3, y + 1, D);
+        set(48 - l - 1, y + 1, p.S);
+        break;
+      case 'pincee-bas':
+        for (let x = 48 - l + 1; x <= 48 + l - 1; x++) set(x, y, nuance(D, 0.75));
+        set(48 - l, y + 1, nuance(D, 0.75)); set(48 + l, y + 1, nuance(D, 0.75));
+        for (let x = 47; x <= 49; x++) set(x, y + 2, p.S);
+        set(46, y - 2, p.S); set(50, y - 2, p.S);
+        break;
+      case 'langue':
+        for (let x = 48 - l; x <= 48 + l; x++) set(x, y, D);
+        set(48 - l - 1, y - 1, D); set(48 + l + 1, y - 1, D);
+        for (let x = 47; x <= 49; x++) set(x, y + 1, '#e07c88'); set(48, y + 2, '#e07c88'); set(47, y + 2, '#c86070'); set(49, y + 2, '#c86070');
         break;
       case 'cri':
         for (let x = 48 - l; x <= 48 + l; x++) { set(x, y - 1, D); set(x, y + 4, D); }
@@ -324,7 +353,7 @@
   function meche(g, H, x0, y0, y1, largeur, dir, phase, amp = 1.4) {
     for (let y = y0; y <= y1; y++) {
       const t = (y - y0) / Math.max(1, y1 - y0);
-      const xc = x0 + dir * t * 3 + Math.sin((y + phase) / 3.2) * amp;
+      const xc = x0 + dir * t * 3 + Math.sin((y + phase) / 3.2) * amp + (ANIM.vent || 0) * t * 1.3;
       const w = largeur * (1 - Math.pow(t, 3) * 0.7);
       for (let x = Math.round(xc - w / 2); x <= Math.round(xc + w / 2); x++) {
         const rel = (x - (xc - w / 2)) / w;
@@ -380,7 +409,7 @@
   }
   const nuance = (hex, f) => '#' + [1, 3, 5].map(i => Math.max(0, Math.min(255, Math.round(parseInt(hex.substr(i, 2), 16) * f))).toString(16).padStart(2, '0')).join('');
 
-  function preparer(canvas, lieu) { const g = LC.grille(); LC.fond(g, lieu || 'etude'); return g; }
+  function preparer(canvas, lieu) { const g = LC.grille(); g.lieu = lieu || 'etude'; LC.fond(g, g.lieu); return g; }
   function finir(g, canvas, contour = '#0b0a0f') {
     if (VISAGE && (EX.ombre || EX.paleur || EX.rougeurs)) {
       const { p, hw, top, chin } = VISAGE;
@@ -392,7 +421,17 @@
         if (EX.paleur) g.set(x, y, '#' + [[1, 0.92], [3, 0.95], [5, 1.0]].map(([i, f]) => Math.round(parseInt(c.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join(''));
       } }
     }
-    g.contour(contour); g.rendu(canvas);
+    g.contour(contour);
+    // respiration : le buste monte d'un pixel
+    if (ANIM.souffle) {
+      const fond = LC.grille(); LC.fond(fond, g.lieu);
+      const src = g.px.map(r => r.slice()), fsrc = g.fig.map(r => r.slice());
+      for (let y = 77; y < 95; y++) for (let x = 0; x < 96; x++) {
+        if (fsrc[y + 1][x]) { g.px[y][x] = src[y + 1][x]; g.fig[y][x] = true; }
+        else if (fsrc[y][x]) { g.px[y][x] = fond.px[y][x]; g.fig[y][x] = false; }
+      }
+    }
+    g.rendu(canvas);
   }
 
   /* ================= ALEXANDRA ================= */
@@ -568,7 +607,7 @@
     // voile léger posé à l'arrière de la tête, qui tombe sur les épaules
     const voile = (x, y) => (x + y) % 2 === 0 ? '#e8e0d0' : '#cfc5b3';
     ell(48, 40, 23, 20, voile);
-    for (let y = 40; y <= 92; y++) { const w = 22 + (y - 40) * 0.18; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, voile(x, y)); }
+    for (let y = 40; y <= 92; y++) { const w = 22 + (y - 40) * 0.18, dv = Math.round((ANIM.vent || 0) * Math.max(0, y - 60) / 16); for (let x = Math.round(48 - w) + dv; x <= Math.round(48 + w) + dv; x++) set(x, y, voile(x, y)); }
     const hwB = buste(g, { cou: 11, epaules: 29, M: '#d8cdb8', S: '#b5a98f', L: '#ece4d4', y0: 80 });
     cou(g, p, 43, 53, 68, 81);
     for (let y = 80; y <= 84; y++) for (let x = 39; x <= 57; x++) set(x, y, p.M);
@@ -845,6 +884,10 @@
     for (let y = 46; y <= 55; y++) { set(Math.round(48 - 18.5), y, A.bord); set(Math.round(48 + 18.5), y, A.bord); }
     [[30, 40], [66, 40]].forEach(([x, y]) => { ell(x, y, 1.6, 1.6, () => A.R); set(x, y, A.D); });
     for (let x = 34; x <= 62; x++) if (x % 5 === 0) set(x, 34 + Math.round(Math.pow((x - 48) / 14, 2) * 2), A.S);   // traces d'usure
+    if (ANIM.reflet != null) {                       // reflet qui glisse sur la calotte
+      const xr = Math.round(28 + ANIM.reflet * 40), metal = new Set([A.D, A.S, A.M, A.L, A.R]);
+      for (let y = 19; y <= 45; y++) for (let x = xr; x <= xr + 1; x++) if (metal.has(g.get(x, y))) set(x, y, x === xr ? A.R : '#7a818a');
+    }
     finir(g, canvas);
   }
   function officierColonie(canvas, lieu, v) {
@@ -858,6 +901,10 @@
     else for (let y = 37; y <= 50; y++) { set(Math.ceil(48 - hw(y)), y, '#3a3228'); set(Math.floor(47.99 + hw(y)), y, '#4a4034'); }
     ombreHaut(g, (x, y) => Math.abs(x - 48) < hw(y) + 2, 30, 55, 4);
     casquette(g, { ombre: false });
+    if (ANIM.reflet != null) {                       // reflet qui glisse sur la visière vernie
+      const xr = Math.round(28 + ANIM.reflet * 40);
+      for (let y = 32; y <= 35; y++) if (g.get(xr, y) === '#0b0a0f' || g.get(xr, y) === '#4a4a5c') { set(xr, y, '#9a9aae'); set(xr + 1, y, '#5a5a6e'); }
+    }
     finir(g, canvas);
   }
 
@@ -891,7 +938,7 @@
     // chaperon : bourrelet et cornette, avec plume
     ell(48, 30, 25, 10, (x, y, nx, ny) => ny < -0.4 ? V.L : (nx < -0.4 ? V.S : V.chapeau));
     for (let x = 22; x <= 74; x++) for (let y = 35; y <= 39; y++) if (Math.abs(x - 48) <= 26 - (y - 35)) set(x, y, (x + y) % 4 === 0 ? V.L : V.chapeau);
-    for (let k = 0; k < 14; k++) { set(62 + k, 26 - Math.round(k * 0.9), V.plume); set(63 + k, 26 - Math.round(k * 0.9), k % 3 ? V.plume : '#ffffff'); }
+    for (let k = 0; k < 14; k++) { const yv = 26 - Math.round(k * 0.9) + Math.round((ANIM.vent || 0) * k / 9); set(62 + k, yv, V.plume); set(63 + k, yv, k % 3 ? V.plume : '#ffffff'); }
     for (let x = 23; x <= 73; x++) set(x, 40, OMBRE);
     finir(g, canvas);
   }
@@ -905,7 +952,7 @@
     const V = VAR_NOBLE_F[(v || 0) % VAR_NOBLE_F.length];
     const g = preparer(canvas, lieu || 'grande-salle'), { set, ell } = g, p = PEAU.clair;
     // voile de velours qui tombe dans le dos
-    for (let y = 44; y <= 95; y++) { const w = 20 + (y - 44) * 0.16; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, (x + Math.floor(y / 4)) % 6 === 0 ? nuance(V.voile, 1.5) : V.voile); }
+    for (let y = 44; y <= 95; y++) { const w = 20 + (y - 44) * 0.16, dv = Math.round((ANIM.vent || 0) * Math.max(0, y - 60) / 18); for (let x = Math.round(48 - w) + dv; x <= Math.round(48 + w) + dv; x++) set(x, y, (x + Math.floor(y / 4)) % 6 === 0 ? nuance(V.voile, 1.5) : V.voile); }
     const hwB = buste(g, { cou: 11, epaules: 29, M: V.M, S: V.S, L: V.L, y0: 81 });
     motif(g, V.motif, V.c1, V.c1, 87, hwB);
     cou(g, p, 43, 53, 68, 82);
@@ -949,7 +996,7 @@
     const g = preparer(canvas, lieu || 'exterieur'), { set, ell } = g;
     // panache qui flotte derrière le casque
     if (V.plume) for (let k = 0; k < 28; k++) {
-      const x = 52 + k, y = 16 + Math.round(k * 0.55 + Math.sin(k / 3.5) * 1.6);
+      const x = 52 + k, y = 16 + Math.round(k * 0.55 + Math.sin(k / 3.5 + (ANIM.vent || 0) * 0.9) * 1.6 - (ANIM.vent || 0) * k / 14);
       for (let d = -2; d <= 2; d++) set(x, y + d, ((k + d) % 4 === 0) ? nuance(V.plume, 1.5) : (d === 2 ? nuance(V.plume, 0.7) : V.plume));
     }
     // camail de mailles
@@ -1012,6 +1059,10 @@
     for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) { set(52 + k * 2 + r, 52 + r * 3, '#040405'); set(44 - k * 2 - r, 52 + r * 3, '#040405'); }
     // pivots du mézail
     [[31, 38], [65, 38]].forEach(([x, y]) => { ell(x, y, 1.8, 1.8, () => V.or); set(x, y, '#fff4c8'); });
+    if (ANIM.reflet != null) {                       // reflet qui glisse sur le bassinet
+      const xr = Math.round(31 + ANIM.reflet * 34), metal = new Set([A.D, A.S, A.M, A.L, A.R]);
+      for (let y = 11; y <= 64; y++) for (let x = xr; x <= xr + 1; x++) if (metal.has(g.get(x, y)) && Math.abs(x - 48) < hwC(y) - 1) set(x, y, x === xr ? A.R : nuance(A.R, 0.85));
+    }
     finir(g, canvas, '#050506');
   }
 
@@ -1048,7 +1099,7 @@
     for (let y = 77; y <= 83; y += 2) { set(47, y, '#5a4430'); set(49, y + 1, '#5a4430'); }
     // foulard noué
     for (let x = 38; x <= 58; x++) { set(x, 75, V.foulard); set(x, 76, nuance(V.foulard, 0.75)); }
-    ell(57, 78, 2.5, 2, () => V.foulard); set(58, 81, nuance(V.foulard, 0.75)); set(59, 82, V.foulard); set(56, 81, V.foulard);
+    { const dv = ANIM.vent || 0; ell(57, 78, 2.5, 2, () => V.foulard); set(58 + dv, 81, nuance(V.foulard, 0.75)); set(59 + dv, 82, V.foulard); set(56 + dv, 81, V.foulard); set(60 + dv, 83, V.foulard); }
     const hw = tete(g, { peau: p, top: 32, chin: 72, cheekY: 52, largeur: 17, forme: 'carre', menton: 8, oreilles: false });
     for (let y = 56; y <= 63; y++) set(Math.ceil(48 - hw(y)) + 3, y, p.S);
     for (let y = 58; y <= 63; y++) { set(43, y, p.S); set(53, y, p.S); }
@@ -1089,28 +1140,99 @@
   /* ================= REGISTRE ================= */
   const ALEX = ['neutre', 'joie', 'rire', 'triste', 'larmes', 'colere', 'peur', 'surprise', 'determination'];
   // Dessine avec une expression : réglée le temps du dessin, puis remise à neutre.
-  const avec = fn => (c, l, v, e) => {
-    EX = EXPRESSIONS[e] || EXPRESSIONS.neutre; VISAGE = null;
-    try { fn(c, l, v); } finally { EX = EXPRESSIONS.neutre; VISAGE = null; }
+  const avec = fn => (c, l, v, e, anim) => {
+    EX = EXPRESSIONS[e] || EXPRESSIONS.neutre; VISAGE = null; ANIM = anim || {};
+    try { fn(c, l, v); } finally { EX = EXPRESSIONS.neutre; VISAGE = null; ANIM = {}; }
   };
   LC.EXPRESSIONS_PERSOS = Object.fromEntries(Object.entries(EXPRESSIONS).map(([k, v]) => [k, v.nom]));
   LC.PERSONNAGES = {
-    'alexandra-enfant': { nom: 'Alexandra, 9 ans', groupe: 'Personnages', expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'enfant')) },
-    'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'ado')) },
-    'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', expressions: [...ALEX, 'froide'], dessiner: avec((c, l) => alexandra(c, l, 'adulte')) },
-    duc:       { nom: 'Le Duc', groupe: 'Personnages', variantes: ['Tenue de cour', 'En armure'], expressions: ['neutre', 'joie', 'colere', 'colereCri', 'inquiet', 'triste', 'surprise', 'fatigue'], dessiner: avec(duc) },
-    duchesse:  { nom: 'La Duchesse', groupe: 'Personnages', expressions: ['neutre', 'mepris', 'colere', 'joie', 'inquiet', 'triste', 'peur'], dessiner: avec(duchesse) },
-    clovis:    { nom: 'Clovis', groupe: 'Personnages', variantes: ['Enfant', 'Adolescent'], expressions: ['neutre', 'rire', 'moue', 'peur', 'larmes', 'surprise'], dessiner: avec(clovis) },
-    senechal:  { nom: 'Le sénéchal', groupe: 'Personnages', expressions: ['neutre', 'sourireCruel', 'colere', 'mepris', 'peur', 'surprise'], dessiner: avec(senechal) },
-    capitaine: { nom: 'Le capitaine', groupe: 'Personnages', expressions: ['neutre', 'colereCri', 'rire', 'triste', 'inquiet', 'surprise', 'fatigue'], dessiner: avec(capitaine) },
-    karl:      { nom: 'Karl Strategger', groupe: 'Personnages', expressions: ['neutre', 'mepris', 'rireMoqueur', 'colereFroide', 'exaspere', 'surprise'], dessiner: avec(karl) },
-    ludovic:   { nom: 'Ludovic', groupe: 'Personnages', expressions: ['neutre', 'mefiance', 'joie', 'inquiet', 'colere', 'peur'], dessiner: avec(ludovic) },
-    nourrice:  { nom: 'La nourrice', groupe: 'Personnages', expressions: ['neutre', 'joie', 'inquiet', 'triste', 'severe'], dessiner: avec(nourrice) },
-    'noble-homme':  { nom: 'Noble', groupe: 'Figurants', variantes: VAR_NOBLE_H.map(v => v.nom), dessiner: avec(nobleHomme) },
-    'noble-femme':  { nom: 'Noble dame', groupe: 'Figurants', variantes: VAR_NOBLE_F.map(v => v.nom), dessiner: avec(nobleFemme) },
-    chevalier:      { nom: 'Chevalier', groupe: 'Figurants', variantes: VAR_CHEVALIER.map(v => v.nom), dessiner: avec(chevalier) },
-    paysan:         { nom: 'Paysan', groupe: 'Figurants', variantes: VAR_PAYSAN.map(v => v.nom), dessiner: avec(paysan) },
-    'soldat-colonie':   { nom: 'Soldat de la Colonie', groupe: 'Figurants', variantes: ['Homme', 'Femme'], dessiner: avec(soldatColonie) },
-    'officier-colonie': { nom: 'Officier de la Colonie', groupe: 'Figurants', variantes: ['Homme', 'Femme'], dessiner: avec(officierColonie) }
+    'alexandra-enfant': { nom: 'Alexandra, 9 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baille'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'enfant')) },
+    'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'ado')) },
+    'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l) => alexandra(c, l, 'adulte')) },
+    duc:       { nom: 'Le Duc', groupe: 'Personnages', speciales: ['regard', 'sourire', 'soupir'], variantes: ['Tenue de cour', 'En armure'], expressions: ['neutre', 'joie', 'colere', 'colereCri', 'inquiet', 'triste', 'surprise', 'fatigue'], dessiner: avec(duc) },
+    duchesse:  { nom: 'La Duchesse', groupe: 'Personnages', speciales: ['regardCoin', 'soupir', 'baisse', 'vent'], expressions: ['neutre', 'mepris', 'colere', 'joie', 'inquiet', 'triste', 'peur'], dessiner: avec(duchesse) },
+    clovis:    { nom: 'Clovis', groupe: 'Personnages', speciales: ['regard', 'rire', 'grimace', 'baille'], variantes: ['Enfant', 'Adolescent'], expressions: ['neutre', 'rire', 'moue', 'peur', 'larmes', 'surprise'], dessiner: avec(clovis) },
+    senechal:  { nom: 'Le sénéchal', groupe: 'Personnages', speciales: ['regardCoin', 'cruel', 'plisse'], expressions: ['neutre', 'sourireCruel', 'colere', 'mepris', 'peur', 'surprise'], dessiner: avec(senechal) },
+    capitaine: { nom: 'Le capitaine', groupe: 'Personnages', speciales: ['regard', 'fronce', 'soupir'], expressions: ['neutre', 'colereCri', 'rire', 'triste', 'inquiet', 'surprise', 'fatigue'], dessiner: avec(capitaine) },
+    karl:      { nom: 'Karl Strategger', groupe: 'Personnages', speciales: ['moqueur', 'regardCoin', 'exaspere'], expressions: ['neutre', 'mepris', 'rireMoqueur', 'colereFroide', 'exaspere', 'surprise'], dessiner: avec(karl) },
+    ludovic:   { nom: 'Ludovic', groupe: 'Personnages', speciales: ['regard', 'plisse', 'soupir'], expressions: ['neutre', 'mefiance', 'joie', 'inquiet', 'colere', 'peur'], dessiner: avec(ludovic) },
+    nourrice:  { nom: 'La nourrice', groupe: 'Personnages', speciales: ['sourire', 'regard', 'baisse'], expressions: ['neutre', 'joie', 'inquiet', 'triste', 'severe'], dessiner: avec(nourrice) },
+    'noble-homme':  { nom: 'Noble', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_H.map(v => v.nom), dessiner: avec(nobleHomme) },
+    'noble-femme':  { nom: 'Noble dame', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_F.map(v => v.nom), dessiner: avec(nobleFemme) },
+    chevalier:      { nom: 'Chevalier', groupe: 'Figurants', speciales: ['vent', 'reflet', 'respiration'], variantes: VAR_CHEVALIER.map(v => v.nom), dessiner: avec(chevalier) },
+    paysan:         { nom: 'Paysan', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_PAYSAN.map(v => v.nom), dessiner: avec(paysan) },
+    'soldat-colonie':   { nom: 'Soldat de la Colonie', groupe: 'Figurants', speciales: ['reflet', 'respiration'], variantes: ['Homme', 'Femme'], dessiner: avec(soldatColonie) },
+    'officier-colonie': { nom: 'Officier de la Colonie', groupe: 'Figurants', speciales: ['reflet', 'respiration'], variantes: ['Homme', 'Femme'], dessiner: avec(officierColonie) }
+  };
+  /* ================= ANIMATION =================
+     4 images par seconde : respiration (le buste monte d'un pixel) et clignements (sauf pour les visages
+     cachés). Toutes les 35 s, une animation propre au personnage. Le décor ne bouge pas. */
+  const SEQ = {
+    regard:      [[{ regard: -1 }, 900], [{ regard: 0 }, 300], [{ regard: 1 }, 1000], [{ regard: 0 }, 0]],
+    regardCoin:  [[{ regard: 1 }, 1700], [{ regard: 0 }, 0]],
+    sourire:     [[{ expr: 'joie' }, 1500], [{ expr: null }, 0]],
+    rire:        [[{ expr: 'rire' }, 1300], [{ expr: 'joie' }, 500], [{ expr: null }, 0]],
+    soupir:      [[{ cligne: 2, forceSouffle: 1 }, 900], [{ cligne: 2, forceSouffle: 0 }, 600], [{ cligne: 0, forceSouffle: null }, 0]],
+    baille:      [[{ expr: 'baille', forceSouffle: 1 }, 1300], [{ expr: null, forceSouffle: null }, 0]],
+    baisse:      [[{ bas: true }, 1600], [{ bas: false }, 0]],
+    plisse:      [[{ expr: 'mefiance' }, 1500], [{ expr: null }, 0]],
+    fronce:      [[{ expr: 'severe' }, 1500], [{ expr: null }, 0]],
+    cruel:       [[{ expr: 'sourireCruel' }, 1400], [{ expr: null }, 0]],
+    moqueur:     [[{ expr: 'rireMoqueur' }, 1400], [{ expr: null }, 0]],
+    exaspere:    [[{ expr: 'exaspere' }, 1300], [{ expr: null }, 0]],
+    grimace:     [[{ expr: 'grimace' }, 1100], [{ expr: null }, 0]],
+    vent:        [[{ vent: 1 }, 350], [{ vent: 2 }, 600], [{ vent: 1 }, 350], [{ vent: 0 }, 300], [{ vent: 1 }, 350], [{ vent: 0 }, 0]],
+    reflet:      [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1].map(r => [{ reflet: r }, 110]).concat([[{ reflet: null }, 0]]),
+    respiration: [[{ forceSouffle: 1 }, 1600], [{ forceSouffle: 0 }, 900], [{ forceSouffle: null }, 0]]
+  };
+  LC.NOMS_SPECIALES = { regard: 'Regard', regardCoin: 'Regard en coin', sourire: 'Sourire', rire: 'Rire', soupir: 'Soupir', baille: 'Bâillement',
+    baisse: 'Yeux baissés', plisse: 'Plisse les yeux', fronce: 'Froncement', cruel: 'Sourire cruel', moqueur: 'Rire moqueur', exaspere: 'Exaspération',
+    grimace: 'Grimace', vent: 'Souffle de vent', reflet: 'Reflet', respiration: 'Grande inspiration' };
+
+  LC.animerPersonnage = function (canvas, cle, lieu, variante, expr, options) {
+    const P = LC.PERSONNAGES[cle], opt = Object.assign({ fps: 4, intervalleSpeciale: 35000 }, options || {});
+    const yeuxVisibles = P.groupe !== 'Figurants';
+    const etat = { souffle: 0, cligne: 0, regard: 0, bas: false, vent: 0, reflet: null, expr: null, forceSouffle: null };
+    let image = 0, enCours = false, arrete = false, dernierDessin = '';
+    const minuteurs = [];
+    const plusTard = (fn, ms) => { const t = setTimeout(() => { if (!arrete) fn(); }, ms); minuteurs.push(t); };
+    const dessiner = () => {
+      if (arrete) return;
+      const cleEtat = JSON.stringify(etat);
+      if (cleEtat === dernierDessin) return;               // ne redessine que si quelque chose a changé
+      dernierDessin = cleEtat;
+      P.dessiner(canvas, lieu, variante, etat.expr || expr, etat);
+    };
+    const CYCLE = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0];
+    const boucle = setInterval(() => {
+      if (arrete) return;
+      image++;
+      etat.souffle = etat.forceSouffle != null ? etat.forceSouffle : CYCLE[image % CYCLE.length];
+      dessiner();
+    }, 1000 / opt.fps);
+    function cligner() {
+      if (enCours) return planifier();
+      let t = 0;
+      [[1, 60], [2, 90], [1, 60], [0, 0]].forEach(([c, d]) => { plusTard(() => { etat.cligne = c; dessiner(); }, t); t += d; });
+      if (Math.random() < 0.15) plusTard(cligner, t + 160); else planifier(t);
+    }
+    function planifier(apres = 0) { plusTard(cligner, apres + 2500 + Math.random() * 3500); }
+    if (yeuxVisibles) planifier();
+    function jouer(nom) {
+      if (enCours || !SEQ[nom]) return;
+      enCours = true;
+      let t = 0;
+      SEQ[nom].forEach(([chgt, d]) => { plusTard(() => { Object.assign(etat, chgt); if (chgt.forceSouffle != null) etat.souffle = chgt.forceSouffle; dessiner(); }, t); t += d; });
+      plusTard(() => { enCours = false; }, t + 50);
+    }
+    let derniere = null;
+    function speciale() {
+      const liste = (P.speciales || []).filter(n => n !== derniere || P.speciales.length === 1);
+      if (liste.length) { derniere = liste[Math.floor(Math.random() * liste.length)]; jouer(derniere); }
+      plusTard(speciale, opt.intervalleSpeciale);
+    }
+    plusTard(speciale, opt.intervalleSpeciale);
+    dessiner();
+    return { jouer, stop() { arrete = true; clearInterval(boucle); minuteurs.forEach(clearTimeout); } };
   };
 })();
