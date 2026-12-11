@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Colonie — Expressions des personnages</title>
+<style>
+  body { margin: 0; background: #0e0d12; color: #e4dfe9; font-family: 'VT323', ui-monospace, Consolas, monospace; }
+  header { text-align: center; padding: 22px 12px 6px; }
+  h1 { font-weight: normal; letter-spacing: .3em; margin: 0; font-size: 28px; }
+  header p { color: #8d8896; font-size: 18px; margin: 6px auto 0; max-width: 720px; }
+  h2 { font-weight: normal; color: #b892ff; font-size: 22px; margin: 26px auto 8px; max-width: 900px; padding: 0 12px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; max-width: 900px; margin: 0 auto; padding: 0 12px; }
+  figure { margin: 0; background: #16151c; border: 3px solid #2b2833; padding: 5px; }
+  canvas { display: block; width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+  figcaption { text-align: center; font-size: 17px; padding-top: 3px; color: #d8d2e2; }
+  footer { text-align: center; color: #6f6a78; font-size: 16px; padding: 24px 12px 36px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LA COLONIE</h1>
+  <p>Expressions de chaque personnage, choisies selon sa personnalité. Les figurants n'en ont pas.</p>
+</header>
+<div id="liste"></div>
+<footer>Pas encore d'animation.</footer>
+<script src="../js/moteur.js"></script>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script src="../js/portraits-persos.js"></script>
+<script>
+  const LC = window.LA_COLONIE, liste = document.getElementById('liste');
+  Object.entries(LC.PERSONNAGES).forEach(([cle, P]) => {
+    if (!P.expressions) return;
+    (P.variantes || [null]).forEach((v, i) => {
+      liste.insertAdjacentHTML('beforeend', `<h2>${P.nom}${v ? ' · ' + v : ''}</h2>`);
+      const box = document.createElement('div'); box.className = 'grille'; liste.appendChild(box);
+      P.expressions.forEach(e => {
+        const f = document.createElement('figure'), c = document.createElement('canvas');
+        f.appendChild(c); f.insertAdjacentHTML('beforeend', `<figcaption>${LC.EXPRESSIONS_PERSOS[e]}</figcaption>`); box.appendChild(f);
+        P.dessiner(c, undefined, i, e);
+      });
+    });
+  });
+</script>
+</body>
+</html>
