@@ -1,0 +1,171 @@
+# La Colonie : document de conception
+
+Version 1, 11 décembre 2026. Ce document fixe les règles du jeu. Il change à chaque fois que Keogo tranche une question d'univers.
+
+Les points marqués **[À VALIDER]** sont des propositions que Keogo doit valider ou corriger.
+
+---
+
+## 1. Principe
+
+On joue **Adelheid Stein**, agente de la Colonie infiltrée comme préceptrice au duché de Vermillon.
+
+Le jeu suit le livre du banquet (acte 1) au siège et au roi captif (acte 30). Il ne va pas plus loin que le livre.
+
+Le thème du livre est que l'éducation est une arme. Le gameplay suit cette idée : **le joueur forme Alexandra, puis Alexandra agit selon ce qu'il lui a appris.** Les choix ne sont pas binaires : chaque décision propose 2 à 4 options, certaines n'apparaissent que si on remplit des conditions, et leurs effets s'accumulent sur plusieurs chapitres.
+
+L'histoire peut s'écarter du livre, tant que c'est réaliste et cohérent avec son univers.
+
+---
+
+## 2. Ce que le joueur voit
+
+### Les quatre jauges (0 à 100)
+
+| Jauge | Sens | Départ | Échec |
+|---|---|---|---|
+| **Colonie** | Confiance du QG en Adelheid | 50 | À 0 : rappel |
+| **Famille** | Sécurité du père et du petit frère | 60 | À 0 : la famille est punie |
+| **Alexandra** | Le lien entre Adelheid et Alexandra | 20 | À 0, **avant les révélations** : échec |
+| **Soupçons** | Méfiance de la cour | 35 | À 100 : Adelheid est démasquée |
+
+- Survoler un choix montre **quelles** jauges il touche, pas dans quel sens. C'est le principe de Reigns.
+- La jauge **Famille** ne baisse que pour des fautes d'Adelheid que la Colonie remarque : un rapport vide, une mission compromise, la mort de Karl causée par elle…
+
+### La fiche d'Alexandra
+
+On peut l'ouvrir à tout moment. Elle montre les trois traits que le joueur façonne, sur une échelle de 0 à 10 :
+
+| Trait | Départ | Ce qui le monte | À quoi il sert plus tard |
+|---|---|---|---|
+| **Discipline** | 2 | Corrections, exigence, récompenses différées | Obéir sous pression, tenir son rang, tirer au siège |
+| **Lucidité** | 2 | Vérité crue, logique, observation | Voir les manipulations (de Reyon, de Karl, d'Adelheid) |
+| **Empathie** | 5 | Réconfort, contes, laisser parler le Duc | Supplier, épargner, devenir figure de résistance |
+
+Ces traits débloquent ou verrouillent des options pour Alexandra elle-même : au gisement, au conseil, au siège. Un choix verrouillé reste visible, avec la raison du verrou. Le joueur comprend ainsi que d'autres routes existent.
+
+---
+
+## 3. Ce que le joueur ne voit pas
+
+- **Relations** (de −5 à +5) : le Duc, la Duchesse, le sénéchal, le capitaine, puis Karl et Ludovic.
+- **Drapeaux** (des faits vrais ou faux), par exemple :
+  - ce qu'Adelheid sait : la fraude du sénéchal, les horaires des paysans, les points d'entrée du château ;
+  - ce qu'elle possède : la lettre de Reyon, des munitions ;
+  - ce qu'elle a fait : le garde épargné, un mensonge sur son origine, son âge révélé ;
+  - ce qu'elle a envoyé à la Colonie.
+- Le **journal** de tous les choix. Il sert pour le bilan de chapitre et pour les rappels plus tard (« Tu m'avais dit… »).
+
+---
+
+## 4. Les échecs et le retour en arrière
+
+Un échec affiche un texte qui dépend du contexte, puis le chapitre **reprend à son début** avec l'état sauvegardé au début du chapitre.
+
+### Adelheid démasquée (Soupçons à 100)
+
+Le texte dépend de la garde présente au moment où ça arrive :
+
+| Situation | Ce qui se passe |
+|---|---|
+| Gardes faibles ou absents | Elle se bat et fuit le duché |
+| Gardes forts | Elle est tuée, ou jetée en geôle |
+| Elle tente de s'en sortir par la force | Elle reste une agente compétente : elle tue plusieurs hommes avant de tomber ou de s'échapper |
+
+Chaque scène déclare le niveau de garde du lieu. Par défaut, c'est celui du chapitre.
+
+### Les autres échecs
+
+| Échec | Cause | Fin |
+|---|---|---|
+| **Rappel** | Colonie à 0 | Rappelée par le QG. La mission est confiée à un autre, la famille paie. |
+| **Famille punie** | Famille à 0 | Lettre du QG. Fin de la mission. |
+| **Alexandra perdue** | Lien à 0, avant les révélations (acte 23) | Alexandra la rejette, le Duc la congédie. |
+| **Mort** | Adelheid ou Alexandra meurt dans une scène d'action | Échec. |
+
+### Ce qui n'est pas un échec
+
+- **Après les révélations** (acte 23 et suivants), si Alexandra la rejette, elle devient **une figure de résistance des médiévaux contre la Colonie**. Le jeu continue sur cette route jusqu'à l'acte 30. C'est une route complète, pas une fin.
+- La mort de personnages secondaires : le Duc, la Duchesse, Clovis, le capitaine, Karl, Ludovic…
+
+---
+
+## 5. Les règles de l'univers (validées par Keogo)
+
+1. **Les lettres du petit frère :** c'est vraiment lui qui écrit, mais sous la supervision de la Colonie. Le QG lit chaque lettre d'abord, dans les deux sens, et ne la remet au frère qu'après inspection. Un rapport codé maladroit est donc vu par le QG.
+2. **Démasquée :** les conséquences dépendent du moment et de la garde présente (voir section 4). Adelheid sait se battre.
+3. **Renforts de la Colonie :** possibles seulement si la jauge Colonie est élevée (**[À VALIDER] seuil proposé : 70**), ou si Adelheid possède un excellent prétexte, un objet ou une information de valeur. Par exemple : le pétrole, la lettre de Reyon, les plans du château. Sinon, la Colonie refuse.
+4. **Si Karl meurt :** un autre officier le remplace, mais la Colonie perd une force. La famille d'Adelheid n'est en danger que si sa mort est liée à une faute d'Adelheid.
+5. **Alexandra qui trahit Adelheid :** voir section 4. Avant les révélations, c'est un échec. Après, c'est la route de la résistance.
+6. **Noms :** les titres servent de noms. La Duchesse, le capitaine, le sénéchal.
+7. **Eva Achenhaus et le haut commandement** peuvent apparaître directement : lettres, visites, ordres.
+
+---
+
+## 6. Les chapitres
+
+| # | Titre | Actes | Ce qui se joue | Garde par défaut |
+|---|---|---|---|---|
+| 1 | La Préceptrice | 1 à 6 | Entrer au château, premières leçons, registres, premier rapport | forte |
+| 2 | Feu sur Vermillon | 7 à 10 | Expédition, guet-apens du sénéchal, garde survivant, lettre de Reyon | faible (forêt) |
+| 3 | Les Fruits de l'éducation | 11 à 14 | Convalescence, projecteur, examen, la faveur | forte |
+| 4 | L'Automne du Duc | 15 à 19 | Ruine, arrivée de Karl, déportation, pétrole | variable |
+| 5 | Les Trois Piliers | 20 à 23 | Victoire du capitaine, gisement, crise d'Adelheid, la rivière (révélations) | variable |
+| 6 | Le Conseil | 24 à 26 | La lettre de Reyon révélée, massacre du conseil, coercition | forte (salle fermée) |
+| 7 | Le Siège | 27 à 30 | Assaut, attente, siège, le roi captif | variable |
+
+Chaque chapitre se termine par :
+1. **Le rapport codé** : on choisit ce qu'on transmet, ce qu'on garde, ce qu'on falsifie.
+2. **Un intermède du point de vue d'Alexandra** : les conséquences vues de l'autre côté.
+3. **Un bilan**, puis un nouveau point de reprise.
+
+---
+
+## 7. Exemples d'embranchements prévus
+
+| Choix | Où | Ce que ça change plus tard |
+|---|---|---|
+| Mentir sur son origine | Ch. 1 | Le Duc a vu la délégation de Trières : si c'est découvert, gros gain de Soupçons au ch. 2 |
+| Laisser Alexandra trouver la fraude du sénéchal | Ch. 1 | Le sénéchal devient hostile, le guet-apens du ch. 2 est plus violent. Ne rien dire garde un levier contre lui. |
+| Révéler son vrai âge | Ch. 1 | Plus de lien avec Alexandra, la Duchesse plus hostile |
+| Épargner le garde survivant | Ch. 2 | Il témoigne, ou il devient un allié qui doit sa vie à Adelheid (**[À VALIDER]**) |
+| Montrer la lettre de Reyon dès l'acte 10 | Ch. 2 | Le Duc se révolte 4 ans plus tôt : branche hors du livre (**[À VALIDER]**) |
+| Au gisement : protéger le Duc, la fille, ou personne | Ch. 5 | La Colonie annexe directement, ou Alexandra devient la figure de transition |
+| Le petit Luger confié ou non à Alexandra | Ch. 7 | Le Duc survit ou meurt pendant le siège |
+
+---
+
+## 8. Technique
+
+- HTML, CSS et JavaScript simples, sans framework ni compilation. Ouvrir `index.html` suffit, même hors ligne.
+- Les scènes sont des données (`data/chapitreN.js`). Le moteur (`js/moteur.js`) ne contient aucune histoire.
+- Sauvegarde automatique dans le navigateur, plus un point de reprise au début de chaque chapitre.
+- Les portraits sont en pixel art dessiné en code (`js/portraits.js`), en 80 × 80 pixels agrandis.
+- Publication sur GitHub Pages.
+
+### Format d'une scène
+
+```js
+{
+  id: 'c1_carte',            // identifiant unique
+  acte: 2,
+  lieu: 'etude',             // décor du portrait
+  portrait: 'adelheid',      // qui est affiché
+  nom: 'Adelheid Stein',
+  pov: 'adelheid',           // ou 'alexandra' pour les intermèdes
+  garde: 'forte',            // facultatif, sinon celle du chapitre
+  texte: [ '…', '…' ],       // ou une fonction (etat) => [ … ]
+  choix: [
+    {
+      texte: '…',
+      si: e => …,            // facultatif : n'apparaît que si la condition est vraie
+      verrou: e => …,        // facultatif : visible mais grisé si la condition est fausse
+      raison: '…',           // pourquoi c'est verrouillé
+      effets: { colonie: +5, soupcons: -3, traits: { discipline: 1 }, rel: { duc: 1 }, drapeaux: { x: true } },
+      apres: '…',            // texte de conséquence, facultatif
+      suite: 'c1_suivante'
+    }
+  ],
+  suite: '…'                 // si la scène n'a pas de choix
+}
+```

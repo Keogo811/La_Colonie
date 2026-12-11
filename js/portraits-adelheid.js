@@ -1,0 +1,265 @@
+/* La Colonie — portrait d'Adelheid Stein (référence validée : tests-de-style/04-adelheid-reference.html).
+   look : 'infiltree' (tresse couronne, robe de tutrice) ou 'colonie' (carré, casquette, uniforme). */
+(function () {
+  const LC = window.LA_COLONIE;
+LC.dessinerAdelheid = function (canvas, look, lieu) {
+  const colonie = look === 'colonie';
+  const C = {
+    out: '#0a090e',
+    skinL: colonie ? '#f9ede5' : '#ecd9cf', skin: colonie ? '#f0dcd1' : '#e2cabe', skinS: colonie ? '#d9bbae' : '#bf9e92', skinD: colonie ? '#b9968a' : '#8f736c',
+    visorShade1: '#7f6660', visorShade2: '#a68a80',
+    hair: '#121019', hairM: colonie ? '#1d2030' : '#221d2f',
+    hairH: colonie ? '#2f3650' : '#3a3352', hairL: colonie ? '#4d5779' : '#5f5486',
+    irisD: colonie ? '#6a40b4' : '#3a1d68', iris: colonie ? '#9a6ee6' : '#6c42b6',
+    irisM: colonie ? '#c4a1ff' : '#9467da', irisL: colonie ? '#ece0ff' : '#bf9cf6',
+    glow: '#6c4f9c', under: colonie ? '#977b73' : '#d6bcb0', pupil: '#14091f', white: '#ffffff',
+    sclera: colonie ? '#5f5266' : '#ece5ea', lash: '#0c0911', brow: '#211a2b',
+    lip: '#b07580', lipD: '#8f5c66',
+    dress: colonie ? '#1a1922' : '#16151d', dressH: colonie ? '#2a2834' : '#24222d', dressS: '#0f0e14',
+    silver: '#a3a9bc', silverD: '#6d7286', silverL: '#e0e4ec',
+    shirt: '#e4e6ec', shirtS: '#b3b7c4', tie: '#0e0d13',
+    cap: '#121117', capH: '#25232f', capL: '#3d3b4c', visor: '#0b0a0f', visorH: '#4a4a5c'
+  };
+  const W = 96, H = 96;
+  const g = LC.grille(); const { px, fig, set, get, ell } = g;
+
+  LC.fond(g, lieu || (colonie ? 'colonie' : 'etude'));
+
+  /* ================= CHEVEUX ARRIÈRE ================= */
+  if (colonie) ell(48, 42, 21, 22, (x, y, nx) => nx > 0.5 && (x + y) % 3 === 0 ? C.hairM : C.hair);
+  else ell(48, 41, 18.5, 20, () => C.hair);
+  if (colonie) {
+    for (let y = 40; y <= 67; y++) for (let x = 29; x <= 67; x++) set(x, y, (x > 60 && x % 4 === 0) ? C.hairM : C.hair);
+  } else {
+    for (let y = 46; y < 58; y++) for (let x = 33; x <= 63; x++) if (Math.abs(x - 48) <= 15 - (y - 46) * 0.6) set(x, y, C.hair);
+  }
+
+  /* ================= BUSTE ================= */
+  for (let y = 80; y < H; y++) {
+    const t = Math.min(1, (y - 80) / 9);
+    const hw = 11 + t * 19;
+    for (let x = Math.ceil(48 - hw); x <= Math.floor(47.99 + hw); x++) {
+      let c = C.dress;
+      if (x > 47 + hw - 5) c = C.dressH;
+      if (x < 48 - hw + 4) c = C.dressS;
+      set(x, y, c);
+    }
+  }
+  for (let y = 64; y < 80; y++) for (let x = (colonie ? 42 : 43); x <= (colonie ? 53 : 52); x++) {
+    let c = C.skin;
+    if (x < 45) c = C.skinS;
+    if (y < 70 && x < 51) c = C.skinS;
+    if (y < 67) c = C.skinD;
+    set(x, y, c);
+  }
+
+  if (!colonie) {
+    for (let y = 72; y < 82; y++) for (let x = 39; x <= 56; x++) {
+      let c = y === 72 ? C.silver : (x > 53 ? C.dressH : C.dress);
+      if (y === 72 && x % 3 === 0) c = C.silverL;
+      set(x, y, c);
+    }
+    for (let x = 40; x <= 56; x += 2) set(x, 75, C.silver);
+    for (let i = 0; i < 6; i++) { set(23 + i * 3, 90 + (i % 2), C.silver); set(58 + i * 3, 90 + ((i + 1) % 2), C.silver); }
+    for (let y = 84; y < H; y += 3) { set(47, y, C.silverL); set(48, y + 1, C.silver); }
+  } else {
+    for (let y = 72; y < 80; y++) for (let x = 38; x <= 57; x++) set(x, y, x > 54 ? C.dressH : C.dress);
+    for (let y = 73; y < H; y++) {
+      const open = 7.5 - (y - 73) * 0.42;
+      if (open <= 0) continue;
+      for (let x = Math.ceil(48 - open); x <= Math.floor(47.99 + open); x++) {
+        let c = C.shirt;
+        if (Math.abs(x - 48) <= 1.5 && y > 76) c = C.tie;
+        if (y >= 75 && y <= 77 && Math.abs(x - 48) <= 2) c = C.tie;
+        if (x < 46 && y > 78 && c === C.shirt) c = C.shirtS;
+        set(x, y, c);
+      }
+      set(48 - open - 1, y, '#2e2c3a'); set(48 + open, y, '#34323f');
+    }
+    for (let k = 0; k < 4; k++) { set(42 + k, 73 + k, C.shirt); set(54 - k, 73 + k, C.shirt); set(42 + k, 74 + k, C.shirtS); }
+    const tab = (x0) => {
+      for (let y = 78; y <= 84; y++) for (let x = x0; x <= x0 + 5; x++) {
+        const edge = y === 78 || y === 84 || x === x0 || x === x0 + 5;
+        set(x, y, edge ? C.silverD : '#0b0a0f');
+      }
+      for (let x = x0 + 1; x <= x0 + 4; x++) set(x, 81, C.silver);
+      set(x0 + 2, 80, C.silverL); set(x0 + 3, 82, C.silverD);
+    };
+    tab(33); tab(58);
+    for (let y = 84; y <= 86; y++) for (let x = 20; x <= 29; x++) set(x, y + Math.round((29 - x) * 0.15), (x + y) % 2 ? C.silver : C.silverD);
+    for (let y = 84; y <= 86; y++) for (let x = 67; x <= 76; x++) set(x, y + Math.round((x - 67) * 0.15), (x + y) % 2 ? C.silverL : C.silver);
+    set(42, 90, C.silver); set(54, 90, C.silverL);
+  }
+
+  if (!colonie) {
+    ell(31, 51, 1.6, 3.5, (x, y, nx) => nx < -0.2 ? C.skinD : C.skinS);
+    ell(65, 51, 1.6, 3.5, (x, y, nx) => nx > 0.2 ? C.skinS : C.skinS);
+  }
+
+  /* ================= VISAGE ================= */
+  const top = 30, chin = 71, cheekY = 50;
+  const hw = y => {
+    if (y < top || y > chin) return -1;
+    if (y <= cheekY) { const d = (y - cheekY) / (cheekY - top + 2); return 16.5 * Math.sqrt(Math.max(0, 1 - d * d)); }
+    const t = (y - cheekY) / (chin - cheekY);
+    return 4.5 + 12 * (1 - Math.pow(t, 1.6));
+  };
+  for (let y = top; y <= chin; y++) {
+    const w = hw(y);
+    for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+      const e = x - (48 - w);
+      let c = C.skin;
+      if (colonie) { if (e < 3.5) c = C.skinS; if (e < 1.2) c = C.skinD; }
+      else {
+        if (e < 5 || (y > 66 && x < 46)) c = C.skinS;
+        if (e < 1.6) c = C.skinD;
+        if (x > 48 + w - 3 && y < 56) c = C.skinL;
+      }
+      set(x, y, c);
+    }
+  }
+  if (colonie) [[34, 56], [35, 57], [35, 58], [62, 56]].forEach(([x, y]) => set(x, y, C.skinS));
+  else [[36, 57], [37, 58], [38, 59], [60, 57]].forEach(([x, y]) => set(x, y, C.skinS));
+
+  /* ================= TRAITS : regard froid ================= */
+  const y0 = 48, eyeL = 40, eyeR = 56;
+  function eyeSharp(ex, side) {
+    // sourcils droits et immobiles
+    for (let x = ex - 4; x <= ex + 4; x++) set(x, y0 - 5, C.brow);
+    // paupière supérieure lourde, à plat, petit trait au coin
+    for (let x = ex - 4; x <= ex + 4; x++) set(x, y0, C.lash);
+    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 - 1, C.lash);
+    set(ex + side * 5, y0 - 1, C.lash);
+    // iris terne, sans reflet : regard vide
+    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 1, C.irisD);
+    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 2, C.iris);
+    for (let x = ex - 1; x <= ex + 1; x++) set(x, y0 + 3, C.iris);
+    set(ex, y0 + 2, C.pupil);
+    for (let y = y0 + 1; y <= y0 + 2; y++) { set(ex - 3, y, C.sclera); set(ex + 3, y, C.sclera); }
+    // paupière inférieure plate, cerne léger
+    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 + 4, C.skinS);
+    set(ex - 2, y0 + 3, C.skinS); set(ex + 2, y0 + 3, C.skinS);
+    set(ex - 1, y0 + 5, C.under); set(ex + 1, y0 + 5, C.under);
+  }
+  function eyeColonie(ex, side) {
+    // paupière lourde et plate ; cils plus longs et plus fins vers l'extérieur
+    for (let x = ex - 4; x <= ex + 4; x++) set(x, y0, C.lash);
+    for (let x = ex - 3; x <= ex + 4; x++) set(x, y0 - 1, C.lash);
+    for (let k = 1; k <= 4; k++) if (k % 2 === 0) set(ex + side * k, y0 - 2, C.lash);
+    set(ex + side * 5, y0 - 1, C.lash); set(ex + side * 6, y0 - 1, C.lash);
+    set(ex + side * 6, y0 - 2, C.lash); set(ex + side * 7, y0 - 2, C.lash);
+    // iris lumineux mais sans reflet : regard vide
+    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 1, C.irisD);
+    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 2, C.iris);
+    for (let x = ex - 1; x <= ex + 1; x++) set(x, y0 + 3, C.irisM);
+    set(ex, y0 + 2, C.pupil);
+    for (let y = y0 + 1; y <= y0 + 2; y++) { set(ex - 3, y, C.sclera); set(ex + 3, y, C.sclera); }
+    // paupière inférieure plate, cil discret au coin, cerne très léger
+    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 + 4, C.skinS);
+    set(ex + side * 4, y0 + 4, C.lash);
+    set(ex - 1, y0 + 5, C.under); set(ex + 1, y0 + 5, C.under);
+  }
+  function eye(ex, side) { return colonie ? eyeColonie(ex, side) : eyeSharp(ex, side); }
+  eye(eyeL, -1); eye(eyeR, 1);
+
+  set(49, 56, C.skinS); set(49, 57, C.skinS); set(48, 59, C.skinD); set(50, 59, C.skinS);
+  if (!colonie) set(48, 56, C.skinL);
+  for (let x = 45; x <= 51; x++) set(x, 63, (x === 45 || x === 51) ? C.skinS : C.lipD);
+  for (let x = 47; x <= 49; x++) set(x, 64, C.lip);
+  set(48, 66, C.skinS);
+
+
+  if (colonie) {
+    const skins = [C.skin, C.skinS, C.skinL, C.skinD];
+    for (let y = top; y <= 56; y++) for (let x = 28; x <= 68; x++)
+      if (skins.includes(get(x, y))) set(x, y, y < 46 ? C.visorShade1 : (y < 54 ? C.visorShade2 : C.skinD));
+    for (const ex of [eyeL, eyeR]) { set(ex - 3, y0 + 2, C.glow); set(ex + 3, y0 + 2, C.glow); }
+  }
+
+  /* ================= CHEVEUX AVANT ================= */
+  if (!colonie) {
+    // cheveux lisses tirés vers l'arrière, raie au milieu
+    const hairline = x => 33 + Math.pow(Math.abs(x - 48) / 16, 2) * 7;
+    for (let x = 29; x <= 67; x++) {
+      const hl = hairline(x);
+      for (let y = 21; y < hl; y++) {
+        if (Math.pow((x - 48) / 19.5, 2) + Math.pow((y - 41) / 20.5, 2) > 1) continue;
+        let c = C.hair;
+        const ring = Math.round(Math.hypot(x - 48, (y - 46) * 1.15));
+        if (ring % 5 === 0) c = x > 48 ? C.hairH : C.hairM;     // mèches qui suivent le crâne
+        if (x === 48 && y > 26) c = C.hairM;                    // raie
+        set(x, y, c);
+      }
+      for (let k = 0; k < 2; k++) {                              // ombre des cheveux sur le front
+        const hy = Math.ceil(hl) + k, c0 = get(x, hy);
+        if (c0 === C.skin || c0 === C.skinL) set(x, hy, C.skinS);
+      }
+    }
+    for (let y = 36; y <= 48; y++) { set(30, y, C.hair); set(31, y, C.hair); set(65, y, C.hairM); set(66, y, C.hair); }
+    // tresse couronne fine posée haut sur la tête
+    const arcPt = a => [48 + 19.5 * Math.cos(a), 46 - 24.5 * Math.sin(a)];
+    const a0 = Math.PI + 0.06, a1 = -0.06;
+    for (let a = a0; a >= a1; a -= 0.01) {
+      const [cx, cy] = arcPt(a), nx = Math.cos(a), ny = -Math.sin(a);
+      for (let k = -3; k <= 3; k++) set(cx + nx * k, cy + ny * k, C.hair);
+    }
+    let i = 0;
+    for (let a = a0; a >= a1; a -= 0.125, i++) {
+      const [cx, cy] = arcPt(a);
+      const tx = Math.sin(a), ty = Math.cos(a), tilt = (i % 2 ? 0.65 : -0.65);
+      const ux = tx * Math.cos(tilt) - ty * Math.sin(tilt), uy = tx * Math.sin(tilt) + ty * Math.cos(tilt);
+      const vx = -uy, vy = ux, A = 4.3, B = 2.3;
+      for (let y = Math.floor(cy - 6); y <= cy + 6; y++) for (let x = Math.floor(cx - 6); x <= cx + 6; x++) {
+        const dx = x - cx, dy = y - cy;
+        const u = (dx * ux + dy * uy) / A, v = (dx * vx + dy * vy) / B, r = u * u + v * v;
+        if (r > 1) continue;
+        let c = C.hairM;
+        if (v < -0.1) c = C.hairH;
+        if (v < -0.5 && u > -0.3 && u < 0.5) c = C.hairL;
+        if (r > 0.7 && v > 0) c = C.hair;
+        set(x, y, c);
+      }
+    }
+    // deux mèches fines qui tombent le long des joues
+    for (let y = 35; y <= 70; y++) {
+      const t = (y - 35) / 35, bow = Math.sin(t * Math.PI) * 2.2;
+      set(34 - bow + t * 2.2, y, y % 5 === 0 ? C.hairH : C.hair);
+      set(62 + bow - t * 2.2, y, y % 5 === 2 ? C.hairL : C.hairH);
+      if (t < 0.3) { set(35 - bow, y, C.hair); set(61 + bow, y, C.hairH); }
+    }
+    set(37.2, 71, C.hair); set(58.8, 71, C.hairH);
+  } else {
+    for (let x = 29; x <= 67; x++) {
+      const bottom = 44 + ((x % 3 === 0) ? 1 : 0) + (Math.abs(x - 48) > 13 ? 1 : 0);
+      for (let y = 30; y < bottom; y++) set(x, y, (x % 4 === 0 && y > 38) ? C.hairM : C.hair);
+    }
+    for (let y = 40; y <= 67; y++) {
+      const inner = 33 + (y > 56 ? (y - 56) * 0.55 : 0);
+      for (let x = 29; x <= inner; x++) set(x, y, (x === Math.floor(inner) && y % 3 === 0) ? C.hairM : C.hair);
+      for (let x = 96 - inner - 1; x <= 67; x++) {
+        let c = C.hair;
+        if (x % 4 === 1 && y > 44 && y < 64) c = C.hairH;
+        if (x % 4 === 1 && y > 48 && y < 56) c = C.hairL;
+        set(x, y, c);
+      }
+    }
+    for (let x = 29; x <= 67; x++) if (get(x, 67) === C.hair || get(x, 67) === C.hairH) set(x, 68, C.hair);
+
+    ell(48, 24, 25, 9, (x, y, nx, ny) => (ny < -0.6 || (nx > 0.55 && ny < 0.2)) ? C.capH : C.cap);
+    for (let x = 30; x <= 66; x++) if ((x * 3) % 7 === 0) set(x, 16, C.capL);
+    const wing = [[0,0],[1,0],[2,0],[3,1],[4,1],[5,1],[6,2],[2,1],[3,2],[4,2],[5,3],[1,1],[2,2]];
+    wing.forEach(([dx, dy]) => { set(46 - dx, 19 + dy, dx % 2 ? C.silver : C.silverL); set(50 + dx, 19 + dy, dx % 2 ? C.silver : C.silverL); });
+    set(48, 19, C.silverL); set(47, 20, C.silver); set(49, 20, C.silver); set(48, 21, C.silver); set(48, 20, '#8a2c3a');
+    for (let y = 29; y <= 31; y++) for (let x = 25; x <= 71; x++) set(x, y, (x + y) % 3 === 0 ? C.silverD : ((x + y) % 3 === 1 ? C.silver : C.silverL));
+    for (let y = 32; y <= 36; y++) {
+      const vw = [21, 22, 22, 20, 16][y - 32];
+      for (let x = Math.ceil(48 - vw); x <= Math.floor(48 + vw); x++) set(x, y, C.visor);
+    }
+    for (let x = 38; x <= 60; x++) if (x % 2 === 0) set(x, 33, C.visorH);
+    set(61, 34, C.visorH); set(62, 34, C.visorH);
+  }
+
+  g.contour(C.out);
+  g.rendu(canvas);
+};
+})();

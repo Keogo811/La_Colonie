@@ -1,0 +1,86 @@
+/* La Colonie — styles. Police pixel : VT323 si disponible (à placer dans fonts/), sinon police à chasse fixe du système. */
+@font-face { font-family: 'VT323'; src: url('../fonts/VT323-Regular.woff2') format('woff2'); font-display: swap; }
+
+:root {
+  --fond: #0e0d12; --cadre: #16151c; --bord: #2b2833; --bord2: #4a4658; --encre: #e4dfe9; --gris: #b7b0c2;
+  --violet: #b892ff; --vert: #9fcf94; --rouge: #c44a4a;
+  --police: 'VT323', ui-monospace, 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--police); }
+body { min-height: 100vh; }
+[hidden] { display: none !important; }
+
+.ecran { display: flex; justify-content: center; padding: 16px 12px 32px; }
+.cadre { width: 440px; max-width: 100%; background: var(--cadre); border: 4px solid var(--bord); box-shadow: 0 0 0 4px #0b0a10; padding: 12px; }
+
+canvas { display: block; width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; border: 2px solid #0b0a10; background: #000; }
+
+/* ---------- titre ---------- */
+.titre-cadre { width: 360px; max-width: 100%; text-align: center; padding-top: 4vh; }
+.titre-cadre canvas { width: 240px; margin: 0 auto 18px; }
+h1 { font-weight: normal; letter-spacing: .35em; font-size: 40px; margin: 0; color: #ece6f2; }
+.sous-titre { color: var(--gris); font-size: 19px; margin: 8px 0 22px; }
+.menu { display: grid; gap: 8px; }
+.credit { color: #6f6a78; font-size: 16px; margin-top: 22px; }
+
+/* ---------- jeu ---------- */
+.entete { display: flex; justify-content: space-between; color: #8d8896; font-size: 17px; margin-bottom: 8px; gap: 8px; }
+.jauges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+.jauge { text-align: center; font-size: 16px; color: var(--gris); position: relative; transition: color .2s; }
+.jauge .barre { display: block; height: 8px; background: #0b0a10; border: 2px solid #3a3744; margin-top: 2px; }
+.jauge .barre i { display: block; height: 100%; transition: width .6s; }
+.jauge[data-jauge="colonie"] i { background: #8e2b2b; }
+.jauge[data-jauge="famille"] i { background: #c9a860; }
+.jauge[data-jauge="alexandra"] i { background: #7fae7a; }
+.jauge[data-jauge="soupcons"] i { background: #7b4fb8; }
+.jauge .point { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); opacity: 0; color: var(--encre); font-size: 20px; transition: opacity .15s; }
+.jauge.visee .point { opacity: 1; }
+.jauge.danger .nom { color: var(--rouge); }
+.jauge.hausse .barre { border-color: #d8d2e2; }
+.jauge.baisse .barre { border-color: var(--rouge); }
+.jauge .nom { position: relative; white-space: nowrap; }
+.jauge .sens { font-weight: normal; position: absolute; left: 100%; top: 0; padding-left: 2px; }
+
+.boite { background: #0f0e14; border: 2px solid var(--bord2); padding: 8px 10px; min-height: 120px; }
+.nom-perso { color: var(--violet); font-size: 21px; margin-bottom: 2px; }
+body.pov-alexandra .nom-perso { color: var(--vert); }
+body.pov-alexandra .texte p { font-style: italic; }
+.texte p { font-size: 21px; line-height: 1.12; margin: 0 0 9px; }
+.texte p:last-child { margin-bottom: 0; }
+.texte p.dialogue { color: #f2eef6; }
+.texte p.note { color: var(--gris); }
+.texte em { color: #d6c8ec; font-style: italic; }
+
+.liste-choix { display: grid; gap: 6px; margin-top: 10px; }
+button { font-family: inherit; }
+.choix { font-size: 20px; text-align: left; color: var(--encre); background: #23212c; border: 2px solid var(--bord2); padding: 6px 9px; cursor: pointer; line-height: 1.1; }
+.choix:hover:not(:disabled), .choix:focus-visible { background: #3a2f52; border-color: var(--violet); outline: none; }
+.choix .puce { color: var(--violet); }
+.choix.continuer { text-align: center; }
+.choix.verrouille { opacity: .55; cursor: not-allowed; }
+.choix .raison { display: block; font-size: 16px; color: #8d8896; margin-top: 2px; }
+
+.minuteur { height: 6px; background: #0b0a10; border: 2px solid #3a3744; margin-top: 10px; }
+.minuteur i { display: block; height: 100%; width: 100%; background: var(--rouge); }
+
+.pied { display: flex; justify-content: space-between; margin-top: 12px; }
+.petit { font-size: 17px; color: var(--gris); background: none; border: 1px solid #3a3744; padding: 4px 8px; cursor: pointer; }
+.petit:hover { color: var(--encre); border-color: var(--bord2); }
+
+/* ---------- échec ---------- */
+.echec h2 { color: var(--rouge); font-weight: normal; letter-spacing: .2em; text-transform: uppercase; text-align: center; font-size: 30px; margin: 10px 0 16px; }
+.echec .texte { margin-bottom: 18px; }
+
+/* ---------- fenêtres ---------- */
+.voile { position: fixed; inset: 0; background: rgba(5, 4, 8, .86); display: flex; align-items: flex-start; justify-content: center; padding: 20px 12px; overflow-y: auto; z-index: 10; }
+.fenetre h2 { font-weight: normal; color: var(--vert); font-size: 24px; margin: 0 0 10px; }
+.fenetre canvas { width: 160px; margin: 0 auto 10px; }
+.fenetre p { font-size: 19px; line-height: 1.15; }
+.fenetre .note { color: var(--gris); }
+.trait { margin: 10px 0 14px; }
+.trait-tete { display: flex; justify-content: space-between; font-size: 21px; }
+.crans { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: 4px 0; }
+.crans i { height: 10px; background: #0b0a10; border: 2px solid #3a3744; }
+.crans i.plein { background: var(--vert); border-color: #5d8a57; }
+.trait p { margin: 2px 0 0; color: var(--gris); font-size: 17px; }
