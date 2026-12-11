@@ -32,7 +32,7 @@
 <body>
 <header>
   <h1>LA COLONIE</h1>
-  <p>Adelheid Stein, quatrième essai : version infiltrée retravaillée (plus sombre, regard froid et vide, coiffure plus élégante). Version Colonie inchangée.</p>
+  <p>Adelheid Stein, quatrième essai : regard froid et vide pour les deux tenues, cernes très légers, mèches plus longues, cils plus longs en uniforme.</p>
 </header>
 
 <div class="wrap">
@@ -90,7 +90,7 @@ function drawAdelheid(canvasId, look) {
     hairH: colonie ? '#2f3650' : '#3a3352', hairL: colonie ? '#4d5779' : '#5f5486',
     irisD: colonie ? '#6a40b4' : '#3a1d68', iris: colonie ? '#9a6ee6' : '#6c42b6',
     irisM: colonie ? '#c4a1ff' : '#9467da', irisL: colonie ? '#ece0ff' : '#bf9cf6',
-    glow: '#6c4f9c', pupil: '#14091f', white: '#ffffff',
+    glow: '#6c4f9c', under: colonie ? '#977b73' : '#d6bcb0', pupil: '#14091f', white: '#ffffff',
     sclera: colonie ? '#5f5266' : '#ece5ea', lash: '#0c0911', brow: '#211a2b',
     lip: '#b07580', lipD: '#8f5c66',
     dress: colonie ? '#1a1922' : '#16151d', dressH: colonie ? '#2a2834' : '#24222d', dressS: '#0f0e14',
@@ -257,30 +257,27 @@ function drawAdelheid(canvasId, look) {
     // paupière inférieure plate, cerne léger
     for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 + 4, C.skinS);
     set(ex - 2, y0 + 3, C.skinS); set(ex + 2, y0 + 3, C.skinS);
-    for (let x = ex - 2; x <= ex + 2; x++) if ((x + y0) % 2 === 0) set(x, y0 + 5, C.skinS);
+    set(ex - 1, y0 + 5, C.under); set(ex + 1, y0 + 5, C.under);
   }
-  function eye(ex, side) {
-    if (!colonie) return eyeSharp(ex, side);
-    const inner = -side;
-    if (!colonie) {
-      for (let x = ex - 4; x <= ex + 4; x++) set(x, y0 - 5 + (inner * (x - ex) > 1 ? 1 : 0), C.brow);
-      set(ex + inner * 4, y0 - 3, C.brow);
-    }
+  function eyeColonie(ex, side) {
+    // paupière lourde et plate ; cils plus longs et plus fins vers l'extérieur
     for (let x = ex - 4; x <= ex + 4; x++) set(x, y0, C.lash);
     for (let x = ex - 3; x <= ex + 4; x++) set(x, y0 - 1, C.lash);
-    set(ex + side * 5, y0 - 1, C.lash); set(ex + side * 6, y0 - 2, C.lash); set(ex + side * 5, y0 - 2, C.lash);
-    for (let y = y0 + 1; y <= y0 + 3; y++) { set(ex - 3, y, C.sclera); set(ex + 3, y, C.sclera); }
-    const rows = [C.irisD, C.iris, C.irisM, C.irisL];
-    for (let r = 0; r < 4; r++) {
-      const w = r === 3 ? 1 : 2;
-      for (let x = ex - w; x <= ex + w; x++) set(x, y0 + 1 + r, rows[r]);
-    }
-    set(ex, y0 + 1, C.pupil); set(ex, y0 + 2, C.pupil);
-    set(ex - 1, y0 + 1, colonie ? C.irisL : C.white);
-    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 5, C.skinS);
-    set(ex + side * 3, y0 + 4, C.lash);
-    for (let x = ex - 2; x <= ex + 1; x++) if ((x + y0) % 2 === 0) set(x, y0 + 6, C.skinS);
+    for (let k = 1; k <= 4; k++) if (k % 2 === 0) set(ex + side * k, y0 - 2, C.lash);
+    set(ex + side * 5, y0 - 1, C.lash); set(ex + side * 6, y0 - 1, C.lash);
+    set(ex + side * 6, y0 - 2, C.lash); set(ex + side * 7, y0 - 2, C.lash);
+    // iris lumineux mais sans reflet : regard vide
+    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 1, C.irisD);
+    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 2, C.iris);
+    for (let x = ex - 1; x <= ex + 1; x++) set(x, y0 + 3, C.irisM);
+    set(ex, y0 + 2, C.pupil);
+    for (let y = y0 + 1; y <= y0 + 2; y++) { set(ex - 3, y, C.sclera); set(ex + 3, y, C.sclera); }
+    // paupière inférieure plate, cil discret au coin, cerne très léger
+    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 + 4, C.skinS);
+    set(ex + side * 4, y0 + 4, C.lash);
+    set(ex - 1, y0 + 5, C.under); set(ex + 1, y0 + 5, C.under);
   }
+  function eye(ex, side) { return colonie ? eyeColonie(ex, side) : eyeSharp(ex, side); }
   eye(eyeL, -1); eye(eyeR, 1);
 
   set(49, 56, C.skinS); set(49, 57, C.skinS); set(48, 59, C.skinD); set(50, 59, C.skinS);
@@ -294,7 +291,7 @@ function drawAdelheid(canvasId, look) {
     const skins = [C.skin, C.skinS, C.skinL, C.skinD];
     for (let y = top; y <= 56; y++) for (let x = 28; x <= 68; x++)
       if (skins.includes(get(x, y))) set(x, y, y < 46 ? C.visorShade1 : (y < 54 ? C.visorShade2 : C.skinD));
-    for (const ex of [eyeL, eyeR]) { set(ex - 3, y0 + 2, C.glow); set(ex + 3, y0 + 2, C.glow); set(ex, y0 + 6, C.glow); }
+    for (const ex of [eyeL, eyeR]) { set(ex - 3, y0 + 2, C.glow); set(ex + 3, y0 + 2, C.glow); }
   }
 
   /* ================= CHEVEUX AVANT ================= */
@@ -342,13 +339,13 @@ function drawAdelheid(canvasId, look) {
       }
     }
     // deux mèches fines qui tombent le long des joues
-    for (let y = 35; y <= 61; y++) {
-      const t = (y - 35) / 26, bow = Math.sin(t * Math.PI) * 1.8;
-      set(34 - bow + t * 1.6, y, y % 5 === 0 ? C.hairH : C.hair);
-      set(62 + bow - t * 1.6, y, y % 5 === 2 ? C.hairL : C.hairH);
+    for (let y = 35; y <= 70; y++) {
+      const t = (y - 35) / 35, bow = Math.sin(t * Math.PI) * 2.2;
+      set(34 - bow + t * 2.2, y, y % 5 === 0 ? C.hairH : C.hair);
+      set(62 + bow - t * 2.2, y, y % 5 === 2 ? C.hairL : C.hairH);
       if (t < 0.3) { set(35 - bow, y, C.hair); set(61 + bow, y, C.hairH); }
     }
-    set(36.6, 62, C.hair); set(59.4, 62, C.hairH);
+    set(37.2, 71, C.hair); set(58.8, 71, C.hairH);
   } else {
     for (let x = 29; x <= 67; x++) {
       const bottom = 44 + ((x % 3 === 0) ? 1 : 0) + (Math.abs(x - 48) > 13 ? 1 : 0);
