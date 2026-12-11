@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Colonie — Personnages</title>
+<style>
+  body { margin: 0; background: #0e0d12; color: #e4dfe9; font-family: 'VT323', ui-monospace, Consolas, monospace; }
+  header { text-align: center; padding: 22px 12px 6px; }
+  h1 { font-weight: normal; letter-spacing: .3em; margin: 0; font-size: 28px; }
+  header p { color: #8d8896; font-size: 18px; margin: 6px auto 0; max-width: 720px; }
+  h2 { font-weight: normal; color: #b892ff; font-size: 22px; text-align: center; margin: 24px 0 8px; }
+  h3 { font-weight: normal; color: #d8d2e2; font-size: 20px; margin: 16px auto 6px; max-width: 860px; padding: 0 12px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; max-width: 860px; margin: 0 auto; padding: 0 12px; }
+  figure { margin: 0; background: #16151c; border: 3px solid #2b2833; padding: 6px; }
+  canvas { display: block; width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+  figcaption { text-align: center; font-size: 19px; padding-top: 4px; color: #d8d2e2; }
+  footer { text-align: center; color: #6f6a78; font-size: 16px; padding: 24px 12px 36px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LA COLONIE</h1>
+  <p>Portraits neutres de tous les personnages. Les figurants ont plusieurs variantes de couleurs et de motifs.</p>
+</header>
+<h2>Personnages</h2>
+<div class="grille" id="persos"></div>
+<h2>Figurants</h2>
+<div id="figurants"></div>
+<footer>Pas encore d'expressions ni d'animation.</footer>
+<script src="../js/moteur.js"></script>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script src="../js/portraits-persos.js"></script>
+<script>
+  const LC = window.LA_COLONIE;
+  const carte = (box, nom, dessin) => {
+    const f = document.createElement('figure'), c = document.createElement('canvas');
+    f.appendChild(c); f.insertAdjacentHTML('beforeend', `<figcaption>${nom}</figcaption>`); box.appendChild(f); dessin(c);
+  };
+  const persos = document.getElementById('persos');
+  carte(persos, 'Adelheid (infiltrée)', c => LC.dessinerAdelheid(c, 'infiltree', 'etude'));
+  carte(persos, 'Adelheid (Colonie)', c => LC.dessinerAdelheid(c, 'colonie', 'colonie'));
+  Object.entries(LC.PERSONNAGES).forEach(([cle, P]) => {
+    if (P.groupe !== 'Personnages') return;
+    carte(persos, P.nom, c => P.dessiner(c));
+  });
+  const fig = document.getElementById('figurants');
+  Object.entries(LC.PERSONNAGES).forEach(([cle, P]) => {
+    if (P.groupe !== 'Figurants') return;
+    fig.insertAdjacentHTML('beforeend', `<h3>${P.nom}</h3>`);
+    const box = document.createElement('div'); box.className = 'grille'; fig.appendChild(box);
+    (P.variantes || [P.nom]).forEach((v, i) => carte(box, P.variantes ? v : P.nom, c => P.dessiner(c, undefined, i)));
+  });
+</script>
+</body>
+</html>

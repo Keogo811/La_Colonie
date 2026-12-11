@@ -1,0 +1,772 @@
+/* La Colonie — portraits neutres des personnages (hors Adelheid).
+   Même grille que les autres portraits : 96×96, recadrée en 80×80, contour sombre.
+   Chaque entrée de LC.PERSONNAGES a : nom, description, et dessiner(canvas, lieu, variante). */
+(function () {
+  const LC = window.LA_COLONIE;
+
+  /* ================= PALETTES ================= */
+  const PEAU = {
+    enfant: { L: '#fcf2ec', M: '#f6e4db', S: '#e6c9bc', D: '#caa698' },
+    clair:  { L: '#f8eae1', M: '#efdacd', S: '#d8b8a9', D: '#b59186' },
+    mat:    { L: '#efd6c3', M: '#dfbea5', S: '#c39c82', D: '#987660' },
+    burine: { L: '#e9c8ae', M: '#d3a88b', S: '#b4856a', D: '#86604b' },
+    pale:   { L: '#eee3db', M: '#dccbc1', S: '#bca69c', D: '#927c75' },
+    age:    { L: '#f0dccf', M: '#e2c6b6', S: '#c7a596', D: '#9e7d70' }
+  };
+  const YEUX = {
+    vert:  { D: '#3a6542', M: '#6fa56b', L: '#b4dca2' },
+    brun:  { D: '#35200f', M: '#62402a', L: '#946645' },
+    bleu:  { D: '#22406a', M: '#4c7db6', L: '#9dc2e8' },
+    glace: { D: '#3b5368', M: '#7fa3bf', L: '#cfe2ef' },
+    gris:  { D: '#383d46', M: '#69727e', L: '#a7afb9' }
+  };
+  const OMBRE = '#17141b', OMBRE2 = '#211d26';
+
+  /* ================= OUTILS DE DESSIN ================= */
+  function tete(g, o) {
+    const p = o.peau, top = o.top, chin = o.chin, cy = o.cheekY, L = o.largeur, m = o.menton || 4.5;
+    const hw = y => {
+      if (y < top || y > chin) return -1;
+      if (y <= cy) { const d = (y - cy) / (cy - top + 2); return L * Math.sqrt(Math.max(0, 1 - d * d)); }
+      const t = (y - cy) / (chin - cy);
+      if (o.forme === 'rond') return Math.max(m, L * Math.sqrt(Math.max(0, 1 - Math.pow(t, 2.4))));
+      if (o.forme === 'carre') return L - (L - m) * Math.pow(t, 2.6);
+      return m + (L - m) * (1 - Math.pow(t, 1.6));
+    };
+    if (o.oreilles !== false) {
+      g.ell(48 - L - 0.3, cy + 1, 1.8, 3.6, (x, y, nx) => nx < 0 ? p.D : p.S);
+      g.ell(47.6 + L + 0.3, cy + 1, 1.8, 3.6, () => p.S);
+    }
+    for (let y = top; y <= chin; y++) {
+      const w = hw(y);
+      for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+        const e = x - (48 - w);
+        let c = p.M;
+        if (e < 3.5) c = p.S;
+        if (e < 1.2) c = p.D;
+        if (x > 48 + w - 3 && y < cy + 4) c = p.L;
+        g.set(x, y, c);
+      }
+    }
+    if (o.joues) [[48 - L + 4, cy + 6], [48 - L + 5, cy + 7], [48 + L - 4, cy + 6]].forEach(([x, y]) => g.set(x, y, p.S));
+    return hw;
+  }
+
+  function cou(g, p, x0, x1, y0, y1) {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      let c = p.M;
+      if (x < x0 + 3) c = p.S;
+      if (y < y0 + 5 && x < x1 - 2) c = p.S;
+      if (y < y0 + 2) c = p.D;
+      g.set(x, y, c);
+    }
+  }
+
+  // Buste : épaules qui s'élargissent à partir de y0. Renvoie la demi-largeur par rangée.
+  function buste(g, o) {
+    const y0 = o.y0 || 80, H = 96;
+    const hwB = y => o.cou + Math.min(1, (y - y0) / 9) * (o.epaules - o.cou);
+    for (let y = y0; y < H; y++) {
+      const hw = hwB(y);
+      for (let x = Math.ceil(48 - hw); x <= Math.floor(47.99 + hw); x++) {
+        let c = o.M;
+        if (x > 47 + hw - 5) c = o.L;
+        if (x < 48 - hw + 4) c = o.S;
+        g.set(x, y, c);
+      }
+    }
+    return hwB;
+  }
+
+  // Motif répété sur le vêtement (dans la zone du buste uniquement)
+  function motif(g, type, c1, c2, yMin, hwB, sauf) {
+    for (let y = yMin; y < 96; y++) {
+      const hw = hwB(y);
+      for (let x = Math.ceil(48 - hw) + 2; x <= Math.floor(47.99 + hw) - 2; x++) {
+        if (sauf && sauf(x, y)) continue;
+        let on = false, c = c1;
+        if (type === 'rayures') on = (x + 400) % 6 < 1;
+        if (type === 'losanges') { const a = (x + y) % 8, b = (x - y + 400) % 8; on = a === 0 || b === 0; c = (a === 0 && b === 0) ? c2 : c1; }
+        if (type === 'brocart') on = ((x * 3 + y * 5) % 11 === 0) || ((x + y * 2) % 13 === 0 && y % 2 === 0);
+        if (type === 'damier') on = (Math.floor(x / 4) + Math.floor(y / 4)) % 2 === 0 && (x + y) % 2 === 0;
+        if (type === 'pieces') on = (x * 7 + y * 3) % 23 === 0 || (x * 5 + y * 11) % 29 === 0;
+        if (on) g.set(x, y, c);
+      }
+    }
+  }
+
+  function yeux(g, o, p) {
+    const { set } = g, y = o.y, E = YEUX[o.couleur] || o.couleur, lash = o.cils || '#140f14', t = o.taille || 'normal';
+    const blanc = o.blanc || '#f2ecef';
+    [[48 - o.ecart, -1], [48 + o.ecart, 1]].forEach(([ex, side]) => {
+      const s = o.sourcils || {}, sc = s.couleur || '#2b2230';
+      for (let x = ex - 4; x <= ex + 4; x++) {
+        const pos = side * (x - ex);
+        let dy = 0;
+        if (s.forme === 'arque') dy = Math.abs(x - ex) >= 3 ? 1 : 0;
+        if (s.forme === 'fronce') dy = pos < -1 ? 1 : 0;
+        if (s.forme === 'bas') dy = 1;
+        const yy = y - (t === 'enfant' ? 6 : 5) + dy;
+        if (!(o.bandeau && (o.bandeau === 'droite') === (side === 1))) {
+          set(x, yy, sc);
+          if (s.epais && Math.abs(x - ex) < 4) set(x, yy - 1, s.couleur2 || sc);
+        }
+      }
+      if (o.bandeau && (o.bandeau === 'droite') === (side === 1)) {
+        // cache-œil de cuir noir
+        for (let yy = y - 3; yy <= y + 4; yy++) for (let x = ex - 4; x <= ex + 4; x++) {
+          const coin = (Math.abs(x - ex) === 4) && (yy === y - 3 || yy === y + 4);
+          if (!coin) set(x, yy, (x === ex + 2 && yy === y - 2) ? '#3a3640' : '#121015');
+        }
+        return;
+      }
+      const rows = { enfant: 5, grand: 4, normal: 3, petit: 2 }[t];
+      const wl = t === 'petit' ? 3 : 4;
+      for (let x = ex - wl; x <= ex + wl; x++) set(x, y, lash);
+      if (t !== 'petit' && !o.homme) for (let x = ex - 3; x <= ex + 3; x++) set(x, y - 1, o.cilsDoux ? p.D : lash);
+      if (o.homme) for (let x = ex - 3; x <= ex + 3; x++) set(x, y - 1, p.S);
+      if (o.cilsLongs) { set(ex + side * 5, y - 1, lash); set(ex + side * 5, y - 2, lash); set(ex + side * 4, y - 2, lash); }
+      else if (t !== 'petit' && !o.homme) set(ex + side * 4, y - 1, lash);
+      const sw = t === 'petit' ? 2 : 3;
+      for (let yy = y + 1; yy <= y + rows - 1; yy++) { set(ex - sw, yy, blanc); set(ex + sw, yy, blanc); }
+      const pal = { enfant: [E.D, E.M, E.M, E.L, E.L], grand: [E.D, E.M, E.M, E.L], normal: [E.D, E.M, E.L], petit: [E.D, E.M] }[t];
+      pal.forEach((c, r) => {
+        const w = t === 'petit' ? 1 : (r === pal.length - 1 ? 1 : 2);
+        for (let x = ex - w; x <= ex + w; x++) set(x, y + 1 + r, c);
+      });
+      set(ex, y + 2, '#110b13');
+      if (t === 'enfant' || t === 'grand') set(ex, y + 3, '#110b13');
+      if (o.reflets >= 1) { set(ex - 1, y + 1, '#ffffff'); if (t === 'enfant' || t === 'grand') set(ex - 1, y + 2, '#ffffff'); }
+      if (o.reflets >= 2) set(ex + 1, y + rows - 1, '#ffffff');
+      if (o.lourd) for (let x = ex - sw; x <= ex + sw; x++) set(x, y + 1, lash);
+      for (let x = ex - 2; x <= ex + 2; x++) set(x, y + rows, p.S);
+      if (t === 'enfant' || t === 'grand') set(ex + side * 3, y + rows - 1, lash);
+      if (o.rides) { set(ex + side * 5, y + 1, p.D); set(ex + side * 5, y + 3, p.D); set(ex + side * 6, y + 2, p.S); for (let x = ex - 2; x <= ex + 1; x++) set(x, y + rows + 1, p.S); }
+      if (o.cerne) { set(ex - 1, y + rows + 1, p.S); set(ex + 1, y + rows + 1, p.S); }
+    });
+    if (o.bandeau) {
+      // lanière : du coin du cache-œil vers la tempe opposée, et vers l'oreille
+      const side = o.bandeau === 'droite' ? 1 : -1, ex = 48 + side * o.ecart;
+      for (let k = 0; k <= 18; k++) set(ex - side * (3 + k), y - 3 - Math.round(k * 0.5), '#121015');
+      for (let k = 0; k <= 5; k++) set(ex + side * (5 + k), y - 1 - Math.round(k * 0.3), '#121015');
+    }
+  }
+
+  function nez(g, o, p) {
+    const { set } = g, y = o.y;
+    if (o.taille === 'petit') { set(49, y, p.S); set(48, y + 2, p.D); return; }
+    set(49, y - 2, p.S); set(49, y - 1, p.S); set(49, y, p.S); set(50, y + 1, p.S);
+    set(48, y + 2, p.D); set(50, y + 2, p.D); set(49, y + 2, p.S); set(48, y - 1, p.L);
+    if (o.taille === 'fort') { set(50, y - 1, p.S); set(50, y, p.S); set(51, y + 1, p.S); set(47, y + 2, p.D); set(51, y + 2, p.D); set(50, y - 2, p.S); }
+  }
+
+  function bouche(g, o, p) {
+    const { set } = g, y = o.y, l = o.l || 3, D = o.D || '#9d6670', M = o.M || '#c98a8f';
+    for (let x = 48 - l; x <= 48 + l; x++) set(x, y, D);
+    if (o.sourire) { set(48 - l - 1, y - 1, D); set(48 + l + 1, y - 1, D); }
+    if (o.mince) { set(48 - l, y, p.S); set(48 + l, y, p.S); }
+    if (o.levre !== false) for (let x = 48 - l + 2; x <= 48 + l - 2; x++) set(x, y + 1, M);
+    if (o.pli) for (let x = 47; x <= 49; x++) set(x, y + 3, p.S);
+  }
+
+  function barbeNaissante(g, hw, y0, y1, c) {
+    for (let y = y0; y <= y1; y++) { const w = hw(y); for (let x = Math.ceil(48 - w) + 1; x <= Math.floor(47.99 + w) - 1; x++) {
+      const h = (x * 73 + y * 151 + x * y * 7) % 11;
+      if (h === 0 || (h === 5 && y > y0 + 3)) g.set(x, y, c);
+    } }
+  }
+  function rougeurs(g, xs, y, c) { xs.forEach(x0 => { for (let x = x0 - 2; x <= x0 + 2; x++) if (x % 2 === 0) { g.set(x, y, c); g.set(x + 1, y + 1, c); } }); }
+
+  function barbe(g, o, hw) {
+    const { set } = g, B = o.couleur;
+    // moustache
+    for (let x = 43; x <= 53; x++) { set(x, o.mouthY - 2, x % 2 ? B.M : B.D); if (x > 44 && x < 52) set(x, o.mouthY - 1, (x * 3) % 4 === 0 ? B.L : B.M); }
+    // favoris
+    for (let y = o.mouthY - 10; y <= o.mouthY; y++) {
+      const w = hw(y);
+      for (let k = 0; k < 3; k++) { set(Math.ceil(48 - w) + k, y, k === 0 ? B.D : B.M); set(Math.floor(47.99 + w) - k, y, k === 0 ? B.M : B.L); }
+    }
+    // barbe
+    const bas = o.type === 'carree' ? o.chin + 4 : o.chin + 1;
+    for (let y = o.mouthY; y <= bas; y++) {
+      let w = y <= o.chin ? hw(y) + 0.5 : 0;
+      if (o.type === 'carree' && y > o.chin - 5) w = Math.max(w, 9);
+      for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+        if (y <= o.mouthY + 1 && Math.abs(x - 48) < 4) continue;
+        let c = B.M;
+        if (x % 3 === 0 && (x + y) % 5 < 3) c = B.L;
+        if (x % 4 === 2 && (y + x) % 6 === 0) c = B.D;
+        if (x < 48 - w + 2) c = B.D;
+        if (y === bas) c = B.D;
+        set(x, y, c);
+      }
+    }
+  }
+
+  // Mèche ondulée : une bande de cheveux qui serpente de (x0,y0) à y1
+  function meche(g, H, x0, y0, y1, largeur, dir, phase, amp = 1.4) {
+    for (let y = y0; y <= y1; y++) {
+      const t = (y - y0) / Math.max(1, y1 - y0);
+      const xc = x0 + dir * t * 3 + Math.sin((y + phase) / 3.2) * amp;
+      const w = largeur * (1 - Math.pow(t, 3) * 0.7);
+      for (let x = Math.round(xc - w / 2); x <= Math.round(xc + w / 2); x++) {
+        const rel = (x - (xc - w / 2)) / w;
+        let c = H.M;
+        if (rel < 0.18) c = H.D;
+        else if (rel > 0.55 && rel < 0.8 && Math.sin((y + phase) / 3.2) > 0.2) c = H.H;
+        else if (rel > 0.8) c = H.S;
+        g.set(x, y, c);
+      }
+    }
+  }
+
+  // Visage dans l'ombre (personnages sans visage) : tout en sombre sauf le bas, à peine éclairé
+  const fonce = (hex, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
+  function visageCache(g, hw, top, chin, yLumiere, p) {
+    const S = fonce(p.S, 0.42), M = fonce(p.M, 0.5), L = fonce(p.L, 0.62), D = fonce(p.D, 0.35);
+    for (let y = top; y <= chin; y++) {
+      const w = hw(y);
+      for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+        const e = x - (48 - w);
+        let c;
+        const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+        const t = (y - (yLumiere - 7)) / 9;                      // 0 = ombre pleine, 1 = lumière faible
+        let lum = e < 3 ? D : (e < 6 ? S : M); if (x > 48 + w - 3) lum = L;
+        if (t <= 0) c = OMBRE;
+        else if (t >= 1) c = lum;
+        else c = (BAYER[y % 4][x % 4] / 16) < t ? (t < 0.5 ? OMBRE2 : lum) : OMBRE;
+        g.set(x, y, c);
+      }
+    }
+    // nez et bouche à peine visibles
+    if (yLumiere < chin - 6) {
+      g.set(49, yLumiere, D); g.set(48, yLumiere + 1, D);
+      for (let x = 45; x <= 51; x++) g.set(x, Math.min(chin - 4, yLumiere + 5), D);
+    }
+  }
+
+  function preparer(canvas, lieu) { const g = LC.grille(); LC.fond(g, lieu || 'etude'); return g; }
+  function finir(g, canvas, contour = '#0b0a0f') { g.contour(contour); g.rendu(canvas); }
+
+  /* ================= ALEXANDRA ================= */
+  const CHEV_ALEX = { D: '#3e2a1d', M: '#6d4a31', S: '#55392a', H: '#a8784f', L: '#c8976a' };
+  function alexandra(canvas, lieu, phase) {
+    const g = preparer(canvas, lieu), { set, ell } = g, H = CHEV_ALEX;
+    const P = {
+      enfant: { peau: PEAU.enfant, top: 30, chin: 70, cheekY: 55, largeur: 18.5, forme: 'rond', menton: 6, yeuxY: 52, taille: 'enfant', nezY: 61, boucheY: 66, l: 2, epaules: 24, finCheveux: 88, robe: ['#e7b3bf', '#c98f9e', '#f2c8d1'] },
+      ado:    { peau: PEAU.enfant, top: 30, chin: 71, cheekY: 53, largeur: 17, forme: 'ovale', menton: 5, yeuxY: 50, taille: 'grand', nezY: 59, boucheY: 65, l: 2, epaules: 27, finCheveux: 95, robe: ['#dc9fb0', '#bb8091', '#ecb8c5'] },
+      adulte: { peau: PEAU.clair, top: 30, chin: 72, cheekY: 50, largeur: 16.5, forme: 'ovale', menton: 4.5, yeuxY: 48, taille: 'normal', nezY: 57, boucheY: 64, l: 3, epaules: 29, finCheveux: 95, robe: ['#c98a9c', '#a86f80', '#dca4b3'] }
+    }[phase];
+    const p = P.peau;
+    // cheveux arrière : masse ondulée lâchée
+    ell(48, P.top + 13, P.largeur + 4.5, 16, () => H.D);
+    for (let y = P.top + 12; y <= P.finCheveux; y++) {
+      const w = P.largeur + 4.5 + Math.sin(y / 3.2) * 2 - Math.max(0, y - 82) * 0.3;
+      for (let x = Math.round(48 - w); x <= Math.round(47 + w); x++) set(x, y, Math.abs(x - 48) < P.largeur - 2 ? H.D : H.S);
+    }
+    // robe
+    const [R, RS, RL] = P.robe;
+    const hwB = buste(g, { cou: phase === 'enfant' ? 10 : 11, epaules: P.epaules, M: R, S: RS, L: RL, y0: 79 });
+    cou(g, p, 44, 52, P.chin - 3, 80);
+    if (phase === 'enfant') {
+      // col rond blanc brodé et petit nœud
+      for (let y = 77; y <= 83; y++) for (let x = 38; x <= 58; x++) {
+        const d = Math.hypot((x - 48) / 10.5, (y - 77) / 6);
+        if (d <= 1 && !(Math.abs(x - 48) <= 3 - (y - 77) * 0.2 && y < 80)) set(x, y, (x + y) % 4 === 0 ? '#e3d8dc' : '#f7f1f3');
+      }
+      for (let x = 45; x <= 51; x++) set(x, 82, '#b7707f');
+      set(44, 81, '#b7707f'); set(52, 81, '#b7707f'); set(44, 83, '#b7707f'); set(52, 83, '#b7707f'); set(48, 82, '#d58c9c');
+    } else {
+      // encolure carrée bordée de dentelle blanche
+      const haut = phase === 'ado' ? 81 : 82;
+      for (let y = haut; y <= haut + 6; y++) for (let x = 40; x <= 56; x++) set(x, y, y === haut ? p.S : p.M);
+      for (let x = 39; x <= 57; x++) { set(x, haut + 7, (x % 2) ? '#f7f1f3' : '#e3d8dc'); set(x, haut + 8, (x % 3) ? '#f7f1f3' : '#d7ccd0'); }
+      for (let y = haut; y <= haut + 8; y++) { set(39, y, '#f7f1f3'); set(57, y, '#f7f1f3'); }
+      if (phase === 'adulte') { for (let x = 46; x <= 50; x++) set(x, haut + 2, '#cfd4dc'); set(48, haut + 3, '#7fae7a'); }   // pendentif
+      motif(g, 'brocart', RL, RL, 88, hwB, (x) => Math.abs(x - 48) < 10);
+    }
+    // visage
+    const hw = tete(g, { peau: p, top: P.top, chin: P.chin, cheekY: P.cheekY, largeur: P.largeur, forme: P.forme, menton: P.menton });
+    yeux(g, { y: P.yeuxY, ecart: 8, couleur: 'vert', taille: P.taille, reflets: 2, cils: '#2a1b14', cilsDoux: phase === 'enfant', cilsLongs: phase === 'adulte', sourcils: { couleur: '#6b4a33', forme: 'arque' } }, p);
+    rougeurs(g, [48 - 9, 48 + 9], P.yeuxY + (phase === 'enfant' ? 8 : 7), '#efb4b2');
+    nez(g, { y: P.nezY, taille: 'petit' }, p);
+    bouche(g, { y: P.boucheY, l: P.l, sourire: true, D: '#c27a83', M: '#e0959c' }, p);
+    if (phase === 'adulte') for (let x = 47; x <= 49; x++) set(x, P.boucheY + 2, '#e8a7ad');
+    // cheveux avant : frange légère sur le côté, ondulations
+    const frange = x => {
+      const base = P.top + 6 + (phase === 'adulte' ? 0 : 2);
+      const vague = Math.round(2.5 * Math.abs(Math.sin((x + 1) / 3)));
+      const cote = x < 46 ? Math.round((46 - x) * 0.35) : (x > 52 ? -1 : 0);
+      return base + vague + cote;
+    };
+    for (let x = 29; x <= 67; x++) {
+      for (let y = P.top - 9; y <= frange(x); y++) {
+        if (Math.pow((x - 48) / (P.largeur + 3.5), 2) + Math.pow((y - P.top - 13) / 22, 2) > 1) continue;
+        let c = H.M;
+        if (y > P.top - 4 && y < P.top - 1 && Math.abs(x - 48) < 13 && (x + y) % 3 !== 0) c = H.L;     // reflet en couronne
+        else if ((x * 2 + y) % 7 === 0) c = H.H;
+        else if (y === frange(x)) c = H.D;
+        set(x, y, c);
+      }
+      const yb = frange(x) + 1;
+      if (g.get(x, yb) === p.M || g.get(x, yb) === p.L) set(x, yb, p.S);
+    }
+    // mèches ondulées qui encadrent le visage et tombent sur les épaules
+    meche(g, H, 48 - P.largeur - 1.5, P.top + 8, P.finCheveux - 2, 7, -1, 0, 2.1);
+    meche(g, H, 48 + P.largeur + 1.5, P.top + 8, P.finCheveux - 2, 7, 1, 2, 2.1);
+    meche(g, H, 48 - P.largeur + 2, P.top + 10, P.chin + (phase === 'enfant' ? 5 : 9), 3, -1, 1, 1.3);
+    meche(g, H, 48 + P.largeur - 2, P.top + 10, P.chin + (phase === 'enfant' ? 5 : 9), 3, 1, 3, 1.3);
+    if (phase === 'ado') {
+      // ruban rose dans les cheveux
+      for (let x = 29; x <= 67; x++) { const y = P.top - 2 + Math.round(Math.pow((x - 48) / 19, 2) * 9); if (Math.pow((x - 48) / (P.largeur + 3.5), 2) + Math.pow((y - P.top - 13) / 22, 2) <= 1) { set(x, y, '#d58c9c'); set(x, y + 1, '#b7707f'); } }
+      g.ell(64, P.top + 6, 2.5, 2, () => '#d58c9c'); g.ell(68, P.top + 9, 2.5, 2, () => '#c27a8a'); set(66, P.top + 7, '#a5606f');
+    }
+    if (phase === 'adulte') {
+      // fin diadème d'argent, une pierre verte
+      for (let x = 31; x <= 65; x++) set(x, P.top + 1 + Math.round(Math.pow((x - 48) / 17, 2) * 7), (x % 3) ? '#cfd4dc' : '#9aa0ac');
+      set(48, P.top + 1, '#7fae7a'); set(48, P.top, '#b8dca6'); set(47, P.top + 1, '#e6ebf0'); set(49, P.top + 1, '#e6ebf0');
+    }
+    finir(g, canvas, '#140e10');
+  }
+
+  /* ================= LE DUC ================= */
+  function duc(canvas, lieu) {
+    const g = preparer(canvas, lieu), { set, ell } = g, p = PEAU.mat;
+    const H = { D: '#4a4643', M: '#7d7974', S: '#5f5b57', H: '#a7a39c', L: '#c4c0b8' };
+    ell(48, 41, 19.5, 18, () => H.D);
+    const hwB = buste(g, { cou: 13, epaules: 33, M: '#26385e', S: '#1a2744', L: '#34497a', y0: 79 });
+    cou(g, p, 42, 54, 68, 80);
+    // encolure en V, bordure dorée
+    for (let y = 77; y < 96; y++) { const o = Math.max(0, 6 - (y - 77) * 0.5); for (let x = Math.ceil(48 - o); x <= Math.floor(48 + o); x++) set(x, y, y < 80 ? p.S : '#e9e1cf'); set(Math.floor(48 - o) - 1, y, '#c9a860'); set(Math.ceil(48 + o) + 1, y, '#c9a860'); }
+    for (let x = 33; x <= 63; x++) set(x, 78, (x % 2) ? '#c9a860' : '#a5843f');
+    const hw = tete(g, { peau: p, top: 30, chin: 72, cheekY: 51, largeur: 17.5, forme: 'carre', menton: 8 });
+    // barbe de quelques jours
+    yeux(g, { y: 48, ecart: 8, couleur: 'brun', taille: 'normal', homme: true, rides: true, sourcils: { couleur: '#5a5550', couleur2: '#7d7974', epais: true, forme: 'bas' } }, p);
+    set(44, 44, p.S); set(52, 44, p.S); for (let x = 44; x <= 52; x++) if (x % 3 === 0) set(x, 38, p.S);    // rides du front
+    nez(g, { y: 57, taille: 'fort' }, p);
+    set(41, 60, p.S); set(42, 62, p.S); set(55, 60, p.S); set(54, 62, p.S);      // sillons
+    bouche(g, { y: 64, l: 3, D: '#8d5f55', M: '#b07c70', mince: true }, p);
+    // cheveux grisonnants, courts, un peu en désordre
+    for (let x = 29; x <= 67; x++) {
+      const bas = 35 + Math.round(Math.abs(Math.sin(x / 2.3)) * 3) + (Math.abs(x - 48) > 13 ? 6 : 0);
+      for (let y = 21; y <= bas; y++) {
+        if (Math.pow((x - 48) / 20, 2) + Math.pow((y - 40) / 19.5, 2) > 1) continue;
+        let c = H.M;
+        if ((x * 5 + y * 3) % 7 === 0) c = H.L; else if ((x + y * 2) % 5 === 0) c = H.H; else if ((x * 3 + y) % 6 === 0) c = H.S;
+        set(x, y, c);
+      }
+    }
+    [[36, 21], [41, 19], [47, 19], [52, 20], [58, 22], [33, 25]].forEach(([x, y]) => { set(x, y, H.M); set(x + 1, y - 1, H.H); });     // mèches rebelles
+    finir(g, canvas);
+  }
+
+  /* ================= LA DUCHESSE ================= */
+  function duchesse(canvas, lieu) {
+    const g = preparer(canvas, lieu), { set, ell } = g, p = PEAU.clair;
+    const H = { D: '#4a2e1c', M: '#7a5136', S: '#603f2b', H: '#9e6d48', L: '#bd8a5e' };
+    // voile léger posé à l'arrière de la tête, qui tombe sur les épaules
+    const voile = (x, y) => (x + y) % 2 === 0 ? '#e8e0d0' : '#cfc5b3';
+    ell(48, 40, 23, 20, voile);
+    for (let y = 40; y <= 92; y++) { const w = 22 + (y - 40) * 0.18; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, voile(x, y)); }
+    const hwB = buste(g, { cou: 11, epaules: 29, M: '#d8cdb8', S: '#b5a98f', L: '#ece4d4', y0: 80 });
+    cou(g, p, 43, 53, 68, 81);
+    for (let y = 80; y <= 84; y++) for (let x = 39; x <= 57; x++) set(x, y, p.M);
+    for (let x = 38; x <= 58; x++) { set(x, 85, (x % 2) ? '#7e9a74' : '#5f7a57'); set(x, 86, '#d8cdb8'); }
+    motif(g, 'brocart', '#c4b79c', '#c4b79c', 88, hwB);
+    const hw = tete(g, { peau: p, top: 30, chin: 71, cheekY: 50, largeur: 16, forme: 'ovale', menton: 4.5, joues: true });
+    yeux(g, { y: 48, ecart: 8, couleur: 'vert', taille: 'normal', reflets: 1, cilsLongs: true, sourcils: { couleur: '#4a2e1c', forme: 'arque' } }, p);
+    nez(g, { y: 57, taille: 'petit' }, p); set(49, 56, p.S);
+    bouche(g, { y: 64, l: 3, D: '#a0626d', M: '#c4848d' }, p);
+    // cheveux châtains tirés, tresse simple relevée sur la tête
+    const hl = x => 33 + Math.pow(Math.abs(x - 48) / 16, 2) * 8;
+    for (let x = 30; x <= 66; x++) for (let y = 22; y < hl(x); y++) {
+      if (Math.pow((x - 48) / 19, 2) + Math.pow((y - 40) / 19, 2) > 1) continue;
+      set(x, y, (Math.round(Math.hypot(x - 48, (y - 46) * 1.1)) % 5 === 0) ? H.H : (x < 48 ? H.S : H.M));
+    }
+    for (let y = 34; y <= 50; y++) { set(31, y, H.M); set(32, y, H.S); set(64, y, H.M); set(65, y, H.H); }
+    for (let i = 0; i < 9; i++) { const x = 34 + i * 3.5, y = 23 - Math.round(Math.sin(i / 8 * Math.PI) * 4); ell(x, y, 2.6, 2, (xx, yy, nx, ny) => ny < -0.2 ? H.L : (ny > 0.4 ? H.D : H.H)); }
+    finir(g, canvas);
+  }
+
+  /* ================= CLOVIS ================= */
+  function clovis(canvas, lieu) {
+    const g = preparer(canvas, lieu), { set, ell } = g, p = PEAU.enfant;
+    const H = { D: '#a9853a', M: '#d6b45e', H: '#efd58a', L: '#fbeab5' };
+    ell(48, 47, 22, 19, () => H.D);
+    buste(g, { cou: 11, epaules: 25, M: '#5f7b9c', S: '#4a627e', L: '#7894b4', y0: 81 });
+    cou(g, p, 44, 52, 70, 82);
+    for (let y = 79; y <= 83; y++) for (let x = 40; x <= 56; x++) if (Math.hypot((x - 48) / 8.5, (y - 79) / 4.5) <= 1) set(x, y, '#f4f0ea');
+    const hw = tete(g, { peau: p, top: 34, chin: 72, cheekY: 56, largeur: 18.5, forme: 'rond', menton: 6 });
+    yeux(g, { y: 53, ecart: 8, couleur: 'bleu', taille: 'grand', reflets: 2, cilsDoux: true, sourcils: { couleur: '#b9964f', forme: 'arque' } }, p);
+    rougeurs(g, [39, 57], 61, '#f0aaa6');
+    nez(g, { y: 61, taille: 'petit' }, p);
+    bouche(g, { y: 66, l: 1, D: '#c27a83', M: '#e0959c', levre: false }, p); set(48, 67, '#e0959c');
+    // boucles blondes en bataille
+    const boucles = [];
+    for (let i = 0; i < 26; i++) { const a = Math.PI * (1.02 + i * 0.038), r = 20 + (i % 3) * 1.5; boucles.push([48 + Math.cos(a) * r, 47 + Math.sin(a) * r * 0.95]); }
+    for (let i = 0; i < 9; i++) boucles.push([35 + i * 3.3, 36 + (i % 2) * 2]);
+    boucles.push([28, 52], [68, 52], [29, 57], [67, 57]);
+    boucles.forEach(([cx, cy], i) => ell(cx, cy, 3, 2.8, (x, y, nx, ny) => ny < -0.35 && nx < 0.3 ? H.L : (ny > 0.4 || nx > 0.6 ? H.D : (i % 2 ? H.M : H.H))));
+    finir(g, canvas, '#1a1208');
+  }
+
+  /* ================= LE SÉNÉCHAL ================= */
+  function senechal(canvas, lieu) {
+    const g = preparer(canvas, lieu), { set, ell } = g, p = PEAU.pale;
+    const H = { D: '#17141a', M: '#2c2730', H: '#4a4450', G: '#8c8a90' };
+    ell(48, 40, 18, 17, () => H.D);
+    // cape rouge par-dessus un pourpoint noir
+    const hwB = buste(g, { cou: 12, epaules: 32, M: '#7a1f24', S: '#56141a', L: '#9a2e33', y0: 79 });
+    for (let y = 80; y < 96; y++) { const o = 4 + (y - 80) * 0.45; for (let x = Math.ceil(48 - o); x <= Math.floor(48 + o); x++) set(x, y, (x + y) % 5 === 0 ? '#2a2530' : '#1c1920'); set(Math.floor(48 - o) - 1, y, '#3a0e12'); set(Math.ceil(48 + o) + 1, y, '#3a0e12'); }
+    cou(g, p, 43, 52, 68, 79);
+    for (let y = 74; y <= 80; y++) for (let x = 40; x <= 56; x++) set(x, y, y === 74 ? '#3a3540' : '#1c1920');      // col montant
+    set(44, 82, '#d4af5a'); set(52, 82, '#d4af5a'); for (let x = 45; x <= 51; x++) set(x, 83 + (x % 2), '#b8913f');  // agrafe et chaîne
+    const hw = tete(g, { peau: p, top: 29, chin: 73, cheekY: 50, largeur: 15, forme: 'ovale', menton: 4 });
+    for (let y = 55; y <= 62; y++) { set(Math.ceil(48 - hw(y)) + 3, y, p.S); set(Math.floor(48 + hw(y)) - 3, y, p.S); }  // joues creuses
+    yeux(g, { y: 48, ecart: 7, couleur: 'gris', taille: 'normal', homme: true, cerne: true, sourcils: { couleur: '#2c2730', forme: 'fronce' } }, p);
+    nez(g, { y: 57, taille: 'fort' }, p); set(50, 58, p.D);
+    bouche(g, { y: 64, l: 3, D: '#7a5058', M: '#a3767c', mince: true, levre: false }, p);
+    // bouc fin
+    for (let x = 45; x <= 51; x++) set(x, 62, x === 45 || x === 51 ? H.D : H.M);
+    for (let y = 66; y <= 76; y++) { const w = y < 71 ? 2 : (y < 74 ? 1 : 0); for (let x = 48 - w; x <= 48 + w; x++) set(x, y, (x + y) % 3 ? H.M : H.H); }
+    // cheveux noirs plaqués, tempes grises, front dégarni
+    const hl = x => 31 + Math.pow(Math.abs(x - 48) / 15, 2) * 3 + (Math.abs(x - 48) > 5 && Math.abs(x - 48) < 11 ? 2 : 0);
+    for (let x = 31; x <= 65; x++) for (let y = 22; y < hl(x); y++) {
+      if (Math.pow((x - 48) / 17.5, 2) + Math.pow((y - 40) / 18, 2) > 1) continue;
+      set(x, y, (Math.round(Math.hypot(x - 48, y - 50)) % 4 === 0) ? H.H : H.M);
+    }
+    for (let y = 33; y <= 50; y++) { set(32, y, H.G); set(33, y, H.M); set(63, y, H.M); set(64, y, H.G); }
+    finir(g, canvas);
+  }
+
+  /* ================= LE CAPITAINE ================= */
+  function capitaine(canvas, lieu) {
+    const g = preparer(canvas, lieu), { set, ell } = g, p = PEAU.burine;
+    const B = { D: '#5c5853', M: '#8e8a84', L: '#b9b5ae' };
+    ell(48, 41, 19, 17, () => '#4a4540');
+    // cotte de mailles et tabard bleu
+    const hwB = buste(g, { cou: 14, epaules: 35, M: '#7a7f88', S: '#555a63', L: '#9aa0aa', y0: 77 });
+    for (let y = 77; y < 96; y++) { const hw = hwB(y); for (let x = Math.ceil(48 - hw); x <= Math.floor(47.99 + hw); x++) if ((x + y) % 2 === 0) set(x, y, (x * y) % 3 === 0 ? '#b8bec8' : '#4a4f58'); }
+    for (let y = 86; y < 96; y++) for (let x = 36; x <= 60; x++) set(x, y, x === 36 || x === 60 ? '#c9a860' : (x < 40 ? '#1a2744' : '#26385e'));
+    for (let x = 33; x <= 63; x++) set(x, 77, '#5b4430');         // courroie de cuir
+    cou(g, p, 41, 55, 68, 78);
+    const hw = tete(g, { peau: p, top: 30, chin: 72, cheekY: 51, largeur: 18, forme: 'carre', menton: 9 });
+    yeux(g, { y: 48, ecart: 8, couleur: 'brun', taille: 'normal', homme: true, rides: true, sourcils: { couleur: '#6e6a64', epais: true, forme: 'bas' } }, p);
+    // cicatrice sur la joue gauche
+    for (let k = 0; k < 6; k++) set(36 + Math.round(k * 0.4), 52 + k, '#a7735c');
+    nez(g, { y: 57, taille: 'fort' }, p);
+    barbe(g, { mouthY: 64, chin: 72, type: 'carree', couleur: B }, hw);
+    bouche(g, { y: 64, l: 3, D: '#6e4a40', M: '#8a5e52', levre: false }, p);
+    // cheveux gris courts, coupés au carré
+    for (let x = 30; x <= 66; x++) for (let y = 23; y <= 34 + (Math.abs(x - 48) > 14 ? 8 : 0); y++) {
+      if (Math.pow((x - 48) / 19.5, 2) + Math.pow((y - 41) / 18.5, 2) > 1) continue;
+      set(x, y, (x * 3 + y) % 5 === 0 ? B.L : ((x + y) % 4 === 0 ? B.D : B.M));
+    }
+    finir(g, canvas);
+  }
+
+  /* ================= KARL STRATEGGER ================= */
+  function karl(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.clair;
+    const H = { D: '#8f7f5a', M: '#b8a77c', L: '#d8caa0' };
+    ell(48, 42, 19, 17, () => H.D);
+    uniformeColonie(g, 34, true);
+    cou(g, p, 42, 54, 68, 75);
+    const hw = tete(g, { peau: p, top: 30, chin: 73, cheekY: 51, largeur: 17.5, forme: 'carre', menton: 7.5 });
+    for (let y = 47; y <= 60; y++) set(Math.floor(48 + hw(y)) - 3, y, p.S);       // pommette dure
+    yeux(g, { y: 48, ecart: 8, couleur: 'glace', taille: 'normal', homme: true, bandeau: 'droite', sourcils: { couleur: '#7a6b4a', forme: 'bas' } }, p);
+    nez(g, { y: 57, taille: 'moyen' }, p);
+    bouche(g, { y: 64, l: 3, D: '#8a5c5a', M: '#a87a76', mince: true, levre: false }, p);
+    set(47, 67, p.S); set(48, 67, p.S); set(49, 67, p.S);            // fossette du menton
+    // cheveux blond cendré, très courts sur les côtés
+    for (let x = 31; x <= 65; x++) for (let y = 30; y <= 36 + (Math.abs(x - 48) > 13 ? 6 : 0); y++) set(x, y, (x + y) % 3 === 0 ? H.L : H.M);
+    casquette(g, { ombre: false });
+    finir(g, canvas);
+  }
+
+  /* ================= LUDOVIC (ajout) ================= */
+  function ludovic(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.mat;
+    const H = { D: '#3a2618', M: '#5e3f28', H: '#80583a' };
+    ell(48, 41, 20, 18, () => H.D);
+    // uniforme de la Colonie, coupe grossière
+    buste(g, { cou: 13, epaules: 32, M: '#2a2a2c', S: '#1c1c1f', L: '#3b3a3e', y0: 79 });
+    for (let y = 79; y < 96; y++) for (let x = 20; x < 76; x++) if (g.fig[y][x] && (x * 7 + y * 3) % 9 === 0) set(x, y, '#46444a');
+    cou(g, p, 42, 54, 68, 80);
+    for (let y = 78; y <= 82; y++) { set(43 - (y - 78), y, '#3b3a3e'); set(53 + (y - 78), y, '#3b3a3e'); }
+    for (let y = 80; y <= 84; y++) { set(37, y, '#5a5a60'); set(38, y, '#5a5a60'); set(58, y, '#5a5a60'); set(59, y, '#5a5a60'); }
+    const hw = tete(g, { peau: p, top: 30, chin: 72, cheekY: 51, largeur: 17, forme: 'carre', menton: 8 });
+    for (let y = 61; y <= 72; y++) { const w = hw(y); for (let x = Math.ceil(48 - w) + 1; x <= Math.floor(47.99 + w) - 1; x++) if (Math.abs(x - 48) > 3 || y > 66) set(x, y, g.get(x, y) === p.M ? '#cfae93' : g.get(x, y)); }
+    barbeNaissante(g, hw, 62, 72, '#b39078');
+    yeux(g, { y: 48, ecart: 8, couleur: 'brun', taille: 'normal', homme: true, sourcils: { couleur: '#3a2618', epais: true } }, p);
+    nez(g, { y: 57, taille: 'moyen' }, p);
+    bouche(g, { y: 64, l: 3, D: '#8a5a50', M: '#a87468', levre: false }, p);
+    for (let x = 29; x <= 67; x++) {
+      const bas = 34 + Math.round(Math.abs(Math.sin(x / 1.9)) * 4) + (Math.abs(x - 48) > 14 ? 8 : 0);
+      for (let y = 21; y <= bas; y++) { if (Math.pow((x - 48) / 20, 2) + Math.pow((y - 40) / 19, 2) > 1) continue; set(x, y, (x * 2 + y) % 5 === 0 ? H.H : H.M); }
+    }
+    finir(g, canvas);
+  }
+
+  /* ================= LA NOURRICE (ajout) ================= */
+  function nourrice(canvas, lieu) {
+    const g = preparer(canvas, lieu), { set, ell } = g, p = PEAU.age;
+    const H = { D: '#6e6a66', M: '#9a958e', L: '#c4bfb7' };
+    ell(48, 22, 8, 6, (x, y, nx, ny) => ny < -0.3 ? H.L : H.M);        // chignon serré
+    ell(48, 42, 20, 18, () => H.D);
+    buste(g, { cou: 14, epaules: 34, M: '#6e5a4e', S: '#54443a', L: '#86705f', y0: 80 });
+    cou(g, p, 41, 55, 70, 81);
+    for (let y = 78; y < 96; y++) { const o = 9 - Math.max(0, y - 86) * 0.4; for (let x = Math.ceil(48 - o); x <= Math.floor(48 + o); x++) set(x, y, (x + y) % 6 === 0 ? '#d6cdc0' : '#ece4d8'); }
+    const hw = tete(g, { peau: p, top: 30, chin: 73, cheekY: 54, largeur: 19, forme: 'rond', menton: 8, joues: true });
+    yeux(g, { y: 49, ecart: 8, couleur: 'brun', taille: 'petit', rides: true, reflets: 1, sourcils: { couleur: '#8a857e', forme: 'arque' } }, p);
+    rougeurs(g, [39, 57], 58, '#e4a59a');
+    nez(g, { y: 58, taille: 'moyen' }, p);
+    bouche(g, { y: 65, l: 3, sourire: true, D: '#9a6560', M: '#b8807a' }, p);
+    for (let y = 61; y <= 66; y++) { set(Math.ceil(48 - hw(y)) + 1, y + 6, p.S); }    // double menton
+    for (let x = 41; x <= 55; x++) set(x, 73, p.S);
+    for (let x = 29; x <= 67; x++) for (let y = 24; y < 33 + Math.pow(Math.abs(x - 48) / 17, 2) * 9; y++) {
+      if (Math.pow((x - 48) / 20, 2) + Math.pow((y - 42) / 19, 2) > 1) continue;
+      set(x, y, (Math.round(Math.hypot(x - 48, y - 46)) % 4 === 0) ? H.L : H.M);
+    }
+    finir(g, canvas);
+  }
+
+  /* ================= TENUES COMMUNES : COLONIE ================= */
+  function uniformeColonie(g, epaules, officier) {
+    const { set } = g;
+    const hwB = buste(g, { cou: 13, epaules, M: '#1a1922', S: '#0f0e14', L: '#2a2834', y0: 77 });
+    for (let y = 74; y < 96; y++) {
+      const o = 7.5 - (y - 74) * 0.42; if (o <= 0) continue;
+      for (let x = Math.ceil(48 - o); x <= Math.floor(47.99 + o); x++) {
+        let c = officier ? '#e4e6ec' : '#3d4048';
+        if (Math.abs(x - 48) <= 1.5 && y > 77) c = '#0e0d13';
+        if (y >= 76 && y <= 78 && Math.abs(x - 48) <= 2) c = '#0e0d13';
+        set(x, y, c);
+      }
+      set(48 - o - 1, y, '#2e2c3a'); set(48 + o, y, '#34323f');
+    }
+    const tab = x0 => { for (let y = 79; y <= 84; y++) for (let x = x0; x <= x0 + 5; x++) set(x, y, (y === 79 || y === 84 || x === x0 || x === x0 + 5) ? (officier ? '#6d7286' : '#4a4d58') : '#0b0a0f'); for (let x = x0 + 1; x <= x0 + 4; x++) set(x, 81, officier ? '#a3a9bc' : '#6d7286'); };
+    tab(32); tab(59);
+    if (officier) {
+      for (let y = 84; y <= 86; y++) for (let x = 18; x <= 28; x++) set(x, y + Math.round((28 - x) * 0.15), (x + y) % 2 ? '#a3a9bc' : '#6d7286');
+      for (let y = 84; y <= 86; y++) for (let x = 68; x <= 78; x++) set(x, y + Math.round((x - 68) * 0.15), (x + y) % 2 ? '#e0e4ec' : '#a3a9bc');
+    }
+    return hwB;
+  }
+  // Casquette d'officier (même dessin que celle d'Adelheid, plus large)
+  function casquette(g, o) {
+    const { set, ell } = g;
+    ell(48, 24, 26, 9, (x, y, nx, ny) => (ny < -0.6 || (nx > 0.55 && ny < 0.2)) ? '#25232f' : '#121117');
+    for (let x = 29; x <= 67; x++) if ((x * 3) % 7 === 0) set(x, 16, '#3d3b4c');
+    const wing = [[0, 0], [1, 0], [2, 0], [3, 1], [4, 1], [5, 1], [6, 2], [2, 1], [3, 2], [4, 2], [5, 3], [1, 1], [2, 2]];
+    wing.forEach(([dx, dy]) => { set(46 - dx, 19 + dy, dx % 2 ? '#a3a9bc' : '#e0e4ec'); set(50 + dx, 19 + dy, dx % 2 ? '#a3a9bc' : '#e0e4ec'); });
+    set(48, 19, '#e0e4ec'); set(47, 20, '#a3a9bc'); set(49, 20, '#a3a9bc'); set(48, 21, '#a3a9bc'); set(48, 20, '#8a2c3a');
+    for (let y = 29; y <= 31; y++) for (let x = 24; x <= 72; x++) set(x, y, (x + y) % 3 === 0 ? '#6d7286' : ((x + y) % 3 === 1 ? '#a3a9bc' : '#e0e4ec'));
+    for (let y = 32; y <= 36; y++) { const vw = [22, 23, 23, 21, 17][y - 32]; for (let x = Math.ceil(48 - vw); x <= Math.floor(48 + vw); x++) set(x, y, '#0b0a0f'); }
+    for (let x = 38; x <= 60; x++) if (x % 2 === 0) set(x, 33, '#4a4a5c');
+    if (o && o.ombre) for (let y = 37; y <= 54; y++) for (let x = 28; x <= 68; x++) { const c = g.get(x, y); if (g.fig[y][x] && c !== '#0b0a0f') { if (y >= 52 && (x + y) % 2 === 0) continue; set(x, y, y < 51 ? OMBRE : OMBRE2); } }
+  }
+
+  /* ================= SANS VISAGE : SOLDAT ET OFFICIER DE LA COLONIE ================= */
+  function officierColonie(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.clair;
+    ell(48, 42, 19, 17, () => '#1d1a1a');
+    uniformeColonie(g, 33, true);
+    cou(g, p, 42, 54, 68, 75);
+    const hw = tete(g, { peau: p, top: 30, chin: 72, cheekY: 51, largeur: 17.5, forme: 'carre', menton: 8 });
+    nez(g, { y: 57, taille: 'moyen' }, p);
+    bouche(g, { y: 64, l: 3, D: '#8a5c5a', M: '#a87a76', mince: true, levre: false }, p);
+    casquette(g, { ombre: true });
+    // l'ombre s'estompe sur le nez
+    finir(g, canvas);
+  }
+  function soldatColonie(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.clair;
+    const A = { D: '#2a2d2b', M: '#3e4240', S: '#323634', L: '#5a5f5c', R: '#757a77' };
+    uniformeColonie(g, 33, false);
+    // sangles de cuir et bretelle du fusil
+    for (let y = 79; y < 96; y++) { set(33 + Math.round((y - 79) * 0.2), y, '#3a2c20'); set(34 + Math.round((y - 79) * 0.2), y, '#4a3828'); }
+    for (let y = 79; y < 96; y++) { set(62 - Math.round((y - 79) * 0.15), y, '#3a2c20'); }
+    cou(g, p, 42, 54, 66, 76);
+    const hw = tete(g, { peau: p, top: 32, chin: 72, cheekY: 52, largeur: 17, forme: 'carre', menton: 8, oreilles: false });
+    nez(g, { y: 58, taille: 'moyen' }, p);
+    bouche(g, { y: 65, l: 3, D: '#8a5c5a', M: '#a87a76', mince: true, levre: false }, p);
+    // jugulaire
+    for (let y = 52; y <= 70; y++) { set(Math.ceil(48 - hw(y)), y, '#2a2018'); set(Math.floor(47.99 + hw(y)), y, '#2a2018'); }
+    // ombre du casque sur le haut du visage
+    for (let y = 32; y <= 52; y++) for (let x = 28; x <= 68; x++) if (g.fig[y][x] && Math.abs(x - 48) < hw(y) + 0.5) {
+      if (y >= 50 && (x + y) % 2 === 0) continue;
+      set(x, y, y < 48 ? OMBRE : OMBRE2);
+    }
+    // casque : calotte haute, bord sur les sourcils, couvre-nuque évasé sur les côtés
+    ell(48, 31, 21, 12, (x, y, nx, ny) => ny < -0.55 && nx > -0.1 ? A.L : (nx < -0.55 ? A.D : (nx > 0.6 ? A.S : A.M)));
+    for (let y = 31; y <= 52; y++) {
+      const ev = 21 + Math.pow(Math.max(0, y - 34) / 18, 1.6) * 5;
+      for (let x = Math.round(48 - ev); x <= Math.round(48 + ev); x++) {
+        if (Math.abs(x - 48) < 18 && y > 41) continue;
+        set(x, y, x < 48 - ev + 3 ? A.D : (x > 48 + ev - 3 ? A.L : A.M));
+      }
+    }
+    for (let x = 28; x <= 68; x++) { set(x, 41, A.D); set(x, 42, '#0e0f0e'); }
+    for (let x = 52; x <= 64; x++) if (x % 2) set(x, 22 + Math.round(Math.pow((x - 58) / 6, 2) * 2), A.R);   // reflet
+    finir(g, canvas);
+  }
+
+  /* ================= SANS VISAGE : NOBLES, CHEVALIER, PAYSAN ================= */
+  const VAR_NOBLE_H = [
+    { nom: 'Bordeaux', M: '#6e1f2a', S: '#4e141c', L: '#8a2d38', motif: 'losanges', c1: '#d4af5a', c2: '#f0d88a', chapeau: '#3a1015', plume: '#e8e0d0' },
+    { nom: 'Forêt', M: '#1f4a3a', S: '#143429', L: '#2d6450', motif: 'rayures', c1: '#c9c2a8', c2: '#c9c2a8', chapeau: '#122a20', plume: '#c9a860' },
+    { nom: 'Pourpre', M: '#3a2f5e', S: '#281f44', L: '#4e4278', motif: 'brocart', c1: '#b8b0c8', c2: '#b8b0c8', chapeau: '#1e1830', plume: '#b8b0c8' },
+    { nom: 'Ocre', M: '#8a6a2c', S: '#6a4f1e', L: '#a8853c', motif: 'damier', c1: '#5a3f1a', c2: '#5a3f1a', chapeau: '#3e2c12', plume: '#7a1f24' }
+  ];
+  function nobleHomme(canvas, lieu, v) {
+    const V = VAR_NOBLE_H[(v || 0) % VAR_NOBLE_H.length];
+    const g = preparer(canvas, lieu || 'grande-salle'), { set, ell } = g, p = PEAU.mat;
+    const hwB = buste(g, { cou: 14, epaules: 33, M: V.M, S: V.S, L: V.L, y0: 79 });
+    motif(g, V.motif, V.c1, V.c2, 82, hwB);
+    // col de fourrure
+    for (let y = 75; y <= 84; y++) for (let x = 30; x <= 66; x++) if (Math.hypot((x - 48) / 18, (y - 76) / 8) <= 1 && Math.hypot((x - 48) / 9, (y - 74) / 6) > 1) set(x, y, (x * 3 + y) % 4 === 0 ? '#8a7560' : ((x + y) % 3 === 0 ? '#5a4a3a' : '#6e5c48'));
+    for (let x = 41; x <= 55; x++) set(x, 88 + Math.round(Math.pow((x - 48) / 7, 2) * -2 + 2), (x % 2) ? '#d4af5a' : '#a5843f');     // chaîne
+    cou(g, p, 42, 54, 68, 78);
+    const hw = tete(g, { peau: p, top: 32, chin: 72, cheekY: 52, largeur: 17, forme: 'carre', menton: 8, oreilles: false });
+    visageCache(g, hw, 32, 72, 56, p);
+    // chaperon : bourrelet + cornette, avec plume
+    ell(48, 30, 25, 10, (x, y, nx, ny) => ny < -0.4 ? V.L : (nx < -0.4 ? V.S : V.chapeau));
+    for (let x = 22; x <= 74; x++) for (let y = 35; y <= 39; y++) if (Math.abs(x - 48) <= 26 - (y - 35)) set(x, y, (x + y) % 4 === 0 ? V.L : V.chapeau);
+    for (let k = 0; k < 14; k++) { set(62 + k, 26 - Math.round(k * 0.9), V.plume); set(63 + k, 26 - Math.round(k * 0.9), k % 3 ? V.plume : '#ffffff'); }
+    for (let x = 22; x <= 74; x++) set(x, 40, OMBRE);
+    finir(g, canvas);
+  }
+  const VAR_NOBLE_F = [
+    { nom: 'Azur', M: '#2f4f86', S: '#213a66', L: '#4469a6', motif: 'brocart', c1: '#d8d0b8', voile: '#e8e2d4', voileS: '#c9c0ac' },
+    { nom: 'Rose', M: '#9a4a62', S: '#783849', L: '#b85e7a', motif: 'losanges', c1: '#e8c8a0', voile: '#f0e6dc', voileS: '#d6c8ba' },
+    { nom: 'Émeraude', M: '#2c6648', S: '#1e4a33', L: '#3c825e', motif: 'pieces', c1: '#e0c060', voile: '#e4e8dc', voileS: '#c4c9bb' },
+    { nom: 'Deuil', M: '#26232c', S: '#17151b', L: '#36323e', motif: 'rayures', c1: '#4a4654', voile: '#3a3640', voileS: '#2a2730' }
+  ];
+  function nobleFemme(canvas, lieu, v) {
+    const V = VAR_NOBLE_F[(v || 0) % VAR_NOBLE_F.length];
+    const g = preparer(canvas, lieu || 'grande-salle'), { set, ell } = g, p = PEAU.clair;
+    const tissu = (x, y) => (x + Math.floor(y / 3)) % 5 === 0 ? V.voileS : V.voile;
+    // voile qui tombe derrière les épaules
+    ell(48, 38, 23, 18, tissu);
+    for (let y = 38; y <= 95; y++) { const w = 23 + (y - 38) * 0.14; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, tissu(x, y)); }
+    const hwB = buste(g, { cou: 11, epaules: 29, M: V.M, S: V.S, L: V.L, y0: 81 });
+    motif(g, V.motif, V.c1, V.c1, 87, hwB);
+    cou(g, p, 43, 53, 68, 82);
+    for (let y = 81; y <= 85; y++) for (let x = 40; x <= 56; x++) set(x, y, y < 83 ? p.S : p.M);
+    for (let x = 39; x <= 57; x++) set(x, 86, V.c1);
+    for (let x = 43; x <= 53; x++) set(x, 78 + Math.round(Math.pow((x - 48) / 5, 2)), x % 2 ? '#e6e8ee' : '#b8bcc8');   // collier de perles
+    const hw = tete(g, { peau: p, top: 32, chin: 71, cheekY: 51, largeur: 15.5, forme: 'ovale', menton: 4.5, oreilles: false });
+    visageCache(g, hw, 32, 71, 56, p);
+    // avant du voile : couvre le haut de la tête et encadre le visage
+    for (let y = 18; y <= 74; y++) for (let x = 24; x <= 72; x++) {
+      const dedans = Math.pow((x - 48) / 23, 2) + Math.pow((y - 38) / 20, 2) <= 1 || (y > 38 && Math.abs(x - 48) <= 23);
+      if (!dedans) continue;
+      if (y > 33 && Math.abs(x - 48) < hw(y) - 0.5 && Math.pow((x - 48) / 15, 2) + Math.pow((y - 53) / 19, 2) <= 1) continue;
+      if (y >= 71) continue;
+      set(x, y, tissu(x, y));
+    }
+
+    for (let x = 30; x <= 66; x++) set(x, 31 + Math.round(Math.pow((x - 48) / 18, 2) * 5), '#d4af5a');   // bandeau doré
+    finir(g, canvas);
+  }
+  const VAR_CHEVALIER = [
+    { nom: 'Vermillon', c1: '#26385e', c2: '#7a1f24', motif: 'parti', cimier: '#7a1f24' },
+    { nom: 'Or et sable', c1: '#c9a860', c2: '#1c1a20', motif: 'chevron', cimier: '#c9a860' },
+    { nom: 'Argent et vert', c1: '#d8dce2', c2: '#2c6648', motif: 'croix', cimier: '#2c6648' },
+    { nom: 'Gueules', c1: '#7a1f24', c2: '#d4af5a', motif: 'bandes', cimier: '#e8e0d0' }
+  ];
+  function chevalier(canvas, lieu, v) {
+    const V = VAR_CHEVALIER[(v || 0) % VAR_CHEVALIER.length];
+    const g = preparer(canvas, lieu || 'exterieur'), { set, ell } = g;
+    const A = { D: '#4a505b', M: '#8f96a3', S: '#6c737f', L: '#c2c9d3', R: '#eef2f6' };
+    // épaulières et mailles
+    const hwB = buste(g, { cou: 14, epaules: 35, M: A.M, S: A.S, L: A.L, y0: 76 });
+    for (let y = 76; y < 96; y++) { const hw = hwB(y); for (let x = Math.ceil(48 - hw); x <= Math.floor(47.99 + hw); x++) if ((x + y) % 2 === 0 && Math.abs(x - 48) < 20) set(x, y, (x * y) % 3 ? '#5d6370' : '#a8afba'); }
+    [[-1], [1]].forEach(([s]) => ell(48 + s * 27, 84, 10, 7, (x, y, nx, ny) => ny < -0.4 ? A.R : (ny < 0 ? A.L : (s * nx < 0 ? A.S : A.M))));
+    // tabard armorié
+    for (let y = 82; y < 96; y++) for (let x = 35; x <= 61; x++) {
+      let c = V.c1;
+      if (V.motif === 'parti' && x > 48) c = V.c2;
+      if (V.motif === 'chevron' && Math.abs(y - 82 - (Math.abs(x - 48) * -0.6 + 12)) < 2) c = V.c2;
+      if (V.motif === 'croix' && (Math.abs(x - 48) < 2 || Math.abs(y - 88) < 2)) c = V.c2;
+      if (V.motif === 'bandes' && (x + y) % 8 < 3) c = V.c2;
+      if (x === 35 || x === 61) c = '#1a171d';
+      set(x, y, c);
+    }
+    // heaume : cylindre à sommet légèrement bombé
+    for (let y = 22; y <= 72; y++) {
+      const w = y < 30 ? 15 + Math.sqrt(Math.max(0, (y - 21) * 9)) * 0.62 : 17 - Math.max(0, y - 66) * 0.6;
+      for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+        const e = (x - (48 - w)) / (2 * w);
+        let c = A.M;
+        if (e < 0.15) c = A.D; else if (e < 0.32) c = A.S; else if (e > 0.62 && e < 0.74) c = A.L; else if (e > 0.74 && e < 0.8) c = A.R;
+        set(x, y, c);
+      }
+    }
+    for (let y = 22; y <= 72; y++) set(48, y, y > 30 ? A.L : A.M);                // arête centrale
+    for (let x = 32; x <= 64; x++) { set(x, 44, '#0a0a0d'); set(x, 45, '#0a0a0d'); if (x % 3 === 0) set(x, 46, '#16171c'); }   // fente de vision
+    for (let x = 32; x <= 64; x++) { set(x, 43, A.R); set(x, 47, A.D); }
+    for (let y = 48; y <= 66; y++) { set(46, y, A.D); set(50, y, A.L); }        // renfort en croix
+    [[54, 54], [57, 54], [54, 58], [57, 58], [54, 62], [57, 62], [60, 56], [60, 60]].forEach(([x, y]) => set(x, y, '#0a0a0d'));   // trous d'aération
+    [[37, 32], [59, 32], [37, 68], [59, 68]].forEach(([x, y]) => { set(x, y, A.R); set(x + 1, y + 1, A.D); });
+    // cimier
+    for (let y = 8; y <= 22; y++) { const w = 4 - Math.abs(y - 15) * 0.4; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, (x + y) % 3 === 0 ? '#ffffff' : V.cimier); }
+    for (let k = 0; k < 16; k++) for (let d = 0; d < 3; d++) set(50 + k, 12 + Math.round(k * 0.6) + d, (k + d) % 3 ? V.cimier : '#1a171d');
+    finir(g, canvas);
+  }
+  const VAR_PAYSAN = [
+    { nom: 'Bure', capuche: '#6b5238', capS: '#4e3a26', tunique: '#8a7a5c', tS: '#6e6046', piece: '#5a4a32' },
+    { nom: 'Gris', capuche: '#5a5a58', capS: '#424240', tunique: '#7a786e', tS: '#5e5c54', piece: '#8a7a5c' },
+    { nom: 'Vert délavé', capuche: '#4e5a3c', capS: '#38422a', tunique: '#7e7a5a', tS: '#625e44', piece: '#6b5238' },
+    { nom: 'Bleu passé', capuche: '#3e4a5e', capS: '#2c3546', tunique: '#8a826a', tS: '#6c6550', piece: '#4e5a3c' }
+  ];
+  function paysan(canvas, lieu, v) {
+    const V = VAR_PAYSAN[(v || 0) % VAR_PAYSAN.length];
+    const g = preparer(canvas, lieu || 'exterieur'), { set, ell } = g, p = PEAU.burine;
+    const hwB = buste(g, { cou: 15, epaules: 33, M: V.tunique, S: V.tS, L: V.tunique, y0: 78 });
+    for (let y = 78; y < 96; y++) { const hw = hwB(y); for (let x = Math.ceil(48 - hw); x <= Math.floor(47.99 + hw); x++) if ((x * 3 + y * 7) % 11 === 0) set(x, y, V.tS); }
+    for (let y = 86; y <= 92; y++) for (let x = 56; x <= 63; x++) set(x, y, (x === 56 || x === 63 || y === 86 || y === 92) ? '#3a2e20' : V.piece);   // pièce cousue
+    for (let x = 22; x <= 74; x++) { set(x, 93, '#9a8458'); set(x, 94, '#6e5c3a'); }   // corde
+    const hw = tete(g, { peau: p, top: 34, chin: 71, cheekY: 53, largeur: 15.5, forme: 'carre', menton: 7, oreilles: false });
+    visageCache(g, hw, 34, 71, 60, p);
+    for (let y = 63; y <= 71; y++) for (let x = 44; x <= 56; x++) if (g.fig[y][x] && (x + y * 3) % 4 === 0) set(x, y, '#2a221c');     // barbe mal rasée
+    // capuche
+    for (let y = 20; y <= 84; y++) {
+      const w = y < 40 ? 22 * Math.sqrt(Math.max(0, 1 - Math.pow((y - 40) / 20, 2))) : 22 + (y - 40) * 0.25;
+      for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+        const ouverture = y > 32 && Math.abs(x - 48) < Math.min(hw(y) + 1, 16) && y < 74;
+        if (ouverture) continue;
+        if (y >= 74 && Math.abs(x - 48) < 9 - (y - 74) * 0.5) continue;
+        let c = V.capuche;
+        if (x < 48 - w + 5) c = V.capS;
+        if ((x + y) % 7 === 0) c = V.capS;
+        set(x, y, c);
+      }
+    }
+    for (let y = 33; y <= 73; y++) { const w = Math.min(hw(y) + 1, 16); set(Math.ceil(48 - w) - 1, y, V.capS); set(Math.floor(48 + w), y, V.capS); }
+    for (let x = 33; x <= 63; x++) set(x, 33, V.capS);
+    finir(g, canvas);
+  }
+
+  /* ================= REGISTRE ================= */
+  LC.PERSONNAGES = {
+    'alexandra-enfant': { nom: 'Alexandra, 9 ans', groupe: 'Personnages', dessiner: (c, l) => alexandra(c, l, 'enfant') },
+    'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', dessiner: (c, l) => alexandra(c, l, 'ado') },
+    'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', dessiner: (c, l) => alexandra(c, l, 'adulte') },
+    duc:       { nom: 'Le Duc', groupe: 'Personnages', dessiner: duc },
+    duchesse:  { nom: 'La Duchesse', groupe: 'Personnages', dessiner: duchesse },
+    clovis:    { nom: 'Clovis', groupe: 'Personnages', dessiner: clovis },
+    senechal:  { nom: 'Le sénéchal', groupe: 'Personnages', dessiner: senechal },
+    capitaine: { nom: 'Le capitaine', groupe: 'Personnages', dessiner: capitaine },
+    karl:      { nom: 'Karl Strategger', groupe: 'Personnages', dessiner: karl },
+    ludovic:   { nom: 'Ludovic (ajout)', groupe: 'Personnages', dessiner: ludovic },
+    nourrice:  { nom: 'La nourrice (ajout)', groupe: 'Personnages', dessiner: nourrice },
+    'noble-homme':  { nom: 'Noble', groupe: 'Figurants', variantes: VAR_NOBLE_H.map(v => v.nom), dessiner: nobleHomme },
+    'noble-femme':  { nom: 'Noble dame', groupe: 'Figurants', variantes: VAR_NOBLE_F.map(v => v.nom), dessiner: nobleFemme },
+    chevalier:      { nom: 'Chevalier', groupe: 'Figurants', variantes: VAR_CHEVALIER.map(v => v.nom), dessiner: chevalier },
+    paysan:         { nom: 'Paysan', groupe: 'Figurants', variantes: VAR_PAYSAN.map(v => v.nom), dessiner: paysan },
+    'soldat-colonie':  { nom: 'Soldat de la Colonie', groupe: 'Figurants', dessiner: soldatColonie },
+    'officier-colonie': { nom: 'Officier de la Colonie', groupe: 'Figurants', dessiner: officierColonie }
+  };
+})();
