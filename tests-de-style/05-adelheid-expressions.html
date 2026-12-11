@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Colonie — Adelheid, expressions</title>
+<style>
+  body { margin: 0; background: #0e0d12; color: #e4dfe9; font-family: 'VT323', ui-monospace, Consolas, monospace; }
+  header { text-align: center; padding: 22px 12px 6px; }
+  h1 { font-weight: normal; letter-spacing: .3em; margin: 0; font-size: 28px; }
+  header p { color: #8d8896; font-size: 18px; margin: 6px 0 0; }
+  h2 { font-weight: normal; color: #b892ff; font-size: 22px; text-align: center; margin: 22px 0 8px; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; max-width: 820px; margin: 0 auto; padding: 0 12px; }
+  figure { margin: 0; background: #16151c; border: 3px solid #2b2833; padding: 6px; }
+  canvas { display: block; width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
+  figcaption { text-align: center; font-size: 19px; padding-top: 4px; color: #d8d2e2; }
+  footer { text-align: center; color: #6f6a78; font-size: 16px; padding: 24px 12px 36px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ADELHEID STEIN</h1>
+  <p>Expressions. Rien n'est exagéré : paupières, sourcils, bouche, ombre.</p>
+</header>
+<h2>Infiltrée au duché</h2>
+<div class="grille" id="infiltree"></div>
+<h2>Uniforme de la Colonie</h2>
+<div class="grille" id="colonie"></div>
+<footer>Dans une scène : <code>portrait: 'adelheid:colere'</code> ou <code>'adelheid-colonie:triste'</code>.</footer>
+<script src="../js/moteur.js"></script>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script>
+  const LC = window.LA_COLONIE;
+  ['infiltree', 'colonie'].forEach(look => {
+    const box = document.getElementById(look);
+    LC.EXPRESSIONS_ADELHEID.forEach(({ cle, nom }) => {
+      const f = document.createElement('figure');
+      const c = document.createElement('canvas');
+      f.appendChild(c);
+      f.insertAdjacentHTML('beforeend', `<figcaption>${nom}</figcaption>`);
+      box.appendChild(f);
+      LC.dessinerAdelheid(c, look, look === 'colonie' ? 'colonie' : 'etude', cle);
+    });
+  });
+</script>
+</body>
+</html>

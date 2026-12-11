@@ -30,8 +30,9 @@
 
   /* ---------- portraits ---------- */
   LC.dessinerPortrait = function (canvas, cle, lieu) {
-    if (cle === 'adelheid') return LC.dessinerAdelheid(canvas, 'infiltree', lieu);
-    if (cle === 'adelheid-colonie') return LC.dessinerAdelheid(canvas, 'colonie', lieu);
+    const [base, expr] = (cle || '').split(':');      // ex. 'adelheid:colere'
+    if (base === 'adelheid') return LC.dessinerAdelheid(canvas, 'infiltree', lieu, expr);
+    if (base === 'adelheid-colonie') return LC.dessinerAdelheid(canvas, 'colonie', lieu, expr);
     if (cle === 'alexandra') return LC.dessinerAlexandraEnfant(canvas, lieu);
     if (!cle || cle === 'aucun') { const g = LC.grille(); LC.fond(g, lieu); return g.rendu(canvas); }
     return LC.dessinerSilhouette(canvas, cle, lieu);

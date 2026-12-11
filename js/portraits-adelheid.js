@@ -1,9 +1,31 @@
 /* La Colonie — portrait d'Adelheid Stein (référence validée : tests-de-style/04-adelheid-reference.html).
-   look : 'infiltree' (tresse couronne, robe de tutrice) ou 'colonie' (carré, casquette, uniforme). */
+   look : 'infiltree' (tresse couronne, robe de tutrice) ou 'colonie' (carré, casquette, uniforme).
+   expr : une des expressions ci-dessous. Adelheid ne surréagit jamais : tout passe par les paupières,
+   les sourcils, la bouche et l'ombre. */
 (function () {
   const LC = window.LA_COLONIE;
-LC.dessinerAdelheid = function (canvas, look, lieu) {
+
+  // Réglages de chaque expression.
+  // couvre : rangées d'iris cachées par la paupière ; sInt/sExt : décalage des sourcils (côté intérieur / extérieur, + = plus bas)
+  // sTous : décalage de tout le sourcil ; reflet : lueur de vie dans l'iris ; cerne : 0 aucun, 1 léger, 2 marqué
+  // bouche : forme de la bouche ; ombre : assombrissement du visage (1 = aucun) ; large : yeux un peu plus ouverts
+  const EXPR = {
+    neutre:  { nom: 'Neutre',            couvre: 0, sInt: 0,  sExt: 0, sTous: 0,  reflet: false, cerne: 1, bouche: 'neutre', ombre: 1 },
+    colere:  { nom: 'Colère froide',     couvre: 1, sInt: 1,  sExt: 0, sTous: 0,  reflet: false, cerne: 1, bouche: 'serree', ombre: 0.8 },
+    facade:  { nom: 'Sourire de façade', couvre: 0, sInt: 0,  sExt: 0, sTous: 0,  reflet: false, cerne: 1, bouche: 'facade', ombre: 1 },
+    joie:    { nom: 'Joie sincère',      couvre: 0, sInt: 0,  sExt: 1, sTous: 0,  reflet: true,  cerne: 0, bouche: 'douce',  ombre: 1 },
+    triste:  { nom: 'Tristesse',         couvre: 1, sInt: -1, sExt: 0, sTous: 0,  reflet: false, cerne: 2, bouche: 'triste', ombre: 0.93 },
+    surprise:{ nom: 'Surprise contenue', couvre: 0, sInt: 0,  sExt: 0, sTous: -1, reflet: true,  cerne: 1, bouche: 'neutre', ombre: 1, large: true },
+    mepris:  { nom: 'Mépris',            couvre: 1, sInt: 0,  sExt: 0, sTous: 0,  reflet: false, cerne: 1, bouche: 'mepris', ombre: 0.95, cote: 1 },
+    fatigue: { nom: 'Épuisement',        couvre: 1, sInt: 0,  sExt: 1, sTous: 0,  reflet: false, cerne: 2, bouche: 'neutre', ombre: 0.9, terne: true }
+  };
+  LC.EXPRESSIONS_ADELHEID = Object.keys(EXPR).map(k => ({ cle: k, nom: EXPR[k].nom }));
+
+  const assombrir = (hex, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * (i === 5 ? Math.min(1, f + 0.05) : i === 1 ? f - 0.02 : f)).toString(16).padStart(2, '0')).join('');
+
+LC.dessinerAdelheid = function (canvas, look, lieu, expr) {
   const colonie = look === 'colonie';
+  const X = EXPR[expr] || EXPR.neutre;
   const C = {
     out: '#0a090e',
     skinL: colonie ? '#f9ede5' : '#ecd9cf', skin: colonie ? '#f0dcd1' : '#e2cabe', skinS: colonie ? '#d9bbae' : '#bf9e92', skinD: colonie ? '#b9968a' : '#8f736c',
@@ -123,57 +145,101 @@ LC.dessinerAdelheid = function (canvas, look, lieu) {
 
   /* ================= TRAITS : regard froid ================= */
   const y0 = 48, eyeL = 40, eyeR = 56;
-  function eyeSharp(ex, side) {
-    // sourcils droits et immobiles
-    for (let x = ex - 4; x <= ex + 4; x++) set(x, y0 - 5, C.brow);
-    // paupière supérieure lourde, à plat, petit trait au coin
-    for (let x = ex - 4; x <= ex + 4; x++) set(x, y0, C.lash);
-    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 - 1, C.lash);
-    set(ex + side * 5, y0 - 1, C.lash);
-    // iris terne, sans reflet : regard vide
-    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 1, C.irisD);
-    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 2, C.iris);
-    for (let x = ex - 1; x <= ex + 1; x++) set(x, y0 + 3, C.iris);
-    set(ex, y0 + 2, C.pupil);
-    for (let y = y0 + 1; y <= y0 + 2; y++) { set(ex - 3, y, C.sclera); set(ex + 3, y, C.sclera); }
-    // paupière inférieure plate, cerne léger
+  const underC = X.cerne === 2 ? (colonie ? '#7f655e' : '#c2a497') : C.under;
+  function oeil(ex, side) {
+    // sourcils (cachés par la frange en uniforme)
+    if (!colonie) {
+      for (let x = ex - 4; x <= ex + 4; x++) {
+        const pos = side * (x - ex);                       // < 0 : côté intérieur
+        let dy = X.sTous;
+        if (pos < -1) dy += X.sInt;
+        if (pos > 1) dy += X.sExt;
+        set(x, y0 - 5 + dy, C.brow);
+        if (X.sInt > 0 && pos < -2) set(x, y0 - 5 + dy - 1, C.brow);   // sourcil plus épais, froncé
+      }
+    }
+    const haut = X.large ? y0 - 1 : y0;                    // ligne de la paupière supérieure
+    // paupière supérieure et cils
+    for (let x = ex - 4; x <= ex + 4; x++) set(x, haut, C.lash);
+    for (let x = ex - 3; x <= ex + (colonie ? 4 : 3); x++) set(x, haut - 1, C.lash);
+    if (colonie) {
+      for (let k = 1; k <= 4; k++) if (k % 2 === 0) set(ex + side * k, haut - 2, C.lash);
+      set(ex + side * 5, haut - 1, C.lash); set(ex + side * 6, haut - 1, C.lash);
+      set(ex + side * 6, haut - 2, C.lash); set(ex + side * 7, haut - 2, C.lash);
+    } else set(ex + side * 5, haut - 1, C.lash);
+    // iris
+    const rangs = X.large ? [C.irisD, C.iris, C.iris, colonie ? C.irisM : C.iris] : [C.irisD, C.iris, colonie ? C.irisM : C.iris];
+    const ix = ex + (X.cote || 0);                       // regard de côté
+    for (let y = haut + 1; y <= haut + (X.large ? 3 : 2); y++) for (let x = ex - 3; x <= ex + 3; x++) set(x, y, C.sclera);
+    rangs.forEach((c, r) => {
+      const y = haut + 1 + r, w = r === rangs.length - 1 ? 1 : 2;
+      for (let x = ix - w; x <= ix + w; x++) set(x, y, X.terne && r > 0 ? C.irisD : c);
+    });
+    const yp = X.large ? haut + 2 : y0 + 2;
+    set(ix, yp, C.pupil);
+    if (X.reflet) set(ix - 1, yp, colonie ? C.irisL : C.white);
+    // paupière qui descend (colère, tristesse, mépris, fatigue)
+    const couvre = X.couvre;
+    for (let k = 0; k < couvre; k++) for (let x = ex - 3; x <= ex + 3; x++) set(x, haut + 1 + k, k === couvre - 1 ? C.lash : (colonie ? '#5a4740' : C.skinS));
+    // paupière inférieure plate
     for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 + 4, C.skinS);
-    set(ex - 2, y0 + 3, C.skinS); set(ex + 2, y0 + 3, C.skinS);
-    set(ex - 1, y0 + 5, C.under); set(ex + 1, y0 + 5, C.under);
+    if (!X.large) { set(ex - 2, y0 + 3, C.skinS); set(ex + 2, y0 + 3, C.skinS); }
+    if (colonie) set(ex + side * 4, y0 + 4, C.lash);
+    // cernes
+    if (X.cerne >= 1) { set(ex - 1, y0 + 5, underC); set(ex + 1, y0 + 5, underC); }
+    if (X.cerne >= 2) { set(ex, y0 + 5, underC); set(ex - 2, y0 + 5, underC); set(ex + 2, y0 + 5, underC); }
   }
-  function eyeColonie(ex, side) {
-    // paupière lourde et plate ; cils plus longs et plus fins vers l'extérieur
-    for (let x = ex - 4; x <= ex + 4; x++) set(x, y0, C.lash);
-    for (let x = ex - 3; x <= ex + 4; x++) set(x, y0 - 1, C.lash);
-    for (let k = 1; k <= 4; k++) if (k % 2 === 0) set(ex + side * k, y0 - 2, C.lash);
-    set(ex + side * 5, y0 - 1, C.lash); set(ex + side * 6, y0 - 1, C.lash);
-    set(ex + side * 6, y0 - 2, C.lash); set(ex + side * 7, y0 - 2, C.lash);
-    // iris lumineux mais sans reflet : regard vide
-    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 1, C.irisD);
-    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 2, C.iris);
-    for (let x = ex - 1; x <= ex + 1; x++) set(x, y0 + 3, C.irisM);
-    set(ex, y0 + 2, C.pupil);
-    for (let y = y0 + 1; y <= y0 + 2; y++) { set(ex - 3, y, C.sclera); set(ex + 3, y, C.sclera); }
-    // paupière inférieure plate, cil discret au coin, cerne très léger
-    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 + 4, C.skinS);
-    set(ex + side * 4, y0 + 4, C.lash);
-    set(ex - 1, y0 + 5, C.under); set(ex + 1, y0 + 5, C.under);
-  }
-  function eye(ex, side) { return colonie ? eyeColonie(ex, side) : eyeSharp(ex, side); }
-  eye(eyeL, -1); eye(eyeR, 1);
+  oeil(eyeL, -1); oeil(eyeR, 1);
 
+  // nez
   set(49, 56, C.skinS); set(49, 57, C.skinS); set(48, 59, C.skinD); set(50, 59, C.skinS);
   if (!colonie) set(48, 56, C.skinL);
-  for (let x = 45; x <= 51; x++) set(x, 63, (x === 45 || x === 51) ? C.skinS : C.lipD);
-  for (let x = 47; x <= 49; x++) set(x, 64, C.lip);
+  // bouche : toujours fermée
+  const levreD = C.lipD, levre = C.lip;
+  switch (X.bouche) {
+    case 'serree':   // lèvres pincées, plus sombres
+      for (let x = 45; x <= 51; x++) set(x, 63, (x === 45 || x === 51) ? C.skinD : '#6e4450');
+      for (let x = 47; x <= 49; x++) set(x, 64, C.skinS);
+      for (let x = 47; x <= 49; x++) set(x, 66, C.skinS);
+      break;
+    case 'facade':   // coins relevés, les yeux ne suivent pas
+      for (let x = 46; x <= 50; x++) set(x, 63, levreD);
+      set(45, 62, levreD); set(51, 62, levreD);
+      for (let x = 47; x <= 49; x++) set(x, 64, levre);
+      break;
+    case 'douce':    // l'ombre d'un sourire
+      for (let x = 45; x <= 51; x++) set(x, 63, (x === 45 || x === 51) ? C.skinS : levreD);
+      set(45, 62, C.skinS); set(51, 62, C.skinS);
+      for (let x = 47; x <= 49; x++) set(x, 64, '#c48890');
+      break;
+    case 'triste':   // coins qui tombent à peine
+      for (let x = 46; x <= 50; x++) set(x, 63, levreD);
+      set(45, 64, C.skinD); set(51, 64, C.skinD);
+      for (let x = 47; x <= 49; x++) set(x, 64, levre);
+      break;
+    case 'mepris':   // un coin plus bas que l'autre
+      for (let x = 45; x <= 50; x++) set(x, 63, x === 45 ? C.skinS : levreD);
+      set(51, 64, C.skinD);
+      for (let x = 47; x <= 48; x++) set(x, 64, levre);
+      break;
+    default:
+      for (let x = 45; x <= 51; x++) set(x, 63, (x === 45 || x === 51) ? C.skinS : levreD);
+      for (let x = 47; x <= 49; x++) set(x, 64, levre);
+  }
   set(48, 66, C.skinS);
-
 
   if (colonie) {
     const skins = [C.skin, C.skinS, C.skinL, C.skinD];
     for (let y = top; y <= 56; y++) for (let x = 28; x <= 68; x++)
       if (skins.includes(get(x, y))) set(x, y, y < 46 ? C.visorShade1 : (y < 54 ? C.visorShade2 : C.skinD));
     for (const ex of [eyeL, eyeR]) { set(ex - 3, y0 + 2, C.glow); set(ex + 3, y0 + 2, C.glow); }
+  }
+  if (X.ombre < 1) {
+    const peau = new Set([C.skin, C.skinS, C.skinL, C.skinD, C.visorShade1, C.visorShade2, C.under, underC, C.lip, C.lipD]);
+    for (let y = top; y <= chin; y++) for (let x = 28; x <= 68; x++) {
+      const c = get(x, y);
+      if (peau.has(c)) set(x, y, assombrir(c, X.ombre + (1 - X.ombre) * Math.max(0, Math.min(1, (y - 50) / 22)) * 0.6));
+    }
   }
 
   /* ================= CHEVEUX AVANT ================= */
