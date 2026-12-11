@@ -342,21 +342,6 @@ LC.dessinerAdelheid = function (canvas, look, lieu, expr, anim) {
     set(61, 34, C.visorH); set(62, 34, C.visorH);
   }
 
-  /* ================= MAIN (épousseter le vêtement) ================= */
-  if (A.main != null) {
-    const hx = Math.round(A.main), hy = 83;
-    const peauMain = colonie ? '#2e2c38' : C.skin, ombreMain = colonie ? '#1c1a24' : C.skinS, refletMain = colonie ? '#55526a' : C.skinL;
-    const manche = colonie ? C.dressH : C.dress;
-    const forme = [[2, 6], [1, 8], [0, 9], [0, 9], [1, 7]];          // main à plat, doigts vers la gauche
-    const yH = r => hy - 2 + r;
-    // contour sombre autour de la main et de la manche
-    forme.forEach(([d, n], r) => { for (let k = -1; k <= n; k++) for (let dy = -1; dy <= 1; dy++) set(hx + d + k, yH(r) + dy, C.out); });
-    for (let y = hy - 3; y <= hy + 3; y++) for (let x = hx + 8; x <= hx + 22; x++) set(x, y, C.out);
-    forme.forEach(([d, n], r) => { for (let k = 0; k < n; k++) set(hx + d + k, yH(r), r >= 3 ? ombreMain : (r <= 1 && k > 1 ? refletMain : peauMain)); });
-    for (let y = hy - 2; y <= hy + 2; y++) for (let x = hx + 9; x <= hx + 22; x++) set(x, y, y === hy - 2 ? C.dressH : manche);
-    for (let y = hy - 2; y <= hy + 2; y++) set(hx + 9, y, colonie ? C.silverD : C.silver);   // bord de la manche
-  }
-
   g.contour(C.out);
 
   /* ================= RESPIRATION : le buste monte d'un pixel ================= */
@@ -369,19 +354,16 @@ LC.dessinerAdelheid = function (canvas, look, lieu, expr, anim) {
     }
   }
 
-  /* ================= POUSSIÈRE ================= */
-  (A.poussiere || []).forEach(p => { const y = Math.round(p.y), x = Math.round(p.x); if (px[y] && x >= 0 && x < W) px[y][x] = p.v ? '#e6e1ea' : '#a7a1b2'; });
-
   g.rendu(canvas);
 };
 
 /* ================= ANIMATION ================= */
 // 4 images par seconde : respiration et clignements en continu ; toutes les 35 s, une petite animation au hasard.
 // Renvoie { stop(), jouer(nom) }. Seul le personnage bouge : le décor est redessiné identique.
-LC.SPECIALES_ADELHEID = ['regard', 'baisse', 'poussiere', 'soupir', 'meche'];
+LC.SPECIALES_ADELHEID = ['regard', 'baisse', 'soupir', 'meche'];
 LC.animerAdelheid = function (canvas, look, lieu, expr, options) {
   const opt = Object.assign({ fps: 4, intervalleSpeciale: 35000 }, options || {});
-  const etat = { souffle: 0, cligne: 0, regard: 0, bas: false, meche: 0, main: null, poussiere: [] };
+  const etat = { souffle: 0, cligne: 0, regard: 0, bas: false, meche: 0 };
   let image = 0, enCours = false, arrete = false;
   const minuteurs = [];
   const plus_tard = (fn, ms) => { const t = setTimeout(() => { if (!arrete) fn(); }, ms); minuteurs.push(t); return t; };
@@ -393,8 +375,6 @@ LC.animerAdelheid = function (canvas, look, lieu, expr, options) {
     if (arrete) return;
     image++;
     if (etat.forceSouffle == null) etat.souffle = CYCLE[image % CYCLE.length];
-    // la poussière retombe et s'efface
-    etat.poussiere = etat.poussiere.map(p => ({ x: p.x + p.vx, y: p.y + 1, v: p.v, vie: p.vie - 1, vx: p.vx })).filter(p => p.vie > 0);
     dessiner();
   }, 1000 / opt.fps);
 
@@ -414,14 +394,7 @@ LC.animerAdelheid = function (canvas, look, lieu, expr, options) {
     regard: [[{ regard: -1 }, 900], [{ regard: 0 }, 300], [{ regard: 1 }, 1100], [{ regard: 0 }, 0]],
     baisse: [[{ bas: true }, 1600], [{ bas: false }, 0]],
     soupir: [[{ cligne: 2, forceSouffle: 1, souffle: 1 }, 900], [{ cligne: 2, forceSouffle: 0, souffle: 0 }, 700], [{ cligne: 0, forceSouffle: null }, 0]],
-    meche: [[{ meche: 1 }, 350], [{ meche: 2 }, 600], [{ meche: 1 }, 350], [{ meche: 0 }, 0]],
-    poussiere: (() => {
-      const pas = [];
-      pas.push([{ bas: true }, 400]);
-      for (let x = 74; x >= 40; x -= 6) pas.push([{ main: x, souffle_poussiere: x }, 250]);
-      pas.push([{ main: null }, 500], [{ bas: false }, 0]);
-      return pas;
-    })()
+    meche: [[{ meche: 1 }, 350], [{ meche: 2 }, 600], [{ meche: 1 }, 350], [{ meche: 0 }, 0]]
   };
   function jouer(nom) {
     if (enCours || !SEQ[nom]) return;
@@ -431,9 +404,6 @@ LC.animerAdelheid = function (canvas, look, lieu, expr, options) {
     SEQ[nom].forEach(([chgt, d]) => {
       plus_tard(() => {
         Object.assign(etat, chgt);
-        if (chgt.souffle_poussiere != null) {
-          for (let k = 0; k < 4; k++) etat.poussiere.push({ x: chgt.souffle_poussiere - 2 - k * 2, y: 81 + (k % 3), vx: -0.7 - Math.random() * 0.7, v: k % 2 === 0, vie: 3 + (k % 3) });
-        }
         dessiner();
       }, t);
       t += d;
