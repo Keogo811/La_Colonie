@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Colonie — Tests de style : Adelheid Stein</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english/400-italic.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0e0d12; color: #ddd; font-family: Georgia, serif; }
+  header { text-align: center; padding: 28px 16px 8px; }
+  header h1 { margin: 0; font-weight: normal; letter-spacing: .3em; font-size: 22px; color: #e8e2d4; }
+  header p { margin: 8px 0 0; color: #8d8896; font-size: 14px; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; padding: 24px 16px 48px; }
+  .col { width: 380px; max-width: 100%; }
+  .label { text-align: center; font-size: 13px; letter-spacing: .2em; color: #8d8896; margin-bottom: 10px; text-transform: uppercase; }
+
+  /* ---------- STYLE A : PIXEL ---------- */
+  .pix { background: #16151c; border: 4px solid #2b2833; box-shadow: 0 0 0 4px #0b0a10; padding: 12px; font-family: 'VT323', monospace; color: #e4dfe9; }
+  .pix canvas { display: block; width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; border: 2px solid #0b0a10; }
+  .pix .gauges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+  .pix .g { font-size: 16px; text-align: center; color: #b7b0c2; }
+  .pix .bar { height: 8px; background: #0b0a10; border: 2px solid #3a3744; margin-top: 2px; }
+  .pix .bar i { display: block; height: 100%; }
+  .pix .box { background: #0f0e14; border: 2px solid #4a4658; padding: 8px 10px; }
+  .pix .name { color: #b892ff; font-size: 20px; }
+  .pix .line { font-size: 21px; line-height: 1.05; margin-top: 2px; }
+  .pix .choices { display: grid; gap: 6px; margin-top: 10px; }
+  .pix button { font-family: inherit; font-size: 19px; text-align: left; color: #e4dfe9; background: #23212c; border: 2px solid #4a4658; padding: 5px 8px; cursor: pointer; }
+  .pix button:hover { background: #3a2f52; border-color: #b892ff; }
+
+  /* ---------- STYLE B : GRAVURE ---------- */
+  .grav { background: #e9e1cf; padding: 12px; color: #1a161f; font-family: 'IM Fell English', Georgia, serif; box-shadow: inset 0 0 40px rgba(80,60,30,.25); }
+  .grav svg { display: block; width: 100%; height: auto; }
+  .grav .gauges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+  .grav .g { font-size: 13px; text-align: center; font-variant: small-caps; letter-spacing: .05em; }
+  .grav .bar { height: 5px; border: 1px solid #1a161f; margin-top: 3px; }
+  .grav .bar i { display: block; height: 100%; background: #1a161f; }
+  .grav .box { border-top: 1px solid #1a161f; border-bottom: 1px solid #1a161f; padding: 8px 2px; }
+  .grav .name { font-variant: small-caps; letter-spacing: .12em; font-size: 15px; color: #5b3a8f; }
+  .grav .line { font-style: italic; font-size: 19px; line-height: 1.25; margin-top: 2px; }
+  .grav .choices { display: grid; gap: 6px; margin-top: 10px; }
+  .grav button { font-family: inherit; font-size: 16px; text-align: left; color: #1a161f; background: transparent; border: 1px solid #1a161f; padding: 6px 10px; cursor: pointer; }
+  .grav button:hover { background: #1a161f; color: #e9e1cf; }
+  .grav .rule { height: 2px; background: #8e1b1b; width: 40px; margin: 8px auto 0; }
+  footer { text-align: center; color: #6f6a78; font-size: 13px; padding-bottom: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LA COLONIE</h1>
+  <p>Tests de style : Adelheid Stein, acte 1 (même scène, même interface, deux rendus)</p>
+</header>
+
+<div class="wrap">
+  <!-- ================= A : PIXEL ================= -->
+  <div class="col">
+    <div class="label">A · Pixel art</div>
+    <div class="pix">
+      <canvas id="px" width="64" height="64"></canvas>
+      <div class="gauges">
+        <div class="g">Colonie<div class="bar"><i style="width:60%;background:#8e2b2b"></i></div></div>
+        <div class="g">Famille<div class="bar"><i style="width:70%;background:#c9a860"></i></div></div>
+        <div class="g">Alexandra<div class="bar"><i style="width:25%;background:#7fae7a"></i></div></div>
+        <div class="g">Soupçons<div class="bar"><i style="width:40%;background:#7b4fb8"></i></div></div>
+      </div>
+      <div class="box">
+        <div class="name">Adelheid Stein</div>
+        <div class="line">« Redressez la nuque. Les yeux doivent rester levés jusqu'à la fin. »</div>
+      </div>
+      <div class="choices">
+        <button>▸ Corriger son salut, sèchement</button>
+        <button>▸ Lui montrer le geste, sans un mot</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= B : GRAVURE ================= -->
+  <div class="col">
+    <div class="label">B · Gravure et ombres</div>
+    <div class="grav">
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Adelheid Stein de profil devant une fenêtre">
+        <defs>
+          <pattern id="hatchWall" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" fill="#2d2832"/>
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#15121a" stroke-width="2.2"/>
+          </pattern>
+          <pattern id="crossWall" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <line x1="0" y1="0" x2="0" y2="9" stroke="#15121a" stroke-width="1.6"/>
+          </pattern>
+          <pattern id="lightLines" width="8" height="5" patternUnits="userSpaceOnUse">
+            <rect width="8" height="5" fill="#efe7d3"/>
+            <line x1="0" y1="4.5" x2="8" y2="4.5" stroke="#cfc4a8" stroke-width="0.9"/>
+          </pattern>
+          <radialGradient id="glow" cx="0.55" cy="0.45" r="0.6">
+            <stop offset="0" stop-color="#fbf6e9" stop-opacity="0.95"/>
+            <stop offset="0.6" stop-color="#fbf6e9" stop-opacity="0.35"/>
+            <stop offset="1" stop-color="#fbf6e9" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="eyeGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="2.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <clipPath id="frontEdge"><rect x="232" y="140" width="120" height="260"/></clipPath>
+          <path id="profile" d="
+            M 158 372
+            C 162 340, 165 315, 158 292
+            C 140 280, 128 255, 132 228
+            C 136 196, 160 168, 196 160
+            C 228 154, 256 168, 262 196
+            C 266 214, 266 228, 270 244
+            C 268 250, 266 254, 268 258
+            C 274 268, 282 276, 288 286
+            C 286 292, 278 294, 272 294
+            C 274 300, 276 304, 273 308
+            L 268 310
+            C 272 314, 273 318, 269 322
+            C 264 326, 264 330, 268 338
+            C 268 348, 258 354, 244 354
+            C 238 360, 236 368, 238 376
+            L 250 384
+            C 270 400, 296 430, 312 500
+            L 40 500
+            C 60 440, 100 410, 150 392
+            L 156 378 Z"/>
+        </defs>
+
+        <!-- mur gravé -->
+        <rect width="400" height="400" fill="url(#hatchWall)"/>
+        <rect width="400" height="400" fill="url(#crossWall)" opacity="0.6"/>
+        <!-- assises de pierre -->
+        <g stroke="#0d0b10" stroke-width="1.2" opacity="0.8">
+          <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/>
+          <line x1="0" y1="180" x2="400" y2="180"/><line x1="0" y1="240" x2="400" y2="240"/>
+          <line x1="0" y1="300" x2="400" y2="300"/><line x1="0" y1="360" x2="400" y2="360"/>
+          <line x1="70" y1="0" x2="70" y2="60"/><line x1="40" y1="60" x2="40" y2="120"/>
+          <line x1="90" y1="120" x2="90" y2="180"/><line x1="30" y1="180" x2="30" y2="240"/>
+          <line x1="80" y1="240" x2="80" y2="300"/><line x1="50" y1="300" x2="50" y2="360"/>
+        </g>
+
+        <!-- fenêtre en arc -->
+        <path d="M 182 400 L 182 150 A 94 94 0 0 1 370 150 L 370 400 Z" fill="#0d0b10"/>
+        <path d="M 190 400 L 190 152 A 86 86 0 0 1 362 152 L 362 400 Z" fill="url(#lightLines)"/>
+        <path d="M 190 400 L 190 152 A 86 86 0 0 1 362 152 L 362 400 Z" fill="url(#glow)"/>
+        <!-- meneaux -->
+        <rect x="273" y="66" width="6" height="334" fill="#1d1922"/>
+        <rect x="190" y="210" width="172" height="5" fill="#1d1922"/>
+        <!-- cime des arbres et falaise au loin -->
+        <path d="M 190 340 C 215 325, 230 332, 250 318 C 268 306, 290 322, 312 312 C 330 304, 346 316, 362 308 L 362 400 L 190 400 Z" fill="#b9ae93" opacity="0.7"/>
+        <path d="M 190 360 C 220 350, 240 356, 262 346 C 290 336, 320 352, 362 342 L 362 400 L 190 400 Z" fill="#8f8570" opacity="0.6"/>
+
+        <!-- silhouette -->
+        <use href="#profile" fill="#0b090d"/>
+        <!-- tresse couronne -->
+        <g fill="#0b090d">
+          <circle cx="140" cy="226" r="13"/><circle cx="148" cy="204" r="13"/>
+          <circle cx="163" cy="186" r="13"/><circle cx="182" cy="174" r="13"/>
+          <circle cx="203" cy="169" r="13"/><circle cx="224" cy="170" r="13"/>
+          <circle cx="242" cy="177" r="12"/><circle cx="255" cy="188" r="10"/>
+        </g>
+        <g fill="none" stroke="#3a3443" stroke-width="1.4" stroke-linecap="round">
+          <path d="M 134 222 q 6 -8 12 -2"/><path d="M 142 200 q 6 -8 12 -2"/>
+          <path d="M 157 182 q 6 -8 12 -2"/><path d="M 176 170 q 6 -8 12 -2"/>
+          <path d="M 197 165 q 6 -8 12 -2"/><path d="M 218 166 q 6 -8 12 -2"/>
+          <path d="M 236 173 q 6 -7 11 -1"/>
+        </g>
+        <!-- mèche tombant derrière la nuque -->
+        <!-- liseré de lumière sur le profil -->
+        <use href="#profile" fill="none" stroke="#e4dcf2" stroke-width="1.6" clip-path="url(#frontEdge)" opacity="0.85"/>
+        <!-- broderie argentée du col -->
+        <g stroke="#6d6878" stroke-width="1" fill="none">
+          <path d="M 160 378 L 246 382"/>
+          <path d="M 170 396 l 6 6 l 6 -6 M 190 398 l 6 6 l 6 -6 M 210 400 l 6 6 l 6 -6 M 230 402 l 6 6 l 6 -6"/>
+        </g>
+        <!-- l'œil violet -->
+        <path d="M 252 251 Q 259 246 266 250 Q 259 255 252 251 Z" fill="#8a5cd6" filter="url(#eyeGlow)"/>
+        <circle cx="261" cy="250.5" r="1.3" fill="#24113f"/>
+
+        <!-- cadre -->
+        <rect x="4" y="4" width="392" height="392" fill="none" stroke="#1a161f" stroke-width="3"/>
+        <rect x="10" y="10" width="380" height="380" fill="none" stroke="#e9e1cf" stroke-width="1" opacity="0.5"/>
+      </svg>
+      <div class="rule"></div>
+      <div class="gauges">
+        <div class="g">Colonie<div class="bar"><i style="width:60%"></i></div></div>
+        <div class="g">Famille<div class="bar"><i style="width:70%"></i></div></div>
+        <div class="g">Alexandra<div class="bar"><i style="width:25%"></i></div></div>
+        <div class="g">Soupçons<div class="bar"><i style="width:40%;background:#5b3a8f"></i></div></div>
+      </div>
+      <div class="box">
+        <div class="name">Adelheid Stein</div>
+        <div class="line">« Redressez la nuque. Les yeux doivent rester levés jusqu'à la fin. »</div>
+      </div>
+      <div class="choices">
+        <button>— Corriger son salut, sèchement</button>
+        <button>— Lui montrer le geste, sans un mot</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>Les deux portraits sont dessinés entièrement en code : pas d'image externe, pas de licence.</footer>
+
+<script>
+/* ===== Portrait pixel d'Adelheid : grille 64×64, dessinée pixel par pixel ===== */
+(function () {
+  const W = 64, H = 64;
+  const C = {
+    out: '#0b0a10',
+    wall1: '#24222c', wall2: '#2c2a36', wall3: '#1d1b24', mortar: '#15141b',
+    win: '#9fa6b8', win2: '#c9cfdb', win3: '#6f7790', winFrame: '#15141b',
+    skin: '#ead8cb', skinS: '#cdb2a3', skinD: '#a98d80',
+    hair: '#141119', hairH: '#2a2536', hairL: '#443c58',
+    iris: '#8a5cd6', irisL: '#d2b6ff', pupil: '#1c0f30', lash: '#0f0c14',
+    lip: '#b98990', lipD: '#946a72',
+    dress: '#1b1a23', dressH: '#2a2834', dressS: '#121118',
+    silver: '#a2a8bb', silverL: '#d4d8e3'
+  };
+  const px = Array.from({ length: H }, () => Array(W).fill(null));
+  const fig = Array.from({ length: H }, () => Array(W).fill(false));
+  const set = (x, y, c, isFig = true) => {
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    px[y][x] = c; if (isFig) fig[y][x] = true;
+  };
+
+  // --- fond : mur de pierre ---
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const row = Math.floor(y / 6), off = (row % 2) * 6;
+    const mortar = y % 6 === 5 || (x + off) % 12 === 11;
+    const tone = ((Math.floor((x + off) / 12) * 7 + row * 3) % 3);
+    px[y][x] = mortar ? C.mortar : [C.wall1, C.wall2, C.wall3][tone];
+  }
+  // fenêtre étroite à droite, lumière froide
+  for (let y = 4; y < 34; y++) for (let x = 50; x < 61; x++) {
+    let c = y < 8 && (x < 52 || x > 58) ? null : C.win;
+    if (c && (x === 55 || y === 18)) c = C.winFrame;
+    else if (c && (x + y) % 5 === 0) c = C.win2;
+    else if (c && y > 26) c = C.win3;
+    if (c) px[y][x] = c;
+  }
+  for (let y = 3; y < 35; y++) { px[y][49] = C.out; px[y][61] = C.out; }
+  for (let x = 49; x < 62; x++) { px[34][x] = C.out; }
+  // halo de lumière sur le mur
+  for (let y = 10; y < 50; y++) for (let x = 40; x < 50; x++)
+    if ((x + y) % 2 === 0 && ((x * 7 + y * 13) % 18) < (x - 40)) px[y][x] = C.wall2;
+
+  // --- buste / robe ---
+  for (let y = 46; y < H; y++) {
+    const t = Math.min(1, (y - 46) / 10);
+    const hw = 9 + t * 17;
+    for (let x = Math.ceil(32 - hw); x <= Math.floor(31 + hw); x++) {
+      let c = C.dress;
+      if (x > 31 + hw - 4) c = C.dressH;          // épaule éclairée (fenêtre à droite)
+      if (x < 32 - hw + 4) c = C.dressS;
+      set(x, y, c);
+    }
+  }
+  // broderie argentée : col en V et motifs
+  for (let x = 25; x <= 38; x++) if (x % 2 === 0) set(x, 49, C.silver);
+  for (let y = 52; y < 64; y += 2) { set(31, y, y % 4 === 0 ? C.silverL : C.silver); set(32, y + 1, C.silver); }
+  for (let i = 0; i < 4; i++) { set(14 + i * 3, 58 + (i % 2), C.silver); set(47 + i * 3, 58 + (i % 2), C.silver); }
+
+  // --- cou et col montant ---
+  for (let y = 40; y < 48; y++) for (let x = 28; x <= 35; x++) set(x, y, x < 29 ? C.skinD : C.skinS);
+  for (let y = 44; y < 49; y++) for (let x = 26; x <= 37; x++) set(x, y, y === 44 ? C.silver : (x > 34 ? C.dressH : C.dress));
+
+  // --- visage ---
+  const faceHW = y => {
+    if (y < 17 || y > 43) return -1;
+    if (y <= 32) { const d = (y - 30) / 13; return 10 * Math.sqrt(Math.max(0, 1 - d * d)); }
+    return 10 - (y - 32) * (6 / 11);
+  };
+  for (let y = 17; y <= 43; y++) {
+    const hw = faceHW(y);
+    for (let x = Math.ceil(32 - hw); x <= Math.floor(31.99 + hw); x++) {
+      let c = C.skin;
+      if (x < 32 - hw + 2.2) c = C.skinS;   // côté ombre (gauche)
+      if (x < 32 - hw + 1) c = C.skinD;
+      if (y > 40 && x < 32) c = C.skinS;     // ombre sous la mâchoire
+      set(x, y, c);
+    }
+  }
+  // pommettes / creux
+  set(24, 34, C.skinS); set(25, 35, C.skinS); set(39, 34, C.skinS);
+  // sourcils droits, sévères
+  for (let x = 24; x <= 29; x++) set(x, 26, C.hair);
+  for (let x = 35; x <= 40; x++) set(x, 26, C.hair);
+  set(29, 27, C.skinS); set(35, 27, C.skinS);
+  // yeux (paupières mi-closes, regard froid)
+  const eye = (x0) => {
+    for (let x = x0 - 1; x <= x0 + 4; x++) set(x, 28, C.lash);
+    set(x0, 29, C.iris); set(x0 + 1, 29, C.pupil); set(x0 + 2, 29, C.iris); set(x0 + 3, 29, C.skinS);
+    set(x0, 29, C.irisL);
+    set(x0 + 1, 30, C.iris); set(x0, 30, C.skinS); set(x0 + 2, 30, C.skinS);
+    set(x0 - 1, 29, C.skinS);
+  };
+  eye(25); eye(35);
+  set(28, 29, C.iris); set(38, 29, C.iris);
+  // nez
+  set(33, 31, C.skinS); set(33, 32, C.skinS); set(33, 33, C.skinS); set(32, 34, C.skinD); set(34, 34, C.skinS);
+  // bouche : ligne droite, aucun sourire
+  for (let x = 30; x <= 34; x++) set(x, 37, x === 30 || x === 34 ? C.skinS : C.lipD);
+  for (let x = 31; x <= 33; x++) set(x, 38, C.lip);
+  set(32, 40, C.skinS);
+
+  // --- cheveux noirs : calotte, tresse couronne, deux mèches ---
+  for (let y = 9; y <= 21; y++) {
+    const d = (y - 21) / 12, hw = 12.5 * Math.sqrt(Math.max(0, 1 - d * d));
+    for (let x = Math.ceil(32 - hw); x <= Math.floor(31.99 + hw); x++) {
+      let c = C.hair;
+      if (y >= 19 && Math.abs(x - 32) < 9 - (y - 19) * 2) continue; // front dégagé
+      if (x > 34 && (x + y) % 3 === 0) c = C.hairH;
+      set(x, y, c);
+    }
+  }
+  // tresse couronne : torsade
+  for (let x = 19; x <= 45; x++) {
+    const yb = 13 + Math.round(Math.pow((x - 32) / 13, 2) * 5);
+    for (let k = 0; k < 4; k++) {
+      const shade = ((x + k) % 4 === 0) ? C.hairL : ((x + k) % 4 === 1 ? C.hairH : C.hair);
+      set(x, yb + k - 2, shade);
+    }
+  }
+  // tempes, cheveux sur les côtés du visage
+  for (let y = 20; y <= 31; y++) {
+    set(22, y, C.hair); set(23, y, y < 27 ? C.hair : C.hairH);
+    set(41, y, C.hairH); set(42, y, C.hair);
+  }
+  // deux mèches fines qui encadrent le visage
+  for (let y = 20; y <= 41; y++) {
+    const s = Math.sin((y - 20) / 6) * 1.2;
+    set(21 - s * 0.6, y, y % 4 === 0 ? C.hairL : C.hair);
+    set(43 + s * 0.6, y, y % 4 === 2 ? C.hairL : C.hairH);
+  }
+
+  // --- contour noir autour de la silhouette ---
+  const toOutline = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (fig[y][x]) continue;
+    const n = [[1,0],[-1,0],[0,1],[0,-1]].some(([dx, dy]) => fig[y + dy] && fig[y + dy][x + dx]);
+    if (n) toOutline.push([x, y]);
+  }
+  toOutline.forEach(([x, y]) => px[y][x] = C.out);
+
+  // --- rendu ---
+  const ctx = document.getElementById('px').getContext('2d');
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { ctx.fillStyle = px[y][x]; ctx.fillRect(x, y, 1, 1); }
+})();
+</script>
+</body>
+</html>

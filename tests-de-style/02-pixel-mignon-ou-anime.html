@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Colonie — Adelheid Stein, pixel v2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vt323/index.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0e0d12; color: #ddd; font-family: Georgia, serif; }
+  header { text-align: center; padding: 28px 16px 8px; }
+  header h1 { margin: 0; font-weight: normal; letter-spacing: .3em; font-size: 22px; color: #e8e2d4; }
+  header p { margin: 8px 0 0; color: #8d8896; font-size: 14px; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; padding: 24px 16px 48px; }
+  .col { width: 400px; max-width: 100%; }
+  .label { text-align: center; font-size: 13px; letter-spacing: .2em; color: #8d8896; margin-bottom: 10px; text-transform: uppercase; }
+  .pix { background: #16151c; border: 4px solid #2b2833; box-shadow: 0 0 0 4px #0b0a10; padding: 12px; font-family: 'VT323', monospace; color: #e4dfe9; }
+  .pix canvas { display: block; width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; border: 2px solid #0b0a10; }
+  .gauges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+  .g { font-size: 16px; text-align: center; color: #b7b0c2; }
+  .bar { height: 8px; background: #0b0a10; border: 2px solid #3a3744; margin-top: 2px; }
+  .bar i { display: block; height: 100%; }
+  .box { background: #0f0e14; border: 2px solid #4a4658; padding: 8px 10px; }
+  .name { color: #b892ff; font-size: 20px; }
+  .line { font-size: 21px; line-height: 1.05; margin-top: 2px; }
+  .choices { display: grid; gap: 6px; margin-top: 10px; }
+  button { font-family: inherit; font-size: 19px; text-align: left; color: #e4dfe9; background: #23212c; border: 2px solid #4a4658; padding: 5px 8px; cursor: pointer; }
+  button:hover { background: #3a2f52; border-color: #b892ff; }
+  footer { text-align: center; color: #6f6a78; font-size: 13px; padding-bottom: 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LA COLONIE</h1>
+  <p>Adelheid Stein en pixel art, deuxième essai : tresse couronne, deux mèches, visage plus juvénile</p>
+</header>
+
+<div class="wrap">
+  <div class="col">
+    <div class="label">A · Pixel « mignon »</div>
+    <div class="pix">
+      <canvas id="soft" width="80" height="80"></canvas>
+      <div class="gauges">
+        <div class="g">Colonie<div class="bar"><i style="width:60%;background:#8e2b2b"></i></div></div>
+        <div class="g">Famille<div class="bar"><i style="width:70%;background:#c9a860"></i></div></div>
+        <div class="g">Alexandra<div class="bar"><i style="width:25%;background:#7fae7a"></i></div></div>
+        <div class="g">Soupçons<div class="bar"><i style="width:40%;background:#7b4fb8"></i></div></div>
+      </div>
+      <div class="box"><div class="name">Adelheid Stein</div>
+        <div class="line">« Redressez la nuque. Les yeux doivent rester levés jusqu'à la fin. »</div></div>
+      <div class="choices">
+        <button>▸ Corriger son salut, sèchement</button>
+        <button>▸ Lui montrer le geste, sans un mot</button>
+        <button>▸ Attendre qu'elle se corrige seule</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="label">B · Pixel anime</div>
+    <div class="pix">
+      <canvas id="anime" width="80" height="80"></canvas>
+      <div class="gauges">
+        <div class="g">Colonie<div class="bar"><i style="width:60%;background:#8e2b2b"></i></div></div>
+        <div class="g">Famille<div class="bar"><i style="width:70%;background:#c9a860"></i></div></div>
+        <div class="g">Alexandra<div class="bar"><i style="width:25%;background:#7fae7a"></i></div></div>
+        <div class="g">Soupçons<div class="bar"><i style="width:40%;background:#7b4fb8"></i></div></div>
+      </div>
+      <div class="box"><div class="name">Adelheid Stein</div>
+        <div class="line">« Redressez la nuque. Les yeux doivent rester levés jusqu'à la fin. »</div></div>
+      <div class="choices">
+        <button>▸ Corriger son salut, sèchement</button>
+        <button>▸ Lui montrer le geste, sans un mot</button>
+        <button>▸ Attendre qu'elle se corrige seule</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>Portraits 80×80 pixels dessinés en code, agrandis ×5. Même personnage, même lumière, deux niveaux de stylisation.</footer>
+
+<script>
+function drawAdelheid(canvasId, anime) {
+  const W = 96, H = 96;
+  const C = {
+    out: anime ? '#1e1328' : '#0b0a10',
+    mortar: '#14131a', wall: ['#24222c', '#2b2935', '#1e1c25'],
+    win: '#9fa6b8', win2: '#c9cfdb', win3: '#6f7790', frame: '#15141b',
+    skinL: '#fbf0e8', skin: '#f3e1d6', skinS: anime ? '#e2bfb3' : '#e0c4b7', skinD: '#c8a295',
+    blush: '#eeb2b0',
+    hair: '#16121e', hairM: '#251f33', hairH: '#3c3454', hairL: '#63578a',
+    irisD: '#331a5e', iris: '#6f43b8', irisM: '#9a6ee0', irisL: '#c9a9ff',
+    pupil: '#170b29', white: '#ffffff', sclera: '#f4eef2', lash: '#100c16', brow: '#2b2338',
+    lip: '#d0959a', lipD: '#b0757d',
+    dress: '#1b1a23', dressH: '#2b2936', dressS: '#121118', silver: '#a7adc0', silverL: '#dde1ea'
+  };
+  const px = Array.from({ length: H }, () => Array(W).fill(null));
+  const fig = Array.from({ length: H }, () => Array(W).fill(false));
+  const set = (x, y, c, f = true) => {
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= W || y >= H || !c) return;
+    px[y][x] = c; if (f) fig[y][x] = true;
+  };
+  const get = (x, y) => (px[y] && px[y][x]);
+
+  /* ---------- fond : mur de pierre + fenêtre ---------- */
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const row = Math.floor(y / 8), off = (row % 2) * 8;
+    const mortar = y % 8 === 7 || (x + off) % 16 === 15;
+    const tone = (Math.floor((x + off) / 16) * 7 + row * 3) % 3;
+    px[y][x] = mortar ? C.mortar : C.wall[tone];
+  }
+  for (let y = 6; y < 50; y++) for (let x = 76; x < 91; x++) {
+    if (y < 11 && (x < 79 || x > 87)) continue;
+    let c = C.win;
+    if (x === 83 || y === 26) c = C.frame;
+    else if ((x + y) % 6 === 0 || (x + y) % 6 === 1) c = C.win2;
+    else if (y > 40) c = C.win3;
+    px[y][x] = c;
+  }
+  for (let y = 5; y < 51; y++) { px[y][75] = C.out; px[y][91] = C.out; }
+  for (let x = 75; x < 92; x++) px[50][x] = C.out;
+  for (let y = 14; y < 80; y++) for (let x = 62; x < 75; x++)
+    if ((x + y) % 2 === 0 && ((x * 7 + y * 13) % 20) < (x - 62)) px[y][x] = C.wall[1];
+
+  /* ---------- masse arrière des cheveux ---------- */
+  const ell = (cx, cy, rx, ry, fn) => {
+    for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
+      for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) {
+        const nx = (x - cx) / rx, ny = (y - cy) / ry;
+        if (nx * nx + ny * ny <= 1) set(x, y, fn(x, y, nx, ny));
+      }
+  };
+  ell(48, 41, 21, 21, (x, y, nx) => nx > 0.55 && (x + y) % 3 === 0 ? C.hairM : C.hair);
+  // chignon arrière caché sous la tresse, nuque
+  for (let y = 46; y < 64; y++) for (let x = 29; x <= 67; x++) {
+    const hw = 19 - (y - 46) * 0.5; if (Math.abs(x - 48) <= hw) set(x, y, C.hair);
+  }
+
+  /* ---------- buste ---------- */
+  const shoulderMax = 29;
+  for (let y = 80; y < H; y++) {
+    const t = Math.min(1, (y - 80) / 9);
+    const hw = 11 + t * (shoulderMax - 11);
+    for (let x = Math.ceil(48 - hw); x <= Math.floor(47.99 + hw); x++) {
+      let c = C.dress;
+      if (x > 47 + hw - 5) c = C.dressH;
+      if (x < 48 - hw + 4) c = C.dressS;
+      set(x, y, c);
+    }
+  }
+  // cou
+  for (let y = 64; y < 80; y++) for (let x = 42; x <= 53; x++) {
+    let c = C.skin;
+    if (x < 45) c = C.skinS;
+    if (y < 70 && x < 50) c = C.skinS;        // ombre sous le menton
+    set(x, y, c);
+  }
+  // col montant brodé
+  for (let y = 72; y < 82; y++) for (let x = 39; x <= 56; x++) {
+    let c = y === 72 ? C.silver : (x > 53 ? C.dressH : C.dress);
+    if (y === 72 && x % 3 === 0) c = C.silverL;
+    set(x, y, c);
+  }
+  for (let x = 40; x <= 56; x += 2) set(x, 75, C.silver);
+  for (let i = 0; i < 6; i++) { set(23 + i * 3, 90 + (i % 2), C.silver); set(58 + i * 3, 90 + ((i + 1) % 2), C.silver); }
+  for (let y = 84; y < H; y += 3) { set(47, y, C.silverL); set(48, y + 1, C.silver); }
+
+  /* ---------- oreilles ---------- */
+  ell(30.5, 52, 2, 4, (x, y, nx) => nx < -0.2 ? C.skinD : C.skinS);
+  ell(65.5, 52, 2, 4, (x, y, nx) => nx > 0.2 ? C.skinS : C.skin);
+
+  /* ---------- visage ---------- */
+  const top = 30, chin = anime ? 71 : 70, cheekY = 50;
+  const hw = y => {
+    if (y < top || y > chin) return -1;
+    if (y <= cheekY) { const d = (y - cheekY) / (cheekY - top + 2); return 17 * Math.sqrt(Math.max(0, 1 - d * d)); }
+    const t = (y - cheekY) / (chin - cheekY);
+    return anime ? 4 + 13 * (1 - Math.pow(t, 1.35))          // menton plus fin, en pointe
+                 : 5 + 12 * Math.sqrt(Math.max(0, 1 - t * t)); // joues rondes
+  };
+  for (let y = top; y <= chin; y++) {
+    const w = hw(y);
+    for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+      const edgeL = x - (48 - w);
+      let c = C.skin;
+      if (anime) { if (edgeL < 2.5) c = C.skinS; }
+      else { if (edgeL < 3.5) c = C.skinS; if (edgeL < 1.2) c = C.skinD; if (x > 48 + w - 4 && y < 58) c = C.skinL; }
+      set(x, y, c);
+    }
+  }
+
+  /* ---------- cheveux avant : ligne de front, raie au milieu ---------- */
+  const hairline = x => 33 + Math.pow(Math.abs(x - 48) / 17, 2) * 7;
+  for (let x = 28; x <= 68; x++) {
+    const hl = hairline(x);
+    for (let y = 20; y < hl; y++) {
+      const d = Math.abs(x - 48);
+      let c = C.hair;
+      if (d === 0 && y > 25) c = C.hairM;                     // raie
+      else if (x > 48 && (x * 3 + y) % 7 === 0) c = C.hairH;  // mèches tirées vers l'arrière
+      else if (x < 48 && (x * 3 - y) % 9 === 0) c = C.hairM;
+      if (anime && y >= 25 && y <= 27 && d > 3 && d < 14) c = (x + y) % 2 ? C.hairL : C.hairH; // anneau de lumière
+      set(x, y, c);
+    }
+    // ombre portée des cheveux sur le front
+    const hy = Math.ceil(hl);
+    if (get(x, hy) === C.skin || get(x, hy) === C.skinL) set(x, hy, C.skinS);
+  }
+  // côtés : cheveux tirés derrière les oreilles
+  for (let y = 38; y <= 48; y++) { set(30, y, C.hair); set(31, y, C.hairM); set(65, y, C.hairH); set(66, y, C.hair); }
+
+  /* ---------- tresse couronne épaisse ---------- */
+  const arcPt = a => [48 + 22 * Math.cos(a), 47 - 26 * Math.sin(a)];
+  const a0 = Math.PI + 0.12, a1 = -0.12;
+  // bande de base
+  for (let a = a0; a >= a1; a -= 0.01) {
+    const [cx, cy] = arcPt(a);
+    const nx = Math.cos(a), ny = -Math.sin(a);
+    for (let k = -4; k <= 4; k++) set(cx + nx * k, cy + ny * k * 0.95, C.hair);
+  }
+  // maillons tressés
+  let i = 0;
+  for (let a = a0; a >= a1; a -= 0.105, i++) {
+    const [cx, cy] = arcPt(a);
+    const tx = Math.sin(a), ty = Math.cos(a);                 // tangente
+    const tilt = (i % 2 ? 0.6 : -0.6);
+    const ux = tx * Math.cos(tilt) - ty * Math.sin(tilt), uy = tx * Math.sin(tilt) + ty * Math.cos(tilt);
+    const vx = -uy, vy = ux;
+    const A = 5.2, B = 2.9;
+    for (let y = Math.floor(cy - 7); y <= cy + 7; y++) for (let x = Math.floor(cx - 7); x <= cx + 7; x++) {
+      const dx = x - cx, dy = y - cy;
+      const u = (dx * ux + dy * uy) / A, v = (dx * vx + dy * vy) / B;
+      const r = u * u + v * v;
+      if (r > 1) continue;
+      let c = C.hairM;
+      if (v < -0.15) c = C.hairH;
+      if (v < -0.45 && u > -0.4 && u < 0.5) c = anime ? C.hairL : (((x + y) % 2) ? C.hairL : C.hairH);
+      if (r > 0.72 && v > 0) c = C.hair;
+      set(x, y, c);
+    }
+  }
+
+  /* ---------- deux petites mèches ---------- */
+  for (let y = 35; y <= 63; y++) {
+    const t = (y - 35) / 28;
+    const bow = Math.sin(t * Math.PI) * 2.4;
+    const thick = t < 0.55 ? 2 : 1;
+    for (let k = 0; k < thick; k++) {
+      set(35.5 - bow + t * 1.2 - k, y, (y + k) % 6 === 0 ? C.hairH : C.hair);
+      set(60.5 + bow - t * 1.2 + k, y, (y + k) % 6 === 3 ? C.hairL : C.hairH);
+    }
+  }
+  set(37.5, 64, C.hair); set(38.5, 63, C.hair); set(58.5, 64, C.hairH); set(57.5, 63, C.hairH); // pointes recourbées
+
+  /* ---------- traits du visage ---------- */
+  const eyesY = anime ? 48 : 49;
+  const eyeL = 40, eyeR = 56;
+
+  function eyeSoft(ex, side) {         // side = -1 (gauche) / +1 (droite) : coin extérieur
+    const y0 = eyesY - 2;
+    // sourcil fin, droit
+    for (let x = ex - 4; x <= ex + 4; x++) set(x, y0 - 5 + (side * (x - ex) > 2 ? 1 : 0), C.brow);
+    // paupière supérieure (2 rangées), légèrement lourde
+    for (let x = ex - 4; x <= ex + 4; x++) set(x, y0, C.lash);
+    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 - 1, C.lash);
+    set(ex + side * 5, y0 - 1, C.lash);                       // petit trait au coin
+    // blanc de l'œil
+    for (let y = y0 + 1; y <= y0 + 4; y++) { set(ex - 3, y, C.sclera); set(ex + 3, y, C.sclera); }
+    // iris violet, dégradé
+    const rows = [C.irisD, C.iris, C.iris, C.irisM, C.irisL];
+    for (let r = 0; r < 5; r++) {
+      const w = r === 4 ? 1 : 2;
+      for (let x = ex - w; x <= ex + w; x++) set(x, y0 + 1 + r, rows[r]);
+    }
+    set(ex, y0 + 2, C.pupil); set(ex, y0 + 3, C.pupil); set(ex + 1, y0 + 2, C.pupil);
+    set(ex - 1, y0 + 1, C.white); set(ex - 1, y0 + 2, C.white);   // reflet
+    set(ex + 1, y0 + 4, C.irisL);
+    // paupière inférieure
+    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 6, C.skinS);
+    set(ex + side * 3, y0 + 5, C.lash); set(ex + side * 4, y0 + 4, C.lash);
+  }
+
+  function eyeAnime(ex, side) {
+    const y0 = eyesY - 4;
+    // sourcil fin et court
+    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 - 4 + (side * (x - ex) > 1 ? 1 : 0), C.brow);
+    // grosse ligne de cils avec envolée
+    for (let x = ex - 5; x <= ex + 5; x++) set(x, y0, C.lash);
+    for (let x = ex - 4; x <= ex + 5; x++) set(x, y0 - 1, C.lash);
+    set(ex + side * 6, y0 - 1, C.lash); set(ex + side * 7, y0 - 2, C.lash); set(ex + side * 6, y0 - 2, C.lash);
+    // iris haut et large
+    const rows = [C.irisD, C.irisD, C.iris, C.iris, C.irisM, C.irisM, C.irisL, C.irisL];
+    for (let r = 0; r < 8; r++) {
+      const w = (r === 0 || r === 7) ? 2 : 3;
+      for (let x = ex - w; x <= ex + w; x++) set(x, y0 + 1 + r, rows[r]);
+    }
+    for (let y = y0 + 1; y <= y0 + 6; y++) { set(ex - 4, y, C.sclera); set(ex + 4, y, C.sclera); }
+    set(ex - 4, y0 + 1, C.lash); set(ex + 4, y0 + 1, C.lash);
+    // pupille
+    for (let y = y0 + 3; y <= y0 + 5; y++) { set(ex, y, C.pupil); set(ex + 1, y, C.pupil); }
+    // reflets
+    set(ex - 2, y0 + 2, C.white); set(ex - 1, y0 + 2, C.white); set(ex - 2, y0 + 3, C.white); set(ex - 1, y0 + 3, C.white);
+    set(ex + 2, y0 + 6, C.white);
+    // cil inférieur
+    set(ex + side * 3, y0 + 8, C.lash); set(ex + side * 4, y0 + 7, C.lash);
+    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 9, C.skinS);
+  }
+
+  if (anime) { eyeAnime(eyeL, -1); eyeAnime(eyeR, 1); }
+  else { eyeSoft(eyeL, -1); eyeSoft(eyeR, 1); }
+
+  // joues rosées
+  for (const ex of [eyeL, eyeR]) {
+    if (anime) { for (let k = 0; k < 3; k++) { set(ex - 2 + k * 2, 57, C.blush); set(ex - 1 + k * 2, 56, C.blush); } }
+    else for (let y = 56; y <= 57; y++) for (let x = ex - 3; x <= ex + 2; x++) if ((x + y) % 2 === 0) set(x, y, C.blush);
+  }
+
+  // nez et bouche : pas de sourire
+  if (anime) {
+    set(49, 58, C.skinS);
+    for (let x = 47; x <= 49; x++) set(x, 64, C.lipD);
+    set(48, 65, C.lip);
+  } else {
+    set(49, 56, C.skinS); set(49, 57, C.skinS); set(48, 59, C.skinD); set(50, 59, C.skinS); set(48, 56, C.skinL);
+    for (let x = 46; x <= 50; x++) set(x, 63, (x === 46 || x === 50) ? C.skinS : C.lipD);
+    for (let x = 47; x <= 49; x++) set(x, 64, C.lip);
+    set(47, 66, C.skinS);
+  }
+
+  /* ---------- contour ---------- */
+  const outl = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (fig[y][x]) continue;
+    if ([[1,0],[-1,0],[0,1],[0,-1]].some(([dx, dy]) => fig[y + dy] && fig[y + dy][x + dx])) outl.push([x, y]);
+  }
+  outl.forEach(([x, y]) => px[y][x] = C.out);
+
+  const X0 = 8, Y0 = 12, S = 80;
+  const ctx = document.getElementById(canvasId).getContext('2d');
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { ctx.fillStyle = px[y + Y0][x + X0]; ctx.fillRect(x, y, 1, 1); }
+}
+drawAdelheid('soft', false);
+drawAdelheid('anime', true);
+</script>
+</body>
+</html>
