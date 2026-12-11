@@ -32,7 +32,7 @@
 <body>
 <header>
   <h1>LA COLONIE</h1>
-  <p>Adelheid Stein, quatrième essai : version infiltrée retravaillée (plus sombre, regard plus vif, coiffure plus élégante). Version Colonie inchangée.</p>
+  <p>Adelheid Stein, quatrième essai : version infiltrée retravaillée (plus sombre, regard froid et vide, coiffure plus élégante). Version Colonie inchangée.</p>
 </header>
 
 <div class="wrap">
@@ -220,7 +220,6 @@ function drawAdelheid(canvasId, look) {
     if (y < top || y > chin) return -1;
     if (y <= cheekY) { const d = (y - cheekY) / (cheekY - top + 2); return 16.5 * Math.sqrt(Math.max(0, 1 - d * d)); }
     const t = (y - cheekY) / (chin - cheekY);
-    if (!colonie) return 16.5 * Math.sqrt(Math.max(0, 1 - Math.pow(t, 2.2))) + (t > 0.97 ? 1.2 : 0);
     return 4.5 + 12 * (1 - Math.pow(t, 1.6));
   };
   for (let y = top; y <= chin; y++) {
@@ -243,30 +242,22 @@ function drawAdelheid(canvasId, look) {
   /* ================= TRAITS : regard froid ================= */
   const y0 = 48, eyeL = 40, eyeR = 56;
   function eyeSharp(ex, side) {
-    // sourcils fins ; le droit légèrement relevé au bout (air narquois)
-    for (let x = ex - 4; x <= ex + 4; x++) {
-      const outer = side * (x - ex);
-      let yy = y0 - 5;
-      if (outer < -2) yy = y0 - 4;
-      if (side === 1 && outer > 1) yy = y0 - 6;
-      set(x, yy, C.brow);
-    }
-    // paupière supérieure, plus épaisse côté extérieur, trait effilé qui remonte
+    // sourcils droits et immobiles
+    for (let x = ex - 4; x <= ex + 4; x++) set(x, y0 - 5, C.brow);
+    // paupière supérieure lourde, à plat, petit trait au coin
     for (let x = ex - 4; x <= ex + 4; x++) set(x, y0, C.lash);
-    for (let x = ex - 4; x <= ex + 4; x++) if (side * (x - ex) >= -1) set(x, y0 - 1, C.lash);
-    set(ex + side * 5, y0 - 1, C.lash); set(ex + side * 6, y0 - 2, C.lash); set(ex + side * 7, y0 - 3, C.lash);
-    // iris étroit : regard en coin
+    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 - 1, C.lash);
+    set(ex + side * 5, y0 - 1, C.lash);
+    // iris terne, sans reflet : regard vide
     for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 1, C.irisD);
     for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 2, C.iris);
-    for (let x = ex - 1; x <= ex + 1; x++) set(x, y0 + 3, C.irisM);
-    set(ex, y0 + 1, C.pupil); set(ex, y0 + 2, C.pupil);
-    set(ex + 1, y0 + 1, C.white);                              // reflet vif, côté fenêtre
-    set(ex - 3, y0 + 1, C.sclera); set(ex + 3, y0 + 1, C.sclera);
-    set(ex - side * 3, y0 + 2, C.sclera);
-    // paupière inférieure relevée vers l'extérieur
-    for (let x = ex - 2; x <= ex + 2; x++) set(x, y0 + 4, C.skinS);
-    set(ex + side * 3, y0 + 3, C.lash); set(ex + side * 4, y0 + 2, C.lash);
-    set(ex + side * 3, y0 + 2, C.lash);
+    for (let x = ex - 1; x <= ex + 1; x++) set(x, y0 + 3, C.iris);
+    set(ex, y0 + 2, C.pupil);
+    for (let y = y0 + 1; y <= y0 + 2; y++) { set(ex - 3, y, C.sclera); set(ex + 3, y, C.sclera); }
+    // paupière inférieure plate, cerne léger
+    for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 + 4, C.skinS);
+    set(ex - 2, y0 + 3, C.skinS); set(ex + 2, y0 + 3, C.skinS);
+    for (let x = ex - 2; x <= ex + 2; x++) if ((x + y0) % 2 === 0) set(x, y0 + 5, C.skinS);
   }
   function eye(ex, side) {
     if (!colonie) return eyeSharp(ex, side);
@@ -297,7 +288,7 @@ function drawAdelheid(canvasId, look) {
   for (let x = 45; x <= 51; x++) set(x, 63, (x === 45 || x === 51) ? C.skinS : C.lipD);
   for (let x = 47; x <= 49; x++) set(x, 64, C.lip);
   set(48, 66, C.skinS);
-  if (!colonie) { set(51, 63, C.skinD); set(52, 62, C.skinS); }
+
 
   if (colonie) {
     const skins = [C.skin, C.skinS, C.skinL, C.skinD];

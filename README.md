@@ -13,7 +13,7 @@ Phase de conception : choix du style graphique.
 | `tests-de-style/01-pixel-ou-gravure.html` | Premier essai : pixel art contre gravure |
 | `tests-de-style/02-pixel-mignon-ou-anime.html` | Pixel « mignon » contre pixel anime |
 | `tests-de-style/03-adelheid-deux-tenues.html` | Style retenu : Adelheid infiltrée (tresse couronne) et en uniforme de la Colonie (carré) |
-| `tests-de-style/04-adelheid-infiltree-retravaillee.html` | Version infiltrée retravaillée : plus sombre, regard plus vif, coiffure plus élégante, menton corrigé |
+| `tests-de-style/04-adelheid-infiltree-retravaillee.html` | Version infiltrée retravaillée : plus sombre, regard froid et vide, coiffure plus élégante |
 
 Ouvrir un fichier dans un navigateur suffit, il n'y a rien à installer.
 
