@@ -43,7 +43,7 @@
   carte(persos, 'Adelheid (Colonie)', c => LC.dessinerAdelheid(c, 'colonie', 'colonie'));
   Object.entries(LC.PERSONNAGES).forEach(([cle, P]) => {
     if (P.groupe !== 'Personnages') return;
-    carte(persos, P.nom, c => P.dessiner(c));
+    (P.variantes || [null]).forEach((v, i) => carte(persos, v ? `${P.nom} · ${v}` : P.nom, c => P.dessiner(c, undefined, i)));
   });
   const fig = document.getElementById('figurants');
   Object.entries(LC.PERSONNAGES).forEach(([cle, P]) => {
