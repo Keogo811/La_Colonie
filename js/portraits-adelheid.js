@@ -23,9 +23,11 @@
 
   const assombrir = (hex, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * (i === 5 ? Math.min(1, f + 0.05) : i === 1 ? f - 0.02 : f)).toString(16).padStart(2, '0')).join('');
 
-LC.dessinerAdelheid = function (canvas, look, lieu, expr) {
+// anim (facultatif) : état d'une image d'animation, voir LC.animerAdelheid plus bas.
+LC.dessinerAdelheid = function (canvas, look, lieu, expr, anim) {
   const colonie = look === 'colonie';
   const X = EXPR[expr] || EXPR.neutre;
+  const A = anim || {};
   const C = {
     out: '#0a090e',
     skinL: colonie ? '#f9ede5' : '#ecd9cf', skin: colonie ? '#f0dcd1' : '#e2cabe', skinS: colonie ? '#d9bbae' : '#bf9e92', skinD: colonie ? '#b9968a' : '#8f736c',
@@ -169,7 +171,7 @@ LC.dessinerAdelheid = function (canvas, look, lieu, expr) {
     } else set(ex + side * 5, haut - 1, C.lash);
     // iris
     const rangs = X.large ? [C.irisD, C.iris, C.iris, colonie ? C.irisM : C.iris] : [C.irisD, C.iris, colonie ? C.irisM : C.iris];
-    const ix = ex + (X.cote || 0);                       // regard de côté
+    const ix = ex + Math.max(-1, Math.min(1, (X.cote || 0) + (A.regard || 0)));   // regard de côté
     for (let y = haut + 1; y <= haut + (X.large ? 3 : 2); y++) for (let x = ex - 3; x <= ex + 3; x++) set(x, y, C.sclera);
     rangs.forEach((c, r) => {
       const y = haut + 1 + r, w = r === rangs.length - 1 ? 1 : 2;
@@ -179,8 +181,22 @@ LC.dessinerAdelheid = function (canvas, look, lieu, expr) {
     set(ix, yp, C.pupil);
     if (X.reflet) set(ix - 1, yp, colonie ? C.irisL : C.white);
     // paupière qui descend (colère, tristesse, mépris, fatigue)
-    const couvre = X.couvre;
-    for (let k = 0; k < couvre; k++) for (let x = ex - 3; x <= ex + 3; x++) set(x, haut + 1 + k, k === couvre - 1 ? C.lash : (colonie ? '#5a4740' : C.skinS));
+    let couvre = X.couvre + (A.bas ? 1 : 0) + (A.cligne === 1 ? 1 : 0);
+    const peauPaupiere = colonie ? '#5a4740' : C.skinS;
+    if (A.cligne === 2) {
+      // œil fermé : paupière pleine, cils vers le bas
+      const lisse = colonie ? '#5a4740' : C.skin;
+      for (let y = haut - 2; y <= y0 + 3; y++) for (let x = ex - 4; x <= ex + 4; x++) {
+        if (y === y0 - 5 && !colonie) continue;                       // garder le sourcil
+        if (get(x, y) === C.lash || y >= haut) set(x, y, y <= haut ? peauPaupiere : lisse);
+      }
+      for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 + 2, C.lash);
+      set(ex - 4, y0 + 1, C.lash); set(ex + 4, y0 + 1, C.lash);
+      if (colonie) { set(ex + side * 3, y0 + 3, C.lash); set(ex + side * 1, y0 + 3, C.lash); }
+      couvre = 0;
+    }
+    couvre = Math.min(couvre, 2);
+    for (let k = 0; k < couvre; k++) for (let x = ex - 3; x <= ex + 3; x++) set(x, haut + 1 + k, k === couvre - 1 ? C.lash : peauPaupiere);
     // paupière inférieure plate
     for (let x = ex - 3; x <= ex + 3; x++) set(x, y0 + 4, C.skinS);
     if (!X.large) { set(ex - 2, y0 + 3, C.skinS); set(ex + 2, y0 + 3, C.skinS); }
@@ -289,11 +305,12 @@ LC.dessinerAdelheid = function (canvas, look, lieu, expr) {
     // deux mèches fines qui tombent le long des joues
     for (let y = 35; y <= 70; y++) {
       const t = (y - 35) / 35, bow = Math.sin(t * Math.PI) * 2.2;
-      set(34 - bow + t * 2.2, y, y % 5 === 0 ? C.hairH : C.hair);
-      set(62 + bow - t * 2.2, y, y % 5 === 2 ? C.hairL : C.hairH);
+      const vent = (A.meche || 0) * Math.max(0, t - 0.35) * 1.6;      // brise qui fait bouger le bas des mèches
+      set(34 - bow + t * 2.2 - vent, y, y % 5 === 0 ? C.hairH : C.hair);
+      set(62 + bow - t * 2.2 - vent, y, y % 5 === 2 ? C.hairL : C.hairH);
       if (t < 0.3) { set(35 - bow, y, C.hair); set(61 + bow, y, C.hairH); }
     }
-    set(37.2, 71, C.hair); set(58.8, 71, C.hairH);
+    set(37.2 - (A.meche || 0) * 1.0, 71, C.hair); set(58.8 - (A.meche || 0) * 1.0, 71, C.hairH);
   } else {
     for (let x = 29; x <= 67; x++) {
       const bottom = 44 + ((x % 3 === 0) ? 1 : 0) + (Math.abs(x - 48) > 13 ? 1 : 0);
@@ -325,7 +342,117 @@ LC.dessinerAdelheid = function (canvas, look, lieu, expr) {
     set(61, 34, C.visorH); set(62, 34, C.visorH);
   }
 
+  /* ================= MAIN (épousseter le vêtement) ================= */
+  if (A.main != null) {
+    const hx = Math.round(A.main), hy = 83;
+    const peauMain = colonie ? '#2e2c38' : C.skin, ombreMain = colonie ? '#1c1a24' : C.skinS, refletMain = colonie ? '#55526a' : C.skinL;
+    const manche = colonie ? C.dressH : C.dress;
+    const forme = [[2, 6], [1, 8], [0, 9], [0, 9], [1, 7]];          // main à plat, doigts vers la gauche
+    const yH = r => hy - 2 + r;
+    // contour sombre autour de la main et de la manche
+    forme.forEach(([d, n], r) => { for (let k = -1; k <= n; k++) for (let dy = -1; dy <= 1; dy++) set(hx + d + k, yH(r) + dy, C.out); });
+    for (let y = hy - 3; y <= hy + 3; y++) for (let x = hx + 8; x <= hx + 22; x++) set(x, y, C.out);
+    forme.forEach(([d, n], r) => { for (let k = 0; k < n; k++) set(hx + d + k, yH(r), r >= 3 ? ombreMain : (r <= 1 && k > 1 ? refletMain : peauMain)); });
+    for (let y = hy - 2; y <= hy + 2; y++) for (let x = hx + 9; x <= hx + 22; x++) set(x, y, y === hy - 2 ? C.dressH : manche);
+    for (let y = hy - 2; y <= hy + 2; y++) set(hx + 9, y, colonie ? C.silverD : C.silver);   // bord de la manche
+  }
+
   g.contour(C.out);
+
+  /* ================= RESPIRATION : le buste monte d'un pixel ================= */
+  if (A.souffle) {
+    const fond = LC.grille(); LC.fond(fond, lieu || (colonie ? 'colonie' : 'etude'));
+    const src = px.map(r => r.slice()), fsrc = fig.map(r => r.slice());
+    for (let y = 79; y < H - 1; y++) for (let x = 0; x < W; x++) {
+      if (fsrc[y + 1][x]) { px[y][x] = src[y + 1][x]; fig[y][x] = true; }
+      else if (fsrc[y][x]) { px[y][x] = fond.px[y][x]; fig[y][x] = false; }
+    }
+  }
+
+  /* ================= POUSSIÈRE ================= */
+  (A.poussiere || []).forEach(p => { const y = Math.round(p.y), x = Math.round(p.x); if (px[y] && x >= 0 && x < W) px[y][x] = p.v ? '#e6e1ea' : '#a7a1b2'; });
+
   g.rendu(canvas);
+};
+
+/* ================= ANIMATION ================= */
+// 4 images par seconde : respiration et clignements en continu ; toutes les 35 s, une petite animation au hasard.
+// Renvoie { stop(), jouer(nom) }. Seul le personnage bouge : le décor est redessiné identique.
+LC.SPECIALES_ADELHEID = ['regard', 'baisse', 'poussiere', 'soupir', 'meche'];
+LC.animerAdelheid = function (canvas, look, lieu, expr, options) {
+  const opt = Object.assign({ fps: 4, intervalleSpeciale: 35000 }, options || {});
+  const etat = { souffle: 0, cligne: 0, regard: 0, bas: false, meche: 0, main: null, poussiere: [] };
+  let image = 0, enCours = false, arrete = false;
+  const minuteurs = [];
+  const plus_tard = (fn, ms) => { const t = setTimeout(() => { if (!arrete) fn(); }, ms); minuteurs.push(t); return t; };
+  const dessiner = () => { if (!arrete) LC.dessinerAdelheid(canvas, look, lieu, expr, etat); };
+
+  // respiration : cycle de 4 s (16 images)
+  const CYCLE = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0];
+  const boucle = setInterval(() => {
+    if (arrete) return;
+    image++;
+    if (etat.forceSouffle == null) etat.souffle = CYCLE[image % CYCLE.length];
+    // la poussière retombe et s'efface
+    etat.poussiere = etat.poussiere.map(p => ({ x: p.x + p.vx, y: p.y + 1, v: p.v, vie: p.vie - 1, vx: p.vx })).filter(p => p.vie > 0);
+    dessiner();
+  }, 1000 / opt.fps);
+
+  // clignements : toutes les 2,5 à 6 s, parfois deux de suite
+  function cligner() {
+    if (enCours) return planifierClignement();
+    const seq = [[1, 60], [2, 90], [1, 60], [0, 0]];
+    let t = 0;
+    seq.forEach(([c, d]) => { plus_tard(() => { etat.cligne = c; dessiner(); }, t); t += d; });
+    if (Math.random() < 0.15) plus_tard(cligner, t + 160); else planifierClignement(t);
+  }
+  function planifierClignement(apres = 0) { plus_tard(cligner, apres + 2500 + Math.random() * 3500); }
+  planifierClignement();
+
+  // animations spéciales
+  const SEQ = {
+    regard: [[{ regard: -1 }, 900], [{ regard: 0 }, 300], [{ regard: 1 }, 1100], [{ regard: 0 }, 0]],
+    baisse: [[{ bas: true }, 1600], [{ bas: false }, 0]],
+    soupir: [[{ cligne: 2, forceSouffle: 1, souffle: 1 }, 900], [{ cligne: 2, forceSouffle: 0, souffle: 0 }, 700], [{ cligne: 0, forceSouffle: null }, 0]],
+    meche: [[{ meche: 1 }, 350], [{ meche: 2 }, 600], [{ meche: 1 }, 350], [{ meche: 0 }, 0]],
+    poussiere: (() => {
+      const pas = [];
+      pas.push([{ bas: true }, 400]);
+      for (let x = 74; x >= 40; x -= 6) pas.push([{ main: x, souffle_poussiere: x }, 250]);
+      pas.push([{ main: null }, 500], [{ bas: false }, 0]);
+      return pas;
+    })()
+  };
+  function jouer(nom) {
+    if (enCours || !SEQ[nom]) return;
+    if (nom === 'meche' && look === 'colonie') nom = 'regard';
+    enCours = true;
+    let t = 0;
+    SEQ[nom].forEach(([chgt, d]) => {
+      plus_tard(() => {
+        Object.assign(etat, chgt);
+        if (chgt.souffle_poussiere != null) {
+          for (let k = 0; k < 4; k++) etat.poussiere.push({ x: chgt.souffle_poussiere - 2 - k * 2, y: 81 + (k % 3), vx: -0.7 - Math.random() * 0.7, v: k % 2 === 0, vie: 3 + (k % 3) });
+        }
+        dessiner();
+      }, t);
+      t += d;
+    });
+    plus_tard(() => { enCours = false; }, t + 50);
+  }
+  let derniere = null;
+  function speciale() {
+    const choix = LC.SPECIALES_ADELHEID.filter(n => n !== derniere && !(n === 'meche' && look === 'colonie'));
+    derniere = choix[Math.floor(Math.random() * choix.length)];
+    jouer(derniere);
+    plus_tard(speciale, opt.intervalleSpeciale);
+  }
+  plus_tard(speciale, opt.intervalleSpeciale);
+
+  dessiner();
+  return {
+    jouer,
+    stop() { arrete = true; clearInterval(boucle); minuteurs.forEach(clearTimeout); }
+  };
 };
 })();
