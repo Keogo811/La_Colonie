@@ -18,11 +18,17 @@
   try { const v = +localStorage.getItem('la-colonie-vitesse'); if (v >= 0 && v < VITESSES.length) etatEcran.vitesse = v; } catch (e) { }
 
   /* ---------- mise à l'échelle 1280 × 720 ---------- */
+  let largeurEcran = 1280;
   function ajuster() {
-    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    // sur les écrans plus larges que 16:9 (téléphones en paysage), l'écran s'élargit au lieu de laisser des bandes noires
+    largeurEcran = Math.round(Math.min(Math.max(1280, 720 * innerWidth / innerHeight), 1680));
+    ecran.style.width = largeurEcran + 'px';
+    const s = Math.min(innerWidth / largeurEcran, innerHeight / 720);
     ecran.style.transform = `scale(${s})`;
-    ecran.style.left = Math.round((innerWidth - 1280 * s) / 2) + 'px';
+    ecran.style.left = Math.round((innerWidth - largeurEcran * s) / 2) + 'px';
     ecran.style.top = Math.round((innerHeight - 720 * s) / 2) + 'px';
+    ecran.classList.toggle('compact', s < 0.78);
+    if (typeof disposer === 'function' && etatEcran.presents) disposer();
   }
   addEventListener('resize', ajuster); ajuster();
 
@@ -38,6 +44,9 @@
   function poserDecor(lieu, fondu) {
     if (lieu === etatEcran.lieu) return;
     etatEcran.lieu = lieu;
+    const souvenir = lieu.startsWith('souvenir:');
+    if (souvenir) lieu = lieu.slice(9);
+    haut.classList.toggle('souvenir', souvenir);
     const c = $('decor');
     if (!fondu) return LC.dessinerDecor(c, lieu);
     c.style.opacity = 0;
@@ -51,6 +60,7 @@
     el.className = 'perso entre';
     const c = document.createElement('canvas'); c.width = 80; c.height = 80;
     el.appendChild(c);
+    el.addEventListener('click', e => { e.stopPropagation(); const p = etatEcran.presents.get(qui); if (p) { p.anim.auHasard(); sursaut(el); } });
     $('scene-persos').appendChild(el);
     const anim = LC.animerPersonnage(c, d.perso, 'transparent', d.variante || 0, expr || d.expr || 'neutre');
     etatEcran.presents.set(qui, { el, anim, expr: expr || 'neutre' });
@@ -73,7 +83,7 @@
   }
   function disposer() {
     const liste = [...etatEcran.presents.keys()], n = liste.length;
-    const largeur = etatEcran.adelVisible ? 880 : 1280, parle = etatEcran.parle;
+    const largeur = largeurEcran - (etatEcran.adelVisible ? 400 : 0), parle = etatEcran.parle;
     const base = n <= 1 ? 5 : n <= 3 ? 4 : 3;
     liste.forEach((qui, i) => {
       const p = etatEcran.presents.get(qui);
@@ -98,6 +108,8 @@
       disposer();
     }
   }
+  function sursaut(el) { el.classList.remove('sursaut'); void el.offsetWidth; el.classList.add('sursaut'); }
+  $('adel').addEventListener('click', e => { e.stopPropagation(); if (etatEcran.adelAnim) { etatEcran.adelAnim.auHasard(); sursaut($('adel-canvas')); } });
   function relancerAdel() {
     if (etatEcran.adelAnim) etatEcran.adelAnim.stop();
     etatEcran.adelAnim = LC.animerAdelheid($('adel-canvas'), etatEcran.adelLook, 'transparent', etatEcran.adelExpr);
@@ -184,7 +196,7 @@
 
   /* ---------- choix ---------- */
   function viderChoix() {
-    $('choix').innerHTML = ''; $('choix').classList.remove('un');
+    $('choix').innerHTML = ''; $('choix').classList.remove('un'); $('bas').classList.remove('deborde');
     clearInterval(etatEcran.minuteurChoix); $('minuteur').hidden = true;
     document.querySelectorAll('.jauge.cible').forEach(e => e.classList.remove('cible'));
   }
@@ -207,6 +219,8 @@
       zone.appendChild(b);
     });
     zone.scrollTop = 0;
+    const majDebord = () => $('bas').classList.toggle('deborde', zone.scrollHeight - zone.scrollTop - zone.clientHeight > 6);
+    zone.onscroll = majDebord; setTimeout(majDebord, 450);
     if (minuteur) {
       const barre = $('minuteur'), i = barre.querySelector('i'), debut = Date.now();
       barre.hidden = false; i.style.width = '100%';
@@ -234,6 +248,7 @@
   ui.scene = function (s) {
     $('titre').hidden = true; $('echec').hidden = true; $('fin').hidden = true;
     poserDecor(s.lieu || 'noir', true);
+    haut.querySelectorAll('.calque').forEach(c => c.remove());
     [...etatEcran.presents.keys()].forEach(q => retirerPerso(q, true));
     etatEcran.parle = null;
     etatEcran.adelExpr = s.adelExpr || 'neutre';
@@ -250,12 +265,81 @@
       c.hidden = false;
     }
     if (s.acte) etatEcran.acte = s.acte;
+    etatEcran.histo.push({ c: 'scene', nom: '', t: s.nomLieu || '' });
     dessinerJauges();
   };
   ui.entre = (q, e) => ajouterPerso(q, e);
   ui.sort = q => retirerPerso(q);
   ui.expr = (q, e) => changerExpr(q, e);
   ui.lieu = l => poserDecor(l, true);
+
+  /* ---------- animations spéciales ---------- */
+  function calque(classe, duree) {
+    const d = document.createElement('div'); d.className = 'calque ' + classe; haut.appendChild(d);
+    if (duree) setTimeout(() => d.remove(), duree);
+    return d;
+  }
+  function rejouer(el, classe) { el.classList.remove(classe); void el.offsetWidth; el.classList.add(classe); }
+  const pixels = (lignes, palette) => {
+    const c = document.createElement('canvas'); c.width = lignes[0].length; c.height = lignes.length;
+    const x = c.getContext('2d');
+    lignes.forEach((l, j) => [...l].forEach((ch, i) => { if (palette[ch]) { x.fillStyle = palette[ch]; x.fillRect(i, j, 1, 1); } }));
+    return c;
+  };
+  const CHAT = [
+    ['..............o..o', '.............oooooo', 'o...........oo.k.ko', '.o.oooooooooooooooo', '..ooooooooooooooo..', '..oOoooooooooOoo...', '..o.o........o.o...', '.o...o......o...o..'],
+    ['..............o..o', '.............oooooo', '.o..........oo.k.ko', 'o..oooooooooooooooo', '..ooooooooooooooo..', '..oOoooooooooOoo...', '...oo........oo....', '...o.o......o.o....']
+  ];
+  function encre() {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 20; c.className = 'calque encre';
+    const x = c.getContext('2d'); let r = 1;
+    const dessiner = () => {
+      x.clearRect(0, 0, 64, 20); x.fillStyle = '#0b0a12';
+      for (let j = 0; j < 20; j++) for (let i = 0; i < 64; i++) {
+        const d = Math.hypot((i - 32) / 2.2, j - 10), bruit = ((i * 7 + j * 13) % 5) * 0.4;
+        if (d < r + bruit) x.fillRect(i, j, 1, 1);
+      }
+      [[12, 4], [50, 15], [20, 17], [44, 3], [56, 8]].forEach(([i, j], k) => { if (r > 4 + k) x.fillRect(i, j, 1 + (k % 2), 1); });
+    };
+    haut.appendChild(c);
+    const t = setInterval(() => { r += 1.4; dessiner(); if (r > 9) clearInterval(t); }, 40);
+    setTimeout(() => c.classList.add('part'), 1600); setTimeout(() => c.remove(), 2600);
+  }
+  function lettre(ouvrir) {
+    const ancienne = haut.querySelector('.lettre');
+    if (!ouvrir) { if (ancienne) { ancienne.classList.add('part'); setTimeout(() => ancienne.remove(), 500); } return; }
+    if (ancienne) return;
+    const c = document.createElement('canvas'); c.width = 60; c.height = 72; c.className = 'calque lettre';
+    const x = c.getContext('2d'), P = (i, j, col) => { x.fillStyle = col; x.fillRect(i, j, 1, 1); };
+    for (let j = 0; j < 72; j++) for (let i = 0; i < 60; i++) P(i, j, (i * 3 + j * 7) % 11 ? '#e6dcc4' : '#dcd0b4');
+    for (let j = 10; j < 62; j += 4) for (let i = 13; i < 47; i++) if ((i * 5 + j) % 9 && !(j > 50 && i > 34)) P(i, j, '#6a6258');
+    // les marges : fleur, oiseau, cercle, tiges
+    [[5, 12], [4, 11], [6, 11], [4, 13], [6, 13], [5, 14], [5, 15], [5, 16]].forEach(([i, j]) => P(i, j, '#8a3a4a'));
+    [[52, 22], [53, 21], [54, 22], [55, 21], [56, 22], [54, 23]].forEach(([i, j]) => P(i, j, '#3a4a6a'));
+    for (let a = 0; a < 16; a++) P(Math.round(6 + Math.cos(a / 2.5) * 3), Math.round(38 + Math.sin(a / 2.5) * 3), '#3a5a4a');
+    for (let j = 50; j < 66; j++) { P(52, j, '#4a6a3a'); if (j % 4 === 0) { P(53, j - 1, '#4a6a3a'); P(54, j - 2, '#4a6a3a'); } P(56, j - 3, '#4a6a3a'); }
+    haut.appendChild(c);
+  }
+  ui.effet = function (nom) {
+    if (etatEcran.rapide) return;
+    switch (nom) {
+      case 'secousse': rejouer(haut, 'secousse'); break;
+      case 'flash': calque('flash', 700); break;
+      case 'coup': calque('coup', 500); rejouer(haut, 'secousse'); break;
+      case 'alarme': calque('alarme', 2600); break;
+      case 'chat': {
+        const imgs = CHAT.map(l => pixels(l, { o: '#d0782c', O: '#9a521c', k: '#1a1410' }));
+        const c = document.createElement('canvas'); c.width = 19; c.height = 8; c.className = 'calque chat';
+        const x = c.getContext('2d'); let f = 0;
+        const t = setInterval(() => { x.clearRect(0, 0, 19, 8); x.drawImage(imgs[f++ % 2], 0, 0); }, 90);
+        haut.appendChild(c); setTimeout(() => { clearInterval(t); c.remove(); }, 1500);
+        break;
+      }
+      case 'encre': encre(); break;
+      case 'lettre': lettre(true); break;
+      case 'lettre-fin': lettre(false); break;
+    }
+  };
   ui.adel = (v, look) => poserAdel(v, look);
 
   /* ---------- échec et fin ---------- */
@@ -279,8 +363,17 @@
   const voileOuvert = () => voiles.some(v => !$(v).hidden) || !$('titre').hidden || !$('echec').hidden || !$('fin').hidden;
   function ouvrir(id) {
     if (id === 'historique') {
-      $('historique-liste').innerHTML = etatEcran.histo.slice(-150).map(h =>
-        `<p class="h-${h.c === 'pensee' ? 'pensee' : h.c === 'choix' ? 'choix' : 'n'}">${h.nom ? `<span class="h-nom">${echapper(h.nom)}</span>` : ''}${echapper(h.t)}</p>`).join('');
+      let html = '', precedent = null;
+      etatEcran.histo.slice(-200).forEach(h => {
+        if (h.c === 'scene') { if (h.t) html += `<div class="h-scene">${echapper(h.t)}</div>`; precedent = null; return; }
+        if (h.c === 'choix') { html += `<p class="h-choix">${echapper(h.t.replace(/^→ /, ''))}</p>`; precedent = null; return; }
+        const qui = h.c === 'pensee' ? '§pensee' : (h.nom || '§narration');
+        const nouveau = qui !== precedent;
+        if (nouveau && h.nom) html += `<div class="h-nom">${echapper(h.nom)}</div>`;
+        html += `<p class="h-${h.c === 'pensee' ? 'pensee' : h.nom ? 'dialogue' : 'n'}${nouveau ? ' h-debut' : ''}">${echapper(h.t)}</p>`;
+        precedent = qui;
+      });
+      $('historique-liste').innerHTML = html;
       setTimeout(() => { const f = $('historique').querySelector('.fenetre'); f.scrollTop = f.scrollHeight; }, 0);
     }
     if (id === 'fiche') {
@@ -313,6 +406,15 @@
   $('b-nouvelle').onclick = () => { etatEcran.histo = []; R.nouvellePartie(); };
   $('b-continuer').onclick = () => { etatEcran.histo = []; R.continuer(); };
   $('b-apropos').onclick = () => ouvrir('apropos');
+  function pleinEcran() {
+    const d = document.documentElement;
+    if (document.fullscreenElement) return document.exitFullscreen && document.exitFullscreen();
+    const p = d.requestFullscreen ? d.requestFullscreen() : d.webkitRequestFullscreen ? d.webkitRequestFullscreen() : null;
+    Promise.resolve(p).then(() => { try { screen.orientation.lock('landscape').catch(() => { }); } catch (e) { } }).catch(() => { });
+  }
+  $('b-plein').onclick = pleinEcran;
+  $('m-plein').onclick = () => { fermer(); pleinEcran(); };
+  if (!document.documentElement.requestFullscreen && !document.documentElement.webkitRequestFullscreen) { $('b-plein').hidden = true; $('m-plein').hidden = true; }
 
   function montrerTitre() {
     clearInterval(etatEcran.frappe); clearTimeout(etatEcran.minuteurAuto); viderChoix();

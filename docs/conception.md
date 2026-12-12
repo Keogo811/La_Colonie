@@ -169,3 +169,29 @@ Chaque chapitre se termine par :
   suite: '…'                 // si la scène n'a pas de choix
 }
 ```
+
+## Consignes de Keogo pour la suite (12 décembre 2026)
+
+Retour sur le chapitre 1 en visual novel : l'écriture et les scènes ajoutées sont validées. On peut encore l'améliorer, mais sans créer de bugs.
+
+### À faire quand un chapitre est fini
+- **Arbre des actes et des chapitres** : un écran qui montre les scènes et les choix déjà rencontrés, d'où l'on peut repartir d'un choix précis pour découvrir une autre route.
+
+### Plus tard
+- **Musique** : Keogo a déjà composé plusieurs morceaux liés au livre. Prévoir de quoi associer un morceau à une scène ou à un souvenir.
+
+### Images et animations
+- Décors animés détaillés, mouvement en arrière-plan, animations spéciales aux moments forts. Des détails pour l'immersion.
+- Souvenirs d'Adelheid : Hambourg en ruine après la guerre nucléaire, puis en reconstruction, avec les signes de la Colonie. Réaliste : ni monde parfait, ni dystopie cliché.
+- **Emblème** : la croix gammée historique, mais cachée intelligemment dans les premiers chapitres (plis des drapeaux, cadrage, ombre). Elle deviendra visible après un chapitre que Keogo choisira, pour surprendre ou confirmer les soupçons du joueur. Dans le code : `LC.EMBLEME_VISIBLE` (js/decors.js), faux pour l'instant.
+- On peut cliquer sur un personnage pour lancer une animation au hasard.
+
+### Les choix (à partir du chapitre 2 ; le chapitre 1 reste tel quel)
+- Plus de variété de tons : pas seulement froide et lucide, ou le silence. Par exemple : manipulation douce, provocation calculée, humour, orgueil, moquerie, abandon, relâchement, etc. Adelheid ne doit pas sembler n'avoir que deux personnalités possibles.
+- Un choix peut échouer, même un choix « lucide » : ce n'est pas la réponse gagnante à tous les coups. Mais l'échec doit être logique, expliqué par une information que le joueur n'avait pas encore.
+- Les informations aident à décider : donner au joueur de quoi raisonner.
+- Il n'y a pas de bon ou de mauvais choix, seulement des routes différentes. Les jauges (Colonie, famille, etc.) peuvent baisser.
+
+### Interface
+- Historique facile à lire, sans en faire trop.
+- Téléphone en paysage : lecture plus confortable.

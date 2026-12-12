@@ -251,6 +251,7 @@
     D('alexandra', 'joie', 'Là… Là, c\'est Vermillon ?'),
     A('neutre', 'C\'est exact, petite duchesse.'),
     N('Ni félicitation, ni reproche. L\'enfant baisse les yeux sur sa carte inachevée, les joues rouges, sans savoir si elle a bien fait.'),
+    EFFET('encre'),
     N('Puis, en recopiant, sa plume dérape. Une grosse tache d\'encre s\'étale au milieu de l\'Empire Romen.'),
     D('alexandra', 'peur', 'Oh non…'),
     N('Elle lève vers sa préceptrice un visage terrifié. La nourrice se penche, prête à bondir.'),
@@ -441,6 +442,7 @@
       ] },
       { t: 'L\'assommer avant qu\'il la voie. Puis fouiller la salle de garde.', effets: { soupcons: 30 }, suite: [
         N('Elle pose ses souliers. Trois pas, sans bruit. Le garde se retourne au dernier moment, trop tard.'),
+        EFFET('coup'),
         N('Le tranchant de la main sous l\'oreille. Il s\'effondre sans un cri. La torche roule sur les dalles.'),
         P('Personne ne sait que c\'est moi. Personne ne m\'a vue.'),
         P('Il se réveillera avec une bosse et une histoire de fantôme.'),
@@ -450,6 +452,7 @@
         CHOIX([
           { t: 'Fuir dans le noir avant qu\'il arrive.', effets: { soupcons: 10 }, suite: [
             N('Elle remonte la galerie en courant, pieds nus, ses souliers à la main.'),
+            EFFET('alarme'),
             N('Derrière elle, un cri : « Alerte ! Henrik est à terre ! » Puis le son d\'une cloche.'),
             N('Elle referme sa porte au moment où les premiers pas lourds résonnent dans l\'escalier.'),
             P('Ils vont fouiller. Ils vont fouiller toutes les chambres.'),
@@ -465,6 +468,7 @@
           { t: 'L\'attendre au pied des marches et l\'abattre aussi.', effets: { soupcons: 40 }, suite: [
             N('Elle se plaque contre le mur, au pied de l\'escalier.'),
             N('Le second garde descend, l\'épée à moitié tirée. Elle le saisit au poignet et le jette contre la pierre.'),
+            EFFET('coup'),
             N('Il est plus fort que le premier. Il crie. Une fois. Assez fort.'),
             ECHEC('Démasquée', [
               'Le cri a porté jusqu\'à la cour haute. En quelques instants, des torches partout, des voix, la cloche.',

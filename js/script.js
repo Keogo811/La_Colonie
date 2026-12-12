@@ -9,6 +9,8 @@
    ENTRE('qui', 'expr')      un personnage entre en scène        SORT('qui')
    EXPR('qui', 'expr')       un personnage change d'expression    EXPR('adel', 'expr') pour Adelheid
    LIEU('lieu')              change de décor                      ADEL(true|false, 'tenue')
+   LIEU('souvenir:lieu')     souvenir d'Adelheid : décor teinté, les autres personnages s'effacent ; LIEU('lieu') pour revenir
+   EFFET('nom')              animation spéciale : secousse, flash, coup, alarme, chat, encre, lettre, lettre-fin
    EFFETS({ … })             applique des effets (jauges, traits, relations, drapeaux)
    SI(e => …, [lignes], [lignes sinon])
    CHOIX([ { t: '…', si, verrou, raison, effets, suite: [lignes], aller: 'scène' } ], { minuteur: 8 })
@@ -33,6 +35,7 @@
   g.ALLER = id => ({ type: 'aller', id });
   g.FIN = () => ({ type: 'fin' });
   g.ECHEC = (titre, texte) => ({ type: 'echec', titre, texte });
+  g.EFFET = nom => ({ type: 'effet', nom });
 
   // scène : options = { lieu, presents: ['duc', 'duchesse:mepris'], adel: true, tenue: 'infiltree', acte, titre, debutChapitre, garde }
   LC.scene = function (id, options, lignes) {

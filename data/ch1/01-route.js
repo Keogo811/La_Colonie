@@ -41,7 +41,12 @@
     N('La voiture prend un virage serré. Par la fenêtre, la vallée s\'ouvre d\'un coup.'),
     N('Des terrasses de cultures, vertes jusqu\'au ciel. Une roue à eau qui tourne sur un ruisseau. Un aqueduc qui enjambe le ravin sur des arches de pierre blanche.'),
     P('Du vert. Partout.'),
+    LIEU('souvenir:village-gris'),
     P('À Hambourg, l\'herbe poussait grise. Il fallait la laver avant de la donner aux bêtes.'),
+    P('Les flocons tombaient même l\'été. Pas de la neige. On disait « la poussière », parce que personne ne voulait dire l\'autre mot.'),
+    P('Père disait que c\'était déjà mieux qu\'avant. Avant, il n\'y avait pas de bêtes du tout.'),
+    P('Et au loin, toujours, les cheminées de la ville. Ce qu\'il en restait.'),
+    LIEU('route'),
     D('lieutenant', 'neutre', 'Impressionnant, hein ? On s\'attendait à des huttes.'),
     CHOIX([
       { t: '« Ils gaspillent leurs ressources. Rien de plus. »', effets: { colonie: 2 }, suite: [
@@ -143,6 +148,7 @@
       { t: 'Laisser le lieutenant invoquer le statut diplomatique.', effets: { soupcons: 5, rel: { capitaine: -2 } }, suite: [
         A('neutre', 'Lieutenant.'),
         D('lieutenant', 'neutre', 'Capitaine, les bagages d\'un envoyé sont inviolables. C\'est l\'usage partout, et votre Duc nous a invités.'),
+        EFFET('secousse'),
         D('capitaine', 'colereCri', 'L\'usage, ici, c\'est que je réponds de chaque tête de ce château devant le Duc !'),
         N('Les gardes de la porte ont posé la main sur leurs armes. Les cavaliers de la Colonie aussi.'),
         P('Mauvais. Très mauvais. Douze arbalètes et nous sommes cinq.', 'colere'),

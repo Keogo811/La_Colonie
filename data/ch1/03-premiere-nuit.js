@@ -162,13 +162,18 @@
     CHOIX([
       { t: 'Se laisser se souvenir. Un instant.', effets: { traits: { empathie: 0 }, drapeaux: { souvenirHambourg: true } }, suite: [
         N('Elle appuie le front contre le verre froid.'),
+        LIEU('souvenir:village-gris'),
         P('Un village gris près de Hambourg. La cendre aussi présente que l\'herbe.'),
         P('La main de mon petit frère dans la mienne, petite et chaude. À gauche, Père, sa prothèse de fer qui grince à chaque pas.'),
         P('« Sans notre Leader, nous n\'aurions rien », disait-il. Et il souriait.'),
+        LIEU('souvenir:hambourg-ruines'),
         P('Mère n\'était plus. Un bombardement, pendant la dernière guerre. Père ne s\'en plaignait jamais.'),
+        P('De la ville, je ne garde qu\'une image : la flèche de l\'église, debout au milieu de tout ce qui était tombé. Et la file devant le camion de vivres.'),
         P('Je lui ai demandé un jour s\'il était triste. Il m\'a répondu : « Je préfère nourrir les familles que tuer. »', 'triste'),
+        LIEU('souvenir:village-gris'),
         P('Le jour où je suis partie à l\'université, il m\'a prise dans ses bras. Il a dit qu\'il était fier.'),
         P('Il pleurait. Ses larmes n\'avaient pas l\'air si joyeuses. Je n\'ai jamais compris pourquoi.'),
+        LIEU('chambre'),
         N('La buée de son souffle s\'efface sur la vitre.'),
         P('Ces champs, en bas, sont pour lui. Pour des hommes comme lui. Je ne dois pas l\'oublier.', 'neutre')
       ] },

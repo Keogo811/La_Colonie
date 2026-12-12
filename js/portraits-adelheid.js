@@ -422,6 +422,12 @@ LC.animerAdelheid = function (canvas, look, lieu, expr, options) {
   dessiner();
   return {
     jouer,
+    auHasard() {
+      if (enCours) return;
+      const choix = LC.SPECIALES_ADELHEID.filter(n => n !== derniere && !(n === 'meche' && look === 'colonie'));
+      derniere = choix[Math.floor(Math.random() * choix.length)];
+      jouer(derniere);
+    },
     expression(e) { expr = e; dessiner(); },
     stop() { arrete = true; clearInterval(boucle); minuteurs.forEach(clearTimeout); }
   };

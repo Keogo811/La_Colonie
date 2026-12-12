@@ -1233,6 +1233,10 @@
     }
     plusTard(speciale, opt.intervalleSpeciale);
     dessiner();
-    return { jouer, expression(e) { expr = e; dessiner(); }, stop() { arrete = true; clearInterval(boucle); minuteurs.forEach(clearTimeout); } };
+    function auHasard() {
+      const liste = (P.speciales || []).filter(n => n !== derniere || P.speciales.length === 1);
+      if (liste.length && !enCours) { derniere = liste[Math.floor(Math.random() * liste.length)]; jouer(derniere); }
+    }
+    return { jouer, auHasard, expression(e) { expr = e; dessiner(); }, stop() { arrete = true; clearInterval(boucle); minuteurs.forEach(clearTimeout); } };
   };
 })();

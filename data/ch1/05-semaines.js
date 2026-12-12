@@ -56,9 +56,11 @@
     N('Alexandra pose les chiffres en colonnes. Ils s\'alignent comme des servantes en rang. Elle sourit malgré elle.'),
 
     N('C\'est le moment que choisit la porte pour s\'ouvrir à la volée.'),
+    EFFET('chat'),
     N('Un chat roux traverse la salle d\'étude comme une flèche, suivi d\'un garçon blond hurlant, suivi d\'une servante essoufflée.'),
     ENTRE('clovis', 'rire'),
     D('clovis', 'rire', 'Attrape-le ! ATTRAPE-LE ! Il a mangé mon gâteau !'),
+    EFFET('encre'),
     N('Le chat saute sur la table. L\'encrier se renverse. La carte d\'Argoos, recopiée trois fois, se noie dans l\'encre noire.'),
     D('alexandra', 'colere', 'CLOVIS ! Ma carte !'),
     D('nourrice', 'inquiet', 'Monseigneur Clovis, enfin !'),
@@ -132,6 +134,7 @@
       { t: 'Accepter, et perdre. Proprement, comme une débutante.', tag: 'Discipline', effets: { soupcons: -4, rel: { capitaine: 1 }, alexandra: 1, drapeaux: { duelPerdu: true } }, suite: [
         N('Elle prend l\'épée de bois qu\'on lui tend. Elle la tient mal. Exprès. Le poignet cassé, la pointe trop haute.'),
         N('Le capitaine avance, sans se presser. Elle recule maladroitement, pare une fois par chance, et se fait désarmer au deuxième coup.'),
+        EFFET('secousse'),
         N('L\'épée de bois tombe sur les pavés. Les recrues éclatent de rire. Elle baisse la tête, rougissante.'),
         P('Laisser un homme me désarmer devant douze autres. Le centre d\'entraînement m\'a appris pire.', 'facade'),
         D('capitaine', 'rire', 'Une plume, en effet !'),
@@ -144,6 +147,7 @@
       { t: 'Accepter, et gagner. Une seule passe.', effets: { soupcons: 12, rel: { capitaine: 2 }, alexandra: 5, traits: { discipline: 1 }, drapeaux: { duelGagne: true } }, suite: [
         N('Elle prend l\'épée de bois. Elle retire ses gants, un doigt après l\'autre, et les tend à Alexandra.'),
         N('Le capitaine avance, sûr de lui. Il frappe haut, un coup de démonstration.'),
+        EFFET('coup'),
         N('Elle n\'est plus là. Elle est passée sur sa gauche, du côté de la jambe faible. Le plat de sa lame claque sur ses côtes. Puis sur sa nuque.'),
         N('Deux coups. Une seconde. Le capitaine est à genoux sur les pavés.'),
         N('Silence dans la cour. Même les pigeons se sont tus.'),

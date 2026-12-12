@@ -120,6 +120,7 @@
         case 'sort': LC.ui.sort(L.qui); break;
         case 'expr': LC.ui.expr(L.qui, L.e); break;
         case 'lieu': LC.ui.lieu(L.lieu); break;
+        case 'effet': LC.ui.effet(L.nom); break;
         case 'adel': LC.ui.adel(L.visible, L.look); break;
         case 'effets': LC.ui.variations(LC.appliquerEffets(L.fx)); break;
         case 'si': R.pile.push({ l: (L.test(LC.etat) ? L.alors : L.sinon) || [], i: 0 }); break;

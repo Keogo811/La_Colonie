@@ -9,6 +9,7 @@ On joue Adelheid Stein, agente de la Colonie infiltrée comme préceptrice au du
 Ouvrir `index.html` dans un navigateur, de préférence en plein écran et à l'horizontale. Il n'y a rien à installer, et le jeu marche hors ligne.
 
 - Clic, Espace ou Entrée : ligne suivante. Les touches 1 à 9 choisissent une option.
+- Clic sur un personnage : il bouge (animation au hasard).
 - H : historique (ou molette vers le haut). F : fiche d'Alexandra. A : lecture automatique. S : avance rapide jusqu'au prochain choix. Échap : menu.
 - La partie est sauvegardée au début de chaque scène. Un échec ramène au début du chapitre.
 
@@ -24,7 +25,7 @@ L'écran est fait de trois bandes horizontales : en haut le décor et les person
 | 4 | Chapitres 6 et 7, épilogues | à venir |
 | 5 | Portraits de tous les personnages, équilibrage, version 1.0 | à venir |
 
-Les décors larges sont provisoires : la bande du haut aura plus tard ses propres illustrations.
+Les décors larges sont provisoires : la bande du haut aura plus tard ses propres illustrations. Sur téléphone, tourner l'écran à l'horizontale et utiliser le bouton « Plein écran ».
 
 ## Organisation
 
@@ -37,7 +38,7 @@ Les décors larges sont provisoires : la bande du haut aura plus tard ses propre
 | `js/vn.js` | Moteur : lecture ligne par ligne, jauges, traits, drapeaux, échecs, sauvegarde, retour au début du chapitre |
 | `js/ecran.js` | Affichage : les trois bandes, le texte qui s'écrit, les choix, l'historique, la fiche, le menu |
 | `js/portraits-*.js` | Portraits animés en pixel art, dessinés en code (fond transparent dans le jeu) |
-| `js/decors.js` | Décors larges provisoires (256 × 80 pixels) |
+| `js/decors.js` | Décors larges animés (256 × 80 pixels) : flammes, bannières, nuages, cendres, fumées ; souvenirs de Hambourg. `LC.EMBLEME_VISIBLE` montre ou cache l'emblème de la Colonie. |
 | `css/style.css` | Styles |
 | `tests-de-style/` | Essais graphiques ; `04-adelheid-reference.html` est la référence validée |
 
