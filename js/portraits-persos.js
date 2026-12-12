@@ -1198,7 +1198,7 @@
     const plusTard = (fn, ms) => { const t = setTimeout(() => { if (!arrete) fn(); }, ms); minuteurs.push(t); };
     const dessiner = () => {
       if (arrete) return;
-      const cleEtat = JSON.stringify(etat);
+      const cleEtat = JSON.stringify(etat) + expr;
       if (cleEtat === dernierDessin) return;               // ne redessine que si quelque chose a changé
       dernierDessin = cleEtat;
       P.dessiner(canvas, lieu, variante, etat.expr || expr, etat);
@@ -1233,6 +1233,6 @@
     }
     plusTard(speciale, opt.intervalleSpeciale);
     dessiner();
-    return { jouer, stop() { arrete = true; clearInterval(boucle); minuteurs.forEach(clearTimeout); } };
+    return { jouer, expression(e) { expr = e; dessiner(); }, stop() { arrete = true; clearInterval(boucle); minuteurs.forEach(clearTimeout); } };
   };
 })();

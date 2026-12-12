@@ -1,34 +1,43 @@
 # La Colonie
 
-Jeu narratif tiré du roman *La Colonie* de Keogo.
+Visual novel tiré du roman *La Colonie* de Keogo.
 
 On joue Adelheid Stein, agente de la Colonie infiltrée comme préceptrice au duché de Vermillon. Les choix s'accumulent et façonnent Alexandra, le duché et la mission. L'histoire peut s'écarter du livre, tant qu'elle reste cohérente avec son univers. Le jeu s'arrête là où le livre s'arrête (acte 30).
 
 ## Jouer
 
-Ouvrir `index.html` dans un navigateur. Il n'y a rien à installer, et le jeu marche hors ligne. La partie est sauvegardée automatiquement dans le navigateur.
+Ouvrir `index.html` dans un navigateur, de préférence en plein écran et à l'horizontale. Il n'y a rien à installer, et le jeu marche hors ligne.
+
+- Clic, Espace ou Entrée : ligne suivante. Les touches 1 à 9 choisissent une option.
+- H : historique (ou molette vers le haut). F : fiche d'Alexandra. A : lecture automatique. S : avance rapide jusqu'au prochain choix. Échap : menu.
+- La partie est sauvegardée au début de chaque scène. Un échec ramène au début du chapitre.
+
+L'écran est fait de trois bandes horizontales : en haut le décor et les personnages présents (Adelheid toujours à droite, absente seulement des scènes où elle n'est pas), au milieu le texte, en bas les choix.
 
 ## État
 
 | Semaine | Contenu | État |
 |---|---|---|
-| 1 | Conception, moteur, chapitre 1 (actes 1 à 6) | ✅ jouable |
+| 1 | Conception, moteur, chapitre 1 (actes 1 à 6) | ✅ jouable, refait en visual novel (environ 40 minutes par route) |
 | 2 | Chapitres 2 et 3 | à venir |
 | 3 | Chapitres 4 et 5 | à venir |
 | 4 | Chapitres 6 et 7, épilogues | à venir |
 | 5 | Portraits de tous les personnages, équilibrage, version 1.0 | à venir |
 
-Pour l'instant, le Duc, la Duchesse et les personnages secondaires sont des silhouettes en attendant leur portrait.
+Les décors larges sont provisoires : la bande du haut aura plus tard ses propres illustrations.
 
 ## Organisation
 
 | Dossier | Contenu |
 |---|---|
 | `docs/conception.md` | Règles du jeu, règles de l'univers, chapitres, embranchements prévus |
-| `data/` | L'histoire : une liste de scènes par chapitre. On peut corriger un texte sans toucher au code. |
-| `js/moteur.js` | Jauges, traits, drapeaux, échecs, sauvegarde, retour au début du chapitre |
-| `js/interface.js` | Affichage |
-| `js/portraits-*.js` | Portraits et décors en pixel art, dessinés en code |
+| `data/ch1/` | Le chapitre 1, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. |
+| `data/distribution.js` | Qui est qui à l'écran : clé utilisée dans les scènes → portrait et nom affiché |
+| `js/script.js` | Le petit langage des scènes : `N` narration, `P` pensée d'Adelheid, `A` Adelheid parle, `D` un personnage parle, `CHOIX`, `SI`, `ENTRE`, `SORT`… (mode d'emploi en tête du fichier) |
+| `js/vn.js` | Moteur : lecture ligne par ligne, jauges, traits, drapeaux, échecs, sauvegarde, retour au début du chapitre |
+| `js/ecran.js` | Affichage : les trois bandes, le texte qui s'écrit, les choix, l'historique, la fiche, le menu |
+| `js/portraits-*.js` | Portraits animés en pixel art, dessinés en code (fond transparent dans le jeu) |
+| `js/decors.js` | Décors larges provisoires (256 × 80 pixels) |
 | `css/style.css` | Styles |
 | `tests-de-style/` | Essais graphiques ; `04-adelheid-reference.html` est la référence validée |
 

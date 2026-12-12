@@ -422,6 +422,7 @@ LC.animerAdelheid = function (canvas, look, lieu, expr, options) {
   dessiner();
   return {
     jouer,
+    expression(e) { expr = e; dessiner(); },
     stop() { arrete = true; clearInterval(boucle); minuteurs.forEach(clearTimeout); }
   };
 };

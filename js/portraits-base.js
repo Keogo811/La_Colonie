@@ -5,7 +5,7 @@
   const W = 96, H = 96;
 
   LC.grille = function () {
-    const px = Array.from({ length: H }, () => Array(W).fill('#000'));
+    const px = Array.from({ length: H }, () => Array(W).fill(null));
     const fig = Array.from({ length: H }, () => Array(W).fill(false));
     const set = (x, y, c, f = true) => {
       x = Math.round(x); y = Math.round(y);
@@ -30,8 +30,9 @@
     };
     const rendu = (canvas, X0 = 8, Y0 = 10) => {
       const S = 80, ctx = canvas.getContext('2d');
-      canvas.width = S; canvas.height = S;
-      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { ctx.fillStyle = px[y + Y0][x + X0]; ctx.fillRect(x, y, 1, 1); }
+      if (canvas.width !== S) { canvas.width = S; canvas.height = S; }
+      ctx.clearRect(0, 0, S, S);
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const c = px[y + Y0][x + X0]; if (c) { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); } }
     };
     return { px, fig, set, get, ell, contour, rendu, W, H };
   };
@@ -75,6 +76,7 @@
   }
 
   LC.fond = function (g, lieu) {
+    if (lieu === 'transparent') return;            // sprite sans décor
     switch (lieu) {
       case 'grande-salle': {
         mur(g, 'chaud');

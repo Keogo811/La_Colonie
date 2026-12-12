@@ -4,84 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Colonie</title>
-<meta name="description" content="Jeu narratif tiré du roman La Colonie de Keogo.">
+<meta name="description" content="Visual novel tiré du roman La Colonie de Keogo.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div id="ecran">
 
-<!-- ============ TITRE ============ -->
-<section id="ecran-titre" class="ecran">
-  <div class="titre-cadre">
-    <canvas id="titre-portrait" width="80" height="80"></canvas>
-    <h1>LA COLONIE</h1>
-    <p class="sous-titre">« L'éducation est la plus redoutable des armes de conquête. »</p>
-    <div class="menu">
-      <button id="bouton-continuer" class="choix" hidden>Continuer</button>
-      <button id="bouton-nouvelle" class="choix">Nouvelle partie</button>
-      <button id="bouton-apropos" class="choix">À propos</button>
+  <!-- ===== BANDE DU HAUT : décor, personnages, Adelheid à droite ===== -->
+  <section id="haut">
+    <canvas id="decor" width="256" height="80"></canvas>
+    <div id="ombre-decor"></div>
+    <div id="scene-persos"></div>
+    <div id="adel"><canvas id="adel-canvas" width="80" height="80"></canvas></div>
+    <div id="hud">
+      <div id="lieu-acte"></div>
+      <div id="jauges"></div>
     </div>
-    <p class="credit">D'après le roman de Keogo</p>
-  </div>
-</section>
+    <nav id="boutons">
+      <button id="b-historique" title="Historique (H)">Historique</button>
+      <button id="b-fiche" title="Fiche d'Alexandra (F)">Alexandra</button>
+      <button id="b-auto" title="Lecture automatique (A)">Auto</button>
+      <button id="b-rapide" title="Avance rapide jusqu'au prochain choix (S)">»</button>
+      <button id="b-menu" title="Menu (Échap)">Menu</button>
+    </nav>
+    <div id="carte-acte" hidden><span id="carte-acte-titre"></span><small id="carte-acte-sous"></small></div>
+    <div id="variations"></div>
+  </section>
 
-<!-- ============ JEU ============ -->
-<section id="ecran-jeu" class="ecran" hidden>
-  <div class="cadre">
-    <header class="entete">
-      <span id="entete-chapitre"></span>
-      <span id="entete-acte"></span>
-    </header>
-    <canvas id="portrait" width="80" height="80"></canvas>
-    <div id="jauges" class="jauges"></div>
-    <div class="boite">
-      <div id="nom" class="nom-perso"></div>
-      <div id="texte" class="texte" aria-live="polite"></div>
+  <!-- ===== BANDE DU MILIEU : le texte ===== -->
+  <section id="milieu">
+    <div id="nom"></div>
+    <div id="texte" aria-live="polite"></div>
+    <div id="suite">▼</div>
+  </section>
+
+  <!-- ===== BANDE DU BAS : les choix ===== -->
+  <section id="bas">
+    <div id="minuteur" hidden><i></i></div>
+    <div id="choix"></div>
+  </section>
+
+  <!-- ===== ÉCRANS PAR-DESSUS ===== -->
+  <div id="titre" class="voile plein">
+    <canvas id="titre-decor" width="256" height="80"></canvas>
+    <div class="titre-contenu">
+      <h1>LA COLONIE</h1>
+      <p class="sous-titre">« L'éducation est la plus redoutable des armes de conquête. »</p>
+      <div class="menu">
+        <button id="b-continuer" hidden>Continuer</button>
+        <button id="b-nouvelle">Nouvelle partie</button>
+        <button id="b-apropos">À propos</button>
+      </div>
+      <p class="credit">D'après le roman de Keogo</p>
     </div>
-    <div id="minuteur" class="minuteur" hidden><i></i></div>
-    <div id="choix" class="liste-choix"></div>
-    <footer class="pied">
-      <button id="bouton-fiche" class="petit">Fiche d'Alexandra</button>
-      <button id="bouton-menu" class="petit">Menu</button>
-    </footer>
   </div>
-</section>
 
-<!-- ============ ÉCHEC ============ -->
-<section id="ecran-echec" class="ecran" hidden>
-  <div class="cadre echec">
-    <h2 id="echec-titre"></h2>
-    <div id="echec-texte" class="texte"></div>
-    <button id="echec-reprise" class="choix continuer"></button>
+  <div id="echec" class="voile plein" hidden>
+    <div class="fenetre echec">
+      <h2 id="echec-titre"></h2>
+      <div id="echec-texte"></div>
+      <button id="echec-reprise">Recommencer le chapitre</button>
+    </div>
   </div>
-</section>
 
-<!-- ============ FICHE D'ALEXANDRA ============ -->
-<div id="fiche" class="voile" hidden>
-  <div class="cadre fenetre">
-    <h2>Alexandra Sophie von Bergmann</h2>
-    <canvas id="fiche-portrait" width="80" height="80"></canvas>
-    <p class="note">Ce que tu lui enseignes décidera de ce qu'elle fera, plus tard, sans toi.</p>
-    <div id="fiche-traits"></div>
-    <button id="fermer-fiche" class="choix continuer">Fermer</button>
+  <div id="fin" class="voile plein" hidden>
+    <div class="fenetre">
+      <h2 id="fin-titre">Fin du chapitre I</h2>
+      <div id="fin-texte"></div>
+      <button id="fin-retour">Retour au titre</button>
+    </div>
+  </div>
+
+  <div id="historique" class="voile" hidden>
+    <div class="fenetre large">
+      <h2>Historique</h2>
+      <div id="historique-liste"></div>
+      <button class="fermer">Fermer</button>
+    </div>
+  </div>
+
+  <div id="fiche" class="voile" hidden>
+    <div class="fenetre">
+      <h2>Alexandra Sophie von Bergmann</h2>
+      <p class="note">Ce que tu lui enseignes décidera de ce qu'elle fera, plus tard, sans toi.</p>
+      <div id="fiche-contenu"></div>
+      <button class="fermer">Fermer</button>
+    </div>
+  </div>
+
+  <div id="menu" class="voile" hidden>
+    <div class="fenetre">
+      <h2>Menu</h2>
+      <div class="menu">
+        <button id="m-reprendre">Reprendre</button>
+        <button id="m-vitesse">Vitesse du texte : normale</button>
+        <button id="m-chapitre">Recommencer le chapitre</button>
+        <button id="m-titre">Retour au titre</button>
+      </div>
+      <p class="note">La partie est sauvegardée au début de chaque scène.</p>
+    </div>
+  </div>
+
+  <div id="apropos" class="voile" hidden>
+    <div class="fenetre">
+      <h2>À propos</h2>
+      <p>Visual novel tiré du roman <em>La Colonie</em> de Keogo. Tu es Adelheid Stein, agente de la Colonie infiltrée comme préceptrice au duché de Vermillon.</p>
+      <p>Clique, ou appuie sur Espace, pour avancer. Survole un choix pour voir quelles jauges il touche. Les conséquences s'accumulent.</p>
+      <p>Si Adelheid échoue, le chapitre reprend à son début.</p>
+      <p class="note">Le jeu contient de la violence et des thèmes durs, sans adoucissement. Code : Keogo et Claude.</p>
+      <button class="fermer">Fermer</button>
+    </div>
   </div>
 </div>
 
-<!-- ============ À PROPOS ============ -->
-<div id="apropos" class="voile" hidden>
-  <div class="cadre fenetre">
-    <h2>À propos</h2>
-    <p>Jeu narratif tiré du roman <em>La Colonie</em> de Keogo. Tu joues Adelheid Stein, agente de la Colonie infiltrée comme préceptrice au duché de Vermillon.</p>
-    <p>Chaque choix compte, et les conséquences s'accumulent. Survole un choix pour voir quelles jauges il touche.</p>
-    <p>Si Adelheid échoue, le chapitre reprend à son début. La partie est sauvegardée automatiquement dans ce navigateur.</p>
-    <p class="note">Code : Keogo et Claude. Le jeu contient de la violence et des thèmes durs, sans adoucissement.</p>
-    <button id="fermer-apropos" class="choix continuer">Fermer</button>
-  </div>
-</div>
+<div id="tourner">Tourne ton écran à l'horizontale.</div>
 
-<script src="js/moteur.js"></script>
 <script src="js/portraits-base.js"></script>
 <script src="js/portraits-adelheid.js"></script>
-<script src="data/chapitre1.js"></script>
-<script src="js/interface.js"></script>
+<script src="js/portraits-persos.js"></script>
+<script src="js/decors.js"></script>
+<script src="js/script.js"></script>
+<script src="js/vn.js"></script>
+<script src="data/distribution.js"></script>
+<script src="data/ch1/01-route.js"></script>
+<script src="data/ch1/02-banquet.js"></script>
+<script src="data/ch1/03-premiere-nuit.js"></script>
+<script src="data/ch1/04-premiere-lecon.js"></script>
+<script src="data/ch1/05-semaines.js"></script>
+<script src="data/ch1/06-terres.js"></script>
+<script src="data/ch1/07-lettre.js"></script>
+<script src="js/ecran.js"></script>
 </body>
 </html>
