@@ -652,13 +652,16 @@
   function clovis(canvas, lieu, v) {
     if (v === 1) return clovisAdo(canvas, lieu);
     const g = preparer(canvas, lieu), { set, ell } = g, p = PEAU.enfant;
-    const H = { D: '#a9853a', M: '#d6b45e', H: '#efd58a', L: '#fbeab5' };
+    // variante 2 : le garçon de Germie (cheveux bruns, pourpoint rouge et noir)
+    const germie = v === 2;
+    const H = germie ? { D: '#3a2216', M: '#5a3622', H: '#7a4c30', L: '#94603c' } : { D: '#a9853a', M: '#d6b45e', H: '#efd58a', L: '#fbeab5' };
     ell(48, 47, 22, 19, () => H.D);
-    buste(g, { cou: 11, epaules: 25, M: '#5f7b9c', S: '#4a627e', L: '#7894b4', y0: 81 });
+    buste(g, germie ? { cou: 11, epaules: 25, M: '#8a1c20', S: '#5e1216', L: '#a8282c', y0: 81 } : { cou: 11, epaules: 25, M: '#5f7b9c', S: '#4a627e', L: '#7894b4', y0: 81 });
+    if (germie) for (let y = 84; y < 96; y += 3) for (let x = 30; x <= 66; x++) if (g.fig[y] && g.fig[y][x]) set(x, y, '#1a1416');
     cou(g, p, 44, 52, 70, 82);
     for (let y = 79; y <= 83; y++) for (let x = 40; x <= 56; x++) if (Math.hypot((x - 48) / 8.5, (y - 79) / 4.5) <= 1) set(x, y, '#f4f0ea');
     const hw = tete(g, { peau: p, top: 34, chin: 72, cheekY: 56, largeur: 18.5, forme: 'rond', menton: 6 });
-    yeux(g, { y: 53, ecart: 8, couleur: 'bleu', taille: 'grand', reflets: 2, cilsDoux: true, sourcils: { couleur: '#b9964f', forme: 'arque' } }, p);
+    yeux(g, { y: 53, ecart: 8, couleur: germie ? 'brun' : 'bleu', taille: 'grand', reflets: 2, cilsDoux: true, sourcils: { couleur: germie ? '#3a2216' : '#b9964f', forme: 'arque' } }, p);
     rougeurs(g, [39, 57], 61, '#f0aaa6');
     nez(g, { y: 61, taille: 'petit' }, p);
     bouche(g, { y: 66, l: 1, D: '#c27a83', M: '#e0959c', levre: false }, p); set(48, 67, '#e0959c');
@@ -753,6 +756,98 @@
       if (y > 31 && Math.abs(x - 48) > 9 && Math.abs(x - 48) < 15) continue;
       set(x, y, (x * 3 + y) % 5 === 0 ? R.H : ((x + y) % 4 === 0 ? R.D : R.M));
     }
+    finir(g, canvas);
+  }
+
+  /* ================= LOTHAR (chapitre II) =================
+     Variantes = signes distinctifs proposés à Keogo :
+     0 bande grise de sa mère nouée au bras · 1 cicatrice au sourcil, souvenir de la clairière · 2 médaille de bois au cou */
+  const VAR_LOTHAR = [{ nom: 'Bande grise au bras' }, { nom: 'Cicatrice au sourcil' }, { nom: 'Médaille de bois' }];
+  function lothar(canvas, lieu, v) {
+    v = v || 0;
+    const g = preparer(canvas, lieu), { set, ell } = g, p = PEAU.clair;
+    const H = { D: '#4a2c18', M: '#6e4426', L: '#8e5c34', H: '#a8723e' };
+    ell(48, 41, 19, 17, () => H.D);
+    // cotte de mailles, tabard bleu de Vermillon, camail rabattu sur les épaules
+    buste(g, { cou: 13, epaules: 30, M: '#7a808c', S: '#5a606c', L: '#9aa2ae', y0: 79 });
+    for (let y = 79; y < 96; y++) for (let x = 16; x < 80; x++) if (g.fig[y][x] && (x + y) % 2 === 0) set(x, y, '#6a707c');
+    for (let y = 84; y < 96; y++) { const w = 12 + (y - 84) * 0.4; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, x === 48 ? '#d4af5a' : (x % 5 === 0 ? '#172c54' : '#1f3a6e')); }
+    for (let y = 76; y <= 82; y++) for (let x = 34; x <= 62; x++) if (Math.abs(x - 48) > 8 - (y - 76) * 0.3 && (x + y) % 2 === 0) set(x, y, '#8a909c');
+    if (v === 0) { for (let y = 86; y < 93; y++) for (let x = 20; x < 27; x++) set(x + Math.round((y - 86) * 0.3), y, (x + y) % 3 ? '#8e8a84' : '#a6a29a'); set(26, 92, '#6e6a64'); set(27, 93, '#8e8a84'); }
+    cou(g, p, 42, 54, 68, 79);
+    const hw = tete(g, { peau: p, top: 31, chin: 71, cheekY: 51, largeur: 16.5, forme: 'ovale', menton: 6 });
+    yeux(g, { y: 49, ecart: 8, couleur: 'brun', taille: 'normal', homme: true, reflets: 1, sourcils: { couleur: H.D, forme: 'arque' } }, p);
+    // taches de rousseur
+    [[38, 55], [40, 56], [43, 55], [53, 55], [56, 56], [58, 55], [41, 54], [55, 54]].forEach(([x, y]) => set(x, y, '#c99278'));
+    nez(g, { y: 57, taille: 'moyen' }, p);
+    bouche(g, { y: 64, l: 3, D: '#9a6058', M: '#b87a70', levre: false }, p);
+    if (v === 1) { [[37, 44], [38, 45], [39, 46], [40, 47], [41, 48]].forEach(([x, y]) => set(x, y, '#b06a60')); set(38, 44, '#d49a8a'); }
+    if (v === 2) { for (let y = 70; y < 84; y++) { set(48 - Math.round((84 - y) * 0.35), y, '#3a2a1c'); set(48 + Math.round((84 - y) * 0.35), y, '#3a2a1c'); } ell(48, 86, 3, 3.5, (x, y, nx, ny) => ny < -0.3 ? '#b8895a' : (nx > 0.3 ? '#7a5434' : '#9a6c44')); set(48, 86, '#5a3a22'); }
+    // cheveux châtains bouclés, courts
+    for (let x = 30; x <= 66; x++) {
+      const bas = 33 + Math.round(Math.abs(Math.sin(x / 1.6)) * 3) + (Math.abs(x - 48) > 14 ? 9 : 0);
+      for (let y = 22; y <= bas; y++) { if (Math.pow((x - 48) / 19.5, 2) + Math.pow((y - 40) / 18.5, 2) > 1) continue; set(x, y, (x + y * 2) % 5 === 0 ? H.H : ((x * 3 + y) % 7 === 0 ? H.D : H.M)); }
+    }
+    finir(g, canvas);
+  }
+
+  /* ================= L'AGENT DE LA COLONIE (chapitre III) =================
+     Signe commun : une petite épingle émaillée en forme d'oiseau (le code « oiseau » des lettres).
+     0 Konrad Vogel, verrier itinérant, lunettes rondes · 1 Ilse Krämer, colporteuse de dentelle · 2 Anselm Reuter, horloger, monocle */
+  const VAR_AGENT = [{ nom: 'Konrad, le verrier' }, { nom: 'Ilse, la colporteuse' }, { nom: 'Anselm, l\'horloger' }];
+  function epingleOiseau(set, x, y) {
+    [[0, 0], [1, -1], [2, 0], [3, -1], [4, 0], [2, 1], [1, 1], [3, 1]].forEach(([dx, dy], i) => set(x + dx, y + dy, i < 5 ? '#3c6eb4' : '#24467a'));
+    set(x + 2, y - 1, '#e8eef8');
+  }
+  function agent(canvas, lieu, v) {
+    v = v || 0;
+    const g = preparer(canvas, lieu), { set, ell } = g;
+    if (v === 1) {
+      const p = PEAU.clair, H = { D: '#1e1a1a', M: '#2e2828', H: '#4a4040' };
+      ell(48, 41, 19, 17, () => H.D); ell(48, 26, 8, 5, () => H.M);
+      buste(g, { cou: 12, epaules: 28, M: '#4a4250', S: '#363040', L: '#5e5668', y0: 80 });
+      for (let y = 80; y < 96; y++) for (let x = 20; x < 76; x++) if (g.fig[y][x] && (x * 2 + y) % 7 === 0) set(x, y, '#c8c0d0');
+      cou(g, p, 42, 54, 68, 80);
+      const hw = tete(g, { peau: p, top: 30, chin: 71, cheekY: 51, largeur: 16, forme: 'ovale', menton: 6 });
+      yeux(g, { y: 49, ecart: 8, couleur: 'gris', taille: 'normal', reflets: 1, cilsLongs: true, sourcils: { couleur: H.D, forme: 'droit' } }, p);
+      nezDroit(g, 51, 57, p);
+      bouche(g, { y: 64, l: 3, D: '#8a4a4a', M: '#a46060' }, p);
+      for (let x = 29; x <= 67; x++) for (let y = 22; y <= 34 + (Math.abs(x - 48) > 15 ? 6 : 0); y++) { if (Math.pow((x - 48) / 19.5, 2) + Math.pow((y - 40) / 18.5, 2) > 1) continue; if (y > 30 && Math.abs(x - 48) < 12) continue; set(x, y, (x + y) % 6 === 0 ? H.H : H.M); }
+      for (let x = 28; x <= 68; x++) for (let y = 20; y < 27; y++) if (Math.pow((x - 48) / 21, 2) + Math.pow((y - 30) / 10, 2) < 1) set(x, y, (x + y) % 3 ? '#6a5a4a' : '#5a4a3c');
+      epingleOiseau(set, 32, 84);
+      return finir(g, canvas);
+    }
+    const p = v === 2 ? PEAU.age : PEAU.pale;
+    const H = v === 2 ? { D: '#6a6660', M: '#9a968e', H: '#c4c0b8' } : { D: '#5a4a2e', M: '#8a7444', H: '#a89058' };
+    ell(48, 41, 19, 17, () => H.D);
+    buste(g, { cou: 12, epaules: 29, M: '#3a3028', S: '#2a221c', L: '#4e4236', y0: 80 });
+    for (let y = 76; y <= 84; y++) { for (let x = 37; x <= 42; x++) if (x - 37 < (y - 76) * 0.8) set(x, y, '#2a221c'); for (let x = 54; x <= 59; x++) if (59 - x < (y - 76) * 0.8) set(x, y, '#2a221c'); }
+    for (let y = 80; y < 96; y++) { set(48, y, '#d8d0c0'); set(47, y, '#c8c0b0'); }
+    cou(g, p, 42, 54, 68, 80);
+    const hw = tete(g, { peau: p, top: 30, chin: 72, cheekY: 51, largeur: 16.5, forme: v === 2 ? 'carre' : 'ovale', menton: 7 });
+    yeux(g, { y: 49, ecart: 8, couleur: v === 2 ? 'gris' : 'bleu', taille: 'normal', homme: true, rides: v === 2, reflets: 1, sourcils: { couleur: H.D, forme: 'droit' } }, p);
+    nezDroit(g, 51, 58, p);
+    bouche(g, { y: 65, l: 3, D: '#7a4a44', M: '#94605a', levre: false }, p);
+    if (v === 0) {
+      // lunettes rondes cerclées de fer
+      [40, 56].forEach(cx => { for (let a = 0; a < 28; a++) { const x = Math.round(cx + Math.cos(a / 4.45) * 5), y = Math.round(49 + Math.sin(a / 4.45) * 4.4); set(x, y, '#5a5a62'); } set(cx - 2, 46, '#e8eef4'); set(cx - 3, 47, '#c8d0d8'); });
+      for (let x = 45; x <= 51; x++) set(x, 48, '#5a5a62');
+      set(34, 48, '#5a5a62'); set(33, 47, '#5a5a62'); set(62, 48, '#5a5a62'); set(63, 47, '#5a5a62');
+      for (let x = 42; x <= 54; x++) if (x !== 48) set(x, 62, '#7a6a48');   // fine moustache
+    } else {
+      // monocle, chaîne de montre
+      for (let a = 0; a < 28; a++) set(Math.round(56 + Math.cos(a / 4.45) * 5.5), Math.round(49 + Math.sin(a / 4.45) * 5), '#b8a060');
+      set(53, 46, '#f0f0f0');
+      for (let k = 0; k < 18; k++) set(61 + Math.round(k * 0.5), 54 + k * 2, k % 2 ? '#b8a060' : '#8a7444');
+      barbe(g, { mouthY: 65, chin: 72, type: 'carree', couleur: { D: H.D, M: H.M, L: H.H } }, hw);
+    }
+    // cheveux courts, raie sur le côté
+    for (let x = 30; x <= 66; x++) for (let y = 22; y <= 33 + (Math.abs(x - 48) > 15 ? 8 : 0); y++) {
+      if (Math.pow((x - 48) / 19.5, 2) + Math.pow((y - 40) / 18.5, 2) > 1) continue;
+      if (x === 41 && y < 30) { set(x, y, H.D); continue; }
+      set(x, y, (x + y) % 5 === 0 ? H.H : H.M);
+    }
+    epingleOiseau(set, 30, 83);
     finir(g, canvas);
   }
 
@@ -1180,6 +1275,8 @@
     'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'ado')) },
     'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l) => alexandra(c, l, 'adulte')) },
     general:   { nom: 'Le général de Reyon', groupe: 'Personnages', speciales: ['regard', 'plisse', 'sourire'], expressions: ['neutre', 'mepris', 'colereFroide', 'sourireCruel', 'surprise', 'mefiance'], dessiner: avec(general) },
+    lothar:    { nom: 'Lothar', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: VAR_LOTHAR.map(v => v.nom), expressions: ['neutre', 'joie', 'peur', 'larmes', 'determination', 'inquiet', 'surprise'], dessiner: avec(lothar) },
+    agent:     { nom: 'L\'agent de la Colonie', groupe: 'Personnages', speciales: ['regard', 'plisse', 'reflet'], variantes: VAR_AGENT.map(v => v.nom), expressions: ['neutre', 'froide', 'mefiance', 'sourireCruel', 'severe', 'surprise'], dessiner: avec(agent) },
     duc:       { nom: 'Le Duc', groupe: 'Personnages', speciales: ['regard', 'sourire', 'soupir'], variantes: ['Tenue de cour', 'En armure'], expressions: ['neutre', 'joie', 'colere', 'colereCri', 'inquiet', 'triste', 'surprise', 'fatigue'], dessiner: avec(duc) },
     duchesse:  { nom: 'La Duchesse', groupe: 'Personnages', speciales: ['regardCoin', 'soupir', 'baisse', 'vent'], expressions: ['neutre', 'mepris', 'colere', 'joie', 'inquiet', 'triste', 'peur'], dessiner: avec(duchesse) },
     clovis:    { nom: 'Clovis', groupe: 'Personnages', speciales: ['regard', 'rire', 'grimace', 'baille'], variantes: ['Enfant', 'Adolescent'], expressions: ['neutre', 'rire', 'moue', 'peur', 'larmes', 'surprise'], dessiner: avec(clovis) },

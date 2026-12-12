@@ -26,6 +26,7 @@
     <nav id="boutons">
       <button id="b-historique" title="Historique (H)">Historique</button>
       <button id="b-fiche" title="Fiche d'Alexandra (F)">Alexandra</button>
+      <button id="b-arbre" title="Arbre des choix (T)">Arbre</button>
       <button id="b-auto" title="Lecture automatique (A)">Auto</button>
       <button id="b-rapide" title="Avance rapide jusqu'au prochain choix (S)">»</button>
       <button id="b-menu" title="Menu (Échap)">Menu</button>
@@ -56,6 +57,7 @@
       <div class="menu">
         <button id="b-continuer" hidden>Continuer</button>
         <button id="b-nouvelle">Nouvelle partie</button>
+        <button id="b-arbre-titre">Arbre des choix</button>
         <button id="b-plein">Plein écran</button>
         <button id="b-apropos">À propos</button>
       </div>
@@ -76,6 +78,7 @@
       <h2 id="fin-titre">Fin du chapitre I</h2>
       <div id="fin-texte"></div>
       <button id="fin-suite" hidden>Chapitre suivant</button>
+      <button id="fin-arbre">Arbre des choix</button>
       <button id="fin-retour">Retour au titre</button>
     </div>
   </div>
@@ -93,6 +96,15 @@
       <h2>Alexandra Sophie von Bergmann</h2>
       <p class="note">Ce que tu lui enseignes décidera de ce qu'elle fera, plus tard, sans toi.</p>
       <div id="fiche-contenu"></div>
+      <button class="fermer">Fermer</button>
+    </div>
+  </div>
+
+  <div id="arbre" class="voile" hidden>
+    <div class="fenetre arbre">
+      <h2>Arbre des choix</h2>
+      <div id="arbre-contenu"></div>
+      <div id="arbre-pied"></div>
       <button class="fermer">Fermer</button>
     </div>
   </div>
@@ -144,6 +156,16 @@
 <script src="data/ch2/03-clairiere.js"></script>
 <script src="data/ch2/04-retour.js"></script>
 <script src="data/ch2/05-haltes.js"></script>
+<script src="data/ch3/01-verrier.js"></script>
+<script src="data/ch3/02-projection.js"></script>
+<script src="data/ch3/03-lothar.js"></script>
+<script src="data/ch3/04-examen.js"></script>
+<script src="data/ch3/05-faveur.js"></script>
+<script src="data/ch3/06-saisons.js"></script>
+<script src="data/ch3/07-hiver.js"></script>
+<script src="data/ch3/08-retours.js"></script>
+<script src="data/ch3/09-nuits.js"></script>
+<script src="js/arbre.js"></script>
 <script src="js/ecran.js"></script>
 </body>
 </html>

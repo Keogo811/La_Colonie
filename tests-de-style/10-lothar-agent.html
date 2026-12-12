@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Lothar et l'agent — signes distinctifs</title>
+<style>
+body{background:#0b0a0f;color:#e6e0ec;font-family:Georgia,serif;margin:30px}
+h1{font-weight:normal;letter-spacing:.1em}h2{font-weight:normal;margin-top:34px;color:#b892ff}
+.ligne{display:flex;gap:26px;flex-wrap:wrap}
+figure{margin:0;text-align:center;width:240px}
+canvas{width:240px;height:240px;image-rendering:pixelated;border:1px solid #2f2b3a}
+figcaption{font-size:16px;margin-top:6px}figcaption small{display:block;color:#a59eb2;font-style:italic;font-size:14px;margin-top:3px}
+</style></head><body>
+<h1>Lothar et l'agent de la Colonie</h1>
+<p>Propositions de signes distinctifs. Plusieurs peuvent être combinés.</p>
+<h2>Lothar</h2><div class="ligne" id="lothar"></div>
+<h2>Lothar, expressions (variante 1)</h2><div class="ligne" id="lotharE"></div>
+<h2>L'agent de la Colonie</h2><div class="ligne" id="agent"></div>
+<h2>L'agent, expressions (variante 1)</h2><div class="ligne" id="agentE"></div>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script src="../js/portraits-persos.js"></script>
+<script>
+const LC=window.LA_COLONIE;
+const NOTES={
+ lothar:['La bande de voile gris que sa mère lui a nouée au bras, à Rondepierre.','Une cicatrice fraîche au sourcil gauche, souvenir de la clairière.','Une médaille de bois sculptée par sa mère, au bout d\'une ficelle.'],
+ agent:['Lunettes rondes cerclées de fer : un verrier peut porter du verre sans étonner personne. Épingle en oiseau au col.','Une femme : dentelle au col, fichu, regard gris. Épingle en oiseau sur la poitrine.','Un vieil horloger : monocle, chaîne de montre, barbe grise. Épingle en oiseau au col.']};
+function fig(zone,cle,v,expr,titre,note){const f=document.createElement('figure');const c=document.createElement('canvas');f.appendChild(c);const cap=document.createElement('figcaption');cap.innerHTML=titre+(note?'<small>'+note+'</small>':'');f.appendChild(cap);document.getElementById(zone).appendChild(f);LC.animerPersonnage(c,cle,'default',v,expr);}
+['lothar','agent'].forEach(cle=>{const P=LC.PERSONNAGES[cle];P.variantes.forEach((n,v)=>fig(cle,cle,v,'neutre',(v+1)+'. '+n,NOTES[cle][v]));(P.expressions||[]).forEach(e=>fig(cle+'E',cle,0,e,e));});
+</script></body></html>

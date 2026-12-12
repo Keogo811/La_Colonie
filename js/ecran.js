@@ -62,7 +62,8 @@
     el.appendChild(c);
     el.addEventListener('click', e => { e.stopPropagation(); const p = etatEcran.presents.get(qui); if (p) { p.anim.auHasard(); sursaut(el); } });
     $('scene-persos').appendChild(el);
-    const anim = LC.animerPersonnage(c, d.perso, 'transparent', d.variante || 0, expr || d.expr || 'neutre');
+    const variante = typeof d.variante === 'function' ? d.variante(LC.etat) : (d.variante || 0);
+    const anim = LC.animerPersonnage(c, d.perso, 'transparent', variante, expr || d.expr || 'neutre');
     etatEcran.presents.set(qui, { el, anim, expr: expr || 'neutre' });
     disposer();
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('entre')));
@@ -367,12 +368,13 @@
     $('fin-texte').innerHTML = bilan.map(p => `<p>${echapper(p)}</p>`).join('');
     etatEcran.suiteChapitre = suite && LC.scenes[suite] ? suite : null;
     $('fin-suite').hidden = !etatEcran.suiteChapitre;
-    if (etatEcran.suiteChapitre) { LC.etat.scene = etatEcran.suiteChapitre; LC.sauver(); } else LC.effacerSauvegarde();
+    // la sauvegarde reste : après la dernière scène écrite, « Continuer » y ramène
+    if (etatEcran.suiteChapitre) { LC.etat.scene = etatEcran.suiteChapitre; LC.sauver(); }
     $('fin').hidden = false;
   };
 
   /* ---------- fenêtres ---------- */
-  const voiles = ['historique', 'fiche', 'menu', 'apropos'];
+  const voiles = ['historique', 'fiche', 'menu', 'apropos', 'arbre'];
   const voileOuvert = () => voiles.some(v => !$(v).hidden) || !$('titre').hidden || !$('echec').hidden || !$('fin').hidden;
   function ouvrir(id) {
     if (id === 'historique') {
@@ -392,7 +394,7 @@
     if (id === 'fiche') {
       const t = LC.etat.traits, a = LC.etat.jauges.alexandra;
       const lien = a < 15 ? 'Elle a peur de toi.' : a < 30 ? 'Elle t\'observe, méfiante et curieuse.' : a < 50 ? 'Elle cherche ton approbation.' : a < 70 ? 'Elle t\'attend chaque matin.' : 'Elle te fait confiance. Entièrement.';
-      const barre = v => '■'.repeat(Math.round(v / 2)) + '□'.repeat(10 - Math.round(v / 2)) + `  ${v}/20`;
+      const barre = v => '■'.repeat(Math.round(v / 2)) + '□'.repeat(10 - Math.round(v / 2)) + `  ${Math.floor(v)}/20`;
       $('fiche-contenu').innerHTML = Object.keys(NOMS_TRAITS).map(k => `<div class="fiche-ligne"><span>${NOMS_TRAITS[k][0].toUpperCase() + NOMS_TRAITS[k].slice(1)}</span><span>${barre(t[k])}</span></div>`).join('') + `<p>${lien}</p>`;
     }
     $(id).hidden = false;
@@ -420,6 +422,8 @@
   $('b-nouvelle').onclick = () => { etatEcran.histo = []; R.nouvellePartie(); };
   $('b-continuer').onclick = () => { etatEcran.histo = []; R.continuer(); };
   $('b-apropos').onclick = () => ouvrir('apropos');
+  const ouvrirArbre = e => { if (e) e.stopPropagation(); clearTimeout(etatEcran.minuteurAuto); LC.arbre.ouvrir(); };
+  $('b-arbre').onclick = ouvrirArbre; $('b-arbre-titre').onclick = ouvrirArbre; $('fin-arbre').onclick = ouvrirArbre;
   function pleinEcran() {
     const d = document.documentElement;
     if (document.fullscreenElement) return document.exitFullscreen && document.exitFullscreen();
@@ -449,6 +453,7 @@
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); avancer(); }
     else if (e.key === 'h' || e.key === 'H') ouvrir('historique');
     else if (e.key === 'f' || e.key === 'F') ouvrir('fiche');
+    else if (e.key === 't' || e.key === 'T') ouvrirArbre();
     else if (e.key === 'a' || e.key === 'A') $('b-auto').click();
     else if (e.key === 's' || e.key === 'S') $('b-rapide').click();
     else if (R.attente === 'choix' && /^[1-9]$/.test(e.key)) { const b = $('choix').children[+e.key - 1]; if (b && !b.disabled) b.click(); }

@@ -52,7 +52,7 @@ Dans le code : `LC.palierColonie(valeur)`.
 
 ### La fiche d'Alexandra
 
-On peut l'ouvrir à tout moment. Elle montre les trois traits que le joueur façonne, sur une échelle de 0 à 20 (validé par Keogo). Les traits peuvent aussi baisser selon les événements et les choix :
+On peut l'ouvrir à tout moment. Elle montre les trois traits que le joueur façonne, sur une échelle de 0 à 20 (validé par Keogo). Les gains sont comptés de moitié (`LC.ECHELLE_TRAITS`) pour que les traits progressent sur les sept chapitres. Les traits peuvent aussi baisser selon les événements et les choix :
 
 | Trait | Départ | Ce qui le monte | À quoi il sert plus tard |
 |---|---|---|---|
@@ -217,3 +217,8 @@ Retour sur le chapitre 1 en visual novel : l'écriture et les scènes ajoutées 
 ### Réponses de Keogo pour le chapitre 2
 - Les pillages des villages : Reyon et le sénéchal, sans la Colonie.
 - Le garde survivant et la lettre de Reyon : voir la section 7.
+
+### Ajouts du chapitre 3
+- **Arbre des choix** (bouton « Arbre », touche T, écran titre, fin de chapitre) : chapitres terminés montrés en entier, chapitre en cours seulement ce qui a été vu. On reprend à n'importe quel choix déjà atteint, ou au début d'une scène déjà vue. La partie n'est plus effacée après la dernière scène écrite.
+- **L'agent de la Colonie** : Konrad Vogel, verrier, épingle en oiseau (le code « oiseau » des lettres). Son rôle dépend de la jauge Colonie au début du chapitre 3 : allié (palier renfort), évaluateur (40 à 69), inquisiteur (moins de 40).
+- **Signes distinctifs** à choisir : `tests-de-style/10-lothar-agent.html`, puis `LC.VARIANTE_LOTHAR` et `LC.VARIANTE_AGENT` dans `data/distribution.js`. Lothar porte la médaille de bois au chapitre 2, le signe choisi à partir du chapitre 3.

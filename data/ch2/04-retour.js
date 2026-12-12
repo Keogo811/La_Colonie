@@ -375,7 +375,7 @@
     SI(e => e.drapeaux.lotharTue && e.drapeaux.parleLothar, [P('À Rondepierre, chez les sœurs, une femme attend un fils qui ne reviendra pas. On lui a dit : les brigands.', 'triste')]),
     P('La petite doit apprendre plus vite.'),
     P('Et moi, il faut que j\'apprenne à écrire de la main droite aussi vite que je tuais de la gauche.'),
-    FIN()
+    FIN('c3_convalescence')
   ]);
 
   LC.bilans[2] = function (e) {
@@ -392,7 +392,7 @@
     l.push(blessee(e) ? (d.sulfamides ? 'Ta main gauche guérit lentement. Les médicaments de la Colonie l\'ont sauvée.' : 'Ta main gauche ne sera plus jamais tout à fait à toi.') : 'Tu t\'en sors presque indemne. Certains trouvent ça étrange.');
     const p = LC.palierColonie(e.jauges.colonie);
     l.push({ objets: 'Le QG t\'a envoyé ce que tu demandais.', 'renfort-petit': 'Le QG t\'envoie un contact.', 'renfort-leger': 'Le QG t\'envoie un contact.', infos: 'Le QG te paie en informations, pas en cadeaux.', neutre: 'Le QG t\'observe sans rien dire.', malus: 'Le QG a puni ta famille pour ta lenteur.', abandon: 'Le QG ne te parle plus.' }[p] || 'Le QG t\'observe.');
-    l.push(`Tentatives : ${e.tentatives || 1}. La suite (chapitre III) n'est pas encore écrite.`);
+    l.push(`Tentatives : ${e.tentatives || 1}.`);
     return l;
   };
 })();

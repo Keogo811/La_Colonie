@@ -13,6 +13,8 @@
 
   LC.JAUGES = JAUGES;
   LC.TRAIT_MAX = 20;
+  // les traits d'Alexandra montent de moitié (sept chapitres à remplir) ; les baisses ne sont pas ralenties
+  LC.ECHELLE_TRAITS = 0.5;
   // Les gains de jauge sont ralentis pour que Colonie, Famille et Alexandra montent sur plusieurs chapitres.
   // Les baisses et les soupçons ne sont pas ralentis.
   LC.ECHELLE_GAINS = { colonie: 0.45, famille: 0.6, alexandra: 0.6 };
@@ -58,7 +60,7 @@
         if (d > 0 && LC.ECHELLE_GAINS[j]) d = Math.max(1, Math.round(d * LC.ECHELLE_GAINS[j]));
         const av = e.jauges[j]; e.jauges[j] = borne(av + d, 0, 100); if (e.jauges[j] !== av) variations[j] = e.jauges[j] - av; }
     });
-    if (fx.traits) TRAITS.forEach(t => { if (typeof fx.traits[t] === 'number') { e.traits[t] = borne(e.traits[t] + fx.traits[t], 0, LC.TRAIT_MAX); if (fx.traits[t]) variations['trait:' + t] = fx.traits[t]; } });
+    if (fx.traits) TRAITS.forEach(t => { const d0 = fx.traits[t]; if (typeof d0 === 'number' && d0) { const d = d0 > 0 ? d0 * LC.ECHELLE_TRAITS : d0; e.traits[t] = Math.round(borne(e.traits[t] + d, 0, LC.TRAIT_MAX) * 10) / 10; variations['trait:' + t] = d0; } });
     if (fx.rel) Object.keys(fx.rel).forEach(p => { e.rel[p] = borne((e.rel[p] || 0) + fx.rel[p], -5, 5); });
     if (fx.drapeaux) Object.assign(e.drapeaux, fx.drapeaux);
     if (fx.fn) fx.fn(e);
@@ -126,6 +128,8 @@
     }
     LC.etat.scene = id;
     LC.sauver();
+    R.chemin = [];
+    if (LC.arbre) LC.arbre.entreeScene(s, depuisSauvegarde);
     R.pile = [{ l: s.lignes, i: 0 }];
     LC.ui.scene(s);
     R.avancer();
@@ -143,28 +147,43 @@
         case 'sort': LC.ui.sort(L.qui); break;
         case 'expr': LC.ui.expr(L.qui, L.e); break;
         case 'lieu': LC.ui.lieu(L.lieu); break;
-        case 'effet': LC.ui.effet(L.nom); break;
+        case 'effet': if (!R.rejeu) LC.ui.effet(L.nom); break;
         case 'adel': LC.ui.adel(L.visible, L.look); break;
-        case 'effets': LC.ui.variations(LC.appliquerEffets(L.fx)); break;
+        case 'effets': { const v = LC.appliquerEffets(L.fx); if (!R.rejeu) LC.ui.variations(v); break; }
         case 'si': R.pile.push({ l: (L.test(LC.etat) ? L.alors : L.sinon) || [], i: 0 }); break;
-        case 'aller': if (controle()) return; return R.entrer(L.id);
-        case 'fin': if (controle()) return; R.attente = 'fin'; return LC.ui.finChapitre(L.suite);
+        case 'aller': if (controle()) return; R.rejeu = null; return R.entrer(L.id);
+        case 'fin': if (controle()) return; R.rejeu = null; R.attente = 'fin'; if (LC.arbre) LC.arbre.finChapitre(LC.etat.chapitre); return LC.ui.finChapitre(L.suite);
         case 'echec': return echouer({ type: 'script', titre: L.titre, texte: L.texte });
         case 'choix': {
           if (controle()) return;
           const options = L.options.filter(o => !o.si || o.si(LC.etat)).map(o => ({ o, ouvert: !o.verrou || !!o.verrou(LC.etat) }));
+          R.choixCourant = L;
+          if (R.rejeu) {
+            if (L.id !== R.rejeu.cible) {
+              const pas = R.rejeu.chemin.find(([id, n], k) => id === L.id && k >= R.rejeu.k);
+              if (pas) { R.rejeu.k = R.rejeu.chemin.indexOf(pas) + 1; return R.choisir(L.options[pas[1]], true); }
+            }
+            const derniere = R.rejeu.derniere; R.rejeu = null;
+            if (derniere) LC.ui.ligne(derniere);
+          }
+          if (LC.arbre) LC.arbre.pointDeChoix(L, options);
           R.attente = 'choix';
           return LC.ui.choix(options, L.minuteur);
         }
-        default: R.attente = 'ligne'; return LC.ui.ligne(L);
+        default:
+          if (R.rejeu) { R.rejeu.derniere = L; break; }
+          R.attente = 'ligne'; return LC.ui.ligne(L);
       }
     }
     throw new Error('Boucle infinie dans ' + R.scene.id);
   };
 
   R.choisir = function (o) {
+    const noeud = R.choixCourant;
+    if (noeud) { const n = noeud.options.indexOf(o); R.chemin.push([noeud.id, n]); if (LC.arbre && !R.rejeu) LC.arbre.optionPrise(noeud, n); }
     LC.etat.journal.push({ scene: R.scene.id, choix: val(o.t) });
-    LC.ui.variations(LC.appliquerEffets(o.effets));
+    if (LC.etat.journal.length > 60) LC.etat.journal.splice(0, LC.etat.journal.length - 60);
+    const v = LC.appliquerEffets(o.effets); if (!R.rejeu) LC.ui.variations(v);
     const suite = (o.suite || []).slice();
     if (o.aller) suite.push(ALLER(o.aller));
     R.pile.push({ l: suite, i: 0, choix: true });

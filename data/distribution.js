@@ -2,6 +2,9 @@
    clé utilisée dans les scènes → { perso: entrée de LC.PERSONNAGES, variante, nom affiché }. */
 (function () {
   const LC = window.LA_COLONIE;
+  // signes distinctifs choisis par Keogo (voir tests-de-style/10-lothar-agent.html)
+  LC.VARIANTE_LOTHAR = 0;
+  LC.VARIANTE_AGENT = 0;
   LC.DISTRIBUTION = {
     alexandra:  { perso: 'alexandra-enfant', nom: 'Alexandra' },
     duc:        { perso: 'duc', variante: 0, nom: 'Le Duc' },
@@ -34,11 +37,21 @@
     lieutReyon: { perso: 'chevalier', variante: 2, nom: 'Le lieutenant de Reyon' },
     messager:   { perso: 'chevalier', variante: 0, nom: 'Le messager' },
     garde_a:    { perso: 'chevalier', variante: 3, nom: 'Le vieux garde' },
-    lothar:     { perso: 'chevalier', variante: 1, nom: e => e.drapeaux.nomLothar ? 'Lothar' : 'Le jeune garde' },
+    // Lothar : médaille de bois au chapitre II ; au chapitre III, le signe choisi par Keogo (LC.VARIANTE_LOTHAR)
+    lothar:     { perso: 'lothar', variante: e => (e.chapitre || 1) >= 3 ? (LC.VARIANTE_LOTHAR ?? 0) : 2, nom: e => e.drapeaux.nomLothar ? 'Lothar' : 'Le jeune garde' },
     brigand:    { perso: 'paysan', variante: 3, nom: 'Le brigand' },
     hache:      { perso: 'paysan', variante: 1, nom: 'L\'homme à la hache' },
     brigand2:   { perso: 'chevalier', variante: 2, nom: 'Le brigand en cuirasse' },
     survivante: { perso: 'paysan', variante: 2, nom: 'La survivante' },
-    chevalier:  { perso: 'chevalier', variante: 0, nom: 'Un chevalier' }
+    chevalier:  { perso: 'chevalier', variante: 0, nom: 'Un chevalier' },
+
+    // chapitre III
+    agent:      { perso: 'agent', variante: () => LC.VARIANTE_AGENT ?? 0, nom: e => e.drapeaux.agentNomme ? 'Konrad Vogel' : 'Le verrier' },
+    lettre1:    { perso: 'noble-homme', variante: 2, nom: 'Le premier lettré' },
+    lettre2:    { perso: 'noble-homme', variante: 0, nom: 'Le second lettré' },
+    envoyeReyon:{ perso: 'noble-homme', variante: 1, nom: 'L\'envoyé de Reyon' },
+    garcon:     { perso: 'clovis', variante: 2, nom: 'Le garçon de Germie' },
+    officier:   { perso: 'officier-colonie', variante: 0, nom: 'Le lieutenant' },
+    officiere:  { perso: 'officier-colonie', variante: 1, nom: 'L\'officière' }
   };
 })();

@@ -415,6 +415,63 @@
     g.rect(98, 40, 5, 6, '#3a3a3a'); g.rect(97, 39, 7, 1, '#5a5a5a');
   };
 
+  /* ---------- chapitre III ---------- */
+  function assombrir(g, f, teinte) {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const c = g.px[y][x]; if (!c || c[0] !== '#') continue;
+      const r = parseInt(c.slice(1, 3), 16), v = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
+      const h = n => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+      g.px[y][x] = '#' + h(r * f + teinte[0]) + h(v * f + teinte[1]) + h(b * f + teinte[2]);
+    }
+  }
+  DECORS['jardin-nuit'] = function (g) {
+    DECORS.jardin(g); assombrir(g, 0.32, [4, 6, 16]);
+    for (let x = 0; x < W; x++) for (let y = 0; y < 18; y++) if (hash(x, y) % 89 === 0) g.set(x, y, '#d8d8e8');
+    [[36, 40], [100, 40], [164, 40], [228, 40]].forEach(([x, y]) => { halo(g, x, y, 10, '#3a2e1e'); g.rect(x - 1, y, 3, 4, '#c89a40'); g.anims.flammes.push({ x, y, t: 'bougie' }); });
+  };
+  DECORS.fete = function (g) {
+    DECORS['grande-salle'](g);
+    for (let x = 0; x < W; x++) { const y = 3 + Math.round(Math.abs(Math.sin(x / 10)) * 6); g.set(x, y, '#3a5a30'); if (x % 5 === 0) g.set(x, y + 1, ['#d04a5a', '#e8d070', '#f0e8f0', '#6aa0d8'][x % 4]); }
+    for (let x = 20; x < 240; x += 13) { g.rect(x, 54, 6, 4, '#e8d8c0'); g.set(x + 2, 53, '#c04a4a'); g.set(x + 3, 53, '#f0f0f0'); }
+    g.anims.confettis = true;
+  };
+  DECORS.examen = function (g) {
+    mur(g, PIERRE.chaud, H);
+    for (let i = 0; i < 4; i++) { const x0 = 20 + i * 64; for (let y = 6; y < 56; y++) for (let x = x0; x < x0 + 26; x++) { const arc = y < 18 && Math.pow((x - x0 - 13) / 13, 2) + Math.pow((18 - y) / 12, 2) > 1; if (!arc) g.set(x, y, '#17120f'); } }
+    banniere(g, 120, 2, '#1f3a6e', '#172c54', '#d4af5a');
+    sol(g, 60, DALLES.chaud);
+    // le dais ducal, la table des juges, la petite table de l'élève
+    g.rect(96, 40, 64, 4, '#5a1e24'); g.rect(96, 44, 64, 16, '#3a1418');
+    g.rect(20, 56, 60, 4, '#5a3a24'); g.rect(22, 60, 2, 10, '#2e1e14'); g.rect(76, 60, 2, 10, '#2e1e14'); for (let x = 26; x < 76; x += 9) g.rect(x, 53, 6, 3, '#d8cdb0');
+    g.rect(170, 60, 26, 3, '#5a3a24'); g.rect(172, 63, 2, 8, '#2e1e14'); g.rect(192, 63, 2, 8, '#2e1e14');
+    for (let i = 0; i < 4; i++) { const x = 178 + (i % 2) * 6, y = 56 + Math.floor(i / 2) * 2; g.rect(x, y, 2, 2, i % 2 ? '#f0ece4' : '#1a1814'); }
+    [54, 182].forEach(x => torche(g, x, 30));
+  };
+  // le film projeté : un rectangle de lumière sur le mur de la chambre, image sépia qui tremble
+  const IMAGES = {
+    plaine(c) { for (let y = 0; y < 34; y++) for (let x = 0; x < 64; x++) c(x, y, y < 18 ? 0.25 + y * 0.01 : 0.55 + ((x + y * 3) % 7 < 2 ? 0.15 : 0)); [[30, 24], [31, 24], [30, 25], [31, 25], [30, 26]].forEach(([x, y]) => c(x, y, 0.95)); },
+    noir(c) { for (let y = 0; y < 34; y++) for (let x = 0; x < 64; x++) c(x, y, 0.04 + ((x * 7 + y * 13) % 17 === 0 ? 0.08 : 0)); },
+    foret(c) { for (let y = 0; y < 34; y++) for (let x = 0; x < 64; x++) c(x, y, (x * 5) % 9 < 3 ? 0.12 : 0.35); [[32, 25], [32, 26], [32, 27]].forEach(([x, y]) => c(x, y, 0.95)); [[22, 22], [26, 21], [38, 21], [42, 22]].forEach(([x, y]) => { for (let k = 0; k < 8; k++) c(x, y + k, 0.06); }); },
+    prison(c) { for (let y = 0; y < 34; y++) for (let x = 0; x < 64; x++) c(x, y, x % 8 === 0 ? 0.08 : 0.3 + (y > 28 ? 0.1 : 0)); [[26, 24], [26, 25], [26, 26], [36, 24], [36, 25], [36, 26]].forEach(([x, y]) => c(x, y, 0.95)); },
+    fuite(c) { for (let y = 0; y < 34; y++) for (let x = 0; x < 64; x++) c(x, y, y < 16 ? 0.3 : 0.55); for (let k = 0; k < 3; k++) { c(28 + k, 25, 0.95); c(34 + k, 25, 0.95); } c(28, 24, 0.95); c(36, 24, 0.95); },
+    lune(c) { for (let y = 0; y < 34; y++) for (let x = 0; x < 64; x++) { const d = Math.hypot(x - 46, y - 9); c(x, y, d < 5 ? 0.95 : 0.12 + (y > 26 ? 0.2 : 0)); } [[28, 28], [29, 28], [31, 28], [32, 28]].forEach(([x, y]) => c(x, y, 0.8)); }
+  };
+  const SEPIA = v => { const k = Math.max(0, Math.min(1, v)); const h = n => Math.round(n).toString(16).padStart(2, '0'); return '#' + h(40 + 210 * k) + h(32 + 190 * k) + h(22 + 150 * k); };
+  function chambreNoire(g) {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, (x + y) % 7 === 0 ? '#0e0c0a' : '#090807');
+    for (let y = 64; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 4 ? '#14100c' : '#1a140e');
+    g.rect(224, 50, 12, 8, '#2a2a2e'); g.rect(226, 58, 1, 14, '#1e1e20'); g.rect(233, 58, 1, 14, '#1e1e20'); ell2(g, 222, 53, 2, 2, '#3a3a40');
+  }
+  Object.keys(IMAGES).forEach(nom => {
+    DECORS['film-' + nom] = function (g) {
+      chambreNoire(g);
+      for (let x = 168; x < 222; x++) for (let y = 8; y < 76; y++) { const t = (222 - x) / 54, half = 2 + t * 32; if (Math.abs(y - 53 + t * 11) < half && hash(x, y) % 7 === 0) g.set(x, y, '#2a2418'); }
+      g.rect(38, 6, 132, 72, '#1a1610');
+      IMAGES[nom]((x, y, v) => g.rect(40 + 2 * x, 8 + 2 * y, 2, 2, SEPIA(v)));
+      g.anims.film = nom;
+    };
+  });
+
   /* ---------- le mouvement ---------- */
   const NUAGE = [[0, 1, 4], [2, 0, 6], [1, 2, 8]];
   function nuages(a, t, y0, n, coul, vitesse) {
@@ -501,6 +558,16 @@
     if (t % 160 === 0 || t % 160 === 3) a.rect(0, 0, W, H, 'rgba(200,210,230,0.18)');
   };
   ANIM['tente-duc'] = (a, t) => { const o = Math.round(Math.sin(t / 9)); for (let y = 8; y < 64; y++) a.set(218 + o + (y - 8) * 0.35, y, '#e8e2c8'); particules(a, t, 8, ['#b8a888'], 0.1, 0.2, 10, 60, 190, 240); };
+  ANIM.fete = (a, t) => { particules(a, t, 26, ['#d04a5a', '#e8d070', '#f0e8f0', '#6aa0d8'], 0.3, 0.35, 0, 56, 10, 246); };
+  ANIM['jardin-nuit'] = (a, t) => { for (let k = 0; k < 6; k++) { const x = hash(k, 7) % W, y = hash(k, 9) % 16; if ((t + k * 5) % 15 < 2) a.set(x, y, '#ffffff'); } particules(a, t, 8, ['#9ac850', '#c8e070'], 0.2, -0.05, 30, 60, 20, 236); };
+  ANIM.examen = (a, t) => particules(a, t, 14, ['#5a4636'], 0.2, 0.25, 6, 56, 20, 236);
+  Object.keys(IMAGES).forEach(nom => {
+    ANIM['film-' + nom] = (a, t) => {
+      for (let i = 0; i < 60; i++) a.set(40 + (hash(i, t) % 128), 8 + (hash(t, i) % 68), (i + t) % 2 ? '#d8c8a0' : '#1a1410');      // grain
+      if (t % 9 === 0) a.rect(40 + (t * 7) % 128, 8, 1, 68, 'rgba(240,230,200,0.25)');                                                 // rayure
+      if (t % 5 < 1) a.rect(40, 8, 128, 68, 'rgba(0,0,0,0.18)');                                                                        // scintillement
+    };
+  });
   ['bureau', 'chambre', 'salle-a-manger', 'appartements', 'couloir'].forEach(l => { ANIM[l] = ANIM[l] || (() => { }); });
 
   function animerCommun(a, t, anims) {

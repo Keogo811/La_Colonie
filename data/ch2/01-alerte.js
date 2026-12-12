@@ -3,6 +3,7 @@
   const LC = window.LA_COLONIE;
 
   LC.scene('c2_alerte', { debutChapitre: 2, acte: 7, titre: 'Feu sur Vermillon', carte: ['Chapitre II', 'Feu sur Vermillon'], lieu: 'etude', nomLieu: 'Salle d\'étude', garde: 'forte', presents: ['alexandra'] }, [
+    EFFETS({ soupcons: -4 }),
     P('Soixante-troisième jour.'),
     N('La craie trace ses derniers signes sur l\'ardoise. Une déclinaison. Der Hund, des Hundes, dem Hund.'),
     D('alexandra', 'neutre', 'Dem Hund… Mademoiselle, pourquoi le chien change de nom quand on lui donne quelque chose ?'),
