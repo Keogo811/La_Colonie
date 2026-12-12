@@ -26,6 +26,19 @@
     paysan:     { perso: 'paysan', variante: 0, nom: 'Le paysan' },
     vieillard:  { perso: 'paysan', variante: 1, nom: 'Le vieillard' },
     paysanne:   { perso: 'paysan', variante: 2, nom: 'La paysanne' },
-    cocher:     { perso: 'paysan', variante: 3, nom: 'Le cocher' }
+    cocher:     { perso: 'paysan', variante: 3, nom: 'Le cocher' },
+
+    // chapitre II
+    duc_armure: { perso: 'duc', variante: 1, nom: 'Le Duc' },
+    general:    { perso: 'general', nom: e => e.drapeaux.nomGeneral ? 'Le général de Montclair' : 'Le général de Reyon' },
+    lieutReyon: { perso: 'chevalier', variante: 2, nom: 'Le lieutenant de Reyon' },
+    messager:   { perso: 'chevalier', variante: 0, nom: 'Le messager' },
+    garde_a:    { perso: 'chevalier', variante: 3, nom: 'Le vieux garde' },
+    lothar:     { perso: 'chevalier', variante: 1, nom: e => e.drapeaux.nomLothar ? 'Lothar' : 'Le jeune garde' },
+    brigand:    { perso: 'paysan', variante: 3, nom: 'Le brigand' },
+    hache:      { perso: 'paysan', variante: 1, nom: 'L\'homme à la hache' },
+    brigand2:   { perso: 'chevalier', variante: 2, nom: 'Le brigand en cuirasse' },
+    survivante: { perso: 'paysan', variante: 2, nom: 'La survivante' },
+    chevalier:  { perso: 'chevalier', variante: 0, nom: 'Un chevalier' }
   };
 })();

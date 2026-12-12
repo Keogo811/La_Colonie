@@ -255,7 +255,7 @@
     N('Il est tard. La bougie a fondu jusqu\'à la moitié.'),
     N('Adelheid est à la fenêtre. Dehors, la lune, pleine et nette. En bas, les lueurs des fermes, une à une, s\'éteignent.'),
     P('Soixantième jour.'),
-    SI(e => e.jauges.alexandra >= 45,
+    SI(e => e.jauges.alexandra >= 36,
       [P('L\'enfant me tutoie. Elle m\'attend devant la porte chaque matin. Elle a pris ma main dans la cour, et je ne l\'ai pas retirée.'), P('Objectif atteint. C\'est ce que j\'écrirai.')],
       [SI(e => e.jauges.alexandra >= 25,
         [P('L\'enfant m\'écoute. Elle me cherche des yeux quand elle a fini un calcul. Elle ne sait pas encore si elle m\'aime ou si elle me craint.'), P('Les deux, sans doute. C\'est ce qu\'il faut.')],
@@ -284,24 +284,26 @@
     ]),
     N('Au-dehors, la lune continue sa course au-dessus de Vermillon.'),
     N('Elle ne sait pas encore que dans quelques jours, le ciel de la vallée sera rouge.'),
-    FIN()
+    FIN('c2_alerte')
   ]);
 
-  LC.bilanChapitre = function (e) {
+  LC.bilans = LC.bilans || {};
+  LC.bilans[1] = function (e) {
     const j = e.jauges, t = e.traits, l = [];
-    l.push(j.alexandra >= 45 ? 'Alexandra s\'est attachée à toi. Elle te tutoie, elle t\'attend chaque matin.'
+    l.push(j.alexandra >= 36 ? 'Alexandra s\'est attachée à toi. Elle te tutoie, elle t\'attend chaque matin.'
       : j.alexandra >= 25 ? 'Alexandra t\'écoute, partagée entre la crainte et la curiosité.'
         : 'Alexandra t\'obéit, sans plus. Le lien est fragile.');
-    const fort = Object.entries(t).sort((a, b) => b[1] - a[1])[0][0];
+    const depart = { discipline: 2, lucidite: 2, empathie: 10 };
+    const fort = Object.keys(t).sort((a, b) => (t[b] - depart[b]) - (t[a] - depart[a]))[0];
     l.push({ discipline: 'Elle se tient droite, elle recommence sans se plaindre. Tu lui as appris la discipline.', lucidite: 'Elle écoute les petits mots, elle vérifie les comptes. Tu lui as appris à voir.', empathie: 'Elle regarde les enfants pieds nus et pose des questions. Elle a gardé son cœur, malgré toi ou grâce à toi.' }[fort]);
-    l.push(j.colonie >= 70 ? 'Le QG est satisfait. Ton nom remonte la liste.' : j.colonie >= 40 ? 'Le QG attend davantage.' : 'Le QG doute de toi. Ta famille le sentira.');
+    l.push(j.colonie >= 60 ? 'Le QG est satisfait. Ton nom remonte la liste.' : j.colonie >= 45 ? 'Le QG attend davantage.' : 'Le QG doute de toi. Ta famille le sentira.');
     l.push(j.soupcons >= 70 ? 'La cour te surveille de très près. Un faux pas, et tout s\'effondre.' : j.soupcons >= 45 ? 'Le Duc te fait surveiller. Il te prend au sérieux.' : 'On te croit ce que tu prétends être. Pour l\'instant.');
     const ennemis = [];
     if (e.rel.senechal <= -3) ennemis.push('le sénéchal');
     if (e.drapeaux.eruditEnnemi || e.drapeaux.eruditMenace) ennemis.push('maître Aubrac de Reyon');
     if (e.rel.duchesse <= -3) ennemis.push('la Duchesse');
     if (ennemis.length) l.push('Tu t\'es fait des ennemis : ' + ennemis.join(', ') + '.');
-    l.push(`Tentatives : ${e.tentatives || 1}. Le chapitre II n\'est pas encore écrit.`);
+    l.push(`Tentatives : ${e.tentatives || 1}.`);
     return l;
   };
 })();

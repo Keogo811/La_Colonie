@@ -127,7 +127,7 @@
     P('J\'ai la charge.'),
     P('Le Duc m\'a choisie trop facilement. Il a ses raisons. Je dois les trouver avant qu\'il trouve les miennes.'),
     P('La Duchesse me déteste. Pas un problème. Tant que l\'enfant me suit, les parents suivront.'),
-    SI(e => e.jauges.alexandra >= 25,
+    SI(e => e.jauges.alexandra >= 24,
       [P('L\'enfant… L\'enfant me regardait comme on regarde une énigme. C\'est un bon début.')],
       [P('L\'enfant me regarde comme on regarde une énigme désagréable. Il faudra corriger ça.')]),
 

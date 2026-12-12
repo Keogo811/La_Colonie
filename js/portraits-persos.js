@@ -726,6 +726,36 @@
     finir(g, canvas);
   }
 
+  /* ================= LE GÉNÉRAL DE REYON (Aldric de Montclair) ================= */
+  function general(canvas, lieu) {
+    const g = preparer(canvas, lieu), { set, ell } = g, p = PEAU.clair;
+    const R = { D: '#6a2a14', M: '#9a4420', L: '#c2622c', H: '#d98a4a' };     // roux
+    ell(48, 41, 19, 17, () => R.D);
+    // cape rouge de Reyon, armure dorée gravée
+    for (let y = 76; y < 96; y++) { const w = 31 + (y - 76) * 0.5; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, x < 48 - w + 4 ? '#5e1116' : '#8a1a20'); }
+    const A = { D: '#6a5424', S: '#957638', M: '#c3a052', L: '#e2c77c', R: '#f6e6ae' };
+    buste(g, { cou: 13, epaules: 29, M: A.M, S: A.S, L: A.L, y0: 78 });
+    for (let y = 82; y < 96; y++) { set(48, y, A.R); set(47, y, A.L); set(49, y, A.S); }
+    for (let y = 84; y < 96; y += 4) for (let x = 39; x <= 57; x++) if ((x + y) % 3 === 0) set(x, y, A.D);   // gravures
+    ell(48, 89, 3, 3, (x, y, nx, ny) => ny < -0.2 ? '#f2d0d0' : '#a01c24');                                 // lion de Reyon, stylisé
+    for (let y = 72; y <= 80; y++) { const w = 9 + (y - 72) * 0.6; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, (y % 3 === 0) ? A.D : (x > 48 + w - 3 ? A.L : A.M)); }
+    [-1, 1].forEach(sg => { for (let k = 0; k < 3; k++) ell(48 + sg * 26, 82 + k * 4, 9 - k * 0.5, 4, (x, y, nx, ny) => ny < -0.55 ? '#a01c24' : (ny < -0.1 ? A.R : (sg * nx > 0.2 ? A.L : (ny > 0.5 ? A.D : A.M)))); });
+    cou(g, p, 42, 54, 68, 78);
+    const hw = tete(g, { peau: p, top: 30, chin: 72, cheekY: 50, largeur: 17.5, forme: 'carre', menton: 8 });
+    for (let y = 53; y <= 60; y++) { set(Math.ceil(48 - hw(y)) + 3, y, p.S); set(Math.floor(48 + hw(y)) - 3, y, p.S); }
+    yeux(g, { y: 48, ecart: 8, couleur: 'bleu', taille: 'normal', homme: true, rides: true, reflets: 1, sourcils: { couleur: R.M, epais: true, forme: 'bas' } }, p);
+    nezDroit(g, 51, 57, p);
+    barbe(g, { mouthY: 64, chin: 72, type: 'carree', couleur: { D: R.D, M: R.M, L: R.L } }, hw);
+    bouche(g, { y: 64, l: 3, D: '#7a4638', M: '#9a5e4e', levre: false }, p);
+    // cheveux roux courts, tirés en arrière, tempes dégarnies
+    for (let x = 30; x <= 66; x++) for (let y = 22; y <= 33 + (Math.abs(x - 48) > 15 ? 7 : 0); y++) {
+      if (Math.pow((x - 48) / 19.5, 2) + Math.pow((y - 40) / 18.5, 2) > 1) continue;
+      if (y > 31 && Math.abs(x - 48) > 9 && Math.abs(x - 48) < 15) continue;
+      set(x, y, (x * 3 + y) % 5 === 0 ? R.H : ((x + y) % 4 === 0 ? R.D : R.M));
+    }
+    finir(g, canvas);
+  }
+
   /* ================= KARL STRATEGGER ================= */
   function karl(canvas, lieu) {
     const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.pale;
@@ -1149,6 +1179,7 @@
     'alexandra-enfant': { nom: 'Alexandra, 9 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baille'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'enfant')) },
     'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'ado')) },
     'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l) => alexandra(c, l, 'adulte')) },
+    general:   { nom: 'Le général de Reyon', groupe: 'Personnages', speciales: ['regard', 'plisse', 'sourire'], expressions: ['neutre', 'mepris', 'colereFroide', 'sourireCruel', 'surprise', 'mefiance'], dessiner: avec(general) },
     duc:       { nom: 'Le Duc', groupe: 'Personnages', speciales: ['regard', 'sourire', 'soupir'], variantes: ['Tenue de cour', 'En armure'], expressions: ['neutre', 'joie', 'colere', 'colereCri', 'inquiet', 'triste', 'surprise', 'fatigue'], dessiner: avec(duc) },
     duchesse:  { nom: 'La Duchesse', groupe: 'Personnages', speciales: ['regardCoin', 'soupir', 'baisse', 'vent'], expressions: ['neutre', 'mepris', 'colere', 'joie', 'inquiet', 'triste', 'peur'], dessiner: avec(duchesse) },
     clovis:    { nom: 'Clovis', groupe: 'Personnages', speciales: ['regard', 'rire', 'grimace', 'baille'], variantes: ['Enfant', 'Adolescent'], expressions: ['neutre', 'rire', 'moue', 'peur', 'larmes', 'surprise'], dessiner: avec(clovis) },

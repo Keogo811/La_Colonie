@@ -407,7 +407,7 @@
     ])
   ]);
 
-  LC.scene('c1_ronde', { acte: 2, lieu: 'couloir', nomLieu: 'Couloirs, la nuit', garde: 'faible', presents: [] }, [
+  LC.scene('c1_ronde', { nuit: true, acte: 2, lieu: 'couloir', nomLieu: 'Couloirs, la nuit', garde: 'faible', presents: [] }, [
     N('Elle sort pieds nus, ses souliers à la main. La pierre est glacée.'),
     N('L\'aile des études. Un escalier. Un palier avec deux portes : une lingerie, une chapelle. Un autre escalier, plus large, qui descend vers la cour haute.'),
     P('Vingt-deux marches. Une meurtrière tous les huit pas. Une torche sur trois éteinte, par économie.'),

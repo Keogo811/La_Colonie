@@ -30,17 +30,35 @@ L'histoire peut s'écarter du livre, tant que c'est réaliste et cohérent avec 
 | **Soupçons** | Méfiance de la cour | 35 | À 100 : Adelheid est démasquée |
 
 - Survoler un choix montre **quelles** jauges il touche, pas dans quel sens. C'est le principe de Reigns.
+- Les gains de Colonie, Famille et Alexandra sont ralentis (`LC.ECHELLE_GAINS` : ×0,45, ×0,6, ×0,6) pour qu'elles montent sur plusieurs chapitres. Les baisses et les soupçons ne sont pas ralentis.
+
+### Paliers de la jauge Colonie (validés par Keogo)
+
+| Colonie | Effet |
+|---|---|
+| 0 | Un assassin est envoyé (échec) |
+| moins de 25 | Méfiance des agents, plus de soutien, informations coupées |
+| 25 à 39 | Pénalités, malus, perte de confiance graduelle (la famille paie) |
+| 40 à 49 | Rien de particulier |
+| 50 à 59 | Petits avantages : informations minimes venues de l'arrière |
+| 60 à 69 | Objets envoyés |
+| 70 à 79 | Petit renfort (pas forcément des soldats) |
+| 80 à 89 | Renfort léger |
+| 90 à 98 | Renfort massif |
+| 99-100 | Fin spéciale (préparée par Keogo), avec des avantages pour l'avenir lointain |
+
+Dans le code : `LC.palierColonie(valeur)`.
 - La jauge **Famille** ne baisse que pour des fautes d'Adelheid que la Colonie remarque : un rapport vide, une mission compromise, la mort de Karl causée par elle…
 
 ### La fiche d'Alexandra
 
-On peut l'ouvrir à tout moment. Elle montre les trois traits que le joueur façonne, sur une échelle de 0 à 10 :
+On peut l'ouvrir à tout moment. Elle montre les trois traits que le joueur façonne, sur une échelle de 0 à 20 (validé par Keogo). Les traits peuvent aussi baisser selon les événements et les choix :
 
 | Trait | Départ | Ce qui le monte | À quoi il sert plus tard |
 |---|---|---|---|
 | **Discipline** | 2 | Corrections, exigence, récompenses différées | Obéir sous pression, tenir son rang, tirer au siège |
 | **Lucidité** | 2 | Vérité crue, logique, observation | Voir les manipulations (de Reyon, de Karl, d'Adelheid) |
-| **Empathie** | 5 | Réconfort, contes, laisser parler le Duc | Supplier, épargner, devenir figure de résistance |
+| **Empathie** | 10 | Réconfort, contes, laisser parler le Duc | Supplier, épargner, devenir figure de résistance |
 
 Ces traits débloquent ou verrouillent des options pour Alexandra elle-même : au gisement, au conseil, au siège. Un choix verrouillé reste visible, avec la raison du verrou. Le joueur comprend ainsi que d'autres routes existent.
 
@@ -94,7 +112,7 @@ Chaque scène déclare le niveau de garde du lieu. Par défaut, c'est celui du c
 
 1. **Les lettres du petit frère :** c'est vraiment lui qui écrit, mais sous la supervision de la Colonie. Le QG lit chaque lettre d'abord, dans les deux sens, et ne la remet au frère qu'après inspection. Un rapport codé maladroit est donc vu par le QG.
 2. **Démasquée :** les conséquences dépendent du moment et de la garde présente (voir section 4). Adelheid sait se battre.
-3. **Renforts de la Colonie :** possibles seulement si la jauge Colonie est élevée (**[À VALIDER] seuil proposé : 70**), ou si Adelheid possède un excellent prétexte, un objet ou une information de valeur. Par exemple : le pétrole, la lettre de Reyon, les plans du château. Sinon, la Colonie refuse.
+3. **Renforts de la Colonie :** selon les paliers ci-dessus, ou si Adelheid possède un excellent prétexte, un objet ou une information de valeur. Par exemple : le pétrole, la lettre de Reyon, les plans du château. Sinon, la Colonie refuse.
 4. **Si Karl meurt :** un autre officier le remplace, mais la Colonie perd une force. La famille d'Adelheid n'est en danger que si sa mort est liée à une faute d'Adelheid.
 5. **Alexandra qui trahit Adelheid :** voir section 4. Avant les révélations, c'est un échec. Après, c'est la route de la résistance.
 6. **Noms :** les titres servent de noms. La Duchesse, le capitaine, le sénéchal.
@@ -128,8 +146,8 @@ Chaque chapitre se termine par :
 | Mentir sur son origine | Ch. 1 | Le Duc a vu la délégation de Trières : si c'est découvert, gros gain de Soupçons au ch. 2 |
 | Laisser Alexandra trouver la fraude du sénéchal | Ch. 1 | Le sénéchal devient hostile, le guet-apens du ch. 2 est plus violent. Ne rien dire garde un levier contre lui. |
 | Révéler son vrai âge | Ch. 1 | Plus de lien avec Alexandra, la Duchesse plus hostile |
-| Épargner le garde survivant | Ch. 2 | Il témoigne, ou il devient un allié qui doit sa vie à Adelheid (**[À VALIDER]**) |
-| Montrer la lettre de Reyon dès l'acte 10 | Ch. 2 | Le Duc se révolte 4 ans plus tôt : branche hors du livre (**[À VALIDER]**) |
+| Épargner le garde survivant (Lothar) | Ch. 2 | Validé : s'il jure le silence et lui doit quelque chose, il se tait et devient un allié ; s'il a vu le « tonnerre » et qu'on lui ment ou qu'on ne dit rien, il en parle (soupçons) |
+| Montrer la lettre de Reyon dès le ch. 2 | Ch. 2 | Validé : possible, mais le Duc reste prudent. Il sait, il se tait, il ne rompt pas avec Reyon. |
 | Au gisement : protéger le Duc, la fille, ou personne | Ch. 5 | La Colonie annexe directement, ou Alexandra devient la figure de transition |
 | Le petit Luger confié ou non à Alexandra | Ch. 7 | Le Duc survit ou meurt pendant le siège |
 
@@ -195,3 +213,7 @@ Retour sur le chapitre 1 en visual novel : l'écriture et les scènes ajoutées 
 ### Interface
 - Historique facile à lire, sans en faire trop.
 - Téléphone en paysage : lecture plus confortable.
+
+### Réponses de Keogo pour le chapitre 2
+- Les pillages des villages : Reyon et le sénéchal, sans la Colonie.
+- Le garde survivant et la lettre de Reyon : voir la section 7.

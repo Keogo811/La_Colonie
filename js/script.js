@@ -10,7 +10,7 @@
    EXPR('qui', 'expr')       un personnage change d'expression    EXPR('adel', 'expr') pour Adelheid
    LIEU('lieu')              change de décor                      ADEL(true|false, 'tenue')
    LIEU('souvenir:lieu')     souvenir d'Adelheid : décor teinté, les autres personnages s'effacent ; LIEU('lieu') pour revenir
-   EFFET('nom')              animation spéciale : secousse, flash, coup, alarme, chat, encre, lettre, lettre-fin
+   EFFET('nom')              animation spéciale : secousse, flash, coup, alarme, chat, encre, lettre, lettre-fin, tir, eclair, sang
    EFFETS({ … })             applique des effets (jauges, traits, relations, drapeaux)
    SI(e => …, [lignes], [lignes sinon])
    CHOIX([ { t: '…', si, verrou, raison, effets, suite: [lignes], aller: 'scène' } ], { minuteur: 8 })
@@ -33,7 +33,7 @@
   g.SI = (test, alors, sinon) => ({ type: 'si', test, alors: alors || [], sinon: sinon || [] });
   g.CHOIX = (options, o) => ({ type: 'choix', options, minuteur: o && o.minuteur });
   g.ALLER = id => ({ type: 'aller', id });
-  g.FIN = () => ({ type: 'fin' });
+  g.FIN = suite => ({ type: 'fin', suite });
   g.ECHEC = (titre, texte) => ({ type: 'echec', titre, texte });
   g.EFFET = nom => ({ type: 'effet', nom });
 

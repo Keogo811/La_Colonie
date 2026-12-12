@@ -12,10 +12,22 @@
   const borne = (v, a, b) => Math.max(a, Math.min(b, v));
 
   LC.JAUGES = JAUGES;
+  LC.TRAIT_MAX = 20;
+  // Les gains de jauge sont ralentis pour que Colonie, Famille et Alexandra montent sur plusieurs chapitres.
+  // Les baisses et les soupçons ne sont pas ralentis.
+  LC.ECHELLE_GAINS = { colonie: 0.45, famille: 0.6, alexandra: 0.6 };
+
+  /* Paliers de la jauge Colonie (validés par Keogo) :
+     0 : un assassin est envoyé (échec) · moins de 25 : méfiance des agents, plus aucun soutien, informations coupées
+     25 à 39 : pénalités, perte de confiance graduelle · 40 à 49 : rien
+     50 à 59 : petits avantages, informations minimes de l'arrière · 60 à 69 : objets envoyés
+     70 à 79 : petit renfort (pas forcément des soldats) · 80 à 89 : renfort léger · 90 à 98 : renfort massif
+     99-100 : fin spéciale (préparée par Keogo) */
+  LC.palierColonie = v => v <= 0 ? 'assassin' : v < 25 ? 'abandon' : v < 40 ? 'malus' : v < 50 ? 'neutre' : v < 60 ? 'infos' : v < 70 ? 'objets' : v < 80 ? 'renfort-petit' : v < 90 ? 'renfort-leger' : v < 99 ? 'renfort-massif' : 'fin-speciale';
   LC.etatInitial = () => ({
-    version: 2, chapitre: 1, scene: null,
+    version: 3, chapitre: 1, scene: null,
     jauges: { colonie: 50, famille: 60, alexandra: 20, soupcons: 35 },
-    traits: { discipline: 2, lucidite: 2, empathie: 5 },
+    traits: { discipline: 2, lucidite: 2, empathie: 10 },
     rel: { duc: 0, duchesse: 0, senechal: 0, capitaine: 0, nourrice: 0, karl: 0 },
     drapeaux: {}, journal: [], tentatives: 1, reprise: null
   });
@@ -24,7 +36,14 @@
   /* ---------- sauvegarde (au début de chaque scène) ---------- */
   LC.sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(LC.etat)); } catch (e) { } };
   LC.lireSauvegarde = () => {
-    try { const e = JSON.parse(localStorage.getItem(CLE)); return e && e.version === 2 && LC.scenes[e.scene] ? e : null; } catch (e) { return null; }
+    try {
+      const e = JSON.parse(localStorage.getItem(CLE));
+      if (e && e.version === 2) {           // anciennes parties : empathie passée de 5 à 10 au départ
+        const maj = x => { if (x && x.traits) x.traits.empathie = Math.min(20, x.traits.empathie + 5); };
+        maj(e); maj(e.reprise); e.version = 3; if (e.reprise) e.reprise.version = 3;
+      }
+      return e && e.version === 3 && LC.scenes[e.scene] ? e : null;
+    } catch (e) { return null; }
   };
   LC.effacerSauvegarde = () => { try { localStorage.removeItem(CLE); } catch (e) { } };
 
@@ -34,9 +53,12 @@
     if (!fx) return variations;
     if (typeof fx === 'function') fx = fx(e) || {};
     JAUGES.forEach(j => {
-      if (typeof fx[j] === 'number' && fx[j]) { const av = e.jauges[j]; e.jauges[j] = borne(av + fx[j], 0, 100); if (e.jauges[j] !== av) variations[j] = e.jauges[j] - av; }
+      if (typeof fx[j] === 'number' && fx[j]) {
+        let d = fx[j];
+        if (d > 0 && LC.ECHELLE_GAINS[j]) d = Math.max(1, Math.round(d * LC.ECHELLE_GAINS[j]));
+        const av = e.jauges[j]; e.jauges[j] = borne(av + d, 0, 100); if (e.jauges[j] !== av) variations[j] = e.jauges[j] - av; }
     });
-    if (fx.traits) TRAITS.forEach(t => { if (typeof fx.traits[t] === 'number') { e.traits[t] = borne(e.traits[t] + fx.traits[t], 0, LC.plafondTraits || 10); if (fx.traits[t]) variations['trait:' + t] = fx.traits[t]; } });
+    if (fx.traits) TRAITS.forEach(t => { if (typeof fx.traits[t] === 'number') { e.traits[t] = borne(e.traits[t] + fx.traits[t], 0, LC.TRAIT_MAX); if (fx.traits[t]) variations['trait:' + t] = fx.traits[t]; } });
     if (fx.rel) Object.keys(fx.rel).forEach(p => { e.rel[p] = borne((e.rel[p] || 0) + fx.rel[p], -5, 5); });
     if (fx.drapeaux) Object.assign(e.drapeaux, fx.drapeaux);
     if (fx.fn) fx.fn(e);
@@ -49,10 +71,11 @@
 
   /* ---------- échecs ---------- */
   const ECHECS = {
-    rappel: { titre: 'Rappelée', texte: [
+    rappel: { titre: 'Relevée', texte: [
       'La lettre du QG ne porte aucun croquis dans les marges. On ne lui parle plus en initiée.',
       '« Agente Stein. Résultats insuffisants. Vous êtes relevée. Un remplaçant sera désigné. »',
-      'Elle sait ce que le Parti fait des agents relevés. Elle sait ce qu\'il fait de leurs pères.'] },
+      'Trois nuits plus tard, un colporteur demande l\'hospitalité au château. Il a un accent qu\'elle reconnaît.',
+      'Elle sait ce que le Parti fait des agents relevés. Elle comprend trop tard qu\'on ne la ramènera pas.'] },
     famille: { titre: 'Le prix de l\'échec', texte: [
       'La lettre porte l\'écriture de son petit frère. Les mots ne sont pas les siens.',
       '« Père a été relevé de la ferme collective. Nous avons été relogés. Je ne pourrai plus t\'écrire aussi souvent. »',
@@ -125,7 +148,7 @@
         case 'effets': LC.ui.variations(LC.appliquerEffets(L.fx)); break;
         case 'si': R.pile.push({ l: (L.test(LC.etat) ? L.alors : L.sinon) || [], i: 0 }); break;
         case 'aller': if (controle()) return; return R.entrer(L.id);
-        case 'fin': if (controle()) return; R.attente = 'fin'; return LC.ui.finChapitre();
+        case 'fin': if (controle()) return; R.attente = 'fin'; return LC.ui.finChapitre(L.suite);
         case 'echec': return echouer({ type: 'script', titre: L.titre, texte: L.texte });
         case 'choix': {
           if (controle()) return;

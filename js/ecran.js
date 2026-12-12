@@ -248,6 +248,7 @@
   ui.scene = function (s) {
     $('titre').hidden = true; $('echec').hidden = true; $('fin').hidden = true;
     poserDecor(s.lieu || 'noir', true);
+    haut.classList.toggle('nuit', !!s.nuit);
     haut.querySelectorAll('.calque').forEach(c => c.remove());
     [...etatEcran.presents.keys()].forEach(q => retirerPerso(q, true));
     etatEcran.parle = null;
@@ -336,6 +337,15 @@
         break;
       }
       case 'encre': encre(); break;
+      case 'tir': calque('tir', 260); rejouer(haut, 'secousse'); break;
+      case 'eclair': calque('eclair', 900); break;
+      case 'sang': {
+        const c = document.createElement('canvas'); c.width = 160; c.height = 50; c.className = 'calque sang';
+        const x = c.getContext('2d');
+        for (let k = 0; k < 70; k++) { const a = Math.random() * 6.28, d = Math.pow(Math.random(), 1.6) * 40; x.fillStyle = k % 3 ? '#5a0a0e' : '#7a1014'; x.fillRect(Math.round(80 + Math.cos(a) * d * 1.6), Math.round(25 + Math.sin(a) * d * 0.5), 1 + (k % 2), 1); }
+        haut.appendChild(c); setTimeout(() => c.classList.add('part'), 1800); setTimeout(() => c.remove(), 3000);
+        break;
+      }
       case 'lettre': lettre(true); break;
       case 'lettre-fin': lettre(false); break;
     }
@@ -350,12 +360,15 @@
     $('echec-texte').innerHTML = (e.texte || []).map(p => `<p>${echapper(p)}</p>`).join('') + `<p class="note">Le chapitre reprend à son début.</p>`;
     $('echec').hidden = false;
   };
-  ui.finChapitre = function () {
+  ui.finChapitre = function (suite) {
     etatEcran.rapide = false; etatEcran.auto = false; majBoutons(); viderChoix();
-    const bilan = LC.bilanChapitre ? LC.bilanChapitre(LC.etat) : [];
+    const n = LC.etat.chapitre || 1, bilan = (LC.bilans && LC.bilans[n]) ? LC.bilans[n](LC.etat) : [];
+    $('fin-titre').textContent = 'Fin du chapitre ' + ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][n];
     $('fin-texte').innerHTML = bilan.map(p => `<p>${echapper(p)}</p>`).join('');
+    etatEcran.suiteChapitre = suite && LC.scenes[suite] ? suite : null;
+    $('fin-suite').hidden = !etatEcran.suiteChapitre;
+    if (etatEcran.suiteChapitre) { LC.etat.scene = etatEcran.suiteChapitre; LC.sauver(); } else LC.effacerSauvegarde();
     $('fin').hidden = false;
-    LC.effacerSauvegarde();
   };
 
   /* ---------- fenêtres ---------- */
@@ -379,7 +392,7 @@
     if (id === 'fiche') {
       const t = LC.etat.traits, a = LC.etat.jauges.alexandra;
       const lien = a < 15 ? 'Elle a peur de toi.' : a < 30 ? 'Elle t\'observe, méfiante et curieuse.' : a < 50 ? 'Elle cherche ton approbation.' : a < 70 ? 'Elle t\'attend chaque matin.' : 'Elle te fait confiance. Entièrement.';
-      const barre = v => '■'.repeat(v) + '□'.repeat(10 - v);
+      const barre = v => '■'.repeat(Math.round(v / 2)) + '□'.repeat(10 - Math.round(v / 2)) + `  ${v}/20`;
       $('fiche-contenu').innerHTML = Object.keys(NOMS_TRAITS).map(k => `<div class="fiche-ligne"><span>${NOMS_TRAITS[k][0].toUpperCase() + NOMS_TRAITS[k].slice(1)}</span><span>${barre(t[k])}</span></div>`).join('') + `<p>${lien}</p>`;
     }
     $(id).hidden = false;
@@ -403,6 +416,7 @@
   $('m-titre').onclick = () => { fermer(); montrerTitre(); };
   $('echec-reprise').onclick = () => { $('echec').hidden = true; etatEcran.histo = []; R.recommencerChapitre(); };
   $('fin-retour').onclick = () => montrerTitre();
+  $('fin-suite').onclick = () => { $('fin').hidden = true; R.entrer(etatEcran.suiteChapitre); };
   $('b-nouvelle').onclick = () => { etatEcran.histo = []; R.nouvellePartie(); };
   $('b-continuer').onclick = () => { etatEcran.histo = []; R.continuer(); };
   $('b-apropos').onclick = () => ouvrir('apropos');

@@ -20,7 +20,8 @@ L'écran est fait de trois bandes horizontales : en haut le décor et les person
 | Semaine | Contenu | État |
 |---|---|---|
 | 1 | Conception, moteur, chapitre 1 (actes 1 à 6) | ✅ jouable, refait en visual novel (environ 40 minutes par route) |
-| 2 | Chapitres 2 et 3 | à venir |
+| 2 | Chapitre 2 (actes 7 à 10) : Feu sur Vermillon | ✅ jouable |
+| 3 | Chapitre 3 | à venir |
 | 3 | Chapitres 4 et 5 | à venir |
 | 4 | Chapitres 6 et 7, épilogues | à venir |
 | 5 | Portraits de tous les personnages, équilibrage, version 1.0 | à venir |
@@ -32,7 +33,7 @@ Les décors larges sont provisoires : la bande du haut aura plus tard ses propre
 | Dossier | Contenu |
 |---|---|
 | `docs/conception.md` | Règles du jeu, règles de l'univers, chapitres, embranchements prévus |
-| `data/ch1/` | Le chapitre 1, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. |
+| `data/ch1/`, `data/ch2/` | Les chapitres, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. |
 | `data/distribution.js` | Qui est qui à l'écran : clé utilisée dans les scènes → portrait et nom affiché |
 | `js/script.js` | Le petit langage des scènes : `N` narration, `P` pensée d'Adelheid, `A` Adelheid parle, `D` un personnage parle, `CHOIX`, `SI`, `ENTRE`, `SORT`… (mode d'emploi en tête du fichier) |
 | `js/vn.js` | Moteur : lecture ligne par ligne, jauges, traits, drapeaux, échecs, sauvegarde, retour au début du chapitre |

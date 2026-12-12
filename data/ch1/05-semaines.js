@@ -239,8 +239,12 @@
     N('L\'après-midi, la lecture. Puis l\'enfant part rejoindre sa famille, et Adelheid reste seule.'),
     N('Le soir, elle écrit. Elle mémorise. Elle brûle.'),
     P('Quarante et unième jour.'),
+    SI(e => !e.drapeaux.infoTransmise, [
+      P('Le QG n\'a encore rien reçu de moi. Quarante et un jours. À la Colonie, on compte les jours aussi.'),
+      EFFETS({ colonie: -3 })
+    ]),
     P('L\'enfant a cessé de compter sur ses doigts. Elle additionne quatre colonnes de tête. Elle se tient droite sans y penser.'),
-    SI(e => e.jauges.alexandra >= 40,
+    SI(e => e.jauges.alexandra >= 33,
       [P('Elle arrive en avance, chaque matin. Elle m\'attend devant la porte.'), P('Hier, elle m\'a apporté une pomme. Je l\'ai mangée devant elle. Elle était contente comme si je lui avais offert un cheval.')],
       [P('Elle travaille. Elle obéit. Elle me regarde encore comme on regarde un orage au loin : avec attention, et de loin.')]),
     P('Mais les bases s\'épuisent. Les leçons « neutres » ne mènent nulle part. On ne façonne pas une duchesse avec des déclinaisons.'),

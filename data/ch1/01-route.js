@@ -2,7 +2,6 @@
 (function () {
   const LC = window.LA_COLONIE;
   LC.premiereScene = 'c1_route';
-  LC.plafondTraits = 6;   // au chapitre I, aucun trait ne dépasse 6 : la suite doit encore pouvoir les façonner
 
   LC.scene('c1_route', { debutChapitre: 1, lieu: 'route', nomLieu: 'Route de Vermillon', carte: ['Chapitre I', 'La préceptrice étrangère'], garde: 'aucune', presents: [] }, [
     N('Le chemin monte depuis l\'aube.'),
