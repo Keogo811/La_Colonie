@@ -7,7 +7,7 @@
   LC.VARIANTE_AGENT = 0;
   LC.DISTRIBUTION = {
     // Alexandra grandit au chapitre IV : le portrait d'adolescente à partir de treize ans
-    alexandra:  { perso: e => (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', variante: e => e.drapeaux.alexTenue === 'colonie' ? 1 : 0, nom: 'Alexandra' },
+    alexandra:  { perso: e => e.drapeaux.alexAdulte ? 'alexandra-adulte' : (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', variante: e => e.drapeaux.alexTenue === 'colonie' ? 1 : 0, nom: 'Alexandra' },
     duc:        { perso: 'duc', variante: 0, nom: 'Le Duc' },
     duchesse:   { perso: 'duchesse', nom: 'La Duchesse' },
     clovis:     { perso: 'clovis', variante: 0, nom: 'Clovis' },
@@ -58,6 +58,17 @@
     // chapitre IV
     gouverneur: { perso: 'gouverneur', nom: 'Le Gouverneur' },
     eva:        { perso: 'eva', nom: 'Eva Achenhaus' },
+    fiedler:    { perso: 'officier-colonie', variante: 2, nom: 'Hauptmann Fiedler' },
+    kessler:    { perso: 'officier-colonie', variante: 3, nom: 'Leutnant Kessler' },
+    'officier-rad': { perso: 'officier-colonie', variante: 4, nom: 'Un officier radical' },
+    brandt:     { perso: 'officier-colonie', variante: 4, nom: 'Major Brandt' },
+    'soldat-ref': { perso: 'soldat-colonie', variante: 2, nom: 'Un réformateur' },
+    'soldat-rad': { perso: 'soldat-colonie', variante: 4, nom: 'Un radical' },
+    'mg-ref':   { perso: 'soldat-colonie', variante: 6, nom: 'Le mitrailleur' },
+    'mg-rad':   { perso: 'soldat-colonie', variante: 7, nom: 'Le mitrailleur' },
+    'lf-ref':   { perso: 'soldat-colonie', variante: 8, nom: 'Le sapeur' },
+    'lf-rad':   { perso: 'soldat-colonie', variante: 9, nom: 'Le sapeur' },
+    'char-ref': { perso: 'soldat-colonie', variante: 2, nom: 'Le chef de char' },
     'soldat-colonie': { perso: 'soldat-colonie', variante: 0, nom: 'Un soldat de la Colonie' },
     'roi-germie': { perso: 'roi-germie', nom: 'Ferrand II de Germie' },
     romen:      { perso: 'romen', variante: 0, nom: 'Les chevaliers de Romen' },

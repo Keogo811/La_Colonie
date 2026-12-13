@@ -8,7 +8,16 @@
 <meta name="theme-color" content="#000000">
 <title>La Colonie</title>
 <meta name="description" content="Visual novel tiré du roman La Colonie de Keogo.">
-<link rel="stylesheet" href="css/style.css">
+<meta http-equiv="Cache-Control" content="no-cache">
+<link rel="stylesheet" href="css/style.css?v=9.0">
+<script>
+/* Si un fichier du jeu plante (vieux fichier en cache, navigateur trop ancien…), on l'écrit à l'écran au lieu de rester noir. */
+window.addEventListener('error', function (ev) {
+  var b = document.getElementById('erreur-chargement');
+  if (!b) { b = document.createElement('div'); b.id = 'erreur-chargement'; b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:999;background:#4a0e14;color:#fff;font:14px monospace;padding:8px 12px;max-height:40vh;overflow:auto'; (document.body || document.documentElement).appendChild(b); b.innerHTML = '<b>Erreur de chargement.</b> Recharge la page sans le cache (ou vide le cache du site). Si ça continue, envoie une capture de ce message.<br>'; }
+  b.innerHTML += (ev.filename ? ev.filename.split('/').slice(-2).join('/') + ':' + ev.lineno + ' — ' : '') + String(ev.message).replace(/</g, '&lt;') + '<br>';
+});
+</script>
 </head>
 <body>
 <div id="ecran">
@@ -63,7 +72,7 @@
         <button id="b-apropos">À propos</button>
         <button id="b-code" class="discret">Code</button>
       </div>
-      <p class="credit">D'après le roman de Keogo</p>
+      <p class="credit">D'après le roman de Keogo · <span id="version">version 9.0</span> · chapitres I à IX</p>
     </div>
   </div>
 
@@ -197,66 +206,76 @@
 <div id="tourner">Tourne ton écran à l'horizontale.</div>
 
 
-<script src="js/portraits-base.js"></script>
-<script src="js/portraits-adelheid.js"></script>
-<script src="js/portraits-persos.js"></script>
-<script src="js/decors.js"></script>
-<script src="js/script.js"></script>
-<script src="js/vn.js"></script>
-<script src="data/distribution.js"></script>
-<script src="data/ch1/01-route.js"></script>
-<script src="data/ch1/02-banquet.js"></script>
-<script src="data/ch1/03-premiere-nuit.js"></script>
-<script src="data/ch1/04-premiere-lecon.js"></script>
-<script src="data/ch1/05-semaines.js"></script>
-<script src="data/ch1/06-terres.js"></script>
-<script src="data/ch1/07-lettre.js"></script>
-<script src="data/ch2/01-alerte.js"></script>
-<script src="data/ch2/02-expedition.js"></script>
-<script src="data/ch2/03-clairiere.js"></script>
-<script src="data/ch2/04-retour.js"></script>
-<script src="data/ch2/05-haltes.js"></script>
-<script src="data/ch3/01-verrier.js"></script>
-<script src="data/ch3/02-projection.js"></script>
-<script src="data/ch3/03-lothar.js"></script>
-<script src="data/ch3/04-examen.js"></script>
-<script src="data/ch3/05-faveur.js"></script>
-<script src="data/ch3/06-saisons.js"></script>
-<script src="data/ch3/07-hiver.js"></script>
-<script src="data/ch3/08-retours.js"></script>
-<script src="data/ch3/09-nuits.js"></script>
-<script src="data/ch4/01-onze.js"></script>
-<script src="data/ch4/02-douze.js"></script>
-<script src="data/ch4/03-treize.js"></script>
-<script src="data/ch4/04-duc.js"></script>
-<script src="data/ch4/05-confidences.js"></script>
-<script src="data/ch4/06-trieres.js"></script>
-<script src="data/ch4/07-deportation.js"></script>
-<script src="data/ch4/08-generosite.js"></script>
-<script src="data/ch5/01-gloire.js"></script>
-<script src="data/ch5/02-huile.js"></script>
-<script src="data/ch5/03-piliers.js"></script>
-<script src="data/ch5/04-riviere.js"></script>
-<script src="data/ch5/05-trieres.js"></script>
-<script src="data/ch6/01-sang.js"></script>
-<script src="data/ch6/02-massacre.js"></script>
-<script src="data/ch6/03-merite.js"></script>
-<script src="data/ch6/04-coercition.js"></script>
-<script src="data/ch6/05-ombres.js"></script>
-<script src="data/ch6/06-veilles.js"></script>
-<script src="data/ch7/01-assaut.js"></script>
-<script src="data/ch7/02-attente.js"></script>
-<script src="data/ch7/03-siege.js"></script>
-<script src="data/ch7/04-trophee.js"></script>
-<script src="data/ch8/01-suzerain.js"></script>
-<script src="data/ch8/02-tutelle.js"></script>
-<script src="data/ch8/03-trieres.js"></script>
-<script src="data/ch8/04-romen.js"></script>
-<script src="data/ch8/05-routes.js"></script>
-<script src="data/ch8/06-entre-deux.js"></script>
-<script src="data/ch8/07-veillees.js"></script>
-<script src="js/arbre.js"></script>
-<script src="js/ecran.js"></script>
-<script src="js/sauvegarde.js"></script>
+<script src="js/portraits-base.js?v=9.0"></script>
+<script src="js/portraits-adelheid.js?v=9.0"></script>
+<script src="js/portraits-persos.js?v=9.0"></script>
+<script src="js/decors.js?v=9.0"></script>
+<script src="js/script.js?v=9.0"></script>
+<script src="js/vn.js?v=9.0"></script>
+<script src="data/distribution.js?v=9.0"></script>
+<script src="data/ch1/01-route.js?v=9.0"></script>
+<script src="data/ch1/02-banquet.js?v=9.0"></script>
+<script src="data/ch1/03-premiere-nuit.js?v=9.0"></script>
+<script src="data/ch1/04-premiere-lecon.js?v=9.0"></script>
+<script src="data/ch1/05-semaines.js?v=9.0"></script>
+<script src="data/ch1/06-terres.js?v=9.0"></script>
+<script src="data/ch1/07-lettre.js?v=9.0"></script>
+<script src="data/ch2/01-alerte.js?v=9.0"></script>
+<script src="data/ch2/02-expedition.js?v=9.0"></script>
+<script src="data/ch2/03-clairiere.js?v=9.0"></script>
+<script src="data/ch2/04-retour.js?v=9.0"></script>
+<script src="data/ch2/05-haltes.js?v=9.0"></script>
+<script src="data/ch3/01-verrier.js?v=9.0"></script>
+<script src="data/ch3/02-projection.js?v=9.0"></script>
+<script src="data/ch3/03-lothar.js?v=9.0"></script>
+<script src="data/ch3/04-examen.js?v=9.0"></script>
+<script src="data/ch3/05-faveur.js?v=9.0"></script>
+<script src="data/ch3/06-saisons.js?v=9.0"></script>
+<script src="data/ch3/07-hiver.js?v=9.0"></script>
+<script src="data/ch3/08-retours.js?v=9.0"></script>
+<script src="data/ch3/09-nuits.js?v=9.0"></script>
+<script src="data/ch4/01-onze.js?v=9.0"></script>
+<script src="data/ch4/02-douze.js?v=9.0"></script>
+<script src="data/ch4/03-treize.js?v=9.0"></script>
+<script src="data/ch4/04-duc.js?v=9.0"></script>
+<script src="data/ch4/05-confidences.js?v=9.0"></script>
+<script src="data/ch4/06-trieres.js?v=9.0"></script>
+<script src="data/ch4/07-deportation.js?v=9.0"></script>
+<script src="data/ch4/08-generosite.js?v=9.0"></script>
+<script src="data/ch5/01-gloire.js?v=9.0"></script>
+<script src="data/ch5/02-huile.js?v=9.0"></script>
+<script src="data/ch5/03-piliers.js?v=9.0"></script>
+<script src="data/ch5/04-riviere.js?v=9.0"></script>
+<script src="data/ch5/05-trieres.js?v=9.0"></script>
+<script src="data/ch6/01-sang.js?v=9.0"></script>
+<script src="data/ch6/02-massacre.js?v=9.0"></script>
+<script src="data/ch6/03-merite.js?v=9.0"></script>
+<script src="data/ch6/04-coercition.js?v=9.0"></script>
+<script src="data/ch6/05-ombres.js?v=9.0"></script>
+<script src="data/ch6/06-veilles.js?v=9.0"></script>
+<script src="data/ch7/01-assaut.js?v=9.0"></script>
+<script src="data/ch7/02-attente.js?v=9.0"></script>
+<script src="data/ch7/03-siege.js?v=9.0"></script>
+<script src="data/ch7/04-trophee.js?v=9.0"></script>
+<script src="data/ch8/01-suzerain.js?v=9.0"></script>
+<script src="data/ch8/02-tutelle.js?v=9.0"></script>
+<script src="data/ch8/03-trieres.js?v=9.0"></script>
+<script src="data/ch8/04-romen.js?v=9.0"></script>
+<script src="data/ch8/05-routes.js?v=9.0"></script>
+<script src="data/ch8/06-entre-deux.js?v=9.0"></script>
+<script src="data/ch8/07-veillees.js?v=9.0"></script>
+<script src="data/ch9/01-grandir.js?v=9.0"></script>
+<script src="data/ch9/02-insurrection.js?v=9.0"></script>
+<script src="data/ch9/03-radicaux.js?v=9.0"></script>
+<script src="data/ch9/04-reformateurs.js?v=9.0"></script>
+<script src="data/ch9/05-medieval.js?v=9.0"></script>
+<script src="data/ch9/07-supplements.js?v=9.0"></script>
+<script src="data/ch9/08-epaisseur.js?v=9.0"></script>
+<script src="data/ch9/09-camps.js?v=9.0"></script>
+<script src="data/ch9/10-cave.js?v=9.0"></script>
+<script src="data/ch9/06-bilan.js?v=9.0"></script>
+<script src="js/arbre.js?v=9.0"></script>
+<script src="js/ecran.js?v=9.0"></script>
+<script src="js/sauvegarde.js?v=9.0"></script>
 </body>
 </html>

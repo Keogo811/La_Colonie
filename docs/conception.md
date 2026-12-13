@@ -336,3 +336,54 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
 **Nouveaux visuels.**
 - Portraits : roi de Germie ; chevaliers de Romen (heaume, tête nue, Légat).
 - Décors : camp-germie, trieres-ville, salon-gouverneur (avec le portrait d'Io), montagne-ski, frontiere-romen, route-controle.
+
+## Chapitre IX (actes 36 à 40) : La Fracture
+
+**Consignes de Keogo.**
+- Le chapitre a cinq actes et **au moins 600 lignes sur la route Colonie** (obligatoire). La route médiévale peut être plus courte.
+- Alexandra grandit en une demi-année et prend l'apparence d'une adulte. La progression est lente, sans ellipse : d'abord adolescente, puis adulte (`drapeaux.alexAdulte`, posé devant le miroir). Pas de nouveau portrait, le texte justifie le changement.
+- **Route Colonie** si : jauge Colonie > 60, le duché n'est pas vassal de Germie, Adel a fait la révélation complète à Alexandra sur la rivière, et Alexandra ≥ 50.
+- **Route médiévale** sinon : le duché sous Germie s'il est vassal, sinon le duché seul avec Germie pour voisin. On n'y voit pas les réformateurs ; on entend seulement le message du Gouverneur à la radio, puis les canons au loin.
+- Sur la route Colonie, Alexandra, Adel et Licht sont invités à Trières. Conférence sur l'avenir de la Colonie : le Gouverneur va plaider pour la guerre ouverte à la prochaine ouverture du portail.
+- L'insurrection des réformateurs : ils somment le Gouverneur de se rendre. Il résiste, tue plusieurs traîtres, et meurt après son message à la radio (texte de Keogo, « Heil Io. »).
+- La guerre civile dure plusieurs jours. **Choisir un camp est obligatoire** (pas de neutralité).
+- **Échecs :** si Adel ou Alexandra meurent, c'est un échec et on revient au dernier point de reprise du chapitre. Licht peut mourir sans échec. Difficulté : un peu difficile.
+- Combats et esquives : chars, MG42, lance-flammes, grenades, fumigènes ; choix de couloirs, de bâtiments et de rues.
+- **Karl reste radical jusqu'au bout.**
+- **Fin réformateurs :** Vahl devient gouverneur avec l'approbation de Berlin.
+- **Fin radicaux :** le portail s'ouvre de lui-même et Eva Achenhaus sort avec de nouveaux soldats. Le chapitre s'arrête à son apparition.
+
+**Moteur.**
+- Les scènes peuvent porter `pointReprise: true`. Un échec ramène alors au dernier point de reprise, plus au début du chapitre. Le chapitre IX en a un au matin de l'insurrection et un à chaque nouveau jour de combat.
+- Les fumigènes et les grenades sont comptés (`drapeaux.ch9.fumi`, `drapeaux.ch9.gren`). Certains choix demandent d'en avoir encore.
+
+**Déroulé, route Colonie.**
+- Tronc commun : l'été et la robe trop courte, la lettre du père, Fiedler, la querelle, l'automne, les vendanges, les conseils d'Alexandra, le plan de Karl, le miroir (Alexandra adulte), la route de Trières, la visite du portail, le mess, la conférence, le mess des officiers, Kessler et son brassard, la veille.
+- L'aube de l'insurrection et le choix du camp, le hall, la radio, le message du Gouverneur, l'après-midi, l'arrière-boutique du tailleur (les deux radios), la première nuit, le tour de garde.
+- **Radicaux :**
+  - Jour 2 : la rue, l'entrepôt (Licht peut mourir), l'hôpital, l'arsenal (MG42 ou grenades), la veillée.
+  - Jour 3 : le char (Licht peut mourir), le duel du clocher, la troisième nuit, le conseil de guerre, les lettres.
+  - Jour 4 : l'aube et le discours de Karl, l'assaut du portail, Eva.
+- **Réformateurs :**
+  - Jour 2 : la cave, les égouts (galeries 7, 8, 9), le lance-flammes (Licht peut mourir), l'usine, l'hôpital de Fräulein Haller.
+  - Jour 3 : le pont du canal, les toits (Licht peut mourir), les prisonniers, la troisième nuit.
+  - Jour 4 : le discours de Vahl, le parc des blindés, la reddition du major Brandt, la mort de Karl, Vahl Gouverneur.
+- Longueur mesurée (parcours sans échec, tests automatiques) : de 612 à 650 lignes ; environ 90 lignes sur la route médiévale.
+
+**Inventions de Claude (à valider).**
+- Officiers et personnages :
+  - **Fiedler**, officier réformateur.
+  - La **Leutnant Kessler** (brassard blanc).
+  - Le **major Brandt**, radical, ancien comptable.
+  - Le sergent **Hartmann**, chef de char de Licht.
+  - Le Stabsarzt Brenner et Fräulein Haller, déjà rencontrés au chapitre VIII.
+  - La famille **Hoffmann** de Hambourg.
+- Karl : œil perdu en Espagne, une femme à Munich.
+- Le passé d'Alexandra : le moulin de la Varenne, le carnet noir.
+- Lieux : les galeries 7, 8, 9 sous Trières ; le pont du canal ; l'école allemande de Trières.
+- Brassards : blanc pour les réformateurs, rouge pour les radicaux (peints à la chaux sur les chars).
+
+**Nouveaux visuels.**
+- Soldats (10 variantes) : homme, femme, brassard blanc ×2, brassard rouge ×2, MG42 (blanc, rouge), lance-flammes (blanc, rouge).
+- Officiers (6 variantes).
+- Décors : trieres-guerre, gouvernement-hall, station-radio, cave-abri, entrepot, egouts, toits, portail (le miroir brisé).

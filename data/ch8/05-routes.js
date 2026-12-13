@@ -131,7 +131,7 @@
     ]),
     N("Elles restent sur le rempart jusqu'à ce que le projecteur, au loin, s'éteigne. Il s'éteint à minuit précis. Quelqu'un, à Trières, a appuyé sur un bouton."),
     SORT("alexandra"),
-    FIN()
+    FIN("c9_ete")
   ]);
 
 
@@ -157,7 +157,6 @@
     if (rg >= 2.5) l.push("Alexandra regarde parfois vers Varenne.");
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
     l.push(`Tentatives : ${e.tentatives || 1}.`);
-    l.push("À suivre.");
     return l.filter(Boolean);
   };
 })();

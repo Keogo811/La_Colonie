@@ -1051,8 +1051,55 @@
   }
 
   /* ================= SOLDAT ET OFFICIER DE LA COLONIE ================= */
+  /* Variantes des soldats pour la guerre civile (chapitre IX) : brassard blanc des réformateurs, brassard rouge des
+     radicaux fidèles au Gouverneur ; mitrailleur MG42 (bande de cartouches, l'arme sur l'épaule), lance-flammes. */
+  const VAR_SOLDAT = [
+    { nom: 'Homme' }, { nom: 'Femme', femme: true },
+    { nom: 'Homme, brassard blanc (réformateurs)', brassard: 'blanc' }, { nom: 'Femme, brassard blanc (réformateurs)', femme: true, brassard: 'blanc' },
+    { nom: 'Homme, brassard rouge (radicaux)', brassard: 'rouge' }, { nom: 'Femme, brassard rouge (radicaux)', femme: true, brassard: 'rouge' },
+    { nom: 'Mitrailleur MG42, brassard blanc', brassard: 'blanc', arme: 'mg42' }, { nom: 'Mitrailleur MG42, brassard rouge', brassard: 'rouge', arme: 'mg42' },
+    { nom: 'Lance-flammes, brassard blanc', brassard: 'blanc', arme: 'lf' }, { nom: 'Lance-flammes, brassard rouge', brassard: 'rouge', arme: 'lf' }
+  ];
+  const VAR_OFFICIER = [
+    { nom: 'Homme' }, { nom: 'Femme', femme: true },
+    { nom: 'Homme, brassard blanc (réformateurs)', brassard: 'blanc' }, { nom: 'Femme, brassard blanc (réformateurs)', femme: true, brassard: 'blanc' },
+    { nom: 'Homme, brassard rouge (radicaux)', brassard: 'rouge' }, { nom: 'Femme, brassard rouge (radicaux)', femme: true, brassard: 'rouge' }
+  ];
+  // le brassard, sur le haut du bras droit (à gauche de l'image)
+  function brassard(g, type, epaules) {
+    if (!type) return;
+    const hw = y => 13 + Math.min(1, (y - 77) / 9) * ((epaules || 33) - 13);
+    for (let y = 82; y <= 87; y++) { const x0 = Math.ceil(48 - hw(y)) + 1; for (let x = x0; x <= x0 + 8; x++) {
+      let c = type === 'blanc' ? ((x + y) % 5 === 0 ? '#d4d6dc' : '#eceef2') : ((x + y) % 5 === 0 ? '#8a1a1e' : '#a8222a');
+      if (y === 82 || y === 87) c = type === 'blanc' ? '#b8bcc6' : '#6a1216';
+      const cx = x0 + 4;
+      if (type === 'rouge' && Math.hypot(x - cx, y - 84.5) < 2.2) c = '#e8e2d6';
+      if (type === 'rouge' && Math.hypot(x - cx, y - 84.5) < 1) c = '#141214';
+      if (type === 'blanc' && (x === cx || x === cx + 1) && y > 82 && y < 87) c = '#2a2c34';     // un trait noir : la marque des réformateurs
+      g.set(x, y, c);
+    } }
+  }
+  function armeSoldat(g, arme) {
+    const { set } = g;
+    if (arme === 'mg42') {
+      // la bande de cartouches en travers de la poitrine, laiton et maillons noirs
+      for (let k = 0; k < 30; k++) { const x = 26 + k * 1.5, y = 79 + k * 0.55; set(Math.round(x), Math.round(y), k % 2 ? '#c8a040' : '#1a1a1a'); set(Math.round(x), Math.round(y) + 1, k % 2 ? '#a07a2a' : '#2a2a2a'); }
+      // la MG42 posée sur l'épaule gauche : manchon de refroidissement percé, crosse
+      for (let k = 0; k < 34; k++) { const x = 60 + k, y = 74 - Math.round(k * 0.45); for (let d = 0; d < 3; d++) set(x, y + d, d === 1 && k > 12 && k % 3 === 0 ? '#050506' : (d === 0 ? '#4a4d54' : '#2a2c30')); }
+      for (let k = 0; k < 8; k++) set(92 + Math.round(k * 0.2), 59 - k, '#3a3c42');
+      for (let y = 76; y <= 82; y++) for (let x = 54; x <= 60; x++) set(x, y, (x + y) % 3 ? '#3a2a1c' : '#4a3424');
+    }
+    if (arme === 'lf') {
+      // les sangles du réservoir dorsal, le tuyau, la lance et sa veilleuse
+      for (let y = 77; y < 96; y++) { set(36, y, '#4a3a26'); set(37, y, '#5a4a32'); set(60, y, '#4a3a26'); set(59, y, '#5a4a32'); }
+      for (let x = 37; x <= 59; x++) set(x, 91, '#4a3a26');
+      for (let k = 0; k < 22; k++) { const x = 66 + Math.round(Math.sin(k / 6) * 3) + Math.round(k * 0.4), y = 95 - k; set(x, y, '#1a1a1c'); set(x + 1, y, '#2e2e32'); }
+      for (let k = 0; k < 16; k++) { const x = 74 + k, y = 74 - Math.round(k * 0.5); set(x, y, '#3a3c42'); set(x, y + 1, '#24262a'); }
+      set(90, 66, '#ffd060'); set(91, 66, '#ff8a20'); set(91, 65, '#ff6a10'); set(92, 65, '#ffb040');
+    }
+  }
   function soldatColonie(canvas, lieu, v) {
-    const femme = v === 1;
+    const VS = VAR_SOLDAT[(v || 0) % VAR_SOLDAT.length], femme = !!VS.femme;
     const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.clair;
     const A = { D: '#121417', S: '#1c1f23', M: '#272b30', L: '#3a3f46', R: '#5a6068', bord: '#08090a' };
     if (femme) ell(48, 66, 9, 5, (x, y, nx, ny) => ny < -0.3 ? '#d8bf82' : '#ae9054');     // chignon bas sous le casque
@@ -1090,10 +1137,12 @@
       const xr = Math.round(28 + ANIM.reflet * 40), metal = new Set([A.D, A.S, A.M, A.L, A.R]);
       for (let y = 19; y <= 45; y++) for (let x = xr; x <= xr + 1; x++) if (metal.has(g.get(x, y))) set(x, y, x === xr ? A.R : '#7a818a');
     }
+    if (VS.arme === 'lf') { set(40, 58, '#5a4a44'); set(41, 59, '#5a4a44'); set(56, 57, '#5a4a44'); set(57, 59, '#6a5a50'); }   // de la suie sur les joues
+    brassard(g, VS.brassard, femme ? 30 : 33); armeSoldat(g, VS.arme);
     finir(g, canvas);
   }
   function officierColonie(canvas, lieu, v) {
-    const femme = v === 1;
+    const VO = VAR_OFFICIER[(v || 0) % VAR_OFFICIER.length], femme = !!VO.femme;
     const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.clair;
     if (femme) ell(48, 66, 8, 5, (x, y, nx, ny) => ny < -0.3 ? '#d8bf82' : '#ae9054');
     uniformeColonie(g, femme ? 30 : 33, true);
@@ -1107,6 +1156,7 @@
       const xr = Math.round(28 + ANIM.reflet * 40);
       for (let y = 32; y <= 35; y++) if (g.get(xr, y) === '#0b0a0f' || g.get(xr, y) === '#4a4a5c') { set(xr, y, '#9a9aae'); set(xr + 1, y, '#5a5a6e'); }
     }
+    brassard(g, VO.brassard, femme ? 30 : 33);
     finir(g, canvas);
   }
 
@@ -1698,8 +1748,8 @@
     'noble-femme':  { nom: 'Noble dame', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_F.map(v => v.nom), dessiner: avec(nobleFemme) },
     chevalier:      { nom: 'Chevalier', groupe: 'Figurants', speciales: ['vent', 'reflet', 'respiration'], variantes: VAR_CHEVALIER.map(v => v.nom), dessiner: avec(chevalier) },
     paysan:         { nom: 'Paysan', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_PAYSAN.map(v => v.nom), dessiner: avec(paysan) },
-    'soldat-colonie':   { nom: 'Soldat de la Colonie', groupe: 'Figurants', speciales: ['reflet', 'respiration'], variantes: ['Homme', 'Femme'], dessiner: avec(soldatColonie) },
-    'officier-colonie': { nom: 'Officier de la Colonie', groupe: 'Figurants', speciales: ['reflet', 'respiration'], variantes: ['Homme', 'Femme'], dessiner: avec(officierColonie) }
+    'soldat-colonie':   { nom: 'Soldat de la Colonie', groupe: 'Figurants', speciales: ['reflet', 'respiration'], variantes: VAR_SOLDAT.map(v => v.nom), dessiner: avec(soldatColonie) },
+    'officier-colonie': { nom: 'Officier de la Colonie', groupe: 'Figurants', speciales: ['reflet', 'respiration'], variantes: VAR_OFFICIER.map(v => v.nom), dessiner: avec(officierColonie) }
   };
   /* ================= ANIMATION =================
      4 images par seconde : respiration (le buste monte d'un pixel) et clignements (sauf pour les visages

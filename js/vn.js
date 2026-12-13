@@ -19,7 +19,7 @@
   // Les baisses et les soupçons ne sont pas ralentis.
   LC.ECHELLE_GAINS = { colonie: 0.45, famille: 0.6, alexandra: 0.6 };
   // Le chapitre IV est long (quatre ans) : ses gains sont encore ralentis, pour garder de la marge aux chapitres V à VII.
-  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 }, 6: { traits: 0.55, colonie: 0.8, soupcons: 0.5 }, 7: { traits: 0.4, colonie: 0.8, soupcons: 0.5 }, 8: { traits: 0.35, colonie: 0.9, soupcons: 0.5 } };   // au chapitre VI, tout le monde sait qu'elle est de la Colonie
+  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 }, 6: { traits: 0.55, colonie: 0.8, soupcons: 0.5 }, 7: { traits: 0.4, colonie: 0.8, soupcons: 0.5 }, 8: { traits: 0.35, colonie: 0.9, soupcons: 0.5 }, 9: { traits: 0.3, colonie: 0.9, soupcons: 0.4 } };   // au chapitre VI, tout le monde sait qu'elle est de la Colonie
   const echelleChap = (cle) => { const c = LC.ECHELLE_CHAPITRE[LC.etat.chapitre]; return c && c[cle] != null ? c[cle] : 1; };
 
   /* Paliers de la jauge Colonie (validés par Keogo) :
@@ -131,6 +131,8 @@
     }
     LC.etat.scene = id;
     if (s.age != null) LC.etat.drapeaux.ageAlex = s.age;
+    // point de reprise au milieu d'un chapitre (chapitre IX) : un échec ramène ici, pas au début du chapitre
+    if (!depuisSauvegarde && s.pointReprise) { LC.etat.reprise = null; LC.etat.reprise = copie(LC.etat); }
     LC.etat.drapeaux.alexTenue = (typeof s.tenueAlex === 'function' ? s.tenueAlex(LC.etat) : s.tenueAlex) || 'robe';      // Alexandra en robe, ou en uniforme de la Colonie   // l'âge d'Alexandra, pour les reprises depuis l'arbre
     LC.sauver();
     R.chemin = [];

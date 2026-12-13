@@ -444,7 +444,9 @@
     etatEcran.rapide = false; etatEcran.auto = false; majBoutons();
     clearTimeout(etatEcran.minuteurAuto); viderChoix();
     $('echec-titre').textContent = e.titre;
-    $('echec-texte').innerHTML = (e.texte || []).map(p => `<p>${echapper(p)}</p>`).join('') + `<p class="note">Le chapitre reprend à son début.</p>`;
+    const r = LC.etat.reprise, sr = r && LC.scenes[r.scene], milieu = sr && !sr.debutChapitre;
+    $('echec-texte').innerHTML = (e.texte || []).map(p => `<p>${echapper(p)}</p>`).join('') + `<p class="note">${milieu ? 'La partie reprend au dernier point de reprise : ' + echapper(sr.nomLieu && typeof sr.nomLieu === 'string' ? sr.nomLieu : (sr.titre || 'début de l\'acte ' + sr.acte)) + '.' : 'Le chapitre reprend à son début.'}</p>`;
+    $('echec-reprise').textContent = milieu ? 'Reprendre au dernier point' : 'Recommencer le chapitre';
     $('echec').hidden = false;
   };
   ui.finChapitre = function (suite) {

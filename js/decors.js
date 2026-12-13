@@ -1025,6 +1025,128 @@
     vehicule(g, 4, 72, false);
   };
 
+
+  /* ---------- chapitre IX : la guerre civile de Trières ---------- */
+  DECORS['trieres-guerre'] = function (g) {
+    // la rue principale de Trières, au deuxième jour : façades éventrées, barricade, voiture retournée, fumées, un Panzer
+    DECORS['trieres-ville'](g);
+    g.anims.drapeaux.length = 0;
+    for (let y = 0; y < 22; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 5 ? '#4a4648' : '#565052');        // ciel de fumée
+    // des trous dans les façades, noircis, avec des poutres
+    [[30, 22, 14, 12], [120, 18, 18, 16], [196, 26, 12, 10]].forEach(([x0, y0, w, h]) => { for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) if (Math.hypot((x - x0 - w / 2) / (w / 2), (y - y0 - h / 2) / (h / 2)) < 1 + (hash(x, y) % 3) * 0.1) g.set(x, y, hash(x, y) % 3 ? '#121012' : '#2a2422'); g.rect(x0 + 2, y0 + h / 2, w - 4, 1, '#3a2a1c'); });
+    for (let x = 0; x < W; x++) for (let y = 44; y < 58; y++) if (hash(x, y) % 9 === 0) g.set(x, y, '#1a1416');                     // vitrines brisées
+    // la barricade : sacs de sable, pavés, un tramway de meubles, des barbelés
+    for (let k = 0; k < 14; k++) for (let r = 0; r < 3; r++) ell2(g, 20 + k * 6 + r * 3, 70 - r * 4, 3, 2, (k + r) % 2 ? '#a8986e' : '#8a7c5a');
+    g.rect(60, 56, 16, 10, '#5a3a24'); g.rect(62, 52, 3, 4, '#5a3a24'); g.rect(70, 50, 2, 6, '#3a2a1c');
+    for (let x = 4; x < 110; x++) if (x % 4 < 2) g.set(x, 60 + (x % 3), '#4a4a4a');
+    // la voiture retournée, qui brûle
+    g.rect(150, 64, 40, 6, '#141418'); ell2(g, 156, 62, 3, 3, '#0a0a0a'); ell2(g, 182, 62, 3, 3, '#0a0a0a'); g.rect(154, 70, 32, 3, '#2a2a2e');
+    g.anims.flammes.push({ x: 160, y: 64, t: 'torche' }, { x: 170, y: 64, t: 'torche' }, { x: 180, y: 64, t: 'torche' });
+    // la silhouette d'un Panzer au bout de la rue, dans la fumée
+    g.rect(214, 40, 36, 10, '#2e3034'); g.rect(222, 34, 16, 7, '#34363a'); g.rect(196, 36, 26, 2, '#2a2c30'); for (let x = 214; x < 250; x += 4) ell2(g, x + 2, 51, 2, 2, '#1a1a1c');
+    g.anims.braisesRue = [[40, 30], [128, 26], [200, 34], [170, 62]];
+  };
+  DECORS['gouvernement-hall'] = function (g) {
+    // le grand hall du Gouvernement : marbre, escalier à double révolution, l'immense drapeau, un balcon
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, y < 52 ? ((x % 32 === 0) ? '#a8a29a' : ((x + y * 3) % 23 === 0 ? '#d4cec4' : '#c8c2b8')) : (((Math.floor(x / 8) + Math.floor((y - 52) / 4)) % 2) ? '#e8e4dc' : '#3a3a40'));
+    // les colonnes
+    [16, 64, 192, 240].forEach(x => { g.rect(x - 4, 0, 9, 52, '#dcd6cc'); g.rect(x - 4, 0, 2, 52, '#bab4aa'); g.rect(x + 3, 0, 2, 52, '#ece8e0'); g.rect(x - 6, 50, 13, 3, '#a8a29a'); });
+    // l'escalier central
+    for (let k = 0; k < 10; k++) g.rect(100 - k * 2, 30 + k * 2, 56 + k * 4, 2, k % 2 ? '#d8d2c8' : '#bcb6ac');
+    g.rect(96, 28, 64, 2, '#7a6a5a');
+    // l'immense drapeau de la Colonie, et le portrait d'Io au-dessus du palier
+    g.rect(108, 0, 40, 4, '#5a4a30'); g.anims.drapeaux.push({ x0: 110, y0: 4, w: 36, h: 22, fixe: true });
+    // les lustres, les traces de balles dans le marbre
+    halo(g, 40, 8, 10, '#f0e4c0'); halo(g, 216, 8, 10, '#f0e4c0');
+    for (let i = 0; i < 26; i++) { const x = hash(i, 3) % W, y = 6 + hash(i, 5) % 44; g.set(x, y, '#3a3434'); g.set(x + 1, y, '#5a5452'); }
+    // des papiers par terre, un fauteuil renversé
+    for (let i = 0; i < 30; i++) g.rect(hash(i, 8) % W, 56 + hash(i, 9) % 22, 3, 2, '#f4f0e6');
+    g.rect(200, 64, 14, 6, '#6a1a1e'); g.rect(200, 58, 3, 6, '#6a1a1e');
+  };
+  DECORS['station-radio'] = function (g) {
+    // la station radio du Gouvernement : murs capitonnés, pupitres, lampes de cadran, micro, horloge
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, y < 56 ? (((x >> 3) + (y >> 3)) % 2 ? '#4a4038' : '#52463c') : '#2e2a26');
+    for (let x = 0; x < W; x++) g.set(x, 56, '#1a1612');
+    g.rect(20, 18, 216, 34, '#3a3e42'); g.rect(20, 18, 216, 2, '#6a6e72');
+    for (let i = 0; i < 18; i++) { const x = 28 + i * 12; ell2(g, x, 28, 3, 3, '#1a1a1a'); g.set(x, 28, i % 3 ? '#e8b040' : '#60e080'); g.rect(x - 3, 38, 7, 4, '#1a1c1e'); for (let k = 0; k < 5; k++) g.set(x - 2 + k, 39, k % 2 ? '#c8a040' : '#2a2a2a'); }
+    // le micro sur son pied, le pupitre du speaker
+    g.rect(118, 56, 30, 10, '#3a2a1e'); g.rect(132, 44, 2, 12, '#2a2a2a'); ell2(g, 133, 42, 3, 4, '#5a5e64'); for (let y = 39; y < 46; y += 2) g.rect(131, y, 5, 1, '#3a3e44');
+    // l'horloge, la lampe rouge « EN ONDES »
+    ell2(g, 228, 8, 6, 6, '#e8e2d6'); g.rect(228, 4, 1, 4, '#1a1a1a'); g.rect(228, 8, 3, 1, '#1a1a1a');
+    g.rect(20, 4, 30, 8, '#3a0a0c'); g.rect(22, 6, 26, 4, '#c8202a');
+    for (let y = 60; y < H; y++) for (let x = 0; x < W; x++) if (hash(x, y) % 11 === 0) g.set(x, y, '#3a3430');
+  };
+  DECORS['cave-abri'] = function (g) {
+    // une cave voûtée sous une maison de Trières : briques, tonneaux, lit de camp, bougie, l'escalier vers la lumière
+    mur(g, PIERRE.froid, H);
+    for (let y = 0; y < 14; y++) for (let x = 0; x < W; x++) if (Math.pow((x - 128) / 140, 2) + Math.pow((y - 30) / 30, 2) > 1) g.set(x, y, '#0a0a0c');
+    for (let y = 62; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 4 ? '#1c1a18' : '#24201c');
+    [[30, 50], [44, 52], [210, 50]].forEach(([x, y]) => { ell2(g, x, y, 7, 10, '#4a3020'); for (let k = -1; k <= 1; k++) g.rect(x - 7, y + k * 6, 15, 1, '#2a2018'); });
+    g.rect(120, 60, 40, 6, '#5a5030'); g.rect(120, 66, 2, 6, '#2a2018'); g.rect(158, 66, 2, 6, '#2a2018');
+    bougie(g, 100, 58);
+    for (let k = 0; k < 8; k++) g.rect(230 - k * 3, 20 + k * 5, 26, 2, k % 2 ? '#3a3632' : '#4a4642');
+    for (let y = 0; y < 20; y++) for (let x = 226; x < 256; x++) if (hash(x, y) % 2) g.set(x, y, '#8a8070');
+  };
+  DECORS['entrepot'] = function (g) {
+    // un entrepôt de l'intendance : charpente métallique, caisses, fûts de carburant, un camion, la porte à glissière ouverte sur la rue en feu
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, y < 60 ? ((x % 20 === 0) ? '#3a3c40' : '#2a2c30') : (hash(x, y) % 5 ? '#3a3836' : '#423f3c'));
+    for (let x = 0; x < W; x++) { g.set(x, 8, '#4a4c52'); if (x % 10 === 0) for (let k = 0; k < 8; k++) g.set(x + k, 8 + k, '#4a4c52'); }
+    // la porte ouverte : la rue rouge de flammes
+    g.rect(170, 18, 60, 42, '#6a2a14'); for (let y = 18; y < 60; y++) for (let x = 170; x < 230; x++) if (hash(x, y) % 3 === 0) g.set(x, y, y < 36 ? '#8a3a1a' : '#c85a1a');
+    g.anims.braisesRue = [[190, 40], [214, 44]];
+    // caisses et fûts
+    [[10, 46], [28, 46], [10, 32], [46, 50], [64, 50], [28, 32]].forEach(([x, y]) => { g.rect(x, y, 16, 14, '#6a5434'); g.rect(x, y, 16, 1, '#8a7044'); g.rect(x + 7, y, 1, 14, '#4a3a24'); g.rect(x, y + 7, 16, 1, '#4a3a24'); });
+    [[100, 54], [110, 54], [120, 54], [105, 44]].forEach(([x, y]) => { ell2(g, x, y, 5, 7, '#3a4a32'); g.rect(x - 5, y - 2, 10, 1, '#2a3624'); g.rect(x - 5, y + 2, 10, 1, '#2a3624'); g.set(x, y - 6, '#c8a040'); });
+    // le camion
+    g.rect(130, 52, 32, 12, '#3a3e38'); g.rect(130, 46, 12, 8, '#2e322c'); ell2(g, 136, 65, 3, 3, '#101010'); ell2(g, 156, 65, 3, 3, '#101010');
+  };
+  DECORS['egouts'] = function (g) {
+    // les égouts sous Trières : un tunnel de briques, l'eau noire, une échelle vers une plaque, une lampe à pétrole
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const d = Math.pow((x - 128) / 150, 2) + Math.pow((y - 64) / 62, 2);
+      g.set(x, y, d > 1 ? '#060607' : (((x >> 3) + (y >> 2)) % 2 ? '#3a2e26' : '#33281f'));
+      if (d <= 1 && y % 4 === 3) g.set(x, y, '#241c16');
+    }
+    for (let y = 58; y < H; y++) for (let x = 0; x < W; x++) if (Math.abs(x - 128) < 110) g.set(x, y, (x + y * 3) % 13 === 0 ? '#2a3230' : '#121614');
+    for (let y = 2; y < 58; y++) { g.set(196, y, '#5a4a3a'); g.set(204, y, '#5a4a3a'); if (y % 5 === 0) g.rect(196, y, 9, 1, '#6a5a4a'); }
+    g.rect(192, 0, 17, 2, '#2a2a2e');
+    halo(g, 60, 40, 14, '#4a3a2a'); g.rect(58, 38, 4, 5, '#c8a040'); g.set(60, 37, '#ffe080');
+    for (let y = 30; y < 58; y++) if (y % 3 === 0) g.set(128 + Math.round(Math.sin(y / 3) * 2), y, '#2a2420');
+  };
+  DECORS['toits'] = function (g) {
+    // les toits de Trières, au crépuscule du troisième jour : tuiles, cheminées, la ville qui brûle en bas, les traçantes
+    for (let y = 0; y < 34; y++) for (let x = 0; x < W; x++) g.set(x, y, y < 14 ? '#2a1c24' : (y < 26 ? '#5a2a24' : '#8a3a22'));
+    for (let x = 0; x < W; x++) { const h = 30 + Math.round(Math.abs(Math.sin(x / 13)) * 6); for (let y = h; y < 44; y++) g.set(x, y, '#140e10'); }
+    g.anims.braisesRue = [[40, 36], [110, 34], [180, 38], [230, 35]];
+    // les toits au premier plan
+    for (let y = 44; y < H; y++) for (let x = 0; x < W; x++) { const r = Math.floor((x + (y - 44) * 2) / 8) % 2; g.set(x, y, (y - 44) % 4 === 3 ? '#2a1a16' : (r ? '#6a3a2a' : '#5a3224')); }
+    [[40, 34], [150, 30], [214, 36]].forEach(([x, y]) => { g.rect(x, y, 8, 14, '#4a3a34'); g.rect(x - 1, y, 10, 2, '#2a2220'); });
+    g.rect(0, 42, W, 2, '#1a1010');
+  };
+  DECORS['portail'] = function (g) {
+    // le portail : un immense miroir brisé, debout dans la plaine, scintillant, aux arêtes irrégulières,
+    // entouré des installations de la Colonie (projecteurs, béton, barbelés, la tour de contrôle)
+    ciel(g, '#4a5468', '#7a8498', 34);
+    for (let x = 0; x < W; x++) { const h = 22 + Math.round(Math.abs(Math.sin(x / 30)) * 10 + Math.sin(x / 9) * 2); for (let y = h; y < 40; y++) g.set(x, y, y < h + 3 ? '#d8dce4' : '#6a7080'); }
+    for (let y = 40; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 6 ? '#4a5240' : '#545c48');
+    // le miroir : un polygone irrégulier, qui reflète un ciel qui n'est pas celui-ci
+    const pts = [[96, 6], [132, 2], [164, 10], [170, 36], [158, 62], [118, 66], [92, 52], [88, 24]];
+    const dedans = (x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+    for (let y = 0; y < 70; y++) for (let x = 84; x < 174; x++) if (dedans(x + 0.5, y + 0.5)) {
+      const n = Math.sin(x / 5 + y / 7) + Math.sin(y / 3 - x / 11);
+      g.set(x, y, n > 1.2 ? '#f4f8ff' : n > 0.4 ? '#b8c8e8' : n > -0.6 ? '#8aa0c8' : '#6a7aa0');
+      if (hash(x, y) % 31 === 0) g.set(x, y, '#ffffff');
+    }
+    for (let i = 0; i < pts.length; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length]; const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let k = 0; k <= n; k++) g.set(Math.round(x0 + (x1 - x0) * k / n), Math.round(y0 + (y1 - y0) * k / n), '#e8f0ff'); }
+    // les fissures du miroir
+    [[[110, 20], [126, 34], [120, 50]], [[140, 14], [134, 30], [150, 44]]].forEach(l => { for (let s = 0; s < l.length - 1; s++) { const [x0, y0] = l[s], [x1, y1] = l[s + 1]; for (let k = 0; k <= 16; k++) g.set(Math.round(x0 + (x1 - x0) * k / 16), Math.round(y0 + (y1 - y0) * k / 16), '#ffffff'); } });
+    // les installations : béton, projecteurs, tour de contrôle, barbelés
+    g.rect(20, 34, 44, 30, '#8e8a82'); g.rect(18, 32, 48, 3, '#5e5a54'); g.rect(30, 42, 10, 6, '#1a1a1c'); g.rect(44, 42, 10, 6, '#e8d8a0');
+    g.rect(210, 14, 10, 50, '#7e7a72'); g.rect(204, 8, 22, 8, '#5e5a54'); g.rect(208, 10, 14, 4, '#e8d8a0');
+    [[76, 62], [180, 62]].forEach(([x, y]) => { g.rect(x, y - 6, 2, 8, '#2a2a2a'); g.rect(x - 2, y - 9, 6, 3, '#3a3a3a'); g.set(x, y - 8, '#fffbe0'); });
+    for (let x = 0; x < W; x++) if (x < 80 || x > 178) g.set(x, 70 + (x % 3 === 0 ? 1 : 0), '#3a3a3a');
+  };
+
   /* ---------- le mouvement ---------- */
   const NUAGE = [[0, 1, 4], [2, 0, 6], [1, 2, 8]];
   function nuages(a, t, y0, n, coul, vitesse) {
@@ -1183,6 +1305,16 @@
   ANIM['montagne-ski'] = (a, t) => { nuages(a, t, 2, 3, '#ffffff', 0.3); const x = (t * 2) % 120; a.set(80 + x * 1.6 / 1.6, 40 + x / 1.6, '#9a1b1f'); a.set(81 + x * 1.6 / 1.6, 40 + x / 1.6, '#1a1a1a'); fumee(a, t, 172, 34, 8, ['#d8d8dc']); };
   ANIM['frontiere-romen'] = (a, t) => { nuages(a, t, 2, 3, '#eceae4', 0.2); if (t % 14 < 2) a.set(179, 36, '#fff0b0'); };
   ANIM['route-controle'] = (a, t) => { nuages(a, t, 2, 3, '#e4e8ec', 0.25); };
+
+  const animBraises = (a, t, an) => { (an.braisesRue || []).forEach(([x, y], i) => { fumee(a, t + i * 13, x, y, 26, ['#2a2626', '#3a3434', '#4a4442']); if ((t + i) % 5 < 2) a.set(x + (i % 3) - 1, y + 1, '#ff8a30'); }); };
+  ANIM['trieres-guerre'] = (a, t, an) => { animBraises(a, t, an); particules(a, t, 18, ['#c86a2a', '#6a5a52'], 0.3, -0.5, 10, 60); if (t % 23 < 2) { a.rect(0, 0, W, 1, '#ffb060'); } if (t % 9 < 1) a.set(30 + (t * 7) % 200, 20 + (t % 5), '#ffe080'); };
+  ANIM['gouvernement-hall'] = (a, t) => { particules(a, t, 16, ['#d8d2c8', '#a8a29a'], 0.05, 0.3, 0, 52); };
+  ANIM['station-radio'] = (a, t) => { if (t % 4 < 2) for (let k = 0; k < 6; k++) a.set(28 + ((t * 3 + k * 37) % 18) * 12, 28, '#ffe080'); if (t % 8 < 4) a.rect(22, 6, 26, 4, '#ff3a3a'); };
+  ANIM['cave-abri'] = (a, t) => { if (t % 30 < 2) particules(a, t, 30, ['#6a6460'], 0, 0.6, 0, 20); };
+  ANIM['entrepot'] = (a, t, an) => { animBraises(a, t, an); };
+  ANIM['egouts'] = (a, t) => { for (let k = 0; k < 6; k++) a.set(30 + ((t * 2 + k * 41) % 190), 60 + (k % 3) * 5, '#3a4440'); if (t % 13 < 1) a.set(200, 40 + (t % 15), '#5a6a70'); };
+  ANIM['toits'] = (a, t, an) => { animBraises(a, t, an); for (let k = 0; k < 3; k++) { const x = (t * 5 + k * 80) % W; a.set(x, 20 + k * 5, '#ffd060'); a.set(x - 1, 20 + k * 5, '#ff9030'); } };
+  ANIM['portail'] = (a, t) => { for (let k = 0; k < 14; k++) { const x = 90 + ((t * 3 + k * 29) % 80), y = 6 + ((k * 17 + t) % 58); a.set(x, y, k % 3 ? '#ffffff' : '#c8e0ff'); } nuages(a, t, 2, 2, '#8a94a8', 0.2); };
   ['bureau', 'chambre', 'salle-a-manger', 'appartements', 'couloir'].forEach(l => { ANIM[l] = ANIM[l] || (() => { }); });
 
   function animerCommun(a, t, anims) {
