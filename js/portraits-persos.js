@@ -1159,53 +1159,79 @@
      Longs cheveux gris clair lâchés, une tresse qui tombe à sa gauche. Casquette du plus haut rang. */
   function eva(canvas, lieu) {
     const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.pale;
-    const H = { D: '#6c7078', S: '#959aa3', M: '#bcc0c7', L: '#dfe1e5', R: '#f2f3f5' };
-    // la masse des cheveux, derrière : longue, jusque sous les épaules
-    for (let y = 26; y < 96; y++) { const w = y < 50 ? 20 + (y - 26) * 0.15 : 23.5 - Math.max(0, y - 80) * 0.2; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, (x * 3 + y) % 7 === 0 ? H.S : H.D); }
+    const H = { D: '#666a73', S: '#8f949d', M: '#b9bdc5', L: '#dadde2', R: '#f3f4f6' };
+    const h = (x, y) => ((x * 73856093) ^ (y * 19349663)) >>> 0;
+    // une mèche : une bande de 3 pixels qui ondule, bord sombre d'un côté, reflet au milieu
+    const meche = (x0, y0, y1, amp, phase, cote) => {
+      for (let y = y0; y <= y1; y++) {
+        const x = Math.round(x0 + Math.sin(y / 6 + phase) * amp);
+        const pointe = y1 - y;                                          // la pointe s'affine
+        set(x + (cote < 0 ? 0 : 2), y, H.D);
+        if (pointe > 0) set(x + 1, y, (y + Math.round(phase * 3)) % 5 === 0 ? H.R : H.L);
+        if (pointe > 1) set(x + (cote < 0 ? 2 : 0), y, H.M);
+      }
+    };
+    // la masse des cheveux, derrière : longue, jusque sous les épaules, faite de mèches sombres
+    for (let y = 26; y < 96; y++) { const w = y < 50 ? 20 + (y - 26) * 0.15 : 23.5 - Math.max(0, y - 82) * 0.3; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, (x + Math.round(Math.sin(y / 5) * 1.5)) % 4 === 0 ? H.D : H.S); }
     uniformeColonie(g, 29, true);
-    // aigle d'argent et rubans, comme les officiers supérieurs
-    [[60, 88], [61, 87], [62, 88], [63, 88], [64, 87], [65, 88], [59, 87], [66, 87], [62, 89], [63, 89]].forEach(([x, y]) => set(x, y, '#dfe3ea'));
-    for (let x = 58; x <= 67; x++) set(x, 84, x % 3 === 0 ? '#1a1a1a' : (x % 3 === 1 ? '#e8e8e8' : '#8a2c3a'));
-    // deux longues mèches devant les épaules
-    for (let y = 60; y < 96; y++) {
-      const dx = Math.round(Math.sin(y / 5) * 0.8);
-      for (let k = 0; k < 5; k++) set(29 + k + dx, y, k === 0 ? H.D : ((k + y) % 4 === 0 ? H.L : H.M));
-    }
-    cou(g, p, 43, 53, 67, 77);
-    const hw = tete(g, { peau: p, top: 30, chin: 71, cheekY: 49, largeur: 15.5, forme: 'ovale', menton: 4.5 });
-    for (let y = 52; y <= 58; y++) set(Math.ceil(48 - hw(y)) + 3, y, p.S);                     // pommettes hautes
-    for (let y = 62; y <= 70; y++) set(Math.ceil(48 - hw(y)) + 1, y, p.S);
-    yeux(g, { y: 48, ecart: 7.5, couleur: 'vide', vide: true, taille: 'grand', cils: '#4a4c54', cilsLongs: true, blanc: '#eef0f3', sourcils: { couleur: '#8a8e96', forme: 'droit' } }, p);
-    nezDroit(g, 50, 57, p);
-    bouche(g, { y: 63, l: 3, D: '#9a6470', M: '#b88290' }, p);
-    // frange droite, longue, qui touche les sourcils ; côtés qui encadrent le visage
-    for (let x = 29; x <= 67; x++) {
-      const d = Math.abs(x - 48), bas = d < 12 ? 43 + Math.round(Math.abs(Math.sin(x / 1.3)) * 1.5) : 66 - Math.max(0, d - 15) * 1.2;
-      for (let y = 17; y <= bas; y++) {
-        if (Math.pow((x - 48) / 20, 2) + Math.pow((y - 38) / 21.5, 2) > 1 && y < 50) continue;
-        if (d < 15.5 && y > 45) continue;
-        let c = (x * 2 + y) % 6 === 0 ? H.S : H.M;
-        if (y > 19 && y < 25 && x > 40 && x < 58 && (x + y) % 3 === 0) c = H.L;
-        if (y === Math.floor(bas)) c = H.D;
+    // les longues mèches lâchées devant l'épaule droite (à gauche de l'image)
+    [[25, 0, 1, -1], [28, 1.3, 1.2, -1], [31, 2.6, 0.9, 1], [34, 3.9, 0.7, 1]].forEach(([x, ph, amp, c], i) => meche(x, 50 + i * 2, 92 - i * 4, amp, ph, c));
+    cou(g, p, 44, 52, 66, 77);
+    // visage plus doux : ovale court, menton arrondi, pas de mâchoire marquée
+    const hw = tete(g, { peau: p, top: 31, chin: 69, cheekY: 50, largeur: 15.5, forme: 'ovale', menton: 6.5 });
+    for (let y = 53; y <= 55; y++) set(Math.ceil(48 - hw(y)) + 2, y, p.S);
+    for (let x = 44; x <= 52; x++) { set(x, 70, p.D); set(x, 71, p.S); set(x, 72, p.S); }      // l'ombre sous le menton
+    yeux(g, { y: 47, ecart: 7, couleur: 'vide', vide: true, taille: 'enfant', cils: '#3a3c46', cilsDoux: true, blanc: '#eef0f3', sourcils: { couleur: '#a2a6ae', forme: 'droit' } }, p);
+    // le regard vide, redessiné bien centré : du blanc, un anneau à peine visible, aucune pupille
+    const oeil = new Set(['#eef0f3', YEUX.vide.D, YEUX.vide.M, YEUX.vide.L, '#110b13', '#ffffff']);
+    [41, 55].forEach((ex, i) => {
+      const side = i ? 1 : -1;
+      for (let y = 48; y <= 51; y++) for (let x = ex - 3; x <= ex + 3; x++) {
+        if (!oeil.has(g.get(x, y))) continue;
+        let c = '#eceef1';
+        if (y === 48) c = '#e2e4e8';                                    // l'ombre de la paupière
+        else if (Math.abs(x - ex) === 2) c = '#c9ccd3';                 // l'anneau de l'iris, à peine
         set(x, y, c);
       }
+      // cils longs : trois fouets vers l'extérieur, et des cils du bas
+      {
+        set(ex + side * 5, 46, '#3a3c46'); set(ex + side * 6, 45, '#3a3c46'); set(ex + side * 4, 45, '#5a5c66');
+        set(ex + side * 4, 51, '#6a6c76'); set(ex + side * 3, 52, '#9a9ca6'); set(ex - side * 1, 52, '#b0b2ba');
+      }
+    });
+    rougeurs(g, [39, 57], 55, '#ecc8c8');
+    nez(g, { y: 57, taille: 'petit' }, p);
+    bouche(g, { y: 62, l: 2, D: '#a86a78', M: '#c98e9c' }, p);
+    // la frange : des mèches pointues de longueurs différentes, qui effleurent les sourcils
+    for (let x = 32; x <= 64; x += 3) {
+      const bas = 41 + (h(x, 3) % 3) + (Math.abs(x - 48) < 6 ? 1 : 0);
+      for (let y = 22; y <= bas; y++) {
+        const pointe = bas - y;
+        set(x, y, H.D);
+        if (pointe > 0) set(x + 1, y, (x + y) % 7 === 0 ? H.R : (y < 28 ? H.L : H.M));
+        if (pointe > 1) set(x + 2, y, H.M);
+      }
     }
-    for (let x = 36; x <= 60; x++) if (x % 3 === 0) set(x, 44, H.D);
-    // la tresse, à sa gauche (à droite de l'image), qui descend sur la poitrine
-    for (let y = 46; y < 96; y++) {
-      const cx = 64 + Math.round(Math.sin(y / 7) * 1.2), seg = (y - 46) % 4;
-      for (let x = cx - 2; x <= cx + 2; x++) {
+    // les côtés qui encadrent le visage, en mèches
+    [[29, 0.4, -1, 66], [32, 1.5, -1, 62], [62, 2.2, 1, 64], [65, 3.1, 1, 60]].forEach(([x, ph, c, fin]) => meche(x, 26, fin, 0.7, ph, c));
+    for (let x = 33; x <= 63; x++) for (let y = 18; y <= 23; y++) if (Math.pow((x - 48) / 16, 2) + Math.pow((y - 26) / 8, 2) <= 1) set(x, y, (x + y) % 4 === 0 ? H.L : H.M);
+    // la tresse, à sa gauche (à droite de l'image) ; son bout, noué d'un ruban noir, finit en pinceau
+    for (let y = 46; y <= 79; y++) {
+      const cx = 65 + Math.round(Math.sin(y / 7) * 1), seg = (y - 46) % 4, w = y > 74 ? 1 : 2;
+      for (let x = cx - w; x <= cx + w; x++) {
         let c = H.M;
         if ((seg < 2 && x < cx) || (seg >= 2 && x > cx)) c = H.L;
-        if (seg === 0 || x === cx - 2) c = H.S;
-        if (x === cx + 2 && seg === 3) c = H.R;
+        if (seg === 0 || x === cx - w) c = H.S;
+        if (x === cx + w && seg === 3) c = H.R;
         set(x, y, c);
       }
     }
-    for (let x = 61; x <= 67; x++) set(x, 94, '#1a1922');                                     // le ruban noir au bout
+    const bx = 65 + Math.round(Math.sin(80 / 7));
+    for (let x = bx - 2; x <= bx + 2; x++) { set(x, 80, '#1a1922'); set(x, 81, '#121117'); }
+    set(bx - 3, 79, '#1a1922'); set(bx + 3, 79, '#1a1922'); set(bx - 3, 82, '#2a2834'); set(bx + 3, 83, '#2a2834');   // le nœud
+    for (let k = -2; k <= 2; k++) for (let y = 82; y <= 85 + (k === 0 ? 1 : 0) - Math.abs(k) % 2; y++) set(bx + k + Math.round(k * (y - 82) * 0.3), y, k % 2 ? H.M : H.L);
     casquette(g, { ombre: false });
-    for (let x = 25; x <= 71; x++) set(x, 30, (x % 4 === 0) ? '#8a2c3a' : g.get(x, 30));        // passepoil rouge
-    // l'emblème du plus haut rang sur le bandeau : un anneau et des feuilles de chêne d'argent
+    for (let x = 25; x <= 71; x++) set(x, 30, (x % 4 === 0) ? '#8a2c3a' : g.get(x, 30));
     ell(48, 26, 2.6, 2.6, (x, y, nx, ny) => nx * nx + ny * ny > 0.45 ? '#e0e4ec' : '#121117'); set(48, 26, '#e0e4ec');
     for (let k = 1; k <= 7; k++) { set(44 - k, 26 + (k % 2), '#a3a9bc'); set(52 + k, 26 + (k % 2), '#a3a9bc'); if (k % 2) { set(44 - k, 25, '#e0e4ec'); set(52 + k, 25, '#e0e4ec'); } }
     finir(g, canvas);
