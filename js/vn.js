@@ -19,7 +19,7 @@
   // Les baisses et les soupçons ne sont pas ralentis.
   LC.ECHELLE_GAINS = { colonie: 0.45, famille: 0.6, alexandra: 0.6 };
   // Le chapitre IV est long (quatre ans) : ses gains sont encore ralentis, pour garder de la marge aux chapitres V à VII.
-  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 }, 6: { traits: 0.55, colonie: 0.8, soupcons: 0.5 } };   // au chapitre VI, tout le monde sait qu'elle est de la Colonie
+  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 }, 6: { traits: 0.55, colonie: 0.8, soupcons: 0.5 }, 7: { traits: 0.4, colonie: 0.8, soupcons: 0.5 } };   // au chapitre VI, tout le monde sait qu'elle est de la Colonie
   const echelleChap = (cle) => { const c = LC.ECHELLE_CHAPITRE[LC.etat.chapitre]; return c && c[cle] != null ? c[cle] : 1; };
 
   /* Paliers de la jauge Colonie (validés par Keogo) :

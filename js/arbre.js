@@ -92,7 +92,7 @@
   /* ---------- l'écran de l'arbre ---------- */
   const $ = id => document.getElementById(id);
   const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const TITRES = { 1: 'La préceptrice étrangère', 2: 'Feu sur Vermillon', 3: 'Les fruits de l\'éducation', 4: 'L\'automne du Duc', 5: 'Les trois piliers', 6: 'La guerre d\'indépendance', 7: '' };
+  const TITRES = { 1: 'La préceptrice étrangère', 2: 'Feu sur Vermillon', 3: 'Les fruits de l\'éducation', 4: 'L\'automne du Duc', 5: 'Les trois piliers', 6: 'La guerre d\'indépendance', 7: 'Le Trophée' };
   const ROMAINS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
   function texteOption(o) {
     let t; try { t = typeof o.t === 'function' ? o.t(LC.etat) : o.t; } catch (e) { t = '…'; }

@@ -20,7 +20,9 @@
     glace: { D: '#3b5368', M: '#7fa3bf', L: '#cfe2ef' },
     gris:  { D: '#383d46', M: '#69727e', L: '#a7afb9' },
     violet:{ D: '#3a1d68', M: '#7a4cc4', L: '#c4a1ff' },
-    glacier:{ D: '#2c2840', M: '#6e6a92', L: '#c2c4dc' }
+    glacier:{ D: '#2c2840', M: '#6e6a92', L: '#c2c4dc' },
+    vide:  { D: '#b4b8c0', M: '#cfd2d8', L: '#e4e6ea' },
+    noisette:{ D: '#4a3220', M: '#7a5636', L: '#a98258' }
   };
   const OMBRE = '#17141b', OMBRE2 = '#211d26';
 
@@ -134,7 +136,7 @@
     const XY = EX.yeux || {};
     o = Object.assign({}, o);
     if (EX.sourcils) o.sourcils = Object.assign({}, o.sourcils, { forme: EX.sourcils });
-    if (XY.sansReflet) o.reflets = 0;
+    if (XY.sansReflet || o.vide) o.reflets = 0;
     const { set } = g, y = o.y, E = YEUX[o.couleur] || o.couleur, lash = o.cils || '#140f14', t = o.taille || 'normal';
     const blanc = o.blanc || '#f2ecef';
     const rows = { enfant: 5, grand: 4, normal: 3, petit: 2 }[t];
@@ -186,8 +188,10 @@
         for (let x = ix - w; x <= ix + w; x++) set(x, yy, c);
       });
       if (dy < 0) for (let x = ex - 2; x <= ex + 2; x++) set(x, y + rows - 1, blanc);
-      set(ix, y + 2 + dy, '#110b13');
-      if ((t === 'enfant' || t === 'grand') && !XY.pupillePetite) set(ix, y + 3 + dy, '#110b13');
+      if (!o.vide) {
+        set(ix, y + 2 + dy, '#110b13');
+        if ((t === 'enfant' || t === 'grand') && !XY.pupillePetite) set(ix, y + 3 + dy, '#110b13');
+      }
       if (XY.pupillePetite) { set(ix - 2, y + 1, blanc); set(ix + 2, y + 1, blanc); set(ix - 2, y + 2, blanc); set(ix + 2, y + 2, blanc); }
       if (o.reflets >= 1) { set(ix - 1, y + 1, '#ffffff'); if (t === 'enfant' || t === 'grand') set(ix - 1, y + 2, '#ffffff'); }
       if (o.reflets >= 2 || XY.larmes) set(ix + 1, y + rows - 1, '#ffffff');
@@ -1148,6 +1152,102 @@
     finir(g, canvas);
   }
 
+
+  /* ================= EVA ACHENHAUS, DIRECTRICE GÉNÉRALE DE LA GESTAPO =================
+     Pupille d'Io. Apparence de vingt ans (des cachets ont arrêté sa croissance et allongé sa vie).
+     Extrêmement belle, impassible. Yeux blanc-gris totalement vides : ni pupille, ni reflet.
+     Longs cheveux gris clair lâchés, une tresse qui tombe à sa gauche. Casquette du plus haut rang. */
+  function eva(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.pale;
+    const H = { D: '#6c7078', S: '#959aa3', M: '#bcc0c7', L: '#dfe1e5', R: '#f2f3f5' };
+    // la masse des cheveux, derrière : longue, jusque sous les épaules
+    for (let y = 26; y < 96; y++) { const w = y < 50 ? 20 + (y - 26) * 0.15 : 23.5 - Math.max(0, y - 80) * 0.2; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, (x * 3 + y) % 7 === 0 ? H.S : H.D); }
+    uniformeColonie(g, 29, true);
+    // aigle d'argent et rubans, comme les officiers supérieurs
+    [[60, 88], [61, 87], [62, 88], [63, 88], [64, 87], [65, 88], [59, 87], [66, 87], [62, 89], [63, 89]].forEach(([x, y]) => set(x, y, '#dfe3ea'));
+    for (let x = 58; x <= 67; x++) set(x, 84, x % 3 === 0 ? '#1a1a1a' : (x % 3 === 1 ? '#e8e8e8' : '#8a2c3a'));
+    // deux longues mèches devant les épaules
+    for (let y = 60; y < 96; y++) {
+      const dx = Math.round(Math.sin(y / 5) * 0.8);
+      for (let k = 0; k < 5; k++) set(29 + k + dx, y, k === 0 ? H.D : ((k + y) % 4 === 0 ? H.L : H.M));
+    }
+    cou(g, p, 43, 53, 67, 77);
+    const hw = tete(g, { peau: p, top: 30, chin: 71, cheekY: 49, largeur: 15.5, forme: 'ovale', menton: 4.5 });
+    for (let y = 52; y <= 58; y++) set(Math.ceil(48 - hw(y)) + 3, y, p.S);                     // pommettes hautes
+    for (let y = 62; y <= 70; y++) set(Math.ceil(48 - hw(y)) + 1, y, p.S);
+    yeux(g, { y: 48, ecart: 7.5, couleur: 'vide', vide: true, taille: 'grand', cils: '#4a4c54', cilsLongs: true, blanc: '#eef0f3', sourcils: { couleur: '#8a8e96', forme: 'droit' } }, p);
+    nezDroit(g, 50, 57, p);
+    bouche(g, { y: 63, l: 3, D: '#9a6470', M: '#b88290' }, p);
+    // frange droite, longue, qui touche les sourcils ; côtés qui encadrent le visage
+    for (let x = 29; x <= 67; x++) {
+      const d = Math.abs(x - 48), bas = d < 12 ? 43 + Math.round(Math.abs(Math.sin(x / 1.3)) * 1.5) : 66 - Math.max(0, d - 15) * 1.2;
+      for (let y = 17; y <= bas; y++) {
+        if (Math.pow((x - 48) / 20, 2) + Math.pow((y - 38) / 21.5, 2) > 1 && y < 50) continue;
+        if (d < 15.5 && y > 45) continue;
+        let c = (x * 2 + y) % 6 === 0 ? H.S : H.M;
+        if (y > 19 && y < 25 && x > 40 && x < 58 && (x + y) % 3 === 0) c = H.L;
+        if (y === Math.floor(bas)) c = H.D;
+        set(x, y, c);
+      }
+    }
+    for (let x = 36; x <= 60; x++) if (x % 3 === 0) set(x, 44, H.D);
+    // la tresse, à sa gauche (à droite de l'image), qui descend sur la poitrine
+    for (let y = 46; y < 96; y++) {
+      const cx = 64 + Math.round(Math.sin(y / 7) * 1.2), seg = (y - 46) % 4;
+      for (let x = cx - 2; x <= cx + 2; x++) {
+        let c = H.M;
+        if ((seg < 2 && x < cx) || (seg >= 2 && x > cx)) c = H.L;
+        if (seg === 0 || x === cx - 2) c = H.S;
+        if (x === cx + 2 && seg === 3) c = H.R;
+        set(x, y, c);
+      }
+    }
+    for (let x = 61; x <= 67; x++) set(x, 94, '#1a1922');                                     // le ruban noir au bout
+    casquette(g, { ombre: false });
+    for (let x = 25; x <= 71; x++) set(x, 30, (x % 4 === 0) ? '#8a2c3a' : g.get(x, 30));        // passepoil rouge
+    // l'emblème du plus haut rang sur le bandeau : un anneau et des feuilles de chêne d'argent
+    ell(48, 26, 2.6, 2.6, (x, y, nx, ny) => nx * nx + ny * ny > 0.45 ? '#e0e4ec' : '#121117'); set(48, 26, '#e0e4ec');
+    for (let k = 1; k <= 7; k++) { set(44 - k, 26 + (k % 2), '#a3a9bc'); set(52 + k, 26 + (k % 2), '#a3a9bc'); if (k % 2) { set(44 - k, 25, '#e0e4ec'); set(52 + k, 25, '#e0e4ec'); } }
+    finir(g, canvas);
+  }
+
+  /* ================= OBERST MATTHIAS VAHL, LE RÉFORMATEUR =================
+     Chef de l'Administration civile de la Colonie à Trières. La quarantaine, mince, lunettes rondes à
+     monture d'acier, cheveux bruns grisonnants aux tempes, rasé. Parle la langue d'Argoos sans accent.
+     Pas gentil : plus doux. Il remplace le Gouverneur si les réformateurs gagnent. */
+  function vahl(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.clair;
+    const H = { D: '#2e241c', M: '#4e3e30', S: '#3e3226', L: '#6e5a46', G: '#a8a4a0' };
+    ell(48, 41, 17.5, 17, () => H.D);
+    uniformeColonie(g, 31, true);
+    for (let x = 58; x <= 64; x++) set(x, 84, x % 2 ? '#1a1a1a' : '#e8e8e8');
+    cou(g, p, 43, 53, 67, 77);
+    const hw = tete(g, { peau: p, top: 30, chin: 72, cheekY: 50, largeur: 16, forme: 'ovale', menton: 6 });
+    for (let y = 63; y <= 71; y++) set(Math.ceil(48 - hw(y)) + 1, y, p.S);
+    yeux(g, { y: 48, ecart: 7.5, couleur: 'noisette', taille: 'normal', homme: true, reflets: 1, rides: true, sourcils: { couleur: H.S, forme: 'arque' } }, p);
+    // lunettes rondes, monture d'acier fine
+    [[40.5, 50], [55.5, 50]].forEach(([cx, cy]) => {
+      for (let a = 0; a < 40; a++) { const t = a / 40 * Math.PI * 2; set(Math.round(cx + Math.cos(t) * 5.2), Math.round(cy + Math.sin(t) * 4.2), '#8a8e98'); }
+      set(Math.round(cx) + 2, cy - 2, '#e8ecf2');
+    });
+    for (let x = 46; x <= 50; x++) set(x, 49, '#8a8e98');
+    for (let x = 30; x <= 35; x++) { set(x, 49, '#8a8e98'); set(61 + x - 30, 49, '#8a8e98'); }
+    nezDroit(g, 50, 57, p);
+    bouche(g, { y: 64, l: 3, D: '#8a5c58', M: '#a87a74', levre: false, mince: true }, p);
+    set(43, 63, p.S); set(53, 63, p.S); set(48, 69, p.S);                                      // plis d'un homme qui sourit en écoutant
+    // cheveux courts, peignés sur le côté, gris aux tempes
+    for (let x = 31; x <= 65; x++) for (let y = 21; y <= 34 + (Math.abs(x - 48) > 13 ? 8 : 0); y++) {
+      if (Math.pow((x - 48) / 18, 2) + Math.pow((y - 38) / 18.5, 2) > 1) continue;
+      if (y > 31 && Math.abs(x - 48) > 9 && Math.abs(x - 48) < 14) continue;
+      let c = (x + y) % 5 === 0 ? H.L : H.M;
+      if (x === 55 && y < 31) c = H.D;
+      if (Math.abs(x - 48) > 13 && y > 30) c = (x + y) % 2 ? H.G : '#8a8680';
+      set(x, y, c);
+    }
+    casquette(g, { ombre: false });
+    finir(g, canvas);
+  }
+
   /* ================= NOBLES ================= */
   const VAR_NOBLE_H = [
     { nom: 'Bordeaux', M: '#6e1f2a', S: '#4e141c', L: '#8a2d38', motif: 'losanges', c1: '#d4af5a', c2: '#f0d88a', chapeau: '#3a1015', plume: '#e8e0d0', barbe: 'courte', cheveux: '#5a3a22', peau: 'mat' },
@@ -1400,6 +1500,8 @@
     capitaine: { nom: 'Le capitaine', groupe: 'Personnages', speciales: ['regard', 'fronce', 'soupir'], expressions: ['neutre', 'colereCri', 'rire', 'triste', 'inquiet', 'surprise', 'fatigue'], dessiner: avec(capitaine) },
     karl:      { nom: 'Karl Strategger', groupe: 'Personnages', speciales: ['moqueur', 'regardCoin', 'exaspere'], expressions: ['neutre', 'mepris', 'rireMoqueur', 'colereFroide', 'exaspere', 'surprise'], dessiner: avec(karl) },
     gouverneur: { nom: 'Le Gouverneur', groupe: 'Personnages', speciales: ['sourire', 'moqueur', 'regardCoin', 'rire'], expressions: ['neutre', 'joie', 'rire', 'rireMoqueur', 'sourireCruel', 'colereFroide', 'surprise', 'mepris', 'determination'], dessiner: avec(gouverneur) },
+    eva:       { nom: 'Eva Achenhaus', groupe: 'Personnages', speciales: ['regardCoin', 'baisse'], expressions: ['neutre', 'froide', 'severe', 'mefiance', 'mepris', 'triste'], dessiner: avec(eva) },
+    vahl:      { nom: 'Oberst Matthias Vahl', groupe: 'Personnages', speciales: ['regard', 'sourire', 'plisse'], expressions: ['neutre', 'joie', 'mefiance', 'severe', 'triste', 'surprise', 'froide'], dessiner: avec(vahl) },
     ludovic:   { nom: 'Ludovic', groupe: 'Personnages', speciales: ['regard', 'plisse', 'soupir'], expressions: ['neutre', 'mefiance', 'joie', 'inquiet', 'colere', 'peur'], dessiner: avec(ludovic) },
     nourrice:  { nom: 'La nourrice', groupe: 'Personnages', speciales: ['sourire', 'regard', 'baisse'], expressions: ['neutre', 'joie', 'inquiet', 'triste', 'severe'], dessiner: avec(nourrice) },
     'noble-homme':  { nom: 'Noble', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_H.map(v => v.nom), dessiner: avec(nobleHomme) },

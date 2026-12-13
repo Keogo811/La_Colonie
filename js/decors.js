@@ -818,6 +818,90 @@
     g.rect(226, 58, 14, 14, '#5a4028'); for (let k = 0; k < 6; k++) g.rect(228 + k * 2, 44, 1, 14, '#6a5440');
   };
 
+
+  /* ---------- chapitre VII : l'assaut, l'hiver, le siège, le trophée ---------- */
+  DECORS['bourg-reyon'] = function (g) {
+    // l'aube grise vue depuis la lisière : le bourg fortifié, palissade, tour de guet en pierre, fumées droites
+    ciel(g, '#8e94a2', '#b8b0a8', 34);
+    for (let x = 0; x < W; x++) { const h = 30 + Math.round(Math.sin(x / 15) * 2); for (let y = h; y < 50; y++) g.set(x, y, hash(x, y) % 7 ? '#6e7462' : '#646a58'); }
+    // les toits, derrière la palissade
+    [[96, 11], [112, 13], [130, 11], [150, 13], [170, 11], [186, 9]].forEach(([x, w], i) => { const y = 34 - (i % 2) * 2, c = Math.floor(w / 2); g.rect(x, y, w, 5, '#7a6c5a'); for (let k = 0; k <= c; k++) g.rect(x + c - k, y - c - 1 + k, 2 * k + 1, 1, k % 2 ? '#4a3a2e' : '#5a4836'); });
+    // la tour de guet en pierre
+    for (let y = 12; y < 44; y++) for (let x = 200; x < 212; x++) g.set(x, y, (y % 4 === 3 || (x + (Math.floor(y / 4) % 2) * 3) % 6 === 5) ? '#5a5a60' : '#7a7a80');
+    for (let x = 198; x < 214; x += 3) g.rect(x, 9, 2, 3, '#6a6a70');
+    banniereFixe(g, 214, 8, '#a8202a', '#7a1820', '#d4af5a');
+    // la palissade et la porte nord
+    for (let x = 84; x < 222; x++) { const top = 38 + (x % 3 === 0 ? -1 : 0); g.rect(x, top, 1, 10, x % 2 ? '#5a4430' : '#4a3424'); }
+    g.rect(140, 39, 14, 9, '#2a1e16'); for (let x = 141; x < 153; x += 3) g.rect(x, 39, 1, 9, '#3a2a1e'); g.rect(139, 37, 16, 2, '#4a3424');
+    // le premier plan : la lisière, troncs noirs et fougères
+    for (let y = 50; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 5 ? '#3a4230' : '#444c38');
+    [[10, 80], [30, 78], [232, 80], [248, 79]].forEach(([x, b]) => g.rect(x, 0, 4, b, '#1a1612'));
+    for (let x = 0; x < 50; x++) for (let y = 0; y < 26; y++) if (hash(x, y) % 3 === 0 && Math.hypot(x - 22, y - 6) < 26) g.set(x, y, hash(x, y + 1) % 2 ? '#2a3424' : '#222a1c');
+    for (let x = 226; x < W; x++) for (let y = 0; y < 22; y++) if (hash(x, y) % 3 === 0 && Math.hypot(x - 246, y - 4) < 20) g.set(x, y, hash(x, y + 1) % 2 ? '#2a3424' : '#222a1c');
+    for (let x = 0; x < W; x += 4) { const h = 4 + hash(x, 9) % 6; for (let k = 0; k < h; k++) g.set(x + (k % 2), 72 - k, '#4a5a34'); }
+  };
+  DECORS['cour-hiver'] = function (g) {
+    DECORS.cour(g);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const c = g.px[y][x];
+      if (y < 24) g.set(x, y, y < 12 ? '#9aa0ac' : '#b0b4bc');                      // ciel blanc d'hiver
+      else if (y >= 68 && hash(x, y) % 3) g.set(x, y, hash(x, y) % 4 ? '#d8dce2' : '#c4c8d0');   // neige tassée sur les dalles
+    }
+    for (let x = 0; x < W; x += 12) g.rect(x, 19, 7, 1, '#e4e8ee');
+  };
+  DECORS['remparts-hiver'] = function (g) {
+    // depuis le chemin de ronde : la plaine gelée, l'armée de Reyon, les feux, la brume
+    ciel(g, '#9298a6', '#b6b8be', 30);
+    for (let y = 30; y < 58; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 6 ? '#d4d8de' : '#c2c6ce');
+    for (let x = 0; x < W; x++) { const h = 28 + Math.round(Math.sin(x / 19) * 2); for (let y = h; y < 31; y++) g.set(x, y, '#8a8e96'); }
+    // la masse de l'armée : tentes, étendards rouge et or, foule
+    for (let i = 0; i < 26; i++) { const x = 20 + (hash(i, 3) % 216), y = 36 + hash(i, 5) % 10; for (let k = 0; k < 4; k++) g.rect(x - k, y + k, 2 * k + 1, 1, k === 3 ? '#4a4038' : '#8a7a62'); }
+    foule(g, 10, 246, 42, 70, ['#3a2e28', '#4a3a30', '#5a1a1e', '#2e2a28', '#6a5a48']);
+    [[60, 32], [118, 30], [176, 33], [220, 31]].forEach(([x, y]) => { g.rect(x, y, 1, 12, '#3a2a1e'); g.rect(x + 1, y, 6, 4, '#a8202a'); g.set(x + 3, y + 1, '#d4af5a'); });
+    // un scorpion sur un chariot
+    g.rect(140, 48, 14, 3, '#4a3424'); g.rect(144, 44, 1, 4, '#3a2a1e'); for (let k = 0; k < 8; k++) g.set(140 + k, 44 - Math.round(k * 0.3), '#5a4430');
+    // le chemin de ronde et les merlons au premier plan, couverts de neige
+    for (let y = 58; y < 66; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 6 ? '#d4d8de' : '#c2c6ce');
+    for (let y = 58; y < H; y++) for (let x = 0; x < W; x++) {
+      const m = Math.floor(x / 22) % 2 === 0;
+      if (y < 66 && !m) continue;
+      g.set(x, y, (y === 58 && m) || y === 66 ? '#e8ecf0' : (hash(Math.floor(x / 6), Math.floor(y / 4)) % 3 ? '#4a4852' : '#423f4a'));
+    }
+    g.anims.flammes.push({ x: 90, y: 40, t: 'torche' }, { x: 196, y: 42, t: 'torche' });
+  };
+  DECORS['geole'] = function (g) {
+    mur(g, PIERRE.froid, H);
+    // la cellule : barreaux, paillasse, seau, une lucarne très haute
+    g.rect(196, 4, 14, 6, '#0a0c12'); for (let x = 198; x < 210; x += 3) g.rect(x, 4, 1, 6, '#3a3e48');
+    for (let y = 60; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 4 ? '#1c1e24' : '#24262c');
+    g.rect(150, 62, 60, 8, '#6a5a36'); for (let x = 150; x < 210; x += 2) g.set(x, 61 + (hash(x, 1) % 2), '#8a7a4a');
+    g.rect(214, 60, 8, 9, '#3a3028'); g.rect(214, 60, 8, 1, '#5a4a3a');
+    for (let x = 60; x < 236; x += 9) { g.rect(x, 0, 2, H, '#2a2c32'); g.set(x, 0, '#4a4e58'); for (let y = 0; y < H; y += 7) g.set(x + 1, y, '#4a4e58'); }
+    g.rect(56, 14, 184, 2, '#2a2c32'); g.rect(56, 56, 184, 2, '#2a2c32');
+    torche(g, 30, 30);
+  };
+  DECORS['rue-hiver'] = function (g) {
+    // la rue principale du bourg, un matin de gel : façades, la foule des deux côtés, la carriole
+    ciel(g, '#a0a6b2', '#b8bcc4', 14);
+    g.rect(0, 14, W, 38, '#4a4038');
+    for (let i = 0; i < 9; i++) {
+      const x = i * 30 - 6, h = 26 + hash(i, 2) % 10, c = ['#7a6a58', '#6a5c4c', '#8a7a64'][i % 3];
+      g.rect(x, 52 - h, 28, h, c);
+      for (let k = 0; k < 6; k++) g.rect(x - 1 + k, 52 - h - 6 + k, 30 - 2 * k, 1, k === 0 ? '#e4e8ee' : '#4a3a2e');
+      g.rect(x + 4, 52 - h + 6, 6, 7, '#2a2a34'); g.rect(x + 17, 52 - h + 6, 6, 7, '#2a2a34');
+      for (let y = 52 - h; y < 52; y++) if (y % 6 === 0) g.rect(x, y, 28, 1, nuance2(c));
+    }
+    for (let y = 52; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 5 ? '#c8ccd2' : '#a8a49a');
+    foule(g, 0, 90, 58, 34, ['#5a4a3c', '#6a5a48', '#4a3e34', '#7a6a58', '#3a3a40']);
+    foule(g, 166, 256, 58, 34, ['#5a4a3c', '#6a5a48', '#4a3e34', '#7a6a58', '#3a3a40']);
+    // la carriole, au centre
+    g.rect(104, 60, 48, 6, '#5a4028'); g.rect(104, 56, 2, 4, '#5a4028'); g.rect(150, 56, 2, 4, '#5a4028');
+    ell2(g, 112, 68, 4, 4, '#2a2018'); ell2(g, 144, 68, 4, 4, '#2a2018'); g.set(112, 68, '#6a5a40'); g.set(144, 68, '#6a5a40');
+    g.rect(126, 48, 5, 12, '#6a3a3a'); g.rect(126, 45, 5, 4, '#d2b8a0'); g.rect(125, 51, 7, 1, '#c8a040');
+    banniereFixe(g, 96, 18, '#7a1f24', '#5e171b', '#d4af5a');
+  };
+  function nuance2(c) { const n = parseInt(c.slice(1), 16); return '#' + [16, 8, 0].map(s => Math.round(((n >> s) & 255) * 0.8).toString(16).padStart(2, '0')).join(''); }
+
   /* ---------- le mouvement ---------- */
   const NUAGE = [[0, 1, 4], [2, 0, 6], [1, 2, 8]];
   function nuages(a, t, y0, n, coul, vitesse) {
@@ -963,6 +1047,12 @@
 
   ANIM['baraque-garnison'] = (a, t) => { fumee(a, t, 168, 0, 6, ['#5a5a5c']); if (t % 5 < 3) { a.set(165, 46, '#ff8040'); a.set(170, 47, '#ffb050'); } if (t % 14 < 2) a.set(88, 35, '#ffe080'); particules(a, t, 8, ['#e8d8a8'], 0.1, 0.1, 40, 56, 100, 130); };
   ANIM['cour-recrues'] = (a, t) => { ANIM.cour(a, t); };
+
+  ANIM['bourg-reyon'] = (a, t) => { fumee(a, t, 118, 30, 18, ['#b4b4b8', '#a4a4a8']); fumee(a, t, 160, 30, 16, ['#b4b4b8', '#a4a4a8']); nuages(a, t, 2, 3, '#a2a8b4', 0.3); };
+  ANIM['cour-hiver'] = (a, t) => { particules(a, t, 60, ['#f2f4f8', '#dfe3ea'], -0.2, 0.6, 0, 80); };
+  ANIM['remparts-hiver'] = (a, t) => { particules(a, t, 50, ['#f2f4f8', '#dfe3ea'], -0.3, 0.5, 0, 80); fumee(a, t, 70, 34, 10, ['#6a6a70']); fumee(a, t, 200, 36, 10, ['#6a6a70']); if (t % 9 < 2) { a.set(100 + (t % 40), 46, '#ff9040'); } };
+  ANIM['geole'] = (a, t) => { if (t % 11 < 1) a.set(203, 11 + (t % 3), '#c8ccd8'); particules(a, t, 6, ['#3a3e48'], 0, 0.2, 10, 60, 190, 216); };
+  ANIM['rue-hiver'] = (a, t) => { particules(a, t, 40, ['#f2f4f8', '#dfe3ea'], -0.2, 0.5, 0, 80); fumee(a, t, 40, 10, 8, ['#c8c8cc']); fumee(a, t, 220, 12, 8, ['#c8c8cc']); };
   ['bureau', 'chambre', 'salle-a-manger', 'appartements', 'couloir'].forEach(l => { ANIM[l] = ANIM[l] || (() => { }); });
 
   function animerCommun(a, t, anims) {

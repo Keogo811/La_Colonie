@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Eva Achenhaus et Matthias Vahl</title>
+<style>
+body{background:#0b0a0f;color:#e6e0ec;font-family:Georgia,serif;margin:30px}
+h1{font-weight:normal;letter-spacing:.1em}h2{font-weight:normal;margin-top:34px;color:#b892ff}
+.ligne{display:flex;gap:26px;flex-wrap:wrap}
+figure{margin:0;text-align:center;width:180px}
+canvas{width:180px;height:180px;image-rendering:pixelated;border:1px solid #2f2b3a}
+figcaption{font-size:15px;margin-top:6px}
+</style></head><body>
+<h1>Eva Achenhaus et l'Oberst Vahl</h1>
+<h2>Eva Achenhaus, directrice générale de la Gestapo (arc 40)</h2><div class="ligne" id="eva"></div>
+<h2>Oberst Matthias Vahl, chef de l'Administration civile, réformateur</h2><div class="ligne" id="vahl"></div>
+<h2>Côte à côte</h2><div class="ligne" id="cote"></div>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script src="../js/portraits-persos.js"></script>
+<script>
+const LC=window.LA_COLONIE;
+function fig(zone,cle,v,expr,titre,adel){const f=document.createElement('figure');const c=document.createElement('canvas');f.appendChild(c);const cap=document.createElement('figcaption');cap.textContent=titre;f.appendChild(cap);document.getElementById(zone).appendChild(f);if(adel)LC.animerAdelheid(c,'colonie','default',expr);else LC.animerPersonnage(c,cle,'default',v,expr);}
+['neutre','froide','severe','mefiance','mepris','triste'].forEach(e=>fig('eva','eva',0,e,LC.EXPRESSIONS_PERSOS[e]||e));
+['neutre','joie','mefiance','severe','triste','surprise'].forEach(e=>fig('vahl','vahl',0,e,LC.EXPRESSIONS_PERSOS[e]||e));
+fig('cote','eva',0,'neutre','Eva');fig('cote','gouverneur',0,'joie','Le Gouverneur');fig('cote','vahl',0,'neutre','Vahl');fig('cote',null,0,'neutre','Adelheid',true);fig('cote','karl',0,'neutre','Karl');
+</script></body></html>

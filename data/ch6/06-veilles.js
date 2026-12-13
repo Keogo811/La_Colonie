@@ -16,7 +16,7 @@
     D("karl", "neutre", "Vous me prenez pour une brute, Stein. Je le vois bien. Vous avez raison. Mais je ne suis pas un imbécile. Je comprends la logique. Je l'aime, même. La logique, c'est la seule chose qui ne trahit jamais."),
     D("karl", "froide", "Je n'ai pas de cœur pour ces gens. Je n'en ai pas besoin. J'ai la patrie. Elle pense pour moi, et elle pense juste. C'est reposant, vous devriez essayer."),
     SI(e => d(e).doutePatrie, [P("« Elle pense pour moi. » Il le dit sans ironie. J'ai pensé exactement ça, pendant vingt ans. Je crois.")]),
-    D("karl", "neutre", "Et je vais vous dire une chose que je ne dirais pas au Duc. À Berlin, il y a des gens qui trouvent que le Gouverneur va trop vite. Des réformateurs, comme ils s'appellent. Plus doux avec les indigènes. Pas gentils, non. Plus doux. Ils parlent de « partenaires » et de « provinces associées »."),
+    D("karl", "neutre", "Et je vais vous dire une chose que je ne dirais pas au Duc. Chez nous, à Trières, dans nos propres bureaux, il y a des gens qui trouvent que le Gouverneur va trop vite. Des réformateurs, comme ils s'appellent. Plus doux avec les indigènes. Pas gentils, non. Plus doux. Ils parlent de « partenaires » et de « provinces associées ». Ils attendent que le passage se referme un jour, que Berlin ne puisse plus rien dire. Ce jour-là, ils feront le ménage."),
     D("karl", "mepris", "Le Gouverneur les appelle les tièdes. Moi aussi. Un jour, il faudra choisir entre les tièdes et lui. Ce jour-là, Stein, je saurai où je suis. Vous ?"),
     CHOIX([
       { t: "« Là où est la patrie, Oberleutnant. »", tag: "Patrie", effets: { colonie: 2, rel: { karl: 1 } }, suite: [

@@ -26,7 +26,7 @@ L'écran est fait de trois bandes horizontales : en haut le décor et les person
 | 4 | Chapitre 4 (actes 15 à 19) : L'automne du Duc | ✅ jouable |
 | 5 | Chapitre 5 (actes 20 à 23) : Les trois piliers | ✅ jouable |
 | 6 | Chapitre 6 (actes 24 à 26) : La guerre d'indépendance | ✅ jouable |
-| 7 | Chapitre 7 (actes 27 à 30), épilogues | à venir |
+| 7 | Chapitre 7 (actes 27 à 30) : Le Trophée | ✅ jouable, fin de la version actuelle (« À suivre ») |
 | 5 | Portraits de tous les personnages, équilibrage, version 1.0 | à venir |
 
 Les décors larges sont provisoires : la bande du haut aura plus tard ses propres illustrations. Sur téléphone, tourner l'écran à l'horizontale et utiliser le bouton « Plein écran ».
@@ -36,7 +36,7 @@ Les décors larges sont provisoires : la bande du haut aura plus tard ses propre
 | Dossier | Contenu |
 |---|---|
 | `docs/conception.md` | Règles du jeu, règles de l'univers, chapitres, embranchements prévus |
-| `data/ch1/` à `data/ch6/` | Les chapitres, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. |
+| `data/ch1/` à `data/ch7/` | Les chapitres, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. |
 | `data/distribution.js` | Qui est qui à l'écran : clé utilisée dans les scènes → portrait et nom affiché |
 | `js/script.js` | Le petit langage des scènes : `N` narration, `P` pensée d'Adelheid, `A` Adelheid parle, `D` un personnage parle, `CHOIX`, `SI`, `ENTRE`, `SORT`… (mode d'emploi en tête du fichier) |
 | `js/arbre.js` | Arbre des choix : mémoire des choix d'une partie à l'autre, reprise à un choix précis |
@@ -45,7 +45,7 @@ Les décors larges sont provisoires : la bande du haut aura plus tard ses propre
 | `js/portraits-*.js` | Portraits animés en pixel art, dessinés en code (fond transparent dans le jeu) |
 | `js/decors.js` | Décors larges animés (256 × 80 pixels) : flammes, bannières, nuages, cendres, fumées ; souvenirs de Hambourg. `LC.EMBLEME_VISIBLE` montre ou cache l'emblème de la Colonie. |
 | `css/style.css` | Styles |
-| `tests-de-style/` | Essais graphiques ; `04-adelheid-reference.html` est la référence validée |
+| `tests-de-style/` | Essais graphiques (`13-eva-vahl.html` : Eva Achenhaus et l'Oberst Vahl) ; `04-adelheid-reference.html` est la référence validée |
 
 ## Police
 

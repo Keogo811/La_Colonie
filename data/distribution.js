@@ -57,6 +57,15 @@
 
     // chapitre IV
     gouverneur: { perso: 'gouverneur', nom: 'Le Gouverneur' },
+    eva:        { perso: 'eva', nom: 'Eva Achenhaus' },
+    roi:        { perso: 'noble-homme', variante: 2, nom: 'Le roi de Reyon' },
+    marchandGermie: { perso: 'paysan', variante: 1, nom: 'Le marchand de Germie' },
+    emissaireGermie: { perso: 'noble-homme', variante: 1, nom: 'Le messager de Germie' },
+    defenseur:  { perso: 'chevalier', variante: 1, nom: 'Un défenseur' },
+    assassin:   { perso: 'paysan', variante: 2, nom: 'Le serveur' },
+    assassin2:  { perso: 'paysan', variante: 3, nom: 'Un traître' },
+    tueur:      { perso: 'chevalier', variante: 3, nom: 'L\'assassin' },
+    vahl:       { perso: 'vahl', nom: 'Oberst Vahl' },
     aide:       { perso: 'officier-colonie', variante: 0, nom: 'L\'aide de camp' },
     prisonnier: { perso: 'paysan', variante: 1, nom: 'Le prisonnier' },
     karl:       { perso: 'karl', nom: 'Karl Strategger' },

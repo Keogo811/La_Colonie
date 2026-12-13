@@ -172,7 +172,7 @@
     SI(e => d(e).doutePatrie, [P("Et elle ? Ce qu'elle a fait au conseil, ce qu'elle a fait au gisement, à la rivière… Est-ce qu'un jour ma patrie dira qu'elle a mérité ? Ou est-ce qu'elle restera toujours « les autres » ?")], [P("Les autres devront prouver leur valeur. Elle est en train de le faire. Personne ne lui a dit que c'était un examen.")]),
     SI(licht, [P("Lili est au gisement, dans sa boîte en fer, avec quatre camarades qu'il aime beaucoup, à force. Il ne vient pas demain. Pour une fois, je remercie le règlement.")]),
     N("À l'est, le ciel pâlit. Dans la cour, quelqu'un sonne le rassemblement."),
-    FIN()
+    FIN("c7_aube")
   ]);
 
 
@@ -194,7 +194,7 @@
     if (rg >= 1) l.push("Le cadet de Germie lui écrit encore.");
     l.push({ avec: "Demain, tu marches à côté d'elle.", ombre: "Demain, tu la suivras de loin.", reste: "Demain, tu restes au château." }[d.assautAdel] || "");
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
-    l.push(`Tentatives : ${e.tentatives || 1}. Le chapitre VII n'est pas encore écrit.`);
+    l.push(`Tentatives : ${e.tentatives || 1}.`);
     return l.filter(Boolean);
   };
 })();

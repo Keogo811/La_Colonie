@@ -257,7 +257,7 @@ Retour sur le chapitre 1 en visual novel : l'écriture et les scènes ajoutées 
 - Son slogan, *Verdienst, Familie, Reich* (Mérite, Famille, Reich), a remplacé peu à peu « Ein Volk, ein Reich, ein Führer ».
 - Loi du Mérite : le mariage entre femmes est autorisé si la contribution est efficace et s'il y a adoption d'enfants. D'où la blague sur Adel et Alexandra, racontée par Licht ou par Karl.
 - Réflexion d'Adel : sa patrie, bien que totalitaire, n'est pas un monstre. Elle aime son peuple s'il le mérite, « et nous le méritons ». Mais seulement son peuple : les autres devront prouver leur valeur (par exemple les Finlandais, peuple du froid comme les Targaïens, mais plus civilisés).
-- Karl évoque déjà les « tièdes », les réformateurs de Berlin, et demande à Adel de quel côté elle sera. Variable `drapeaux.penchant` (`radicaux` ou `elle`), qui prépare la rébellion de l'arc 40.
+- Karl évoque déjà les « tièdes », les réformateurs internes à la Colonie (pas à Berlin), et demande à Adel de quel côté elle sera. Variable `drapeaux.penchant` (`radicaux` ou `elle`), qui prépare la rébellion de l'arc 40.
 
 **Déroulé du chapitre VI.**
 - Acte 24 : réveil ; conseil (le discours, la lettre, Karl).
@@ -265,3 +265,32 @@ Retour sur le chapitre 1 en visual novel : l'écriture et les scènes ajoutées 
 - Acte 26 : la table de guerre ; le char (si Licht est là) ; la reconnaissance avec Karl ; Clovis ; la soirée avec Lili, ou sa lettre s'il n'est pas venu ; l'ordre du Duc ivre ; la veille de l'assaut.
 
 **Équilibrage.** Au chapitre VI, les soupçons montent deux fois moins vite, puisque tout le monde sait désormais qu'elle est de la Colonie. Les traits sont presque au maximum : il faudra réduire encore leurs gains au chapitre VII.
+
+## Consignes de Keogo (13 décembre 2026, suite) et chapitre VII
+
+**Les réformateurs sont internes à la Colonie**, pas à Berlin. Ils profiteront de la fermeture du portail pour purger les radicaux et changer de stratégie (arc 40).
+
+**Les deux issues de la rébellion (arc 40).** Le Gouverneur meurt dans les deux cas.
+- **Si les réformateurs gagnent**, il est remplacé par l'**Oberst Matthias Vahl** (proposé par Claude, validé en principe). Chef de l'Administration civile à Trières, la quarantaine, mince, lunettes rondes à monture d'acier, cheveux bruns grisonnants aux tempes. Il parle la langue d'Argoos sans accent et lit leurs chroniques. Pas gentil : plus doux. Il veut administrer plutôt que terroriser (ports, pétrole, écoles allemandes), parce qu'« une colonie qu'on tient par la peur, on la tient tant qu'on a des balles ». Le Gouverneur l'appelle « ma nourrice », Karl « le tiède ». Il apparaît pour la première fois à l'acte 30.
+- **Si les radicaux rétablissent le contrôle**, le Gouverneur meurt quand même, de façon marquante et fidèle à sa personnalité, en emportant plusieurs traîtres avec lui. Sa remplaçante vient du Reich : **Eva Achenhaus, directrice générale de la Gestapo**.
+
+**Eva Achenhaus.**
+- Caractère : froide, impassible, sans humour, sans zèle ; le pragmatisme incarné. Elle ne crie pas, parle calmement, n'a aucun scrupule. Extrêmement intelligente, maîtresse de la manipulation et de la terreur.
+- Apparence : regard blanc-gris totalement vide, sans pupilles ni reflet. Longs cheveux gris clair lâchés, avec une tresse qui tombe à sa gauche. Casquette du plus haut rang. Extrêmement belle, elle paraît vingt ans, grâce à des cachets qui ont arrêté sa croissance et allongé son espérance de vie.
+- Sa seule faille : un amour inconditionnel, conscient et obsessionnel pour son père Io. Son bureau est couvert de photos de lui.
+- Io (pas de visuel) : cheveux blancs mi-longs qui tombent, petite cicatrice au menton, très beau.
+- Le portrait d'Eva est dans la galerie (`tests-de-style/13-eva-vahl.html`), d'après les croquis de Keogo. Elle n'apparaît pas encore dans le jeu.
+
+**Chapitre VII (actes 27 à 30), choix et branches.**
+- Acte 27 : l'assaut du bourg. Adel tire au fusil à lunette, guidée par Karl : suivre ses ordres, choisir les officiers (moins de pertes), ou tirer lentement. Si Adel avait promis de rester, Karl la fait venir quand même.
+- Acte 28 : le carnet de l'officier de Reyon (volé, lu avec le capitaine, ou laissé). Il révèle un serveur espion. Alexandra demande « tu m'aurais conseillé pareil si j'avais eu tort ? » : la réponse du livre, l'aveu, ou une promesse. Karl parle des réunions de Vahl à Trières.
+- Acte 29, le moment du Duc. Selon ce qu'Adel a donné à Alexandra (son Luger de réserve, un couteau, ou rien) :
+  - Adel ne bouge pas, et Alexandra sauve son père (comme dans le livre) ;
+  - Adel tire elle-même à travers la mêlée. Si sa main gauche est hors d'usage : échec ;
+  - Adel laisse faire, si Alexandra n'a rien dans les mains : **le Duc meurt et Alexandra devient duchesse à quatorze ans**. Ce n'est pas un échec. L'acte 30 s'adapte : la veillée, le capitaine qui s'agenouille, Alexandra qui décide seule du sort du roi et lit la lettre de Germie.
+- Acte 30, le sort du roi :
+  - le cortège (comme dans le livre) ;
+  - l'offrir à Germie, ce qui donne une lettre « entre amis » et un traité au printemps ;
+  - lui laisser sa chambre, ce qui provoque la colère du peuple.
+- Acte 30, la suite : Vahl arrive en voiture (conduite par Licht s'il est venu). Le cadet d'Aubrecourt vient avec l'ambassade de Germie si sa romance est assez haute. Le jeu se termine sur « Intéressant. », puis « À suivre ».
+- Nouveaux décors : bourg-reyon, cour-hiver, remparts-hiver, geole, rue-hiver.
