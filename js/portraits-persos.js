@@ -1199,6 +1199,11 @@
         set(ex + side * 4, 51, '#6a6c76'); set(ex + side * 3, 52, '#9a9ca6'); set(ex - side * 1, 52, '#b0b2ba');
       }
     });
+    // cernes permanentes, sous chaque œil : un croissant gris-mauve
+    [41, 55].forEach(ex => {
+      for (let x = ex - 3; x <= ex + 3; x++) set(x, 53, Math.abs(x - ex) === 3 ? '#bea8ae' : '#ad959d');
+      for (let x = ex - 2; x <= ex + 2; x++) set(x, 54, '#c6b1b5');
+    });
     rougeurs(g, [39, 57], 55, '#ecc8c8');
     nez(g, { y: 57, taille: 'petit' }, p);
     bouche(g, { y: 62, l: 2, D: '#a86a78', M: '#c98e9c' }, p);
