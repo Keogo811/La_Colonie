@@ -19,7 +19,7 @@
   // Les baisses et les soupçons ne sont pas ralentis.
   LC.ECHELLE_GAINS = { colonie: 0.45, famille: 0.6, alexandra: 0.6 };
   // Le chapitre IV est long (quatre ans) : ses gains sont encore ralentis, pour garder de la marge aux chapitres V à VII.
-  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 } };
+  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 }, 6: { traits: 0.55, colonie: 0.8, soupcons: 0.5 } };   // au chapitre VI, tout le monde sait qu'elle est de la Colonie
   const echelleChap = (cle) => { const c = LC.ECHELLE_CHAPITRE[LC.etat.chapitre]; return c && c[cle] != null ? c[cle] : 1; };
 
   /* Paliers de la jauge Colonie (validés par Keogo) :
@@ -60,7 +60,7 @@
     JAUGES.forEach(j => {
       if (typeof fx[j] === 'number' && fx[j]) {
         let d = fx[j];
-        if (d > 0 && LC.ECHELLE_GAINS[j]) d = Math.max(1, Math.round(d * LC.ECHELLE_GAINS[j] * echelleChap(j)));
+        if (d > 0 && (LC.ECHELLE_GAINS[j] || echelleChap(j) !== 1)) d = Math.max(1, Math.round(d * (LC.ECHELLE_GAINS[j] || 1) * echelleChap(j)));
         const av = e.jauges[j]; e.jauges[j] = borne(av + d, 0, 100); if (e.jauges[j] !== av) variations[j] = e.jauges[j] - av; }
     });
     if (fx.traits) TRAITS.forEach(t => { const d0 = fx.traits[t]; if (typeof d0 === 'number' && d0) { const d = d0 > 0 ? d0 * LC.ECHELLE_TRAITS * echelleChap('traits') : d0; e.traits[t] = Math.round(borne(e.traits[t] + d, 0, LC.TRAIT_MAX) * 10) / 10; variations['trait:' + t] = d0; } });

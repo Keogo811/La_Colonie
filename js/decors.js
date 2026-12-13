@@ -789,6 +789,35 @@
     for (let y = 72; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 4 ? '#0c0e0a' : '#12140e');
   };
 
+  /* ---------- chapitre VI : la guerre d'indépendance ---------- */
+  DECORS['baraque-garnison'] = function (g) {
+    // une baraque de planches au gisement : poêle, poste de radio, affiche, table de bois blanc
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, y < 56 ? ((x % 14 === 0 || y % 19 === 0) ? '#4a3a2a' : ((x + Math.floor(y / 3)) % 9 === 0 ? '#6a5640' : '#7a6448')) : ((x + y) % 5 ? '#4a3c2e' : '#423428'));
+    fenetre(g, 200, 10, 30, 22, true);
+    // affiche : l'aigle et trois mots
+    g.rect(24, 8, 34, 40, '#d8d0b8'); g.rect(26, 10, 30, 36, '#9a1b1f');
+    [[41, 18], [40, 19], [42, 19], [36, 20], [37, 20], [38, 20], [39, 20], [43, 20], [44, 20], [45, 20], [46, 20], [41, 20], [41, 21], [40, 22], [42, 22]].forEach(([x, y]) => g.set(x, y, '#101010'));
+    for (let k = 0; k < 3; k++) { g.rect(30, 30 + k * 5, 22, 2, '#e8e0c8'); }
+    // poste de radio, cadran éclairé
+    g.rect(80, 30, 26, 16, '#2a2c2a'); g.rect(84, 33, 10, 6, '#c8a040'); for (let x = 96; x < 104; x += 3) g.set(x, 36, '#5a5a5a'); g.rect(80, 46, 26, 2, '#1a1a1a');
+    // poêle et tuyau
+    g.rect(160, 36, 16, 20, '#1e1e20'); g.rect(166, 0, 4, 36, '#2a2a2c'); g.rect(162, 44, 12, 6, '#3a1a10');
+    // la table, les gamelles, la lampe
+    g.rect(40, 58, 150, 4, '#a89470'); g.rect(40, 62, 150, 2, '#6a5a40'); for (const x of [46, 182]) g.rect(x, 64, 4, 14, '#6a5a40');
+    [[62, 55], [96, 55], [130, 55], [160, 55]].forEach(([x, y]) => { g.rect(x, y, 7, 3, '#8a9a8a'); g.set(x + 7, y + 1, '#8a9a8a'); });
+    g.rect(111, 52, 6, 6, '#3a3a2a'); g.rect(112, 47, 4, 5, '#f0d890'); g.rect(111, 46, 6, 1, '#3a3a2a'); g.set(113, 48, '#fff4c8');
+  };
+  DECORS['cour-recrues'] = function (g) {
+    DECORS.cour(g);
+    // des paysans en rangs, des piques trop longues, un tonneau d'armes
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 16; i++) {
+      const x = 30 + i * 12 + (r % 2) * 5, y = 60 + r * 6;
+      g.rect(x, y - 9, 3, 9, ['#6a5a48', '#5a4a3c', '#7a6a58', '#4a5a4a'][(i + r) % 4]); g.set(x + 1, y - 10, '#d2b8a0'); g.set(x, y - 10, '#c8ac94');
+      g.rect(x + 3, y - 26, 1, 24, '#6a5440'); g.set(x + 3, y - 27, '#a3a9bc'); g.set(x + 3, y - 28, '#c8ccd4');
+    }
+    g.rect(226, 58, 14, 14, '#5a4028'); for (let k = 0; k < 6; k++) g.rect(228 + k * 2, 44, 1, 14, '#6a5440');
+  };
+
   /* ---------- le mouvement ---------- */
   const NUAGE = [[0, 1, 4], [2, 0, 6], [1, 2, 8]];
   function nuages(a, t, y0, n, coul, vitesse) {
@@ -931,6 +960,9 @@
     for (let k = 0; k < 6; k++) { const x = (hash(k, 11) % W + Math.round(Math.sin((t + k * 9) / 6) * 6)), y = 38 + hash(k, 5) % 20 + Math.round(Math.sin((t + k) / 4) * 2); if ((t + k * 5) % 12 < 8) a.set(x, y, '#d8e890'); }
   };
   ANIM['muraille-nuit'] = (a, t) => { if (t % 7 < 4) a.set(126, 22 + (t % 3), '#f0c870'); a.set(136 + Math.round(Math.sin(t / 3)), 60 + (t % 4), '#a89a7a'); };
+
+  ANIM['baraque-garnison'] = (a, t) => { fumee(a, t, 168, 0, 6, ['#5a5a5c']); if (t % 5 < 3) { a.set(165, 46, '#ff8040'); a.set(170, 47, '#ffb050'); } if (t % 14 < 2) a.set(88, 35, '#ffe080'); particules(a, t, 8, ['#e8d8a8'], 0.1, 0.1, 40, 56, 100, 130); };
+  ANIM['cour-recrues'] = (a, t) => { ANIM.cour(a, t); };
   ['bureau', 'chambre', 'salle-a-manger', 'appartements', 'couloir'].forEach(l => { ANIM[l] = ANIM[l] || (() => { }); });
 
   function animerCommun(a, t, anims) {

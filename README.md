@@ -25,7 +25,8 @@ L'écran est fait de trois bandes horizontales : en haut le décor et les person
 | 3 | Chapitre 3 (actes 11 à 14) : Les fruits de l'éducation | ✅ jouable |
 | 4 | Chapitre 4 (actes 15 à 19) : L'automne du Duc | ✅ jouable |
 | 5 | Chapitre 5 (actes 20 à 23) : Les trois piliers | ✅ jouable |
-| 6 | Chapitres 6 et 7, épilogues | à venir |
+| 6 | Chapitre 6 (actes 24 à 26) : La guerre d'indépendance | ✅ jouable |
+| 7 | Chapitre 7 (actes 27 à 30), épilogues | à venir |
 | 5 | Portraits de tous les personnages, équilibrage, version 1.0 | à venir |
 
 Les décors larges sont provisoires : la bande du haut aura plus tard ses propres illustrations. Sur téléphone, tourner l'écran à l'horizontale et utiliser le bouton « Plein écran ».
@@ -35,7 +36,7 @@ Les décors larges sont provisoires : la bande du haut aura plus tard ses propre
 | Dossier | Contenu |
 |---|---|
 | `docs/conception.md` | Règles du jeu, règles de l'univers, chapitres, embranchements prévus |
-| `data/ch1/` à `data/ch5/` | Les chapitres, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. |
+| `data/ch1/` à `data/ch6/` | Les chapitres, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. |
 | `data/distribution.js` | Qui est qui à l'écran : clé utilisée dans les scènes → portrait et nom affiché |
 | `js/script.js` | Le petit langage des scènes : `N` narration, `P` pensée d'Adelheid, `A` Adelheid parle, `D` un personnage parle, `CHOIX`, `SI`, `ENTRE`, `SORT`… (mode d'emploi en tête du fichier) |
 | `js/arbre.js` | Arbre des choix : mémoire des choix d'une partie à l'autre, reprise à un choix précis |

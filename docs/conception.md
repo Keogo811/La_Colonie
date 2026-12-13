@@ -239,3 +239,29 @@ Retour sur le chapitre 1 en visual novel : l'écriture et les scènes ajoutées 
 - **Acte 20** : le joueur choisit de rester au château (scène courte du point de vue d'Alexandra) ou de suivre la bataille en secret, au fusil.
 - **Contexte** : le Leader (Führer) est Io. Eva Achenhaus est sa subordonnée directe et sa pupille, cheffe de la Gestapo ; son visuel viendra de Keogo.
 - **Plus tard (vers l'arc 40)** : rébellion entre radicaux (le Gouverneur, ligne dure) et réformateurs (un peu plus conciliants avec les médiévaux, pas des gentils non plus). Le Gouverneur sera tué. Adelheid choisira qui soutenir. Le drapeau `doutePatrie` (acte 22) prépare ce choix.
+
+## Chapitre VI et consignes de Keogo (13 décembre 2026)
+
+**Licht.** Yeux plus froids (« glacier », pâles et sans reflet marqué) ; l'innocence reste dans le reste du visage : sourcils hauts, rougeurs, plis du sourire. Dans le char, il porte le vrai équipement : casque d'écoute à deux écouteurs et laryngophone (deux capsules sur le cou, qui captent la voix par les vibrations de la gorge). Ailleurs : calot ou tête nue.
+
+**Romance d'Alexandra : trois voies, préparées par des variables.**
+- Avec le cadet de Germie : seulement si Alexandra trahit la Colonie. Variable `drapeaux.romGermie`.
+- Avec Licht : seulement si Alexandra reste avec la Colonie. Variable `drapeaux.romLicht`.
+- Sans romance, dans les trois chemins.
+- Adel a une petite influence sur ces deux variables. Licht influence un peu les traits d'Alexandra (surtout l'empathie).
+- Au chapitre VI, rien n'est encore décidé : on ne fait que remplir les deux variables.
+
+**Lore ajouté au chapitre VI.**
+- Le Leader Io s'est travesti au carnaval de Cologne. Les journaux l'ont montré, sans polémique.
+- Io est plus qu'un culte : un sauveur qui a sauvé le Reich par ses sacrifices. Il a pleuré ses pupilles mortes sans se cacher, et cela a redoublé sa détermination.
+- Son slogan, *Verdienst, Familie, Reich* (Mérite, Famille, Reich), a remplacé peu à peu « Ein Volk, ein Reich, ein Führer ».
+- Loi du Mérite : le mariage entre femmes est autorisé si la contribution est efficace et s'il y a adoption d'enfants. D'où la blague sur Adel et Alexandra, racontée par Licht ou par Karl.
+- Réflexion d'Adel : sa patrie, bien que totalitaire, n'est pas un monstre. Elle aime son peuple s'il le mérite, « et nous le méritons ». Mais seulement son peuple : les autres devront prouver leur valeur (par exemple les Finlandais, peuple du froid comme les Targaïens, mais plus civilisés).
+- Karl évoque déjà les « tièdes », les réformateurs de Berlin, et demande à Adel de quel côté elle sera. Variable `drapeaux.penchant` (`radicaux` ou `elle`), qui prépare la rébellion de l'arc 40.
+
+**Déroulé du chapitre VI.**
+- Acte 24 : réveil ; conseil (le discours, la lettre, Karl).
+- Acte 25 : le massacre ; les appartements de la duchesse ; la conscription ; la radio du Gouverneur ; compter les morts ; le capitaine ; le dîner (Io et la blague) ; la lettre de Germie ; les leçons de tir ; la duchesse et Clovis ; l'otage.
+- Acte 26 : la table de guerre ; le char (si Licht est là) ; la reconnaissance avec Karl ; Clovis ; la soirée avec Lili, ou sa lettre s'il n'est pas venu ; l'ordre du Duc ivre ; la veille de l'assaut.
+
+**Équilibrage.** Au chapitre VI, les soupçons montent deux fois moins vite, puisque tout le monde sait désormais qu'elle est de la Colonie. Les traits sont presque au maximum : il faudra réduire encore leurs gains au chapitre VII.

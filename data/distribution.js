@@ -73,10 +73,16 @@
     blesse:     { perso: 'paysan', variante: 0, nom: 'Le blessé' },
 
     // chapitre V
-    licht:      { perso: 'licht', variante: e => e.drapeaux.lichtCalot ? 1 : 0, nom: 'Licht' },
+    licht:      { perso: 'licht', variante: e => e.drapeaux.lichtCasque ? 2 : e.drapeaux.lichtCalot ? 1 : 0, nom: 'Licht' },
     malvern:    { perso: 'noble-homme', variante: 2, nom: 'Le comte de Malvern' },
     ingenieur:  { perso: 'officier-colonie', variante: 0, nom: 'L\'ingénieur en chef' },
     deserteur:  { perso: 'paysan', variante: 3, nom: 'Le déserteur' },
-    eclaireur:  { perso: 'chevalier', variante: 1, nom: 'L\'éclaireur' }
+    eclaireur:  { perso: 'chevalier', variante: 1, nom: 'L\'éclaireur' },
+
+    // chapitre VI
+    courtier:   { perso: 'paysan', variante: 1, nom: 'Le courtier' },
+    traitre:    { perso: 'chevalier', variante: 0, nom: 'Un traître' },
+    traitre2:   { perso: 'noble-homme', variante: 3, nom: 'Un conseiller' },
+    recrue:     { perso: 'paysan', variante: 0, nom: 'Le garçon de quinze ans' }
   };
 })();

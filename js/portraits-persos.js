@@ -19,7 +19,8 @@
     bleu:  { D: '#22406a', M: '#4c7db6', L: '#9dc2e8' },
     glace: { D: '#3b5368', M: '#7fa3bf', L: '#cfe2ef' },
     gris:  { D: '#383d46', M: '#69727e', L: '#a7afb9' },
-    violet:{ D: '#3a1d68', M: '#7a4cc4', L: '#c4a1ff' }
+    violet:{ D: '#3a1d68', M: '#7a4cc4', L: '#c4a1ff' },
+    glacier:{ D: '#2c2840', M: '#6e6a92', L: '#c2c4dc' }
   };
   const OMBRE = '#17141b', OMBRE2 = '#211d26';
 
@@ -973,8 +974,11 @@
     cou(g, p, 43, 53, 67, 78);
     const hw = tete(g, { peau: p, top: 30, chin: 71, cheekY: 50, largeur: 16, forme: 'ovale', menton: 5 });
     for (let y = 62; y <= 70; y++) set(Math.ceil(48 - hw(y)) + 1, y, p.S);                 // mâchoire fine, encore un peu d'enfance
-    yeux(g, { y: 48, ecart: 7.5, couleur: 'violet', taille: 'grand', homme: true, reflets: 2, cils: '#0c0911', sourcils: { couleur: '#211a2b', forme: 'arque' } }, p);
-    rougeurs(g, [39, 57], 56, '#ecc3bc');
+    // les yeux de la famille, mais pâlis : un violet glacé, presque gris. Le regard est froid ;
+    // la gentillesse est dans le reste du visage (sourcils hauts, joues roses, sourire).
+    yeux(g, { y: 48, ecart: 7.5, couleur: 'glacier', taille: 'grand', homme: true, reflets: 1, cils: '#0c0911', sourcils: { couleur: '#211a2b', forme: 'arque' } }, p);
+    rougeurs(g, [39, 57], 56, '#efc4bd');
+    set(40, 51, p.S); set(56, 51, p.S);                                                    // petits plis du sourire sous les yeux
     nezDroit(g, 50, 57, p);
     bouche(g, { y: 63, l: 3, D: '#a8646c', M: '#c48088', levre: false, sourire: true }, p);
     // cheveux noir-bleu : la coupe de sa sœur en plus court, frange droite sur le front, côtés jusqu'aux oreilles
@@ -999,6 +1003,18 @@
         set(x, y, y >= 24 - t * 2 ? '#3d4048' : ((x + y) % 4 === 0 ? '#2a2834' : '#1a1922'));
       }
       set(36, 21, '#c8ccd6'); set(37, 21, '#a3a9bc'); set(36, 20, '#e0e4ec');
+    }
+    if (v === 2) {
+      // dans le char : le casque d'écoute des tankistes (arceau, écouteurs ronds en caoutchouc)
+      // et le laryngophone, deux pastilles sur la gorge tenues par une sangle, qui captent la voix par les vibrations du cou
+      for (let x = 30; x <= 66; x++) { const y = 22 + Math.round(Math.pow((x - 48) / 18, 2) * 9); set(x, y, '#2a2a2e'); set(x, y + 1, '#4a4a50'); }
+      [[30, 46], [66, 46]].forEach(([cx, cy]) => {
+        ell(cx, cy, 5, 7, (x, y, nx, ny) => nx * nx + ny * ny > 0.55 ? '#141416' : (ny < -0.2 ? '#3a3a40' : '#232327'));
+        set(cx, cy - 2, '#5a5a62'); set(cx + (cx < 48 ? 2 : -2), cy, '#5a5a62');
+      });
+      for (let x = 41; x <= 55; x++) set(x, 73 + Math.round(Math.pow((x - 48) / 7, 2) * 1.5), '#2e2a24');
+      [[44, 74], [52, 74]].forEach(([cx, cy]) => { set(cx, cy, '#3a3630'); set(cx + 1, cy, '#3a3630'); set(cx, cy + 1, '#1e1c18'); set(cx + 1, cy + 1, '#1e1c18'); set(cx, cy - 1, '#6a6458'); });
+      for (let y = 75; y <= 84; y++) set(56 + Math.round((y - 75) * 0.5), y, '#1a1a1c');      // le fil, qui descend sous le col
     }
     finir(g, canvas);
   }
@@ -1372,7 +1388,7 @@
   LC.PERSONNAGES = {
     'alexandra-enfant': { nom: 'Alexandra, 9 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baille'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'enfant')) },
     'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie'], expressions: ALEX, dessiner: avec((c, l, v) => alexandra(c, l, 'ado', v === 1)) },
-    licht:      { nom: 'Licht Stein', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: ['Tête nue', 'Calot de cadet'], expressions: ['neutre', 'joie', 'rire', 'triste', 'larmes', 'surprise', 'inquiet', 'determination', 'peur', 'moue'], dessiner: avec(licht) },
+    licht:      { nom: 'Licht Stein', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: ['Tête nue', 'Calot de cadet', 'Dans le char (écouteurs, laryngophone)'], expressions: ['neutre', 'joie', 'rire', 'triste', 'larmes', 'surprise', 'inquiet', 'determination', 'peur', 'moue', 'froide'], dessiner: avec(licht) },
     'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l) => alexandra(c, l, 'adulte')) },
     general:   { nom: 'Le général de Reyon', groupe: 'Personnages', speciales: ['regard', 'plisse', 'sourire'], expressions: ['neutre', 'mepris', 'colereFroide', 'sourireCruel', 'surprise', 'mefiance'], dessiner: avec(general) },
     lothar:    { nom: 'Lothar', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: VAR_LOTHAR.map(v => v.nom), expressions: ['neutre', 'joie', 'peur', 'larmes', 'determination', 'inquiet', 'surprise'], dessiner: avec(lothar) },

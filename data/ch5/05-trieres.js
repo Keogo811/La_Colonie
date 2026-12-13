@@ -171,8 +171,8 @@
       SI(e => d(e).revele === "tout", [N("Alexandra ne dit rien du portail. Ni du Reich. Elle regarde le char, et le Gouverneur, et elle garde pour elle tout ce qu'elle sait depuis la rivière."), P("Elle se tait. Pour moi. Elle a compris ce qui ne se dit pas ici.")])
     ]),
     D("gouverneur", "joie", "Assez de théorie. Une démonstration ! Cadet Stein !"),
-    N("La trappe de la tourelle s'ouvre. Une tête en sort, un calot de travers sur des cheveux noirs. Un garçon. Dix-sept ans. Le visage de sa sœur."),
-    EFFETS({ drapeaux: { lichtCalot: true } }),
+    N("La trappe de la tourelle s'ouvre. Une tête en sort, des écouteurs sur des cheveux noirs, un laryngophone serré sur la gorge. Un garçon. Dix-sept ans. Le visage de sa sœur."),
+    EFFETS({ drapeaux: { lichtCasque: true } }),
     ENTRE("licht", "surprise"),
     D("licht", "surprise", "…Adelheid ?"),
     P("Lili."),
@@ -234,7 +234,10 @@
       ] }
     ]),
     SI(e => !d(e).lichtRefus, [
-      N("Licht saute de la tourelle. Il s'approche d'Alexandra et s'incline, maladroitement, comme dans les livres d'images. Il a le même visage que sa préceptrice, en plus doux, en plus jeune. Il a l'air de ne pas savoir quoi faire de ses mains."),
+      SORT("licht"),
+      EFFETS({ drapeaux: { lichtCasque: false, lichtCalot: true } }),
+      ENTRE("licht", "joie"),
+      N("Licht saute de la tourelle. Il a ôté les écouteurs, remis son calot de travers. Il s'approche d'Alexandra et s'incline, maladroitement, comme dans les livres d'images. Il a le même visage que sa préceptrice, en plus doux, en plus jeune. Il a l'air de ne pas savoir quoi faire de ses mains."),
       D("licht", "joie", "Mademoiselle la duchesse. Ma sœur m'a écrit que vous étiez la meilleure élève du monde. Elle n'écrit jamais ça. Elle n'a jamais écrit ça pour moi."),
       D("alexandra", "surprise", "…Elle a écrit ça ?"),
       D("licht", "rire", "Trois fois ! Je les ai comptées. Pardon. Je parle trop. Elle me le dit toujours."),
@@ -301,7 +304,7 @@
     SI(e => d(e).aveu === true, [P("Elle sait, maintenant. Elle sait que je l'aime. C'est la chose la plus dangereuse que j'aie jamais dite, et je l'ai dite au bord d'une rivière, en uniforme.")]),
     SI(e => d(e).garantieSignee, [P("Une garantie. Signée. Si elle tombe, je tombe. Et Lili. Le Gouverneur a fait de mon troisième pilier la clé de voûte des deux autres.")]),
     P("Le Gouverneur a dit qu'il l'adorait. Elle a dit qu'elle n'oublierait pas. Ce sont les deux phrases les plus vraies de la journée."),
-    FIN()
+    FIN("c6_reveil")
   ]);
 
   Object.keys(LC.scenes).filter(id => id.startsWith('c5_')).forEach(id => { LC.scenes[id].age = 14; });
@@ -322,7 +325,7 @@
     l.push(d.lichtVient ? "Lili est ton ordonnance, au gisement." : "Lili est resté à Trières.");
     if (d.garantieSignee) l.push("Le Gouverneur a signé la garantie. Si elle tombe, tu tombes.");
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
-    l.push(`Tentatives : ${e.tentatives || 1}. Le chapitre VI n'est pas encore écrit.`);
+    l.push(`Tentatives : ${e.tentatives || 1}.`);
     return l.filter(Boolean);
   };
 })();
