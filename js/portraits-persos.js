@@ -1279,6 +1279,163 @@
     finir(g, canvas);
   }
 
+
+  /* ================= FERRAND II, ROI DE GERMIE =================
+     La cinquantaine solide, large d'épaules, barbe auburn taillée court, cheveux mi-longs ondulés.
+     Couronne d'or à fleurons et pierres vertes, velours vert sombre, col et cape d'hermine, chaîne d'or.
+     Un conquérant qui flatte : le sourire est sincère, et c'est ce qui le rend dangereux. */
+  function roiGermie(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'grande-salle'), { set, ell } = g, p = PEAU.mat;
+    const C = { D: '#4e2412', M: '#84401e', L: '#b4662e' };
+    const V = { M: '#1f5a3a', S: '#143e28', L: '#2e7a50' };
+    // cheveux, derrière : ondulés jusqu'aux épaules
+    for (let y = 30; y <= 76; y++) { const w = 19 + Math.min(4, (y - 30) * 0.15); for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, (x + Math.round(Math.sin(y / 3) * 2)) % 4 === 0 ? C.D : C.M); }
+    const hwB = buste(g, { cou: 15, epaules: 38, M: V.M, S: V.S, L: V.L, y0: 78 });
+    motif(g, 'brocart', '#c9a860', '#e8d088', 86, hwB);
+    // la cape d'hermine sur les épaules : blanc, queues noires
+    for (let y = 74; y <= 88; y++) for (let x = 8; x <= 88; x++) {
+      const dCol = Math.hypot((x - 48) / 40, (y - 74) / 13), dCou = Math.hypot((x - 48) / 11, (y - 72) / 8);
+      if (dCol > 1 || dCou < 1 || y < 76 && Math.abs(x - 48) < 14) continue;
+      let c = (x + y) % 5 === 0 ? '#e8e4dc' : '#f6f3ee';
+      if ((x * 7 + y * 3) % 23 === 0) { c = '#14120f'; set(x, y + 1, '#14120f'); }
+      if (dCol > 0.93) c = '#cfc8bc';
+      set(x, y, c);
+    }
+    // la chaîne d'or et son médaillon : un cerf
+    for (let x = 34; x <= 62; x++) { const y = 82 + Math.round(Math.pow((x - 48) / 14, 2) * -5) + 5; set(x, y, x % 2 ? '#e8c860' : '#a5843f'); }
+    ell(48, 89, 3, 3, (x, y, nx, ny) => nx * nx + ny * ny > 0.5 ? '#d4af5a' : '#1f5a3a'); set(47, 88, '#f0d88a'); set(49, 88, '#f0d88a');
+    cou(g, p, 41, 55, 68, 79);
+    const hw = tete(g, { peau: p, top: 31, chin: 72, cheekY: 51, largeur: 17.5, forme: 'carre', menton: 8, oreilles: false });
+    for (let y = 54; y <= 60; y++) set(Math.ceil(48 - hw(y)) + 3, y, p.S);
+    yeux(g, { y: 49, ecart: 8, couleur: 'vert', taille: 'normal', homme: true, reflets: 1, rides: true, sourcils: { couleur: C.D, forme: 'arque' } }, p);
+    set(37, 51, p.S); set(36, 52, p.S); set(59, 51, p.S); set(60, 52, p.S);                  // pattes d'oie : il sourit souvent
+    nezDroit(g, 51, 58, p);
+    bouche(g, { y: 65, l: 3, D: '#7a4a40', M: '#a06a5c', levre: false }, p);
+    barbe(g, { mouthY: 65, chin: 72, type: 'courte', couleur: C }, hw);
+    bouche(g, { y: 65, l: 3, D: '#5e3a32', levre: false }, p);
+    for (let y = 38; y <= 62; y++) { const w = hw(y); for (let k = 0; k < 2; k++) { set(Math.ceil(48 - w) + k, y, C.D); set(Math.floor(47.99 + w) - k, y, C.M); } }
+    // mèches sur le front, rejetées en arrière
+    for (let x = 32; x <= 64; x++) for (let y = 27; y <= 36 - Math.round(Math.abs(x - 48) / 6); y++) if (Math.pow((x - 48) / 17, 2) + Math.pow((y - 37) / 11, 2) <= 1) set(x, y, (x + y * 2) % 5 === 0 ? C.L : (x % 4 === 0 ? C.D : C.M));
+    // la couronne : bandeau d'or, fleurons, pierres vertes, velours vert au-dessus
+    ell(48, 22, 14, 7, (x, y, nx, ny) => ny < -0.3 ? V.L : V.M);
+    for (let x = 31; x <= 65; x++) for (let y = 25; y <= 29; y++) {
+      let c = y === 25 ? '#f0d88a' : (y === 29 ? '#8a6a2c' : ((x + y) % 3 === 0 ? '#e8c860' : '#c9a040'));
+      set(x, y, c);
+    }
+    [34, 41, 48, 55, 62].forEach((x, i) => {
+      for (let k = 0; k < 6; k++) { const w = k < 2 ? 2 : (k < 4 ? 1 : 0); for (let dx = -w; dx <= w; dx++) set(x + dx, 24 - k, k === 5 ? '#fff4c8' : '#d4af5a'); }
+      set(x, 27, i % 2 ? '#c8202a' : '#2ea860'); set(x, 26, i % 2 ? '#ff6a70' : '#8ef0b0');
+    });
+    finir(g, canvas);
+  }
+
+  /* ================= CHEVALIERS DE ROMEN =================
+     L'armure de l'empire de Romen : un médiéval presque futuriste. Plaques lisses, sculptées comme des
+     carrosseries, laquées rouge sombre, filets d'or et de noir, sous-couche noire articulée. Heaume fermé
+     à visière en T, crête de métal, gorgerin haut. Les épaulières se superposent comme des écailles.
+     Variantes : chevalier au heaume, chevalier tête nue, le Légat (cape blanche, couronne de laurier). */
+  const VAR_ROMEN = [
+    { nom: 'Chevalier (heaume)', heaume: true },
+    { nom: 'Chevalier (tête nue)', heaume: false, peau: 'mat', cheveux: '#1e1a1c', yeux: 'brun', age: 'jeune' },
+    { nom: 'Le Légat', heaume: false, peau: 'age', cheveux: '#9a9690', yeux: 'gris', age: 'vieux', cape: true }
+  ];
+  function romen(canvas, lieu, v) {
+    const V = VAR_ROMEN[(v || 0) % VAR_ROMEN.length];
+    const g = preparer(canvas, lieu || 'exterieur'), { set, ell } = g;
+    const R = { D: '#3a0a10', S: '#6a1420', M: '#9a1e2c', L: '#c8343e', R: '#f07a78' };   // la laque
+    const N = { D: '#0a0a0e', M: '#17171d', L: '#2a2a33' };                                  // la sous-couche
+    const O = { D: '#8a6a2c', M: '#d4af5a', L: '#fff0b0' };                                  // les filets d'or
+    if (V.cape) for (let y = 70; y < 96; y++) { const w = 40 - (95 - y) * 0.2; for (let x = Math.round(48 - w); x <= Math.round(48 + w); x++) set(x, y, (x + Math.floor(y / 3)) % 7 === 0 ? '#c8c4bc' : '#ece8e0'); }
+    // le buste : cuirasse sculptée, arête centrale, deux lignes d'or qui descendent en chevron
+    const hwB = y => 15 + Math.min(1, (y - 78) / 8) * 19;
+    for (let y = 78; y < 96; y++) { const w = hwB(y); for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+      const e = (x - 48) / w;
+      let c = e < -0.55 ? R.S : (e < -0.05 ? R.M : (e < 0.35 ? R.L : (e < 0.7 ? R.M : R.S)));
+      if (Math.abs(x - 48) <= 0) c = R.R;
+      if (Math.abs(Math.abs(x - 48) - (y - 80) * 0.9) < 0.6 && y > 82) c = O.M;
+      if (Math.abs(Math.abs(x - 48) - (y - 80) * 0.9 - 2) < 0.5 && y > 84) c = N.D;
+      set(x, y, c);
+    } }
+    // l'emblème : un soleil à huit branches gravé sur la poitrine
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; for (let r = 2; r <= 4; r++) set(Math.round(48 + Math.cos(a) * r), Math.round(90 + Math.sin(a) * r), O.M); }
+    ell(48, 90, 1.5, 1.5, () => O.L);
+    // les épaulières en écailles superposées : trois lames, chacune ourlée d'or, bord noir
+    [-1, 1].forEach(sd => {
+      for (let k = 2; k >= 0; k--) ell(48 + sd * (25 + k * 2), 78 + k * 5, 12 - k, 5, (x, y, nx, ny) => {
+        if (ny < -0.7) return O.M;
+        if (ny > 0.75) return N.D;
+        if (ny < -0.35) return sd * nx > 0 ? R.R : R.L;
+        return sd * nx > 0.4 ? R.L : (sd * nx < -0.5 ? R.S : R.M);
+      });
+      // l'arête qui court sur l'épaulière du haut
+      for (let k = 0; k < 10; k++) set(48 + sd * (17 + k), 76 + Math.round(k * 0.2), O.L);
+    });
+    // le gorgerin haut : bandes horizontales articulées, noir et rouge
+    for (let y = 64; y <= 79; y++) { const w = 11 + (y - 64) * 0.3; for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+      let c = (y % 3 === 0) ? N.D : ((x - 48) / w < -0.3 ? R.S : R.M);
+      if (y % 3 === 1 && (x - 48) / w > 0.2 && (x - 48) / w < 0.5) c = R.L;
+      if (y === 64 || y === 79) c = O.M;
+      set(x, y, c);
+    } }
+    if (V.heaume) {
+      // heaume fermé, lisse, en goutte : le timbre, la crête, la visière en T
+      const hwH = y => y < 40 ? 17.5 * Math.sqrt(Math.max(0, (y - 17) / 23)) : 17.5 - Math.max(0, y - 56) * 0.55;
+      for (let y = 17; y <= 66; y++) { const w = hwH(y); for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+        const e = (x - (48 - w)) / (2 * w);
+        let c = e < 0.12 ? R.D : (e < 0.32 ? R.S : (e < 0.58 ? R.M : (e < 0.7 ? R.L : (e < 0.76 ? R.R : R.M))));
+        set(x, y, c);
+      } }
+      // la crête : une lame de métal noir et or, du front à la nuque
+      for (let y = 10; y <= 40; y++) { const w = y < 17 ? 1 : 2; for (let x = 48 - w; x <= 48 + w; x++) set(x, y, x === 48 ? O.M : (x < 48 ? N.M : N.L)); if (y % 4 === 0) set(48, y, O.L); }
+      // les filets d'or qui dessinent le front et les joues
+      for (let x = 33; x <= 63; x++) set(x, 36 + Math.round(Math.pow((x - 48) / 15, 2) * 3), O.M);
+      for (let y = 48; y <= 64; y++) { const w = hwH(y); set(Math.ceil(48 - w) + 2, y, O.D); set(Math.floor(47.99 + w) - 2, y, O.M); }
+      // la visière en T : fente horizontale, fente verticale, une lueur ambrée au fond
+      for (let x = 35; x <= 61; x++) { set(x, 42, N.D); set(x, 43, (x + (ANIM.reflet != null ? Math.round(ANIM.reflet * 20) : 0)) % 9 === 0 ? '#ffb040' : '#2a1208'); set(x, 44, N.D); set(x, 41, R.R); }
+      for (let y = 44; y <= 60; y++) { set(47, y, N.D); set(48, y, y % 5 === 0 ? '#ffb040' : '#2a1208'); set(49, y, N.D); set(50, y, R.L); }
+      // les cannelures du timbre : des rayons fins qui descendent de la crête
+      [-1, 1].forEach(sd => { for (let k = 1; k <= 3; k++) for (let y = 21; y <= 35; y++) { const x = Math.round(48 + sd * (k * 4) * Math.sqrt((y - 17) / 18)); if (Math.abs(x - 48) < hwH(y) - 1) set(x, y, sd > 0 ? R.L : R.D); } });
+      // le cadre d'or de la visière
+      for (let x = 34; x <= 62; x++) { set(x, 40, O.M); set(x, 45, x < 46 || x > 50 ? O.D : N.D); }
+      for (let y = 45; y <= 61; y++) { set(46, y, O.D); set(51, y, O.M); }
+      // les rondelles d'oreille : disques d'or ciselés, avec une pierre noire
+      [[31, 48], [65, 48]].forEach(([x, y]) => { ell(x, y, 3.2, 3.2, (xx, yy, nx, ny) => nx * nx + ny * ny > 0.55 ? O.M : (nx + ny < 0 ? O.L : O.D)); set(x, y, N.D); });
+      // les plaques de joue, à arêtes
+      [-1, 1].forEach(sd => { for (let k = 0; k < 9; k++) set(48 + sd * (7 + k), 50 + Math.round(k * 0.6), sd > 0 ? R.R : R.D); });
+      // les ventailles : petites fentes de respiration en éventail
+      for (let k = 0; k < 4; k++) { set(41 - k, 54 + k, N.D); set(55 + k, 54 + k, N.D); set(40 - k, 56 + k, N.D); set(56 + k, 56 + k, N.D); }
+      if (ANIM.reflet != null) {
+        const xr = Math.round(32 + ANIM.reflet * 32), laque = new Set([R.D, R.S, R.M, R.L]);
+        for (let y = 15; y <= 66; y++) for (let x = xr; x <= xr + 1; x++) if (laque.has(g.get(x, y)) && Math.abs(x - 48) < hwH(y) - 1) set(x, y, x === xr ? R.R : R.L);
+      }
+      finir(g, canvas, '#050506');
+      return;
+    }
+    // tête nue : le chevalier ou le Légat, au-dessus du gorgerin
+    const p = PEAU[V.peau], C = { D: nuance(V.cheveux, 0.6), M: V.cheveux, L: nuance(V.cheveux, 1.35) };
+    if (V.age === 'jeune') ell(48, 40, 18, 14, () => C.D);
+    cou(g, p, 42, 54, 64, 66);
+    const hw = tete(g, { peau: p, top: 30, chin: 70, cheekY: 50, largeur: 16, forme: V.age === 'vieux' ? 'carre' : 'ovale', menton: 6, oreilles: false });
+    yeux(g, { y: 48, ecart: 7.5, couleur: V.yeux, taille: 'normal', homme: true, reflets: 1, rides: V.age === 'vieux', sourcils: { couleur: C.D, forme: 'droit' } }, p);
+    nezDroit(g, 50, 57, p);
+    bouche(g, { y: 63, l: 3, D: '#7a4a40', M: '#9a6a5c', levre: false, mince: true }, p);
+    if (V.age === 'vieux') {
+      barbe(g, { mouthY: 63, chin: 70, type: 'carree', couleur: C }, hw);
+      bouche(g, { y: 63, l: 3, D: '#5e3a32', levre: false }, p);
+      for (let x = 34; x <= 62; x++) for (let y = 29; y <= 35; y++) if (Math.pow((x - 48) / 15, 2) + Math.pow((y - 36) / 7, 2) <= 1) set(x, y, (x + y) % 3 ? C.M : C.L);
+      // la couronne de laurier d'or
+      for (let x = 31; x <= 65; x++) { const y = 32 + Math.round(Math.pow((x - 48) / 17, 2) * 3); set(x, y, O.D); if (x % 3 === 0) { set(x, y - 1, O.M); set(x + 1, y - 2, O.L); } }
+      // la fibule de la cape, sur l'épaule gauche
+      ell(66, 76, 2.5, 2.5, () => O.M); set(66, 76, O.L);
+    } else {
+      // cheveux noirs très courts, coupés au rasoir sur les tempes ; une cicatrice fine à la pommette
+      for (let x = 33; x <= 63; x++) for (let y = 27; y <= 37; y++) if (Math.pow((x - 48) / 16, 2) + Math.pow((y - 37) / 10, 2) <= 1) set(x, y, (x * 3 + y) % 5 === 0 ? C.L : C.M);
+      for (let y = 38; y <= 46; y++) { const w = hw(y); set(Math.ceil(48 - w), y, C.D); set(Math.floor(47.99 + w), y, C.D); }
+      for (let k = 0; k < 4; k++) set(57 + k, 54 + k, p.D);
+    }
+    finir(g, canvas);
+  }
+
   /* ================= NOBLES ================= */
   const VAR_NOBLE_H = [
     { nom: 'Bordeaux', M: '#6e1f2a', S: '#4e141c', L: '#8a2d38', motif: 'losanges', c1: '#d4af5a', c2: '#f0d88a', chapeau: '#3a1015', plume: '#e8e0d0', barbe: 'courte', cheveux: '#5a3a22', peau: 'mat' },
@@ -1533,6 +1690,8 @@
     gouverneur: { nom: 'Le Gouverneur', groupe: 'Personnages', speciales: ['sourire', 'moqueur', 'regardCoin', 'rire'], expressions: ['neutre', 'joie', 'rire', 'rireMoqueur', 'sourireCruel', 'colereFroide', 'surprise', 'mepris', 'determination'], dessiner: avec(gouverneur) },
     eva:       { nom: 'Eva Achenhaus', groupe: 'Personnages', speciales: ['regardCoin', 'baisse'], expressions: ['neutre', 'froide', 'severe', 'mefiance', 'mepris', 'triste'], dessiner: avec(eva) },
     vahl:      { nom: 'Oberst Matthias Vahl', groupe: 'Personnages', speciales: ['regard', 'sourire', 'plisse'], expressions: ['neutre', 'joie', 'mefiance', 'severe', 'triste', 'surprise', 'froide'], dessiner: avec(vahl) },
+    'roi-germie': { nom: 'Ferrand II, roi de Germie', groupe: 'Personnages', speciales: ['sourire', 'rire', 'regardCoin'], expressions: ['neutre', 'joie', 'rire', 'sourireCruel', 'colereFroide', 'surprise', 'mefiance', 'mepris'], dessiner: avec(roiGermie) },
+    romen:     { nom: 'Chevaliers de Romen', groupe: 'Personnages', speciales: ['reflet', 'respiration', 'regard'], variantes: VAR_ROMEN.map(v => v.nom), expressions: ['neutre', 'severe', 'mefiance', 'joie', 'surprise', 'mepris'], dessiner: avec(romen) },
     ludovic:   { nom: 'Ludovic', groupe: 'Personnages', speciales: ['regard', 'plisse', 'soupir'], expressions: ['neutre', 'mefiance', 'joie', 'inquiet', 'colere', 'peur'], dessiner: avec(ludovic) },
     nourrice:  { nom: 'La nourrice', groupe: 'Personnages', speciales: ['sourire', 'regard', 'baisse'], expressions: ['neutre', 'joie', 'inquiet', 'triste', 'severe'], dessiner: avec(nourrice) },
     'noble-homme':  { nom: 'Noble', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_H.map(v => v.nom), dessiner: avec(nobleHomme) },

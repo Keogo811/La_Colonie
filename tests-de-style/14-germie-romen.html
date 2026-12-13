@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Germie et Romen</title>
+<style>
+body{background:#0b0a0f;color:#e6e0ec;font-family:Georgia,serif;margin:30px}
+h1{font-weight:normal;letter-spacing:.1em}h2{font-weight:normal;margin-top:34px;color:#b892ff}
+.ligne{display:flex;gap:26px;flex-wrap:wrap}
+figure{margin:0;text-align:center;width:180px}
+canvas{width:180px;height:180px;image-rendering:pixelated;border:1px solid #2f2b3a}
+figcaption{font-size:15px;margin-top:6px}
+</style></head><body>
+<h1>Le roi de Germie et les chevaliers de Romen</h1>
+<h2>Ferrand II, roi de Germie</h2><div class="ligne" id="roi"></div>
+<h2>Chevaliers de Romen</h2><div class="ligne" id="romen"></div>
+<h2>Le Légat et un chevalier tête nue</h2><div class="ligne" id="legat"></div>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script src="../js/portraits-persos.js"></script>
+<script>
+const LC=window.LA_COLONIE;
+function fig(zone,cle,v,expr,titre,lieu){const f=document.createElement('figure');const c=document.createElement('canvas');f.appendChild(c);const cap=document.createElement('figcaption');cap.textContent=titre;f.appendChild(cap);document.getElementById(zone).appendChild(f);LC.animerPersonnage(c,cle,lieu||'default',v,expr);}
+['neutre','joie','rire','sourireCruel','colereFroide','mefiance'].forEach(e=>fig('roi','roi-germie',0,e,LC.EXPRESSIONS_PERSOS[e]||e));
+['neutre','severe'].forEach(e=>fig('romen','romen',0,e,'Heaume · '+(LC.EXPRESSIONS_PERSOS[e]||e)));
+['neutre','severe','mefiance'].forEach(e=>fig('romen','romen',1,e,'Tête nue · '+(LC.EXPRESSIONS_PERSOS[e]||e)));
+['neutre','joie','severe','mefiance','mepris'].forEach(e=>fig('legat','romen',2,e,'Le Légat · '+(LC.EXPRESSIONS_PERSOS[e]||e)));
+</script></body></html>

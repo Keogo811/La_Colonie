@@ -330,7 +330,7 @@
     SI(ducMort, [P("Une duchesse de quatorze ans. Un roi dans la cave. Germie à la frontière. Un Oberst à lunettes qui parle d'écoles. Le Gouverneur a eu tout ce qu'il voulait, et un peu plus. C'est le « un peu plus » qui inquiète Karl.")], [P("Un Duc vivant. Un roi dans la cave. Germie à la frontière. Un Oberst à lunettes qui parle d'écoles. Rien ne s'est passé comme prévu, et tout a réussi. C'est ça qui inquiète Karl.")]),
     P("Verdienst, Familie, Reich. Ma patrie aime son peuple, s'il la mérite. Ce soir, je ne sais plus très bien qui doit mériter qui."),
     N("Dehors, il neige sur Vermillon. La première neige de l'indépendance."),
-    FIN()
+    FIN("c8_printemps")
   ]);
 
   Object.keys(LC.scenes).filter(id => id.startsWith('c7_')).forEach(id => { LC.scenes[id].age = 14; });
@@ -357,7 +357,6 @@
     l.push({ gouverneur: "À l'Oberst Vahl : tu sers le Gouverneur.", ecoute: "Tu as écouté l'Oberst Vahl. Il t'enverra une voiture.", denonce: "Tu as menacé l'Oberst Vahl de le dénoncer à Karl." }[d.penchantVahl] || "");
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
     l.push(`Tentatives : ${e.tentatives || 1}.`);
-    l.push("À suivre.");
     return l.filter(Boolean);
   };
 })();

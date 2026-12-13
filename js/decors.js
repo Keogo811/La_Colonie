@@ -902,6 +902,129 @@
   };
   function nuance2(c) { const n = parseInt(c.slice(1), 16); return '#' + [16, 8, 0].map(s => Math.round(((n >> s) & 255) * 0.8).toString(16).padStart(2, '0')).join(''); }
 
+
+  /* ---------- chapitre VIII : Germie, Trières, la montagne, Romen, les routes ---------- */
+  DECORS['camp-germie'] = function (g) {
+    // depuis les remparts : la plaine de printemps, l'armée de Germie, ses tentes vertes et or, ses bannières au cerf
+    ciel(g, '#9ab4cc', '#c4d2dc', 26);
+    for (let y = 26; y < 58; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 6 ? '#6e8a52' : '#7a9a5c');
+    for (let x = 0; x < W; x++) { const h = 22 + Math.round(Math.sin(x / 21) * 3 + Math.sin(x / 7)); for (let y = h; y < 27; y++) g.set(x, y, '#5a7a5a'); }
+    for (let i = 0; i < 22; i++) { const x = 12 + (hash(i, 7) % 232), y = 32 + hash(i, 9) % 14, c = i % 3 ? '#2e6a46' : '#e8e0c8'; tente(g, x, y + 6, 10 + hash(i, 2) % 5, 6 + hash(i, 4) % 3, c, i % 3 ? '#1f4a30' : '#c8bea0'); }
+    foule(g, 20, 236, 46, 80, ['#2e6a46', '#1f4a30', '#c9a860', '#4a4a50', '#6a6a70', '#2a2a30']);
+    [[40, 28], [96, 26], [150, 27], [206, 25]].forEach(([x, y]) => { g.rect(x, y, 1, 14, '#3a2a1e'); g.rect(x + 1, y, 8, 6, '#2e6a46'); g.set(x + 4, y + 2, '#d4af5a'); g.set(x + 5, y + 2, '#d4af5a'); g.set(x + 4, y + 1, '#d4af5a'); g.set(x + 6, y + 1, '#d4af5a'); });
+    // la grande tente royale, au centre, avec sa couronne
+    tente(g, 118, 46, 26, 14, '#e8e0c8', '#2e6a46'); g.rect(129, 28, 2, 5, '#d4af5a'); g.set(128, 28, '#d4af5a'); g.set(131, 28, '#d4af5a');
+    // le chemin de ronde au premier plan
+    for (let y = 58; y < 66; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 6 ? '#6e8a52' : '#7a9a5c');
+    for (let y = 58; y < H; y++) for (let x = 0; x < W; x++) { const m = Math.floor(x / 22) % 2 === 0; if (y < 66 && !m) continue; g.set(x, y, y === 58 || y === 66 ? '#7a7a80' : (hash(Math.floor(x / 6), Math.floor(y / 4)) % 3 ? '#5a5a62' : '#525058')); }
+  };
+  DECORS['trieres-ville'] = function (g) {
+    // Trières : une petite ville allemande posée sur Argoos. Béton, briques, lampadaires électriques, vitrines, affiches.
+    ciel(g, '#a8b8c8', '#c8d0d8', 20);
+    const fac = [['#b8a890', 34], ['#8a6a5a', 40], ['#c8c0b0', 30], ['#9a8a7a', 44], ['#b0a898', 36], ['#7a6a5e', 38], ['#c0b4a0', 32]];
+    let x0 = -4;
+    fac.forEach(([c, h], i) => {
+      const w = 38; g.rect(x0, 58 - h, w, h, c);
+      g.rect(x0, 58 - h - 3, w, 3, '#4a3a34');
+      for (let r = 0; r < Math.floor((h - 14) / 10); r++) for (let k = 0; k < 3; k++) { const wx = x0 + 5 + k * 11, wy = 58 - h + 5 + r * 10; g.rect(wx, wy, 6, 6, (i + r + k) % 4 ? '#3a4a5a' : '#e8d8a0'); g.rect(wx, wy + 3, 6, 1, '#2a2a2a'); }
+      g.rect(x0 + 4, 46, 30, 12, i % 2 ? '#2a2a30' : '#3a3026'); g.rect(x0 + 6, 48, 26, 7, i % 3 ? '#5a6a7a' : '#c8b070');   // vitrines
+      for (let x = x0 + 4; x < x0 + 34; x++) g.set(x, 45, i % 2 ? '#9a1b1f' : '#2e4a3a');                      // auvents
+      x0 += w;
+    });
+    // une affiche de cinéma, une affiche « Verdienst, Familie, Reich »
+    g.rect(84, 20, 14, 18, '#e8dcc0'); g.rect(85, 21, 12, 9, '#3a3a5a'); for (let x = 85; x < 97; x += 2) g.set(x, 33, '#9a1b1f'); g.rect(86, 35, 10, 1, '#2a2a2a');
+    g.rect(160, 18, 12, 16, '#9a1b1f'); g.rect(162, 20, 8, 8, '#e8e2d6'); g.rect(163, 30, 6, 1, '#e8e2d6'); g.rect(163, 32, 6, 1, '#e8e2d6');
+    // les lampadaires électriques, les fils
+    [30, 110, 190].forEach(x => { g.rect(x, 26, 1, 34, '#2a2a2e'); g.rect(x - 3, 26, 7, 2, '#2a2a2e'); g.set(x - 3, 28, '#fff0b0'); g.set(x + 3, 28, '#fff0b0'); });
+    for (let x = 0; x < W; x++) g.set(x, 12 + Math.round(Math.abs(Math.sin(x / 40)) * 4), '#3a3a3e');
+    // le trottoir, la chaussée pavée, une automobile noire
+    for (let y = 58; y < 62; y++) for (let x = 0; x < W; x++) g.set(x, y, y === 58 ? '#c8c4bc' : '#a8a49c');
+    for (let y = 62; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, ((x + (y % 2) * 3) % 6 === 0 || y % 3 === 0) ? '#4a4a4e' : '#5e5e62');
+    g.rect(140, 60, 44, 9, '#141418'); g.rect(148, 54, 26, 7, '#141418'); g.rect(151, 55, 9, 4, '#5a6a7a'); g.rect(162, 55, 9, 4, '#5a6a7a'); ell2(g, 150, 69, 4, 4, '#0a0a0a'); ell2(g, 176, 69, 4, 4, '#0a0a0a'); g.set(150, 69, '#8a8a8a'); g.set(176, 69, '#8a8a8a'); g.rect(182, 62, 2, 2, '#fff0b0');
+    for (let k = 0; k < 2; k++) g.anims.drapeaux.push({ x0: 60 + k * 120, y0: 8, w: 9, h: 14 });
+    g.rect(59, 6, 1, 18, '#3a3a3e'); g.rect(179, 6, 1, 18, '#3a3a3e');
+  };
+  DECORS['salon-gouverneur'] = function (g) {
+    // le salon de réception du Gouverneur : boiseries claires, lustre électrique, gramophone, portrait d'Io, bar
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, y < 50 ? ((x % 24 === 0 || x % 24 === 23) ? '#a89878' : (y % 16 === 0 ? '#c0b090' : '#d8ccb0')) : ((Math.floor(x / 8) + Math.floor(y / 4)) % 2 ? '#5a3a24' : '#6a4a2e'));
+    for (let x = 0; x < W; x++) { g.set(x, 50, '#3a2a1c'); g.set(x, 49, '#e8dcc0'); g.set(x, 40, '#b8a888'); }
+    // le portrait d'Io : cheveux blancs mi-longs, uniforme ; cadre doré
+    g.rect(112, 4, 32, 34, '#a8843f'); g.rect(114, 6, 28, 30, '#2a2a34');
+    for (let y = 6; y < 36; y++) for (let x = 114; x < 142; x++) { const d = Math.hypot((x - 128) / 7, (y - 18) / 8); if (d < 1) g.set(x, y, d < 0.8 ? '#e0cbb8' : '#c8b09c'); if (y > 26 && Math.abs(x - 128) < 9 + (y - 26) * 0.5) g.set(x, y, '#16161c'); }
+    for (let y = 9; y < 26; y++) for (let x = 119; x < 138; x++) if (Math.hypot((x - 128) / 9.5, (y - 14) / 6) < 1 && !(y > 13 && Math.abs(x - 128) < 6)) g.set(x, y, (x + y) % 3 ? '#f0eee8' : '#d8d6d0');
+    g.set(128, 25, '#c8a898'); g.rect(122, 31, 12, 1, '#c8a040');
+    // le lustre et son halo
+    halo(g, 64, 10, 16, '#f0e4c0'); halo(g, 196, 10, 16, '#f0e4c0');
+    [64, 196].forEach(cx => { g.rect(cx, 0, 1, 6, '#8a6a2c'); for (let k = -6; k <= 6; k += 3) { g.rect(cx + k, 6 + Math.abs(k) / 3, 1, 3, '#d4af5a'); g.set(cx + k, 5 + Math.abs(k) / 3, '#fff8d8'); } });
+    // le bar, les verres ; le gramophone
+    g.rect(10, 38, 60, 14, '#3a2416'); g.rect(10, 37, 60, 2, '#c8a060'); for (let x = 16; x < 66; x += 6) { g.rect(x, 33, 2, 4, '#c8dce8'); g.set(x, 32, x % 12 ? '#e8a040' : '#c8203a'); }
+    g.rect(200, 40, 14, 10, '#4a2a18'); g.rect(206, 30, 2, 10, '#c8a040'); for (let k = 0; k < 6; k++) g.rect(206 - k, 24 + k, 2 + 2 * k, 1, '#d4af5a');
+    fenetre(g, 228, 8, 22, 30, true);
+    for (let y = 56; y < H; y++) for (let x = 60; x < 196; x++) if (Math.abs(x - 128) / 68 + Math.abs(y - 68) / 12 < 1) g.set(x, y, (x + y) % 4 ? '#7a1a20' : '#8a2a2a');
+    // des invités en silhouette
+    foule(g, 70, 110, 74, 6, ['#16161c', '#2a2a34', '#6a2a3a', '#1a1a20']); foule(g, 150, 190, 74, 6, ['#16161c', '#2a2a34', '#2a4a6a', '#1a1a20']);
+  };
+  DECORS['montagne-ski'] = function (g) {
+    // les montagnes au nord de Trières : ciel d'un bleu dur, sommets, sapins, la piste, un chalet, le téléphérique
+    ciel(g, '#4a7ab8', '#8ab0d8', 30);
+    for (let x = 0; x < W; x++) {
+      const h1 = 10 + Math.round(Math.abs(Math.sin(x / 31)) * 14 + Math.sin(x / 9) * 2), h2 = 24 + Math.round(Math.sin(x / 17 + 1) * 5);
+      for (let y = h1; y < 40; y++) g.set(x, y, y < h1 + 6 ? '#f4f6fa' : ((x + y) % 7 ? '#b8c4d4' : '#9aa8bc'));
+      for (let y = h2; y < 46; y++) g.set(x, y, y < h2 + 3 ? '#e8ecf2' : '#c8d2de');
+    }
+    for (let y = 40; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 9 ? '#f2f4f8' : '#dfe4ec');
+    // la piste damée, en diagonale ; les traces de skis
+    for (let y = 40; y < H; y++) for (let k = 0; k < 2; k++) g.set(Math.round(80 + (y - 40) * 1.6 + k * 6), y, '#c8d0dc');
+    // les sapins
+    [[14, 62], [26, 58], [36, 66], [210, 60], [224, 64], [238, 57], [248, 66]].forEach(([x, b]) => { for (let k = 0; k < 14; k++) for (let dx = -Math.floor(k / 2); dx <= Math.floor(k / 2); dx++) g.set(x + dx, b - 14 + k, (dx + k) % 4 === 0 ? '#f4f6fa' : '#1e3a2a'); g.rect(x, b, 1, 3, '#3a2a1e'); });
+    // le chalet de bois, son drapeau
+    g.rect(166, 44, 30, 14, '#6a4a2e'); for (let k = 0; k < 8; k++) g.rect(162 + k, 36 + k, 38 - 2 * k, 1, k === 0 ? '#f4f6fa' : '#4a3020'); g.rect(176, 50, 6, 8, '#2a1a12'); g.rect(168, 47, 5, 4, '#e8d8a0'); g.rect(188, 47, 5, 4, '#e8d8a0');
+    g.rect(198, 26, 1, 20, '#3a3a3e'); g.anims.drapeaux.push({ x0: 199, y0: 27, w: 8, h: 11 });
+    // le câble du téléphérique et sa cabine
+    for (let x = 60; x < 160; x++) g.set(x, Math.round(8 + (x - 60) * 0.3), '#2a2a2e');
+    g.rect(108, 21, 1, 4, '#2a2a2e'); g.rect(104, 25, 10, 7, '#9a1b1f'); g.rect(105, 26, 8, 3, '#c8dce8');
+  };
+  DECORS['frontiere-romen'] = function (g) {
+    // le col de la frontière : la route de la Colonie s'arrête à une borne ; en face, la muraille blanche de Romen
+    ciel(g, '#b8bcc8', '#d8d4cc', 28);
+    for (let x = 0; x < W; x++) { const h = 6 + Math.round(Math.abs(Math.sin(x / 26)) * 16); for (let y = h; y < 40; y++) g.set(x, y, y < h + 4 ? '#e8e8ee' : ((x + y) % 6 ? '#8a8e9a' : '#7a7e8a')); }
+    for (let y = 38; y < 50; y++) for (let x = 0; x < 120; x++) g.set(x, y, hash(x, y) % 6 ? '#8a8676' : '#7a7666');
+    // la muraille de Romen : pierre blanche, lisse, tours rondes, toits de cuivre vert
+    for (let y = 22; y < 50; y++) for (let x = 120; x < W; x++) g.set(x, y, (y % 6 === 0 || (x + Math.floor(y / 6) * 5) % 14 === 0) ? '#c8c4b8' : '#e4e0d4');
+    [[136, 12], [196, 8], [240, 14]].forEach(([x, top]) => {
+      for (let y = top; y < 50; y++) for (let dx = -7; dx <= 7; dx++) g.set(x + dx, y, dx < -3 ? '#cfcabd' : (dx > 4 ? '#d8d4c8' : '#ece8de'));
+      for (let k = 0; k < 7; k++) g.rect(x - 7 + k, top - 7 + k, 15 - 2 * k, 1, k % 2 ? '#5a8a76' : '#4a7a66');
+      g.rect(x - 1, top + 8, 3, 5, '#2a2a30');
+    });
+    // les bannières rouges au soleil d'or
+    [[150, 24], [180, 24], [220, 24]].forEach(([x, y]) => { g.rect(x, y, 8, 18, '#9a1e2c'); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; g.set(Math.round(x + 4 + Math.cos(a) * 2.5), Math.round(y + 7 + Math.sin(a) * 2.5), '#d4af5a'); } g.set(x + 4, y + 7, '#fff0b0'); for (let k = 0; k < 8; k++) g.set(x + k, y + 18 + (k % 2), '#9a1e2c'); });
+    // la grande porte de bronze
+    g.rect(170, 34, 20, 16, '#6a4a2a'); for (let y = 34; y < 50; y += 4) g.rect(170, y, 20, 1, '#8a6a3a'); g.rect(179, 34, 1, 16, '#3a2a1a');
+    // côté Colonie : la route, la borne, le poste et son drapeau
+    for (let y = 50; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 6 ? '#8a8676' : '#7a7666');
+    for (let y = 50; y < H; y++) for (let x = Math.round(150 - (y - 50) * 2.5); x < 210 + (y - 50) * 2; x++) g.set(x, y, (x + y) % 5 ? '#6a6a66' : '#5e5e5a');
+    g.rect(140, 46, 4, 10, '#e4e0d4'); g.rect(140, 46, 4, 2, '#9a1e2c');                                   // la borne
+    g.rect(14, 36, 40, 20, '#8e8a82'); g.rect(12, 34, 44, 3, '#5e5a54'); g.rect(22, 44, 8, 12, '#2a2a2c'); g.rect(38, 42, 10, 5, '#1a1a1c');
+    g.rect(60, 18, 1, 38, '#3a3836'); g.anims.drapeaux.push({ x0: 61, y0: 19, w: 12, h: 16 });
+    for (let x = 0; x < 120; x++) if (x % 10 < 6) g.set(x, 60 + (x % 3 === 0 ? 1 : 0), '#4a4a4a');
+  };
+  DECORS['route-controle'] = function (g) {
+    // une route du duché, un poste de contrôle de la Colonie : barrière rouge et blanche, sacs de sable, panneau
+    ciel(g, '#a8b8c4', '#c8ccc4', 26);
+    for (let x = 0; x < W; x++) { const h = 22 + Math.round(Math.sin(x / 23) * 4 + Math.sin(x / 9)); for (let y = h; y < 44; y++) g.set(x, y, (x + y) % 5 ? '#6a7a4e' : '#5e6e44'); }
+    [[20, 40], [48, 38], [214, 40], [240, 39]].forEach(([x, b]) => { g.rect(x, b - 8, 2, 9, '#3a2a1e'); for (let y = b - 22; y < b - 6; y++) for (let dx = -8; dx <= 8; dx++) if (Math.hypot(dx / 8, (y - (b - 14)) / 8) < 1) g.set(x + dx, y, hash(x + dx, y) % 4 ? '#3e5a30' : '#527040'); });
+    for (let y = 44; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 5 ? '#7a8a56' : '#6e7e4c');
+    for (let y = 44; y < H; y++) for (let x = Math.round(110 - (y - 44) * 1.6); x < 146 + (y - 44) * 1.6; x++) g.set(x, y, hash(x, y) % 4 ? '#8a7a5e' : '#7a6a50');
+    // la barrière, peinte en rouge et blanc
+    g.rect(80, 50, 4, 14, '#3a3a3a'); for (let x = 84; x < 176; x++) { g.set(x, 52, Math.floor(x / 8) % 2 ? '#e8e2d6' : '#9a1b1f'); g.set(x, 53, Math.floor(x / 8) % 2 ? '#c8c2b6' : '#7a1418'); }
+    // les sacs de sable, la guérite, le panneau bilingue
+    for (let k = 0; k < 6; k++) for (let r = 0; r < 3; r++) ell2(g, 186 + k * 6 + r * 3, 66 - r * 4, 3, 2, (k + r) % 2 ? '#a8986e' : '#988a62');
+    g.rect(52, 40, 18, 26, '#5a6250'); g.rect(50, 38, 22, 3, '#3a4232'); g.rect(56, 46, 10, 6, '#2a2a2a');
+    g.rect(196, 30, 30, 14, '#e8e2d6'); g.rect(196, 30, 30, 2, '#1a1a1a'); for (let x = 199; x < 223; x += 2) { g.set(x, 35, '#1a1a1a'); if (x < 215) g.set(x, 39, '#4a4a4a'); } g.rect(210, 44, 1, 20, '#4a4a4a');
+    g.rect(32, 16, 1, 40, '#3a3836'); g.anims.drapeaux.push({ x0: 33, y0: 17, w: 10, h: 14 });
+    vehicule(g, 4, 72, false);
+  };
+
   /* ---------- le mouvement ---------- */
   const NUAGE = [[0, 1, 4], [2, 0, 6], [1, 2, 8]];
   function nuages(a, t, y0, n, coul, vitesse) {
@@ -1053,6 +1176,13 @@
   ANIM['remparts-hiver'] = (a, t) => { particules(a, t, 50, ['#f2f4f8', '#dfe3ea'], -0.3, 0.5, 0, 80); fumee(a, t, 70, 34, 10, ['#6a6a70']); fumee(a, t, 200, 36, 10, ['#6a6a70']); if (t % 9 < 2) { a.set(100 + (t % 40), 46, '#ff9040'); } };
   ANIM['geole'] = (a, t) => { if (t % 11 < 1) a.set(203, 11 + (t % 3), '#c8ccd8'); particules(a, t, 6, ['#3a3e48'], 0, 0.2, 10, 60, 190, 216); };
   ANIM['rue-hiver'] = (a, t) => { particules(a, t, 40, ['#f2f4f8', '#dfe3ea'], -0.2, 0.5, 0, 80); fumee(a, t, 40, 10, 8, ['#c8c8cc']); fumee(a, t, 220, 12, 8, ['#c8c8cc']); };
+
+  ANIM['camp-germie'] = (a, t) => { fumee(a, t, 60, 34, 12, ['#b4b4b8']); fumee(a, t, 180, 36, 12, ['#b4b4b8']); nuages(a, t, 3, 3, '#e4eaf0', 0.25); };
+  ANIM['trieres-ville'] = (a, t) => { nuages(a, t, 2, 2, '#dfe4ea', 0.2); if (t % 20 < 10) { a.set(92, 25, '#ffe080'); a.set(90, 25, '#ffe080'); } };
+  ANIM['salon-gouverneur'] = (a, t) => { particules(a, t, 8, ['#f0e4c0'], 0.05, 0.1, 4, 30, 40, 220); if (t % 6 < 3) a.set(207, 22 - (t % 3), '#2a2a2a'); };
+  ANIM['montagne-ski'] = (a, t) => { nuages(a, t, 2, 3, '#ffffff', 0.3); const x = (t * 2) % 120; a.set(80 + x * 1.6 / 1.6, 40 + x / 1.6, '#9a1b1f'); a.set(81 + x * 1.6 / 1.6, 40 + x / 1.6, '#1a1a1a'); fumee(a, t, 172, 34, 8, ['#d8d8dc']); };
+  ANIM['frontiere-romen'] = (a, t) => { nuages(a, t, 2, 3, '#eceae4', 0.2); if (t % 14 < 2) a.set(179, 36, '#fff0b0'); };
+  ANIM['route-controle'] = (a, t) => { nuages(a, t, 2, 3, '#e4e8ec', 0.25); };
   ['bureau', 'chambre', 'salle-a-manger', 'appartements', 'couloir'].forEach(l => { ANIM[l] = ANIM[l] || (() => { }); });
 
   function animerCommun(a, t, anims) {

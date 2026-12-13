@@ -58,6 +58,11 @@
     // chapitre IV
     gouverneur: { perso: 'gouverneur', nom: 'Le Gouverneur' },
     eva:        { perso: 'eva', nom: 'Eva Achenhaus' },
+    'soldat-colonie': { perso: 'soldat-colonie', variante: 0, nom: 'Un soldat de la Colonie' },
+    'roi-germie': { perso: 'roi-germie', nom: 'Ferrand II de Germie' },
+    romen:      { perso: 'romen', variante: 0, nom: 'Les chevaliers de Romen' },
+    legat:      { perso: 'romen', variante: 2, nom: 'Le Légat Severan' },
+    romenJeune: { perso: 'romen', variante: 1, nom: 'Un chevalier de Romen' },
     roi:        { perso: 'noble-homme', variante: 2, nom: 'Le roi de Reyon' },
     marchandGermie: { perso: 'paysan', variante: 1, nom: 'Le marchand de Germie' },
     emissaireGermie: { perso: 'noble-homme', variante: 1, nom: 'Le messager de Germie' },

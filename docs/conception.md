@@ -294,3 +294,45 @@ Retour sur le chapitre 1 en visual novel : l'écriture et les scènes ajoutées 
   - lui laisser sa chambre, ce qui provoque la colère du peuple.
 - Acte 30, la suite : Vahl arrive en voiture (conduite par Licht s'il est venu). Le cadet d'Aubrecourt vient avec l'ambassade de Germie si sa romance est assez haute. Le jeu se termine sur « Intéressant. », puis « À suivre ».
 - Nouveaux décors : bourg-reyon, cour-hiver, remparts-hiver, geole, rue-hiver.
+
+## Chapitre VIII (actes 31 à 35) : La Tutelle
+
+Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne règle « jamais au-delà de l'acte 30 » est levée.
+
+**Consignes de Keogo.**
+- Germie arrive : son roi en personne, avec son armée au pied du château. Il félicite, rappelle qu'il a rendu la victoire possible, et demande la vassalité en promettant d'être un bon seigneur lige.
+- Si le joueur est trop du côté de la Colonie (jauge Colonie ≥ 70), l'option « accepter » est verrouillée. Les prétextes pour refuser :
+  - la protection de la Colonie (les Panzer sur la crête) ;
+  - le roi de Reyon offert en cadeau (s'il est encore dans la cave) ;
+  - un mariage arrangé d'Alexandra (avec Licht si sa romance est lancée, sinon avec un officier imaginaire) ;
+  - le traité d'hiver « entre amis » (si le roi a été offert à Germie au chapitre VII).
+- Accepter est une vraie branche :
+  - Vermillon devient vassal de Germie ;
+  - le roi Ferrand interdit les soldats étrangers armés dans le château ;
+  - le Gouverneur sanctionne Adel, la jauge Colonie chute et il n'y a pas de vacances ;
+  - Karl propose de cacher la garnison en palefreniers.
+- La tutelle de la Colonie, plan rédigé par Vahl : cadastre, recensement, route pavée, radio, dispensaire, école allemande, Feldgendarmerie.
+- **Invitation à Trières si la jauge Colonie est ≥ 80**, pour Adel, Alexandra et Licht (Alexandra y va même si elle est duchesse) : la pâtisserie, le cinéma, la caserne de Licht, les cocktails, la bibliothèque de Vahl, le ski, le dîner où le Gouverneur parle de tout et de rien (Io en marquise, Eva Achenhaus, son tailleur, les Finlandais), le défilé de la fête du Mérite. Alexandra trouve que Vahl semble mieux que le Gouverneur ; Adel donne un avis, pas un camp (Vahl, Gouverneur ou neutre).
+- **Sous 80 :** rapport seule et froid au bureau du Gouverneur, thé chez Vahl, visite à Licht au parc des blindés.
+- **Romen (rencontre diplomatique, méfiance polie).** Romen est un empire ancien au-delà des montagnes du sud-est. Il a une ville blanche, un empereur, huit siècles de routes et de lois, et un acier meilleur que celui de Germie.
+  - Le Légat **Octave Severan** (barbe grise, laurier d'or, cape blanche) et douze chevaliers en armure rouge laquée, sans soudure, avec un heaume en goutte et une visière en T.
+  - Le Gouverneur fanfaronne, Vahl négocie.
+  - L'épreuve de la cuirasse : Luger (la cuirasse résiste), Mauser (elle est traversée) ou refus.
+  - Au crépuscule, Marcus, un jeune chevalier sans heaume, vient voir le fusil.
+  - À minuit, le Gouverneur confie à Adel que si le passage se ferme, il sera « roi, ou mort ». Il a peur d'Eva Achenhaus.
+- **Retour au duché :**
+  - Postes de contrôle de la Feldgendarmerie sur les routes.
+  - Karl demande vingt soldats dans la tour est, une radio et une mitrailleuse au-dessus de la porte. Adel peut tout accorder, tout refuser, ou proposer un compromis.
+  - La barrière du moulin est brûlée (« Ni Reyon, ni vous »). Adel peut appliquer les dix otages, trouver les coupables par le recensement, ou laisser Alexandra juger.
+  - La Saint-Jean.
+
+**Inventions de Claude (à valider).**
+- Le roi **Ferrand II** de Germie : la cinquantaine, barbe auburn, couronne à pierres vertes, hermine, cerf d'or.
+- Son cartographe **Anselme**, qui était le « marchand de Germie » de l'acte 28.
+- Le Stabsarzt Brenner et Fräulein Haller, l'institutrice.
+- Les noms complets tirés du livre : Duc Claude von Bergmann, Alexandra Sophie von Bergmann.
+- Une lettre du père d'Adel (une jambe blessée, une médaille du Mérite).
+
+**Nouveaux visuels.**
+- Portraits : roi de Germie ; chevaliers de Romen (heaume, tête nue, Légat).
+- Décors : camp-germie, trieres-ville, salon-gouverneur (avec le portrait d'Io), montagne-ski, frontiere-romen, route-controle.
