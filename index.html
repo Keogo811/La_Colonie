@@ -58,6 +58,7 @@
         <button id="b-continuer" hidden>Continuer</button>
         <button id="b-nouvelle">Nouvelle partie</button>
         <button id="b-arbre-titre">Arbre des choix</button>
+        <button id="b-sauvegardes">Sauvegardes</button>
         <button id="b-plein">Plein écran</button>
         <button id="b-apropos">À propos</button>
         <button id="b-code" class="discret">Code</button>
@@ -79,6 +80,7 @@
       <h2 id="fin-titre">Fin du chapitre I</h2>
       <div id="fin-texte"></div>
       <button id="fin-suite" hidden>Chapitre suivant</button>
+      <button id="fin-sauvegardes">Exporter la sauvegarde</button>
       <button id="fin-arbre">Arbre des choix</button>
       <button id="fin-retour">Retour au titre</button>
     </div>
@@ -117,11 +119,12 @@
         <button id="m-reprendre">Reprendre</button>
         <button id="m-vitesse">Vitesse du texte : normale</button>
         <button id="m-plein">Plein écran</button>
+        <button id="m-sauvegardes">Sauvegardes (exporter, importer)</button>
         <button id="m-chapitre">Recommencer le chapitre</button>
         <button id="m-titre">Retour au titre</button>
         <button id="m-code" class="discret">Code</button>
       </div>
-      <p class="note">La partie est sauvegardée au début de chaque scène.</p>
+      <p class="note">La partie est sauvegardée au début de chaque scène, dans ce navigateur. Exporte-la avant d'ouvrir une nouvelle version du jeu.</p>
     </div>
   </div>
 
@@ -147,9 +150,52 @@
       <button class="fermer">Fermer</button>
     </div>
   </div>
+  <div id="sauvegardes" class="voile" hidden>
+    <div class="fenetre large">
+      <h2>Sauvegardes</h2>
+      <p class="note">Ta progression est gardée dans ce navigateur, pour ce fichier précis. Une nouvelle version du jeu, un fichier renommé ou déplacé, un autre navigateur : tout repart de zéro. Exporte ta sauvegarde avant, puis recharge-la dans la nouvelle version.</p>
+      <p id="sv-etat"></p>
+      <h3>Exporter</h3>
+      <div class="menu sv-ligne">
+        <button id="sv-telecharger">Télécharger un fichier (.json)</button>
+        <button id="sv-copier">Copier un code texte</button>
+      </div>
+      <h3>Importer</h3>
+      <div class="menu sv-ligne">
+        <label class="bouton-fichier">Charger un fichier…<input id="sv-fichier" type="file" accept=".json,application/json" hidden></label>
+        <button id="sv-charger-code">Charger le code collé</button>
+      </div>
+      <textarea id="sv-code" spellcheck="false" placeholder="Colle ici un code de sauvegarde (LCZ-… ou LC1-…)"></textarea>
+      <p id="sv-retour" class="note"></p>
+      <div id="sv-auteur" hidden>
+        <h3>Partie sur mesure (mode auteur)</h3>
+        <p class="note">Recommencer un chapitre avec des stats choisies. Les choix des chapitres précédents ne sont pas connus, sauf si tu gardes ceux de la partie en cours.</p>
+        <div class="sv-grille">
+          <label>Chapitre <select id="sv-chapitre"></select></label>
+          <label>Colonie <input id="sv-j-colonie" type="number" min="0" max="100" value="50"></label>
+          <label>Famille <input id="sv-j-famille" type="number" min="0" max="100" value="60"></label>
+          <label>Alexandra <input id="sv-j-alexandra" type="number" min="0" max="100" value="50"></label>
+          <label>Soupçons <input id="sv-j-soupcons" type="number" min="0" max="100" value="35"></label>
+          <label>Discipline <input id="sv-t-discipline" type="number" min="0" max="20" step="0.5" value="10"></label>
+          <label>Lucidité <input id="sv-t-lucidite" type="number" min="0" max="20" step="0.5" value="10"></label>
+          <label>Empathie <input id="sv-t-empathie" type="number" min="0" max="20" step="0.5" value="10"></label>
+          <label>Romance Licht <input id="sv-romlicht" type="number" min="0" max="5" step="0.5" value="0"></label>
+          <label>Romance Germie <input id="sv-romgermie" type="number" min="0" max="5" step="0.5" value="0"></label>
+          <label class="case"><input id="sv-licht" type="checkbox"> Licht est venu au duché</label>
+          <label class="case"><input id="sv-garder" type="checkbox" checked> Garder les choix de la partie en cours</label>
+        </div>
+        <div class="menu sv-ligne">
+          <button id="sv-remplir">Reprendre les valeurs de la partie en cours</button>
+          <button id="sv-lancer">Commencer le chapitre</button>
+        </div>
+      </div>
+      <button class="fermer">Fermer</button>
+    </div>
+  </div>
 </div>
 
 <div id="tourner">Tourne ton écran à l'horizontale.</div>
+
 
 <script src="js/portraits-base.js"></script>
 <script src="js/portraits-adelheid.js"></script>
@@ -211,5 +257,6 @@
 <script src="data/ch8/07-veillees.js"></script>
 <script src="js/arbre.js"></script>
 <script src="js/ecran.js"></script>
+<script src="js/sauvegarde.js"></script>
 </body>
 </html>

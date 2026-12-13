@@ -460,7 +460,7 @@
   };
 
   /* ---------- fenêtres ---------- */
-  const voiles = ['historique', 'fiche', 'menu', 'apropos', 'arbre', 'code'];
+  const voiles = ['historique', 'fiche', 'menu', 'apropos', 'arbre', 'code', 'sauvegardes'];
   const voileOuvert = () => voiles.some(v => !$(v).hidden) || !$('titre').hidden || !$('echec').hidden || !$('fin').hidden;
   function ouvrir(id) {
     if (id === 'historique') {

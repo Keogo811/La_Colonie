@@ -51,3 +51,13 @@ Les décors larges sont provisoires : la bande du haut aura plus tard ses propre
 ## Police
 
 Le jeu utilise la police pixel **VT323** si le fichier `fonts/VT323-Regular.woff2` existe. Sinon, il prend la police à chasse fixe du système. La police est gratuite (licence OFL) sur Google Fonts.
+
+## Sauvegardes
+
+La progression (partie en cours et arbre des choix) est gardée dans le stockage du navigateur. Ce stockage est lié au fichier ouvert : une nouvelle version, un fichier renommé ou déplacé, ou un autre navigateur repartent de zéro. Firefox, Safari et les aperçus intégrés isolent même chaque fichier.
+
+Le bouton **Sauvegardes** (écran titre, menu, fin de chapitre) permet :
+- d'exporter la progression en fichier `.json`, ou en code texte (`LCZ-…`) à coller ailleurs ;
+- de l'importer dans n'importe quelle version du jeu.
+
+En mode auteur (code `Keogo811`), on peut aussi composer une **partie sur mesure** : choisir un chapitre et ses jauges, ses traits et ses romances.
