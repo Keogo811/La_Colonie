@@ -28,7 +28,8 @@ L'écran est fait de trois bandes horizontales : en haut le décor et les person
 | 6 | Chapitre 6 (actes 24 à 26) : La guerre d'indépendance | ✅ jouable |
 | 7 | Chapitre 7 (actes 27 à 30) : Le Trophée | ✅ jouable |
 | 8 | Chapitre 8 (actes 31 à 35) : La Tutelle | ✅ jouable |
-| 9 | Chapitre 9 (actes 36 à 40) : La Fracture | ✅ jouable, fin de la version actuelle (« À suivre ») |
+| 9 | Chapitre 9 (actes 36 à 40) : La Fracture | ✅ jouable |
+| 10 | Chapitre 10 (actes 41 à 45) : Les Comptes | ✅ jouable, fin de la version actuelle (« À suivre ») |
 | 5 | Portraits de tous les personnages, équilibrage, version 1.0 | à venir |
 
 Les décors larges sont provisoires : la bande du haut aura plus tard ses propres illustrations. Sur téléphone, tourner l'écran à l'horizontale et utiliser le bouton « Plein écran ».
@@ -38,7 +39,7 @@ Les décors larges sont provisoires : la bande du haut aura plus tard ses propre
 | Dossier | Contenu |
 |---|---|
 | `docs/conception.md` | Règles du jeu, règles de l'univers, chapitres, embranchements prévus |
-| `data/ch1/` à `data/ch9/` | Les chapitres, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. |
+| `data/ch1/` à `data/ch10/` | Les chapitres, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. `outils/repliques.py` extrait toutes les répliques d'un chapitre et applique des corrections en lot. |
 | `data/distribution.js` | Qui est qui à l'écran : clé utilisée dans les scènes → portrait et nom affiché |
 | `js/script.js` | Le petit langage des scènes : `N` narration, `P` pensée d'Adelheid, `A` Adelheid parle, `D` un personnage parle, `CHOIX`, `SI`, `ENTRE`, `SORT`… (mode d'emploi en tête du fichier) |
 | `js/arbre.js` | Arbre des choix : mémoire des choix d'une partie à l'autre, reprise à un choix précis |

@@ -34,7 +34,6 @@
     if (rg >= 2.5) l.push("Le cadet d'Aubrecourt écrit toujours. Mal orthographié.");
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
     l.push(`Tentatives : ${e.tentatives || 1}.`);
-    l.push("À suivre.");
     return l.filter(Boolean);
   };
 })();

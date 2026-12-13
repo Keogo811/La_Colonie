@@ -17,9 +17,9 @@
     SORT("duchesse"),
     N("Dans l'allée des tilleuls, le haut de sa tête arrive à l'épaule de sa préceptrice. L'an dernier, il arrivait au coude."),
     D("alexandra", "neutre", e => "La garnison de la Colonie a diminué, " + appel(e) + ". La moitié des hommes de Karl sont repartis à Trières. On ne les a pas remplacés."),
-    P("On ne les a pas remplacés. Et Karl ne m'a pas dit pourquoi. Il ne me dit plus grand-chose, depuis le printemps."),
+    P("Ils ne sont pas remplacés. Karl ne m'en a rien dit."),
     CHOIX([
-      { t: "« Trières a besoin de ses hommes ailleurs. Ça ne nous regarde pas. »", tag: "Écarter", effets: { traits: { discipline: 1 } }, suite: [A("neutre", "Trières a besoin de ses hommes ailleurs. Ça ne nous regarde pas, Sophie."), D("alexandra", "neutre", "« Nous ». Tu dis « nous » pour le duché, maintenant ?"), P("Je l'ai dit. Je n'y ai pas pensé.")] },
+      { t: "« Trières a besoin de ses hommes ailleurs. Ça ne nous regarde pas. »", tag: "Écarter", effets: { traits: { discipline: 1 } }, suite: [A("neutre", "Trières a besoin de ses hommes ailleurs. Ça ne nous regarde pas, Sophie."), D("alexandra", "neutre", "« Nous ». Tu dis « nous » pour le duché, maintenant ?"), P("Je l'ai dit sans y penser.")] },
       { t: "« Quelque chose se prépare là-bas. Je ne sais pas quoi. »", tag: "Avouer", effets: { alexandra: 2, traits: { lucidite: 1 } }, suite: [A("neutre", "Quelque chose se prépare à Trières. Je ne sais pas quoi. On ne me dit plus tout."), D("alexandra", "neutre", "On ne te dit plus tout parce que tu es devenue un peu d'ici."), A("neutre", "Ou parce que je suis devenue moins utile là-bas.")] }
     ]),
     SORT("alexandra"),
@@ -41,14 +41,14 @@
     SI(vassal, [
       N("Varenne. Une ville neuve sur une ville ancienne, des échafaudages partout, des maçons qui chantent. Le palais de Ferrand est un ancien palais de Reyon dont il a fait abattre une aile pour l'agrandir."),
       D("roi-germie", "joie", e => ducMort(e) ? "Madame la duchesse ! Vous avez grandi. Mes ducs vont tomber amoureux, je vais devoir les marier de force à des comtesses." : "Duc ! Et votre fille, qui a grandi d'une tête depuis le printemps. Mes ducs vont tomber amoureux. Je vais devoir les marier de force."),
-      D("roi-germie", "neutre", "Vos Allemands sont nerveux, préceptrice. Mes marchands le disent. Des camions qui vont et viennent la nuit sur la route de Trières."), D("roi-germie", "neutre", "Des officiers qui ne mangent plus ensemble. Quand les loups se disputent, les bergers dorment mieux. Je dors très bien, ces temps-ci.")
+      D("roi-germie", "neutre", "Vos Allemands sont nerveux, préceptrice. Mes marchands le disent. Des camions qui vont et viennent la nuit sur la route de Trières."), D("roi-germie", "neutre", "Des officiers qui ne mangent plus ensemble. Je n'ai pas besoin d'intervenir quand mes voisins se divisent tout seuls.")
     ], [
       N("Le roi lui-même vient, une semaine plus tard. Sans armée, avec une escorte de chasse, pour « visiter un voisin et ami »."), N("Il n'a pas l'air de quelqu'un qu'on peut refuser poliment, même quand on dit non."),
       D("roi-germie", "joie", "Je ne demande plus rien, cette fois. J'offre. C'est plus agréable pour tout le monde. Et vos Allemands, préceptrice ? On me dit qu'ils ont des soucis à Trières. Des disputes de famille.")
     ]),
     CHOIX([
       { t: "« La Colonie se porte bien, Majesté. »", tag: "Défendre", effets: { colonie: 2, traits: { discipline: 1 } }, suite: [A("neutre", "La Colonie se porte bien, Majesté. Ses disputes sont des disputes d'officiers. Il y en a dans toutes les armées."), D("roi-germie", "sourireCruel", "Dans la mienne, elles se règlent au cachot. Dans la vôtre, on m'a dit qu'elles se règlent avec des chars. Nous verrons.")] },
-      { t: "« Je ne sais pas, Majesté. Et vous en savez peut-être plus que moi. »", tag: "Franchise", effets: { traits: { lucidite: 1 }, alexandra: 1 }, suite: [A("neutre", "Je ne sais pas, Majesté. Vos cartographes en savent peut-être plus que moi. Anselme, par exemple."), D("roi-germie", "rire", "Ha ! Anselme ! Vous l'avez reconnu ! Il me l'avait dit. Il est vexé. Il croyait avoir un visage oubliable.")] }
+      { t: "« Je ne sais pas, Majesté. Et vous en savez peut-être plus que moi. »", tag: "Franchise", effets: { traits: { lucidite: 1 }, alexandra: 1 }, suite: [A("neutre", "Je ne sais pas, Majesté. Vos cartographes en savent peut-être plus que moi. Anselme, par exemple."), D("roi-germie", "rire", "Anselme ! Il sera vexé : il pense que personne ne le remarque.")] }
     ]),
     SI(e => (d(e).romGermie || 0) >= 1.5, [
       N("Le cadet d'Aubrecourt est là, dans la suite du roi. Il a dix-huit ans, une barbe naissante qu'il ne réussit pas à faire pousser, et une cicatrice neuve au menton, de Varenne ou d'ailleurs."), N("Il regarde Alexandra entrer. Il oublie de saluer le roi."),
@@ -56,7 +56,7 @@
       D("alexandra", "joie", "Vos lettres sont toujours mal orthographiées."),
       V("Le cadet", "Les vôtres sont toujours trop courtes."),
       CHOIX([
-        { t: "Les laisser se parler. Aller regarder les tapisseries.", tag: "Laisser", effets: { fn: rom("romGermie", 1), alexandra: 1 }, suite: [N("Adelheid va regarder les tapisseries, à l'autre bout de la salle. Elles représentent la bataille de Varenne. Ferrand y a fait ajouter, sur la dernière, un petit château rouge à l'horizon. Vermillon."), P("Il nous a déjà brodés sur sa tapisserie. Il est patient. Il a le temps. Il a toujours eu le temps.")] },
+        { t: "Les laisser se parler. Aller regarder les tapisseries.", tag: "Laisser", effets: { fn: rom("romGermie", 1), alexandra: 1 }, suite: [N("Adelheid va regarder les tapisseries, à l'autre bout de la salle. Elles représentent la bataille de Varenne. Ferrand y a fait ajouter, sur la dernière, un petit château rouge à l'horizon. Vermillon."), P("Il nous a déjà placés sur sa tapisserie.")] },
         { t: "Rester à côté d'Alexandra.", tag: "Rester", effets: { fn: rom("romGermie", -0.5), colonie: 1 }, suite: [N("Elle reste. Le cadet parle de chevaux, de Varenne, du roi. Alexandra répond poliment. Ils se regardent beaucoup, et disent peu.")] }
       ]),
       SORT("alexandra")
@@ -74,22 +74,22 @@
     N("Puis elle pose son crayon."),
     D("alexandra", "neutre", "Le moulin rapporte au duché un sac sur dix. Il en rapportait trois cents par an avant la crue. Le reconstruire coûte six cents sacs, d'après le charpentier."), D("alexandra", "neutre", "En deux ans, il est payé. Le trésorier peut emprunter à l'abbaye, qui a du grain et pas de moulin."),
     N("Le silence. Le trésorier ouvre la bouche, la referme. Le chapelain regarde ses mains."), N("Le meunier regarde la jeune fille, puis la préceptrice allemande, au bout de la table, comme pour savoir qui a fait le calcul."),
-    P("Je n'ai rien fait. Elle a appris la règle de trois avec moi, l'hiver dernier, sur des sacs de farine. Elle l'a appliquée toute seule. C'est la première fois que je la vois gouverner."),
+    P("Elle a appris la règle de trois l'hiver dernier, sur des sacs de farine. Elle l'applique sans moi."),
     CHOIX([
       { t: "Approuver d'un signe de tête, devant le conseil.", tag: "Approuver", effets: { alexandra: 1, traits: { discipline: 0.5 } }, suite: [
         N("Adelheid hoche la tête. Le meunier le voit. Le trésorier aussi. L'affaire est votée en deux minutes."),
-        P("Ils ont attendu mon signe. Elle ne l'a pas vu, heureusement. Il faudra qu'un jour ils n'attendent plus rien de moi.")
+        P("Ils ont attendu mon signe. Il faudra qu'ils cessent.")
       ] },
       { t: "Ne rien montrer. Regarder par la fenêtre.", tag: "Rien", effets: { alexandra: 3, traits: { empathie: 1 } }, suite: [
         N("Adelheid regarde par la fenêtre, la cour, les gelées sur les pavés."), N("Le meunier cherche son regard, ne le trouve pas, se tourne vers Alexandra. L'affaire est votée en cinq minutes. C'est plus long. C'est mieux."),
-        P("Ils ne m'ont pas trouvée. Ils l'ont trouvée, elle. Il faut qu'ils prennent l'habitude.")
+        P("Ils se sont adressés à elle.")
       ] }
     ]),
     N("Après le conseil, dans l'escalier, Alexandra rattrape sa préceptrice. Elle descend les marches deux par deux, comme une enfant."), N("Puis elle se rappelle qu'elle porte une robe longue, et ralentit, comme une dame."),
     D("alexandra", "joie", e => "Six cents sacs, " + appel(e) + ". J'ai fait le calcul dans ma tête, pendant que le chapelain parlait. Il parle très longtemps. C'est pratique pour calculer."),
     A("neutre", "Tu aurais pu le faire sur ton carnet."),
-    D("alexandra", "joie", "Non. Il fallait qu'ils voient que je l'avais dans la tête. Sur un carnet, c'est un calcul. Dans la tête, c'est une décision. C'est toi qui me l'as appris."),
-    P("Je ne lui ai jamais appris ça. Je crois que c'est le Gouverneur, à Trières, l'an dernier. Ou son père. Ou personne. Elle invente, maintenant."),
+    D("alexandra", "joie", "Non. S'ils me voient lire un carnet, ils discutent le calcul. S'ils me voient le savoir, ils discutent seulement la décision."),
+    P("Ça, je ne le lui ai pas appris."),
     SI(licht, [
       ENTRE("licht", "neutre"),
       N("En bas, dans la cour, Licht fait faire l'exercice aux six hommes qui restent de la garnison. Il a été nommé caporal en septembre, faute d'autres caporaux."), N("Il crie les ordres d'une voix qui ne mue plus, une voix d'homme, qu'elle ne lui connaissait pas."),
@@ -112,7 +112,7 @@
     ENTRE("alexandra", "neutre"),
     D("alexandra", "neutre", e => "Alors, " + appel(e) + " ? Tu me reconnais ?"),
     CHOIX([
-      { t: "« Non. Et c'est très bien. »", tag: "Non", effets: { alexandra: 3, traits: { empathie: 1 } }, suite: [A("neutre", "Non. Et c'est très bien. On ne doit jamais reconnaître tout à fait quelqu'un qu'on a éduqué.")] },
+      { t: "« Non. Et c'est très bien. »", tag: "Non", effets: { alexandra: 3, traits: { empathie: 1 } }, suite: [A("neutre", "Pas tout à fait. Et c'est bien.")] },
       { t: "« Oui. Tu te tiens comme moi. »", tag: "Oui", effets: { colonie: 1, traits: { discipline: 1 } }, suite: [A("neutre", "Oui. Tu te tiens comme moi. Le menton, les épaules, les mains derrière le dos."), D("duchesse", "neutre", "C'est bien ce qui m'inquiète, mademoiselle Stein.")] }
     ]),
     SORT("duchesse"), SORT("alexandra"),
@@ -122,7 +122,7 @@
     V("La radio", "« …L'ennemi de l'intérieur est de retour… Fiers soldats du Reich… ne faites pas honte à la patrie… corrigez cet affront… éliminez cette souillure… Heil Io. »"),
     N("Puis plus rien. Plus jamais rien, ni le lendemain, ni le jour d'après."),
     SORT("soldat-colonie"),
-    P("« L'ennemi de l'intérieur. » Les tièdes. Vahl. Karl le disait : un jour, il faudra choisir. Ce jour-là est venu, à Trières, et je suis à Vermillon, devant un miroir de Venise."),
+    P("« L'ennemi de l'intérieur. » Vahl. Le jour de choisir est venu à Trières, et je suis à Vermillon."),
     ALLER("c9m_garnison")
   ]);
 
@@ -135,14 +135,14 @@
     CHOIX([
       { t: "« Non. Ma mission est ici. »", tag: "Rester", effets: { alexandra: 3, colonie: -4, drapeaux: { resteDuche: true } }, suite: [
         A("neutre", "Non, Oberleutnant. Ma mission est ici."),
-        D("karl", "neutre", "Votre mission était d'éduquer une duchesse pour la Colonie. La Colonie est en train de mourir à Trières. Votre mission est finie, Stein. Ce qui vous retient ici, ce n'est plus une mission."),
-        A("neutre", "Je sais."),
-        D("karl", "rireMoqueur", "…Au moins, vous le savez. C'est déjà ça. Adieu, Stein. Vous auriez fait une bonne radicale. Il vous manquait juste de ne pas avoir de cœur."),
-        P("Il part. Il ne se retourne pas. Je ne le reverrai pas. Je le sais comme on sait le temps qu'il fera.")
+        D("karl", "neutre", "Votre mission était de préparer la duchesse pour la Colonie. Si la Colonie tombe à Trières, il n'y a plus de mission. Réfléchissez à ce qui vous retient."),
+        A("neutre", "J'y ai réfléchi."),
+        D("karl", "rireMoqueur", "Bien. Adieu, Stein."),
+        P("Il part sans se retourner.")
       ] },
       { t: "« Je reste. Mais si le Gouverneur vit, dites-lui que je suis à mon poste. »", tag: "À mon poste", effets: { colonie: 1, alexandra: 1 }, suite: [
         A("neutre", "Je reste, Oberleutnant. Si le Gouverneur vit, dites-lui que je suis à mon poste. Avec la duchesse."),
-        D("karl", "neutre", "Je lui dirai. Il rira. Il rit de tout, même des choses qui sont vraies."),
+        D("karl", "neutre", "Je lui dirai."),
         N("Il part avec le dernier camion. Le camion disparaît sur la route de Trières, sous la neige qui commence.")
       ] }
     ]),
@@ -151,8 +151,8 @@
       ENTRE("licht", "neutre"),
       N("Licht part aussi. Il est de la garnison ; il ne peut pas rester. Il monte dans le dernier camion, son casque d'écoute autour du cou, son paquetage sur l'épaule. Il se retourne, sur le marchepied."),
       D("licht", "neutre", "Je reviendrai, Adelheid. Quand ce sera fini. Dis à la duchesse que je reviendrai. Dis-le aussi à Père, si tu lui écris avant moi."),
-      A("neutre", "Choisis bien ton char, Lili. Pas ton camp. Ton char. Celui qui a le meilleur chef."),
-      D("licht", "joie", "C'est ce que je fais toujours."),
+      A("neutre", "Reste avec un bon chef de char, Lili. C'est ce qui te gardera en vie."),
+      D("licht", "joie", "Promis."),
       N("Le camion démarre. Il agite la main par la bâche. Puis la neige le cache."),
       SORT("licht")
     ]),
@@ -162,7 +162,7 @@
     D("alexandra", "neutre", e => "C'est fini, " + appel(e) + " ? Qui a gagné ?"),
     A("neutre", "Je ne sais pas, Sophie. On le saura quand quelqu'un viendra. Ou quand personne ne viendra."),
     D("alexandra", "neutre", e => licht(e) ? "Et Licht ? Il est parti avec eux, ton frère." : "Et Licht ? Il est à Trières, ton frère."),
-    P("Lili. Il est dans un char, à Trières, dans un camp ou dans l'autre. Je ne sais pas lequel."), P("Je ne sais pas s'il est vivant. Je ne le saurai peut-être jamais. C'est le prix de rester. Je l'ai payé sans le compter."),
+    P("Lili. Il est dans un char, à Trières, dans un camp ou dans l'autre. Je ne sais pas lequel."), P("Je ne saurai peut-être pas s'il vit. C'est le prix d'être restée."),
     EFFETS({ famille: -4 }),
     SORT("alexandra"),
     ALLER("c9m_fin")
@@ -175,15 +175,15 @@
     SI(ducMort, [N("Alexandra préside la grande salle, sur le siège de son père. Il ne paraît plus trop grand pour elle.")], [ENTRE("duc", "neutre"), N("Le Duc préside la grande salle. Alexandra est debout à sa droite. Elle parle plus que lui, maintenant, au conseil. Il la laisse faire. Il a l'air soulagé.")]),
     D("alexandra", "determination", e => "La Colonie est partie, " + appel(e) + ". Germie offre de la remplacer. Mon peuple n'a jamais été aussi libre, et jamais aussi seul. Qu'est-ce que je réponds au messager ?"),
     CHOIX([
-      { t: "« Accepte. Une petite garnison verte vaut mieux qu'un grand vide. »", tag: "Germie", effets: { alexandra: 1, colonie: -3, fn: rom("romGermie", 0.5), drapeaux: { fin9m: "germie" } }, suite: [A("neutre", "Accepte. Une petite garnison verte vaut mieux qu'un grand vide, cet hiver. Si la Colonie revient, tu choisiras. Si elle ne revient pas, tu auras choisi le bon voisin."), D("alexandra", "neutre", "Tu me conseilles Germie ? Toi ?"), A("neutre", "Je te conseille de survivre. C'est le seul conseil que je t'aie jamais donné.")] },
-      { t: "« Refuse. Attends de savoir qui a gagné à Trières. »", tag: "Attendre", effets: { colonie: 3, traits: { lucidite: 1 }, drapeaux: { fin9m: "attendre" } }, suite: [A("neutre", "Refuse. Poliment. Attends de savoir qui a gagné à Trières. Quel que soit le vainqueur, il reviendra un jour. Il ne faudra pas qu'il trouve des soldats verts dans ta cour."), D("alexandra", "neutre", "Et si personne ne revient ?"), A("neutre", "Alors tu auras attendu pour rien. Ça arrive. C'est moins grave que d'avoir choisi trop tôt.")] },
+      { t: "« Accepte. Une petite garnison verte vaut mieux qu'un grand vide. »", tag: "Germie", effets: { alexandra: 1, colonie: -3, fn: rom("romGermie", 0.5), drapeaux: { fin9m: "germie" } }, suite: [A("neutre", "Accepte. Une petite garnison verte vaut mieux qu'un grand vide, cet hiver. Si la Colonie revient, tu choisiras. Si elle ne revient pas, tu auras choisi le bon voisin."), D("alexandra", "neutre", "Tu me conseilles Germie ? Toi ?"), A("neutre", "Je te conseille de durer jusqu'au printemps. Le reste se décidera après.")] },
+      { t: "« Refuse. Attends de savoir qui a gagné à Trières. »", tag: "Attendre", effets: { colonie: 3, traits: { lucidite: 1 }, drapeaux: { fin9m: "attendre" } }, suite: [A("neutre", "Refuse. Poliment. Attends de savoir qui a gagné à Trières. Quel que soit le vainqueur, il reviendra un jour. Il ne faudra pas qu'il trouve des soldats verts dans ta cour."), D("alexandra", "neutre", "Et si personne ne revient ?"), A("neutre", "Alors tu n'auras rien perdu à attendre. Choisir trop tôt coûte plus cher.")] },
       { t: "« Ce n'est pas à moi de répondre. C'est ton peuple. »", tag: "Elle", effets: { alexandra: 3, traits: { empathie: 1 }, drapeaux: { fin9m: "alexandra" } }, suite: [A("neutre", "Ce n'est pas à moi de répondre, Sophie. C'est ton peuple. C'est ta salle. Tu n'as plus besoin de moi pour ça."), N("Alexandra la regarde longtemps. Puis elle se tourne vers le messager de Germie."), D("alexandra", "determination", "Dites au roi Ferrand que Vermillon le remercie de ses vœux, et qu'il les lui rend. Pour la garnison, nous y penserons au printemps. Quand nous saurons qui, à l'est, est encore debout.")] }
     ]),
     N("Le soir, Adelheid monte seule sur le rempart. La route de Trières, sous la neige, vide jusqu'à l'horizon. Pas une lumière. Pas un projecteur. Personne, à Trières, pour appuyer sur un bouton."),
-    P("Je suis une officière de la Colonie, sans Colonie. Une préceptrice dont l'élève n'a plus besoin."), P("Une sœur sans nouvelles de son frère. Il ne me reste qu'une chose : elle. C'est peut-être assez. Je ne sais pas encore."),
+    P("Une officière de la Colonie, sans nouvelles de la Colonie. Une préceptrice dont l'élève décide seule."), P("Une sœur sans nouvelles de son frère. Il me reste Sophie."),
     SORT("alexandra"), SI(e => !ducMort(e), [SORT("duc")]),
     EFFETS({ drapeaux: { fin9: "medieval" } }),
-    FIN()
+    FIN("c10_debut")
   ]);
 
   Object.keys(LC.scenes).filter(id => id.startsWith('c9m_')).forEach(id => { LC.scenes[id].age = 15; });

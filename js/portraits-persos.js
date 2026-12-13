@@ -516,7 +516,8 @@
       meche(g, H, 64, P.top + 16, 95, 8, 1, 0, 2.2);
       meche(g, H, 67, P.top + 30, 92, 4, 1, 4, 1.6);
       // ruban rose qui attache la queue de cheval
-      g.ell(64, P.top + 13, 3, 2.2, () => '#d58c9c'); g.ell(68, P.top + 11, 2.4, 1.8, () => '#c27a8a'); set(66, P.top + 12, '#a5606f'); set(65, P.top + 16, '#b7707f');
+      if (uniforme) { g.ell(64, P.top + 13, 2.6, 2, () => '#1c1c22'); set(63, P.top + 12, '#3a3a44'); set(65, P.top + 14, '#101014'); }   // en uniforme : simple lien noir
+      else { g.ell(64, P.top + 13, 3, 2.2, () => '#d58c9c'); g.ell(68, P.top + 11, 2.4, 1.8, () => '#c27a8a'); set(66, P.top + 12, '#a5606f'); set(65, P.top + 16, '#b7707f'); }
     }
     if (phase !== 'adulte') for (let x = 29; x <= 67; x++) {
       for (let y = P.top - 9; y <= frange(x); y++) {
@@ -1727,7 +1728,7 @@
     'alexandra-enfant': { nom: 'Alexandra, 9 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baille'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'enfant')) },
     'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie'], expressions: ALEX, dessiner: avec((c, l, v) => alexandra(c, l, 'ado', v === 1)) },
     licht:      { nom: 'Licht Stein', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: ['Tête nue', 'Calot de cadet', 'Dans le char (écouteurs, laryngophone)'], expressions: ['neutre', 'joie', 'rire', 'triste', 'larmes', 'surprise', 'inquiet', 'determination', 'peur', 'moue', 'froide'], dessiner: avec(licht) },
-    'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l) => alexandra(c, l, 'adulte')) },
+    'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l, v) => alexandra(c, l, 'adulte', v === 1)) },
     general:   { nom: 'Le général de Reyon', groupe: 'Personnages', speciales: ['regard', 'plisse', 'sourire'], expressions: ['neutre', 'mepris', 'colereFroide', 'sourireCruel', 'surprise', 'mefiance'], dessiner: avec(general) },
     lothar:    { nom: 'Lothar', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: VAR_LOTHAR.map(v => v.nom), expressions: ['neutre', 'joie', 'peur', 'larmes', 'determination', 'inquiet', 'surprise'], dessiner: avec(lothar) },
     agent:     { nom: 'L\'agent de la Colonie', groupe: 'Personnages', speciales: ['regard', 'plisse', 'reflet'], variantes: VAR_AGENT.map(v => v.nom), expressions: ['neutre', 'froide', 'mefiance', 'sourireCruel', 'severe', 'surprise'], dessiner: avec(agent) },

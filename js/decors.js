@@ -1123,6 +1123,53 @@
     [[40, 34], [150, 30], [214, 36]].forEach(([x, y]) => { g.rect(x, y, 8, 14, '#4a3a34'); g.rect(x - 1, y, 10, 2, '#2a2220'); });
     g.rect(0, 42, W, 2, '#1a1010');
   };
+
+  // Chapitre X : le bureau d'Eva Achenhaus (l'ancien bureau du Gouverneur, tapissé de portraits d'Io) ; l'atelier du verrier.
+  function portraitIo(g, x, y, w, h, cadre) {
+    g.rect(x, y, w, h, cadre); g.rect(x + 1, y + 1, w - 2, h - 2, '#26262e');
+    const cx = x + w / 2, cy = y + h * 0.42, rx = w * 0.22, ry = h * 0.24;
+    for (let yy = y + 1; yy < y + h - 1; yy++) for (let xx = x + 1; xx < x + w - 1; xx++) {
+      const d = Math.hypot((xx - cx) / rx, (yy - cy) / ry);
+      if (d < 1) g.set(xx, yy, d < 0.8 ? '#e0cbb8' : '#c8b09c');
+      if (yy > cy + ry * 0.9 && Math.abs(xx - cx) < rx * 1.3 + (yy - cy - ry) * 0.6) g.set(xx, yy, '#16161c');
+      if (Math.hypot((xx - cx) / (rx * 1.35), (yy - cy + ry * 0.25) / (ry * 0.9)) < 1 && !(yy > cy - ry * 0.3 && Math.abs(xx - cx) < rx * 0.75)) g.set(xx, yy, (xx + yy) % 3 ? '#f0eee8' : '#d8d6d0');
+    }
+    if (h > 14) g.set(Math.round(cx), Math.round(cy + ry * 0.8), '#b89888');   // la petite cicatrice au menton
+  }
+  DECORS['bureau-eva'] = function (g) {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, y < 46 ? ((x + y * 2) % 11 === 0 ? '#bcb4a2' : '#c8c0ae') : (x % 12 === 0 ? '#3e2e20' : '#523c2a'));
+    for (let x = 0; x < W; x++) { g.set(x, 46, '#2e2218'); g.set(x, 45, '#d8d2c2'); }
+    fenetre(g, 224, 8, 26, 30, false);
+    // les portraits, partout, de toutes les tailles
+    [[4, 4, 18, 22, '#a8843f'], [24, 10, 12, 15, '#6a5226'], [38, 3, 22, 27, '#a8843f'], [62, 12, 10, 13, '#3a3a40'], [74, 5, 16, 20, '#a8843f'],
+     [93, 2, 30, 38, '#c8a040'], [126, 6, 14, 18, '#6a5226'], [142, 13, 10, 12, '#a8843f'], [154, 4, 18, 22, '#3a3a40'], [175, 9, 14, 18, '#a8843f'],
+     [192, 3, 12, 15, '#6a5226'], [192, 22, 12, 15, '#a8843f'], [207, 12, 14, 18, '#3a3a40'], [6, 28, 12, 14, '#6a5226'], [62, 28, 10, 12, '#a8843f'],
+     [144, 28, 12, 14, '#6a5226'], [176, 30, 10, 12, '#3a3a40']].forEach(([x, y, w, h, c]) => portraitIo(g, x, y, w, h, c));
+    g.rect(98, 41, 20, 2, '#c8a040');
+    // sur le bureau : des photographies encadrées, encore ; une rose dans un verre ; un dossier fermé
+    g.rect(50, 52, 150, 6, '#3a2618'); g.rect(50, 58, 150, 2, '#22160e'); g.rect(54, 60, 6, 14, '#2e1e14'); g.rect(190, 60, 6, 14, '#2e1e14');
+    [[66, 45], [82, 46], [170, 45]].forEach(([x, y]) => portraitIo(g, x, y, 8, 7, '#c8a040'));
+    g.rect(120, 49, 14, 3, '#d8d0bc'); g.rect(120, 49, 14, 1, '#7a1a1e');
+    g.rect(150, 46, 2, 6, '#c8dce8'); g.set(151, 44, '#b8202a'); g.set(150, 45, '#b8202a'); g.set(151, 45, '#8a1a20'); g.set(152, 47, '#3a6a3a');
+    halo(g, 186, 44, 9, '#bcb29a'); g.rect(185, 40, 2, 12, '#2a2a2a'); g.rect(181, 38, 10, 3, '#3a5a36');
+    for (let y = 62; y < H; y++) for (let x = 0; x < W; x++) if (hash(x, y) % 7 === 0) g.set(x, y, '#5e4430');
+    g.rect(90, 66, 70, 14, '#5a161a');
+  };
+  DECORS['atelier-verrier'] = function (g) {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, y < 52 ? ((Math.floor(x / 10) + Math.floor(y / 5)) % 2 ? '#4a3a30' : '#54423a') : (hash(x, y) % 6 ? '#3a2e26' : '#2e241e'));
+    for (let x = 0; x < W; x++) g.set(x, 52, '#22180f');
+    // le four, sa gueule rouge
+    g.rect(14, 14, 50, 40, '#6a4a3a'); for (let y = 14; y < 54; y += 4) for (let x = 14 + (y % 8 ? 0 : 5); x < 64; x += 10) g.rect(x, y, 9, 3, '#7a5644');
+    halo(g, 39, 38, 18, '#8a3a1a'); g.rect(30, 32, 18, 12, '#1a0e08'); g.rect(32, 34, 14, 9, '#e8701a'); g.rect(35, 36, 8, 5, '#ffd060');
+    g.anims.flammes.push({ x: 39, y: 40, t: 'torche' });
+    // les vitres en attente, appuyées au mur ; les cannes ; l'établi, les lunettes
+    for (let k = 0; k < 6; k++) { const x = 84 + k * 13; g.rect(x, 18 + (k % 2) * 4, 11, 32 - (k % 2) * 4, '#2a3640'); g.rect(x + 1, 19 + (k % 2) * 4, 9, 30 - (k % 2) * 4, k % 3 ? '#9ab4c4' : '#b8ccd8'); g.set(x + 3, 24, '#e8f4fa'); g.set(x + 4, 25, '#e8f4fa'); }
+    for (let k = 0; k < 4; k++) g.rect(170 + k * 3, 8, 1, 44, '#8a8a8e');
+    g.rect(150, 54, 96, 5, '#5a3a24'); g.rect(150, 59, 96, 2, '#3a2416'); g.rect(154, 61, 5, 13, '#3a2416'); g.rect(238, 61, 5, 13, '#3a2416');
+    g.rect(196, 51, 6, 2, '#c8c8cc'); g.set(195, 51, '#3a3a3e'); g.set(202, 51, '#3a3a3e');
+    g.rect(214, 48, 18, 6, '#8a6a3a'); g.rect(216, 49, 14, 1, '#d8c8a0');   // une caisse, et dans la caisse, des papiers
+    fenetre(g, 222, 8, 22, 26, false);
+  };
   DECORS['portail'] = function (g) {
     // le portail : un immense miroir brisé, debout dans la plaine, scintillant, aux arêtes irrégulières,
     // entouré des installations de la Colonie (projecteurs, béton, barbelés, la tour de contrôle)
@@ -1314,6 +1361,9 @@
   ANIM['entrepot'] = (a, t, an) => { animBraises(a, t, an); };
   ANIM['egouts'] = (a, t) => { for (let k = 0; k < 6; k++) a.set(30 + ((t * 2 + k * 41) % 190), 60 + (k % 3) * 5, '#3a4440'); if (t % 13 < 1) a.set(200, 40 + (t % 15), '#5a6a70'); };
   ANIM['toits'] = (a, t, an) => { animBraises(a, t, an); for (let k = 0; k < 3; k++) { const x = (t * 5 + k * 80) % W; a.set(x, 20 + k * 5, '#ffd060'); a.set(x - 1, 20 + k * 5, '#ff9030'); } };
+
+  ANIM['bureau-eva'] = (a, t) => particules(a, t, 8, ['#e0d4b0'], 0.05, 0.1, 4, 50, 20, 220);
+  ANIM['atelier-verrier'] = (a, t) => { particules(a, t, 10, ['#ffb040', '#e8701a'], 0.05, -0.25, 10, 50, 26, 54); if (t % 10 < 5) a.set(39, 36, '#fff0a0'); };
   ANIM['portail'] = (a, t) => { for (let k = 0; k < 14; k++) { const x = 90 + ((t * 3 + k * 29) % 80), y = 6 + ((k * 17 + t) % 58); a.set(x, y, k % 3 ? '#ffffff' : '#c8e0ff'); } nuages(a, t, 2, 2, '#8a94a8', 0.2); };
   ['bureau', 'chambre', 'salle-a-manger', 'appartements', 'couloir'].forEach(l => { ANIM[l] = ANIM[l] || (() => { }); });
 

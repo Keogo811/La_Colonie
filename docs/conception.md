@@ -387,3 +387,50 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
 - Soldats (10 variantes) : homme, femme, brassard blanc ×2, brassard rouge ×2, MG42 (blanc, rouge), lance-flammes (blanc, rouge).
 - Officiers (6 variantes).
 - Décors : trieres-guerre, gouvernement-hall, station-radio, cave-abri, entrepot, egouts, toits, portail (le miroir brisé).
+
+## Chapitre X (actes 41 à 45) : Les Comptes
+
+**Consignes de Keogo.**
+- Réalisme : des personnages intelligents, chacun à sa manière, pas de répliques clichées ni de caricatures. Les répliques du chapitre IX ont été réécrites dans ce sens (`outils/repliques.py`).
+- Licht protège Alexandra pendant la guerre civile, et ils se rapprochent un peu (scènes ajoutées au chapitre IX, `romLicht` augmente).
+- Alexandra adulte a maintenant une variante en uniforme, avec un lien noir à la place du ruban rose.
+- Plus de minimum de 600 lignes.
+
+**Route radicale (fin de Keogo).**
+- Eva Achenhaus traque les réformateurs. Elle ne peut pas être tuée : la viser est un échec.
+- Sa doctrine : avoir des idées différentes n'est pas un problème ; tuer ses frères d'armes est une ignominie, et ceux qui l'ont fait doivent être exécutés. L'histoire (dix-huit) ne leur a rien appris.
+- Elle reprend la Colonie en main personnellement. Elle accepte des compromis pragmatiques : elle garde les ingénieurs de Vahl, les écoles et le dispensaire. Elle garde aussi un penchant sadique et cruel. Il est difficile de lire ce qu'elle pense.
+- Les funérailles du Gouverneur, avec l'hommage d'Eva. Alexandra y porte l'uniforme.
+- L'état de la Colonie : au moins un an pour se relever, et « quelle honte ».
+- Vahl est exécuté par Eva, Adel ou Alexandra, au choix du joueur.
+- Adel est promue Oberleutnant, au même grade que Karl. Ils écrivent leurs rapports séparément.
+- La scène comique : Adel surprend Eva dans son bureau tapissé de portraits d'Io.
+- La mission : trouver et tuer les réformateurs de Vermillon, même ceux qui ont retourné leur veste. Eva exige des rapports complets, « même l'insignifiant ».
+- À Vermillon, le verrier Vogel est l'un d'eux.
+
+**Inventions de Claude (à valider).**
+- Kriminalrat Lenz, l'adjoint d'Eva.
+- Le capitaine Rehberg, dans la tour du portail.
+- Le registre de Vahl, qui sert de liste à Eva.
+- Le portail s'ouvre plus tôt quand on y fait passer moins de matériel : c'est ce que Vahl ignorait.
+- La section de Fiedler à Vermillon : Kröger, Pfeiffer et Dorn.
+- L'évaluation d'Adel écrite par Vogel.
+- Mathis, l'apprenti de Vogel.
+- Fräulein Haller, signataire de la pétition pour les écoles.
+- La réponse d'Eva au rapport : elle sait toujours un détail de plus.
+
+**Route réformatrice (paix fragile, choisie par Keogo).**
+- Le procès du lance-flammes de la rue des Tanneurs : le sergent Marquardt.
+- Le marché de Vermillon, où la garnison est divisée. Licht s'interpose sans rendre les coups.
+- L'enveloppe du Leader, signée Io, avec « copie pour information : E. Achenhaus ».
+- Vahl veut les fidèles de Karl vivants, pour les juger. Vogel était son correspondant.
+- Le moulin de Pierremont et le sergent Hüttner.
+- Eva inspectera la Colonie au printemps.
+
+**Route médiévale (courte).**
+- L'hiver au duché, puis Dorn, le déserteur, qui raconte Trières.
+- Une convocation d'Eva : se présenter au portail, seule.
+
+**Nouveaux visuels.**
+- Alexandra adulte en uniforme.
+- Décors : bureau-eva (les portraits d'Io), atelier-verrier.

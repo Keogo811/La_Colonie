@@ -49,7 +49,7 @@
       { t: "La galerie 7, à droite.", tag: "Galerie 7", effets: {}, suite: [
         N("La 7. Elle monte légèrement. Au bout de dix minutes, une lumière. Une échelle, une plaque entrouverte."), N("Des voix, au-dessus. En allemand. Des rires. Un bruit de métal : quelqu'un qui charge une bande de MG42."),
         V("Une voix, au-dessus", "« …les tièdes de la rue des Tanneurs, on les a eus. Le Panzer de Brandt a tout rasé. »"),
-        P("Brandt. Le major radical de l'arsenal. La 7 mène à l'arsenal. À l'ouest. Le génie numérote dans l'autre sens."),
+        P("Brandt. Le major radical de l'arsenal. Donc la 7 mène à l'ouest."),
         N("Ils font demi-tour sans bruit. Vingt minutes de perdues. Ils prennent la 9."),
         ALLER("c9f_flamme")
       ] },
@@ -59,7 +59,7 @@
         ALLER("c9f_flamme")
       ] },
       { t: "La galerie 9, à gauche.", tag: "Galerie 9", effets: { traits: { lucidite: 1 } }, suite: [
-        P("Le génie numérote dans le sens inverse des aiguilles d'une montre, comme les cadrans de Romen : Vahl l'avait dit un jour en riant, au dîner, en parlant de l'ingénieur en chef qui avait servi là-bas. Je l'ai entendu. La 9 part au sud."),
+        P("Le génie numérote à l'inverse des aiguilles d'une montre. Vahl l'avait mentionné un soir, au dîner. La 9 part au sud."),
         ALLER("c9f_flamme")
       ] }
     ])
@@ -71,7 +71,7 @@
     ENTRE("lf-rad", "neutre"),
     N("Un sapeur, une lance à la main, à l'embranchement. Il ne les voit pas encore : ils sont dans le noir, lui dans sa propre lumière. Il cherche. Il va regarder dans la 9."),
     ENTRE("alexandra", "peur"), SI(vivant, [ENTRE("licht", "determination")]),
-    SI(vivant, [D("licht", "determination", "Adelheid. Partez. Je le retiens. La galerie est étroite, il ne peut pas passer si je bloque l'embranchement. Je tire, il recule, vous courez.")]),
+    SI(vivant, [D("licht", "determination", "Adelheid, partez. La galerie est étroite. Si je tiens l'embranchement, il ne passe pas.")]),
     CHOIX([
       { t: "Un fumigène dans la galerie, derrière vous. Courir.", tag: "Fumée", si: e => fumi(e) >= 1, raison: "Il ne te reste aucun fumigène.", effets: Object.assign({ traits: { discipline: 1 } }, use("fumi")), suite: [
         N("Le fumigène roule derrière eux. La fumée blanche remplit la galerie comme un bouchon. Ils courent. Derrière, le sapeur ouvre la lance au hasard, dans la fumée."), N("Une langue de feu passe à vingt mètres d'eux, s'arrête, recule. Il ne voit rien. Il n'ose pas avancer dans ce qu'il ne voit pas."),
@@ -79,22 +79,22 @@
         N("La bouche d'égout. L'échelle. La lumière du jour. Des brassards blancs autour de la plaque, des fusils braqués, puis baissés.")
       ] },
       { t: "Laisser Licht bloquer l'embranchement.", tag: "Licht", si: vivant, raison: "Licht n'est plus là.", effets: { famille: -6, alexandra: -2, drapeaux: { lichtMort: true, lichtMortOu: "egouts" } }, suite: [
-        A("neutre", "…Retiens-le, Lili. Deux minutes. Puis tu cours aussi. Promis ?"),
-        D("licht", "joie", "Promis."),
+        A("neutre", "…Deux minutes, Lili. Puis tu cours."),
+        D("licht", "joie", "Deux minutes."),
         N("Il se met en travers de la galerie, à genoux, le pistolet à deux mains. Il tire vers la lumière jaune. Le sapeur recule, surpris."), N("Elles courent. Derrière elles, d'autres coups de feu. Puis le rugissement du lance-flammes, qui remplit toute la galerie, d'un mur à l'autre."),
         EFFET("eclair"),
         EFFET("mort:licht"),
         SORT("licht"),
         N("Elles atteignent l'échelle. Alexandra se retourne vers la galerie. Il n'y a plus que de la lumière orange, au fond, et une odeur qu'elle n'oubliera jamais."),
-        D("alexandra", "larmes", "Il a promis… il a promis de courir…"),
-        P("Il a promis. Il a toujours tenu ses promesses. Celle-là, on ne pouvait pas la tenir. Je le savais en la lui demandant.")
+        D("alexandra", "larmes", "Il a dit deux minutes…"),
+        P("Il a tenu l'embranchement. Je savais qu'il ne pourrait pas courir ensuite.")
       ] },
       { t: "Tirer sur la veilleuse du sapeur, dans le noir, avant qu'il ne vous voie.", tag: "Tirer", effets: { traits: { lucidite: 1 } }, suite: [
         N("Elle s'allonge dans l'eau du caniveau. Le Luger. Deux cents mètres de galerie derrière, cinquante devant le sapeur. La veilleuse de la lance : un point orange, gros comme une noisette."),
         EFFET("tir"),
         SI(e => (e.traits.lucidite || 0) >= 12 || (e.traits.discipline || 0) >= 14, [
           N("La balle touche le bec de la lance. La veilleuse s'éteint. Le sapeur jure, appuie sur la détente : rien ne sort qu'un jet de pétrole froid, qui ne s'enflamme pas. Le temps qu'il rallume, ils sont à l'échelle."),
-          P("Je n'aurais pas fait ce tir il y a quatre ans. Je l'ai fait. Quelque chose m'a appris la patience, entre-temps. Une petite fille qui comptait les sacs de grain.")
+          P("Il y a quatre ans, je n'aurais pas attendu pour ce tir.")
         ], [
           N("La balle frappe le mur, à côté. Le sapeur se retourne vers le bruit. Il voit le reflet de la lampe à pétrole. Il ouvre la lance."),
           EFFET("eclair"),
@@ -109,17 +109,17 @@
   LC.scene("c9f_toits", { acte: 39, lieu: "toits", nomLieu: "Les toits de la rue de l'Usine, le troisième jour", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
     N("Le troisième jour. Les lignes réformatrices. L'usine électrique, les bureaux de l'Administration civile, une vingtaine de rues autour."), N("Vahl a installé son quartier général dans sa bibliothèque, entre les chroniques d'Argoos et les cartes de Trières."),
     ENTRE("vahl", "triste"),
-    D("vahl", "triste", "Stein. Vous êtes vivante. Et la duchesse. J'ai fait prier pour vous, si vous voulez savoir. Par un aumônier luthérien qui ne croit plus à grand-chose depuis lundi."),
-    SI(e => d(e).lichtMort, [D("vahl", "triste", "Le Fähnrich… Je suis désolé. Je n'ai rien d'autre à dire, et ce que j'ai à dire ne sert à rien.")]),
+    D("vahl", "triste", "Stein. Vous êtes vivante, et la duchesse aussi. Bien."),
+    SI(e => d(e).lichtMort, [D("vahl", "triste", "Le Fähnrich… Je suis désolé.")]),
     D("vahl", "neutre", "Strategger tient le parc des blindés avec huit Panzer et le major Brandt. Il contre-attaque vers la place d'armes cet après-midi."), D("vahl", "neutre", "S'il la prend, il coupe la ville en deux, et il atteint le portail avant nous. J'ai trois Panzer, pris à l'aube avec leurs équipages. Et des toits."),
-    D("vahl", "neutre", "Vous êtes la meilleure tireuse de cette colonie. Il me faut des yeux sur les toits de la rue de l'Usine."), D("vahl", "neutre", "Et il me faut un chargeur dans un de mes chars : celui du numéro trois s'est fait tuer ce matin."),
+    D("vahl", "neutre", "Vous êtes la meilleure tireuse dont je dispose. J'ai besoin de vous sur les toits de la rue de l'Usine."), D("vahl", "neutre", "Et d'un chargeur pour le char numéro trois. Le sien a été tué ce matin."),
     SI(vivant, [
       ENTRE("licht", "determination"),
-      D("licht", "determination", "Je suis chargeur. Le meilleur de l'école. Onze obus en trois minutes, c'est mon record. Personne ne l'a battu."),
+      D("licht", "determination", "Je suis chargeur. Onze obus en trois minutes, à l'école."),
       EFFETS({ drapeaux: { lichtCasque: true, lichtCalot: false } }),
       CHOIX([
-        { t: "Le laisser monter dans le char numéro trois.", tag: "Monter", effets: { colonie: -1, drapeaux: { lichtChar: true } }, suite: [A("neutre", "Monte. Garde la trappe fermée. Ne sors jamais la tête."), D("licht", "joie", "Jamais. Promis. Je l'ai déjà promis une fois. Je tiens toujours.")] },
-        { t: "« Non. Il vient sur les toits avec moi. »", tag: "Les toits", effets: { famille: 2 }, suite: [A("neutre", "Non. Il vient sur les toits avec moi. Il portera les munitions."), D("vahl", "neutre", "Bien. Le numéro trois tirera moins vite. On fera avec. On fait toujours avec, depuis lundi.")] }
+        { t: "Le laisser monter dans le char numéro trois.", tag: "Monter", effets: { colonie: -1, drapeaux: { lichtChar: true } }, suite: [A("neutre", "Monte. Garde la trappe fermée. Ne sors jamais la tête."), D("licht", "joie", "Promis.")] },
+        { t: "« Non. Il vient sur les toits avec moi. »", tag: "Les toits", effets: { famille: 2 }, suite: [A("neutre", "Non. Il vient sur les toits avec moi. Il portera les munitions."), D("vahl", "neutre", "Bien. Le numéro trois fera sans.")] }
       ])
     ]),
     SORT("vahl"),
@@ -139,21 +139,21 @@
         N("Les chefs de char radicaux sortent la tête par la trappe pour voir la rue, parce que dans les rues, on ne voit rien par les épiscopes."), N("Elle le sait. Lili le lui a expliqué, une nuit, avec une lampe de poche."),
         EFFET("tir"),
         N("Un chef de char. Puis un autre. Les deux Panzer s'arrêtent, aveugles, au milieu de la place. Les autres referment leurs trappes et avancent sans voir, et s'empêtrent dans les ruines."),
-        P("Des garçons comme Lili. Qui sortent la tête par la trappe. C'est lui qui m'a appris où viser.")
+        P("Des garçons de l'âge de Lili. C'est lui qui m'avait montré les points faibles d'un char.")
       ] }
     ]),
     SI(e => vivant(e) && d(e).lichtChar, [
       N("Dans la rue de l'Usine, le char numéro trois des réformateurs sort de sa cachette et engage le dernier Panzer radical, à quatre-vingts mètres. Deux coups. Trois. Le char radical brûle."),
       SI(e => d(e).mgPoste, [
         N("Le numéro trois revient, intact. La trappe s'ouvre. Licht sort, le visage noir de suie, les écouteurs autour du cou."), N("Il cherche les toits des yeux. Il fait un grand signe. Il oublie complètement de baisser la main."),
-        ENTRE("licht", "rire"), D("licht", "rire", "Douze ! Douze obus en trois minutes ! Record battu !"), SORT("licht")
+        ENTRE("licht", "rire"), D("licht", "rire", "Douze ! Douze en trois minutes !"), SORT("licht")
       ], [
         N("Mais les MG42 de la poste n'ont pas été réduites au silence."), N("Quand le numéro trois s'arrête pour tirer, un soldat radical sort des ruines de la poste, couvert par ses mitrailleuses, et pose une mine magnétique contre le flanc de la tourelle."),
         EFFET("secousse"), EFFET("eclair"),
         N("Le numéro trois brûle. La trappe s'ouvre à moitié. Personne n'en sort."),
         EFFETS({ famille: -6, drapeaux: { lichtMort: true, lichtMortOu: "char" } }),
         D("alexandra", "larmes", "Non… non, non, non…"),
-        P("Les mitrailleuses. Elle me l'avait dit. Je ne les ai pas visées. Personne n'a protégé le char. Lili a gardé la trappe fermée, comme promis.")
+        P("Les mitrailleuses. Elle me l'avait dit. Je ne les ai pas visées.")
       ])
     ]),
     SORT("alexandra"),
@@ -164,21 +164,26 @@
     N("La troisième nuit. La place d'armes a tenu. Strategger a reculé jusqu'au parc des blindés avec ce qui lui reste : quatre chars, deux cents hommes, et le major Brandt, blessé."), N("Demain, les réformateurs attaqueront le parc. C'est le dernier bastion radical de Trières."),
     ENTRE("vahl", "neutre"),
     N("Vahl a fait du thé. Le dernier, dit-il. Il le sert dans des tasses dépareillées, entre deux piles de chroniques, à la lumière d'une lampe à pétrole : l'usine électrique tourne, mais il a fait couper le courant des bureaux pour la donner à l'hôpital."),
-    D("vahl", "neutre", "Strategger ne se rendra pas. Je lui ai fait porter une lettre, ce soir, par un prisonnier. Il l'a lue. Il a renvoyé le prisonnier avec une réponse d'un seul mot. Vous voulez savoir lequel ?"),
+    D("vahl", "neutre", "Strategger ne se rendra pas. Je lui ai fait porter une lettre par un prisonnier, ce soir. Il a répondu en un seul mot."),
     A("neutre", "« Intéressant. »"),
-    D("vahl", "triste", "…Vous le connaissez mieux que moi. C'était exactement ça."),
-    D("vahl", "neutre", "Le portail s'ouvre dans dix-huit jours. Je passerai de l'autre côté avec un dossier. Tout est dedans : le plan de guerre du Gouverneur, les signatures, la mort de Fiedler et des autres, le message à la radio."), D("vahl", "neutre", "Berlin décidera. Le Leader décidera. On dit qu'il pleure ses pupilles. On ne dit pas ce qu'il fait de ceux qui les ont tuées."),
+    D("vahl", "triste", "…Exactement."),
+    D("vahl", "neutre", "Le portail s'ouvre dans dix-huit jours. Je passerai avec le dossier complet : le plan de guerre, les signatures, la mort de Fiedler, l'enregistrement de la radio."), D("vahl", "neutre", "Berlin décidera. Je n'ai aucune garantie. Seulement les pièces."),
     ENTRE("alexandra", "neutre"),
     N("Alexandra est assise dans le fauteuil de cuir où elle lisait la chronique de Saint-Ours, l'été dernier."), N("Elle a une couverture sur les épaules, une tasse de thé froid dans les mains. Elle n'a pas parlé depuis la fin de l'après-midi."),
     D("alexandra", "neutre", "Herr Oberst. Si vous gagnez demain. Vous serez Gouverneur. Qu'est-ce que vous ferez de Vermillon ?"),
-    D("vahl", "neutre", "Je vous laisserai votre duché, madame. Je vous demanderai un port, du pétrole et des écoles. Je l'ai déjà dit à votre préceptrice, il y a un an, dans une cour enneigée."),
+    D("vahl", "neutre", "Je vous laisserai votre duché, madame. Je vous demanderai un port, l'accès au pétrole, et des écoles. Je l'ai déjà proposé à votre préceptrice."),
     D("alexandra", "neutre", "Et si je dis non aux écoles ?"),
-    D("vahl", "joie", "Alors on en discutera. Longtemps. C'est ça, la différence entre lui et moi, madame. Avec moi, on discute longtemps."),
+    D("vahl", "joie", "Alors nous négocierons. C'est la différence avec le Gouverneur : je négocie. Pas indéfiniment, mais je négocie."),
     CHOIX([
-      { t: "« Et avec Berlin, Herr Oberst, on discutera aussi longtemps ? »", tag: "Berlin", effets: { traits: { lucidite: 1 } }, suite: [A("neutre", "Et avec Berlin, Herr Oberst ? On discutera aussi longtemps ?"), D("vahl", "neutre", "Non. Avec Berlin, on obéit, ou on disparaît. C'est pour ça qu'il faut que Berlin dise oui. Je n'ai pas de plan pour le cas contraire, Stein. Je n'ai que du thé.")] },
-      { t: "Ne rien dire. Laisser Alexandra mener la conversation.", tag: "Écouter", effets: { alexandra: 2, traits: { empathie: 0.5 } }, suite: [N("Adelheid ne dit rien. Alexandra pose encore trois questions. Sur les impôts. Sur la langue des tribunaux."), N("Sur ce qui arrivera aux soldats aux brassards rouges qui se rendront. Vahl répond à chacune, longuement, avec des chiffres."), P("Elle négocie. À quinze ans, en couverture, avec une tasse de thé froid, la veille d'un assaut. Elle négocie le sort de son peuple avec le prochain maître de la Colonie, et elle le fait bien.")] }
+      { t: "« Et avec Berlin, Herr Oberst, on discutera aussi longtemps ? »", tag: "Berlin", effets: { traits: { lucidite: 1 } }, suite: [A("neutre", "Et avec Berlin, Herr Oberst ? Vous négocierez aussi ?"), D("vahl", "neutre", "Avec Berlin, on rend des comptes. Si Berlin refuse, je n'ai pas de solution de rechange. Je préfère vous le dire.")] },
+      { t: "Ne rien dire. Laisser Alexandra mener la conversation.", tag: "Écouter", effets: { alexandra: 2, traits: { empathie: 0.5 } }, suite: [N("Adelheid ne dit rien. Alexandra pose encore trois questions. Sur les impôts. Sur la langue des tribunaux."), N("Sur ce qui arrivera aux soldats aux brassards rouges qui se rendront. Vahl répond à chacune, longuement, avec des chiffres."), P("Elle négocie, la veille d'un assaut, avec le prochain maître de la Colonie. Et elle obtient quelque chose.")] }
     ]),
     SORT("vahl"), SORT("alexandra"),
+    SI(vivant, [
+      N("Cette nuit-là, Licht ne dort pas. Il s'installe près de la porte, le pistolet sur les genoux, à deux mètres d'Alexandra. Quand elle se réveille en sursaut, vers trois heures, il est le premier à lui parler, à voix basse, pour lui dire où elle est."),
+      N("Ils parlent un moment. Adelheid n'entend pas ce qu'ils se disent. Elle entend seulement qu'Alexandra rit une fois, très bas, pour la première fois depuis quatre jours."),
+      EFFETS({ fn: rom("romLicht", 0.5) })
+    ]),
     ALLER("c9f_aube4")
   ]);
 
@@ -216,33 +221,33 @@
   LC.scene("c9f_karl", { acte: 40, lieu: "parc-blindes", nomLieu: "Le hangar du chef de parc", tenue: "colonie", garde: "forte", presents: [] }, [
     N("Elle le trouve dans la baraque du chef de parc, celle où il buvait du schnaps, un an plus tôt, à Vermillon, dans une autre baraque qui lui ressemblait."), N("Il est assis sur une caisse de munitions, une MP40 sur les genoux, le bras en écharpe. Une plaie au ventre, qui saigne sous sa main gauche."),
     ENTRE("karl", "neutre"),
-    D("karl", "neutre", "Stein. Avec un brassard blanc. Je l'ai toujours su. Je l'ai écrit, je l'ai souligné. Je suis content d'avoir eu raison. C'est la seule chose qui me reste."),
-    D("karl", "neutre", "Le Gouverneur m'a dit, un jour : « Strategger, vous serez le dernier à comprendre que c'est fini, et le premier à le dire. » Il avait raison sur la première moitié."),
+    D("karl", "neutre", "Stein. Avec un brassard blanc. Je l'avais signalé."),
+    D("karl", "neutre", "Le Gouverneur disait que je serais le dernier à admettre que c'était fini. Je l'admets. Ça ne change rien à ce que je vais faire."),
     N("Il ne lève pas la MP40. Il ne la pose pas non plus. Il la garde sur ses genoux, le doigt loin de la détente."),
-    D("karl", "colereFroide", "Je ne me rendrai pas. Pas à Vahl. Pas à une Leutnant. Pas à une duchesse d'Argoos en robe bleue. Je ne suis pas un homme qui se rend."), D("karl", "colereFroide", "Je suis un homme qui comprend la logique. La logique dit que je suis mort. Je suis d'accord avec elle."),
+    D("karl", "colereFroide", "Je ne me rendrai pas, Stein. Pas à Vahl."), D("karl", "colereFroide", "Je ne veux pas passer le portail derrière lui, pour entendre Berlin le remercier de m'avoir arrêté."),
     ENTRE("alexandra", "neutre"),
     SI(e => !!d(e).alexTire, [N("Alexandra est entrée derrière sa préceptrice, le petit Luger à la main. Elle le tient comme on le lui a appris, dans la cour du gisement : l'index le long du pontet, le canon vers le sol.")]),
-    D("karl", "rireMoqueur", "La fillette a un pistolet. Encore. Ça devient une habitude."),
+    D("karl", "rireMoqueur", "La duchesse a un pistolet. Elle l'a tenu à deux mains au conseil, il y a trois ans. Plus maintenant."),
     CHOIX([
       { t: "Lui laisser le temps. Sortir. Attendre le coup de feu.", tag: "Sortir", effets: { traits: { empathie: 1 }, rel: { karl: 2 }, drapeaux: { karlFin: "seul" } }, suite: [
         A("neutre", "Adieu, Oberleutnant."),
-        D("karl", "neutre", "Adieu, Stein. Vous auriez fait une bonne radicale. Il vous manquait juste de ne pas avoir de cœur. Je l'ai déjà dit. Je me répète. C'est la fin, on se répète."),
+        D("karl", "neutre", "Adieu, Stein."),
         N("Elle sort avec Alexandra. Elle ferme la porte. Elles font trois pas dans la cour. Un coup de feu, un seul, dans la baraque."),
         EFFET("mort:karl"),
-        P("Il a choisi l'heure. Il a toujours aimé choisir l'heure. Le Gouverneur choisissait les mots, Karl l'heure. C'est pour ça qu'ils allaient si bien ensemble.")
+        P("Il a choisi le moment. Comme toujours.")
       ] },
       { t: "Le tirer, avant qu'il ne change d'avis sur la MP40.", tag: "Tirer", effets: { colonie: -2, traits: { discipline: 1 }, drapeaux: { karlFin: "adel" } }, suite: [
         EFFET("tir"),
         EFFET("mort-balle:karl"),
         N("Elle tire une fois. Au cœur. Il ne lève pas la main. Il la regarde tirer avec une sorte de satisfaction professionnelle."),
-        D("karl", "neutre", "…Bien tiré, Stein. Comme à l'école."),
+        D("karl", "neutre", "…Bien tiré."),
         N("Il meurt assis, sur sa caisse de munitions, la MP40 sur les genoux, le doigt loin de la détente. Il ne l'a jamais approché.")
       ] },
       { t: "Laisser Alexandra décider.", tag: "Alexandra", effets: { alexandra: 2, drapeaux: { karlFin: "alexandra" } }, suite: [
-        A("neutre", "Sophie. C'est lui qui a voulu te prendre en otage de luxe, au conseil. C'est lui qui a dit « petite démone ». Décide."),
+        A("neutre", "Sophie. C'est lui qui voulait te garder en otage, au conseil. C'est à toi de décider."),
         N("Alexandra regarde Karl longtemps. Il soutient son regard, son œil unique, sans sourire."),
-        D("alexandra", "determination", "Vous allez mourir de cette blessure, Oberleutnant. Dans une heure, peut-être deux. Je ne vous tirerai pas dessus."), D("alexandra", "determination", "Je vais vous laisser mourir seul, à votre heure, avec votre logique. C'est ce que vous voulez. Je vous le donne. C'est mon cadeau d'adieu."),
-        D("karl", "rireMoqueur", "…La petite démone a grandi. Le Gouverneur aurait adoré."),
+        D("alexandra", "determination", "Vous allez mourir de cette blessure, Oberleutnant. Dans une heure, peut-être deux. Je ne vous tirerai pas dessus."), D("alexandra", "determination", "Je vous laisse ici, avec vos raisons. Je n'ai pas besoin de vous tuer."),
+        D("karl", "rireMoqueur", "…Vous avez bien appris."),
         N("Elles sortent. Elles n'entendent pas de coup de feu. Une heure plus tard, quand un infirmier réformateur entre dans la baraque, Karl Strategger est mort, assis, les yeux ouverts, la MP40 posée à côté de lui, vide. Il a retiré le chargeur pour ne pas être tenté."),
         EFFET("mort:karl")
       ] }
@@ -260,22 +265,22 @@
     N("Vahl le passe seul, avec son dossier sous le bras et ses lunettes rondes, à pied, dans la lumière laiteuse. Il ne se retourne pas."), N("Adelheid et Alexandra le regardent disparaître dans la surface du miroir, comme on regarde quelqu'un entrer dans l'eau."),
     ENTRE("alexandra", "neutre"),
     D("alexandra", "neutre", e => "Et s'il ne revient pas, " + appel(e) + " ?"),
-    A("neutre", "Alors quelqu'un d'autre reviendra à sa place. Quelqu'un qui ne boit pas de thé."),
+    A("neutre", "Alors quelqu'un d'autre viendra. Quelqu'un qui ne négociera pas."),
     N("Il revient six heures plus tard, juste avant que le miroir ne s'éteigne. Seul, à pied, son dossier sous le bras. Il a l'air d'un homme qui n'a pas dormi depuis six semaines. Il sourit."),
     D("vahl", "joie", "Berlin a dit oui."),
-    D("vahl", "neutre", "Le Leader a lu le dossier en entier. Le plan de guerre, les signatures, le message à la radio. Il a demandé si le Gouverneur était mort courageusement."), D("vahl", "neutre", "J'ai dit oui. C'est vrai. Il a pleuré. Puis il a signé ma nomination, à l'encre verte, et il a dit une seule phrase : « Méritez-la. »"),
-    D("vahl", "neutre", "Je suis Gouverneur de Trières. Je n'ai jamais voulu l'être. C'est peut-être pour ça qu'on me l'a donné."),
+    D("vahl", "neutre", "Le Leader a lu le dossier en entier. Le plan de guerre, les signatures, le message à la radio. Il a demandé si le Gouverneur était mort courageusement."), D("vahl", "neutre", "J'ai répondu oui. Il a signé ma nomination. Une seule remarque : « Méritez-la. »"),
+    D("vahl", "neutre", "Je suis Gouverneur de Trières. Je n'avais pas demandé ce poste."),
     N("Il tend à Adelheid une enveloppe scellée. Le cachet d'Io. Pas pour Vahl : pour elle."),
-    P("Une enveloppe du Leader. Pour une Leutnant d'une colonie au bout d'un miroir. Je ne l'ouvre pas. Pas ici. Pas devant elle."),
-    SI(e => d(e).lichtMort, [P("Licht est enterré dans le carré unique, dans la plaine. Une croix de bois avec son nom, son grade, et la date."), P("Alexandra y a posé un petit parapluie en papier, rose, froissé. Je ne lui ai pas demandé pourquoi.")], [
+    P("Une enveloppe du Leader, pour une Leutnant. Je l'ouvrirai seule."),
+    SI(e => d(e).lichtMort, [P("Licht repose dans le cimetière de la plaine. Une croix de bois, son nom, son grade, la date."), P("Alexandra y a posé un parapluie en papier. Je ne lui ai pas demandé pourquoi.")], [
       ENTRE("licht", "joie"),
       N("Licht les attend au bout de la plaine, appuyé contre le Kübelwagen, le calot de travers, un bandage autour de la main gauche. Il fait un grand signe. Il oublie de baisser la main."),
       SORT("licht")
     ]),
     D("alexandra", "neutre", e => "On rentre à la maison, " + appel(e) + " ?"),
     A("neutre", "On rentre à la maison, Sophie."),
-    P("À la maison. Je l'ai dit. Je n'ai pas réfléchi. Je ne sais plus très bien laquelle des deux maisons j'ai voulu dire."),
+    P("À la maison. Je ne sais pas laquelle j'ai voulu dire."),
     EFFETS({ drapeaux: { fin9: "vahl" } }),
-    FIN()
+    FIN("c10_debut")
   ]);
 })();
