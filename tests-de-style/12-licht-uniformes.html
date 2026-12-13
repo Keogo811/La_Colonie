@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Licht, Alexandra en uniforme, le Gouverneur</title>
+<style>
+body{background:#0b0a0f;color:#e6e0ec;font-family:Georgia,serif;margin:30px}
+h1{font-weight:normal;letter-spacing:.1em}h2{font-weight:normal;margin-top:34px;color:#b892ff}
+.ligne{display:flex;gap:26px;flex-wrap:wrap}
+figure{margin:0;text-align:center;width:180px}
+canvas{width:180px;height:180px;image-rendering:pixelated;border:1px solid #2f2b3a}
+figcaption{font-size:15px;margin-top:6px}
+</style></head><body>
+<h1>Chapitre V : nouveaux portraits</h1>
+<h2>Licht Stein, dix-sept ans, cadet de Trières</h2><div class="ligne" id="licht"></div>
+<h2>Alexandra en uniforme de la Colonie</h2><div class="ligne" id="alex"></div>
+<h2>Le Gouverneur, avec sa casquette</h2><div class="ligne" id="gouv"></div>
+<h2>Côte à côte</h2><div class="ligne" id="cote"></div>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script src="../js/portraits-persos.js"></script>
+<script>
+const LC=window.LA_COLONIE;
+function fig(zone,cle,v,expr,titre,adel){const f=document.createElement('figure');const c=document.createElement('canvas');f.appendChild(c);const cap=document.createElement('figcaption');cap.textContent=titre;f.appendChild(cap);document.getElementById(zone).appendChild(f);if(adel)LC.animerAdelheid(c,'colonie','default',expr);else LC.animerPersonnage(c,cle,'default',v,expr);}
+[['neutre',0],['joie',0],['rire',0],['surprise',1],['inquiet',1],['determination',1],['triste',0],['larmes',0]].forEach(([e,v])=>fig('licht','licht',v,e,(LC.EXPRESSIONS_PERSOS[e]||e)+(v?' · calot':'')));
+['neutre','joie','determination','inquiet','triste','colere','surprise'].forEach(e=>fig('alex','alexandra-ado',1,e,LC.EXPRESSIONS_PERSOS[e]||e));
+['joie','rireMoqueur','sourireCruel','colereFroide'].forEach(e=>fig('gouv','gouverneur',0,e,LC.EXPRESSIONS_PERSOS[e]||e));
+fig('cote','licht',0,'joie','Licht');fig('cote',null,0,'neutre','Adelheid',true);fig('cote','alexandra-ado',1,'neutre','Alexandra');fig('cote','alexandra-ado',0,'neutre','Alexandra, robe');
+</script></body></html>

@@ -82,7 +82,7 @@
     N("Les survivants arrivent au matin, avec ce qu'ils ont pu porter. Ils s'installent sous les murs, contre la pierre, là où le vent tape moins."),
     N("Alexandra vient chercher sa préceptrice dans l'étude, en courant. Elle n'a pas pris de manteau."),
     ENTRE("alexandra", "peur"),
-    D("alexandra", "peur", e => appel(e) + ", viens. Il y a un enfant. Il a une flèche dans le bras depuis trois jours. Le guérisseur dit qu'il faut couper. Sa mère crie."),
+    D("alexandra", "peur", e => Appel(e) + ", viens. Il y a un enfant. Il a une flèche dans le bras depuis trois jours. Le guérisseur dit qu'il faut couper. Sa mère crie."),
     N("En bas, sous un abri de toile, un garçon de huit ou neuf ans. Le bras gauche noir jusqu'au coude, gonflé, brûlant. Une odeur douce, écœurante, qu'Adelheid connaît."),
     ENTRE("villageoise", "larmes"),
     D("villageoise", "larmes", "Ma dame, ma dame, ne les laissez pas lui couper le bras. C'est son bras d'ouvrage. Qu'est-ce qu'il fera, avec un bras ?"),

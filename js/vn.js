@@ -19,7 +19,7 @@
   // Les baisses et les soupçons ne sont pas ralentis.
   LC.ECHELLE_GAINS = { colonie: 0.45, famille: 0.6, alexandra: 0.6 };
   // Le chapitre IV est long (quatre ans) : ses gains sont encore ralentis, pour garder de la marge aux chapitres V à VII.
-  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 } };
+  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 } };
   const echelleChap = (cle) => { const c = LC.ECHELLE_CHAPITRE[LC.etat.chapitre]; return c && c[cle] != null ? c[cle] : 1; };
 
   /* Paliers de la jauge Colonie (validés par Keogo) :
@@ -130,7 +130,8 @@
       LC.etat.reprise = copie(LC.etat);
     }
     LC.etat.scene = id;
-    if (s.age != null) LC.etat.drapeaux.ageAlex = s.age;   // l'âge d'Alexandra, pour les reprises depuis l'arbre
+    if (s.age != null) LC.etat.drapeaux.ageAlex = s.age;
+    LC.etat.drapeaux.alexTenue = (typeof s.tenueAlex === 'function' ? s.tenueAlex(LC.etat) : s.tenueAlex) || 'robe';      // Alexandra en robe, ou en uniforme de la Colonie   // l'âge d'Alexandra, pour les reprises depuis l'arbre
     LC.sauver();
     R.chemin = [];
     if (LC.arbre) LC.arbre.entreeScene(s, depuisSauvegarde);

@@ -3,7 +3,7 @@
   const LC = window.LA_COLONIE;
   const { d, role, blessee, lotharLa, appel, Appel } = LC.c4;
 
-  LC.scene("c4_retour", { acte: 19, titre: "La générosité étrangère", lieu: "cour", nomLieu: "Cour d'honneur, le retour", garde: "forte", presents: ["duc:inquiet", "duchesse:inquiet"] }, [
+  LC.scene("c4_retour", { tenue: "colonie", acte: 19, titre: "La générosité étrangère", lieu: "cour", nomLieu: "Cour d'honneur, le retour", garde: "forte", presents: ["duc:inquiet", "duchesse:inquiet"] }, [
     N("Le retour de l'expédition surprend le Duc par sa rapidité. En un seul jour, Karl et la préceptrice ont vidé le sud de ses habitants."),
     N("Mais ce qui l'inquiète davantage, c'est sa fille."),
     ENTRE("alexandra", "fatigue"),
@@ -19,7 +19,7 @@
       { t: "« Je lui ai montré ce que coûte une décision, monseigneur. Celle que vous avez prise. »", tag: "Franchise", effets: { rel: { duc: -2 }, traits: { lucidite: 1 }, colonie: 1 }, suite: [
         A("neutre", "Je lui ai montré ce que coûte une décision, monseigneur. La vôtre. Elle était au conseil quand vous l'avez prise."),
         N("Le Duc ouvre la bouche. Il la referme. Il n'a pas de réponse, et il le sait."),
-        D("duc", "fatigue", "…Ôtez cet uniforme dans mon château, mademoiselle Stein.")
+        D("duc", "fatigue", "…Et ne portez plus cet uniforme devant ma femme, mademoiselle Stein. Elle a assez peur comme ça.")
       ] },
       { t: "« Rien. C'est Karl. Elle a vu Karl travailler. »", tag: "Accuser Karl", effets: { rel: { duc: 2, karl: -2 }, colonie: -2, soupcons: -1 }, suite: [
         A("neutre", "Rien, monseigneur. Elle a vu l'Oberleutnant travailler. J'ai essayé de la tenir à l'écart. Pas assez."),
@@ -40,7 +40,7 @@
     ALLER("c4_camps")
   ]);
 
-  LC.scene("c4_camps", { acte: 19, lieu: "camp-refugies", nomLieu: "Les camps, sous les murs", garde: "forte", presents: ["duc:neutre", "karl:mepris"] }, [
+  LC.scene("c4_camps", { tenue: "colonie", acte: 19, lieu: "camp-refugies", nomLieu: "Les camps, sous les murs", garde: "forte", presents: ["duc:neutre", "karl:mepris"] }, [
     N("Les déportés doivent survivre jusqu'à la fin de l'hiver pour retourner au sud. Le duché, la trésorerie vide, n'offre aucune aide."),
     N("Certains trouvent refuge chez des cousins des villages du nord. Les autres, avec les moyens du bord, montent des campements autour du château. Abris de toile, huttes de branchages, feux qui fument jour et nuit."),
     D("karl", "mepris", "Ces camps sont une nuisance et un risque sanitaire, Duc. Il faut les disperser. Je sens leur odeur d'ici."),
@@ -81,7 +81,7 @@
     ALLER("c4_rapports")
   ]);
 
-  LC.scene("c4_rapports", { acte: 19, lieu: "salle-conseil", nomLieu: "La salle du conseil, les rapports du sud", garde: "forte", presents: ["duc:inquiet", "karl:neutre", "capitaine:mefiance"] }, [
+  LC.scene("c4_rapports", { tenue: "colonie", acte: 19, lieu: "salle-conseil", nomLieu: "La salle du conseil, les rapports du sud", garde: "forte", presents: ["duc:inquiet", "karl:neutre", "capitaine:mefiance"] }, [
     N("Ravis de l'installation rapide et de leurs nouvelles terres d'hiver, les Targaiens se lancent sur les bandits de l'est. Karl conseille de ne pas les accompagner."),
     D("karl", "neutre", "Un rassemblement bâclé a plus de chances de produire des incidents que des résultats. Laissez-les faire. Sans supervision."),
     N("Les résultats arrivent. Avec des dégâts. Dans leur poursuite acharnée, les Targaiens se font plaisir à terroriser la région sur leur passage."),
@@ -115,7 +115,7 @@
     ALLER("c4_petrole")
   ]);
 
-  LC.scene("c4_petrole", { acte: 19, lieu: "salle-conseil", nomLieu: "La salle du conseil, un mois plus tard", garde: "forte", presents: ["duc:neutre", "karl:neutre", "intendant:neutre", "alexandra:neutre"] }, [
+  LC.scene("c4_petrole", { tenue: "colonie", acte: 19, lieu: "salle-conseil", nomLieu: "La salle du conseil, un mois plus tard", garde: "forte", presents: ["duc:neutre", "karl:neutre", "intendant:neutre", "alexandra:neutre"] }, [
     N("Un mois plus tard, au rapport habituel des officiers du duché, une information attire l'attention des deux étrangers en uniforme."),
     D("intendant", "neutre", "Monseigneur, les paysans des terres de l'ouest rapportent un phénomène étrange. Une huile noire qui suinte du sol. Gluante. Inflammable."),
     D("intendant", "fatigue", "Elle rend les terres infertiles là où elle affleure. Ils s'en plaignent : ils ne peuvent s'en servir que pour se chauffer."),
@@ -210,7 +210,7 @@
     ALLER("c4_explosion")
   ]);
 
-  LC.scene("c4_explosion", { acte: 19, lieu: "salle-conseil", nomLieu: "La salle du conseil, trois semaines plus tard", garde: "forte", presents: ["duc:inquiet", "karl:neutre", "capitaine:severe", "conseiller:mefiance", "conseiller2:mefiance"] }, [
+  LC.scene("c4_explosion", { tenue: "colonie", acte: 19, lieu: "salle-conseil", nomLieu: "La salle du conseil, trois semaines plus tard", garde: "forte", presents: ["duc:inquiet", "karl:neutre", "capitaine:severe", "conseiller:mefiance", "conseiller2:mefiance"] }, [
     N("Trois semaines plus tard, les nouvelles du front ouest sont décourageantes."),
     V("Un éclaireur", "Les Targaiens ont du mal, monseigneur. Leurs adversaires sont des hommes de métier. On dirait des batailles entre nations, pas des escarmouches."),
     N("Karl se penche en avant. Son œil unique brille."),
@@ -259,7 +259,7 @@
     ALLER("c4_radio")
   ]);
 
-  LC.scene("c4_radio", { acte: 19, lieu: "bureau", nomLieu: "Le cabinet du sénéchal, la nuit", nuit: true, garde: "faible", presents: ["karl:neutre"] }, [
+  LC.scene("c4_radio", { tenue: "colonie", acte: 19, lieu: "bureau", nomLieu: "Le cabinet du sénéchal, la nuit", nuit: true, garde: "faible", presents: ["karl:neutre"] }, [
     N("Le soir même, Karl la fait venir dans le petit cabinet qu'on lui a donné, l'ancien bureau du sénéchal mort. Sur la table, une boîte métallique, un cadran éclairé, un écouteur, un micro au bout d'un fil."),
     D("karl", "neutre", "Fermez la porte, Stein. Il veut vous parler."),
     N("Un grésillement. Puis une voix, petite, métallique, qu'elle reconnaît aussitôt. Et derrière la voix, très loin, une marche militaire sur un gramophone."),
@@ -304,7 +304,7 @@
     ALLER("c4_fin")
   ]);
 
-  LC.scene("c4_fin", { acte: 19, lieu: "jardin-nuit", nomLieu: "Jardin intérieur, la nuit", garde: "faible", nuit: true, presents: [] }, [
+  LC.scene("c4_fin", { tenue: "colonie", acte: 19, lieu: "jardin-nuit", nomLieu: "Jardin intérieur, la nuit", garde: "faible", nuit: true, presents: [] }, [
     N("Elle sort dans le jardin. Il fait froid, enfin. Le premier vrai froid depuis trois ans. Peut-être qu'il pleuvra, cet hiver."),
     N("Au-dessus des remparts, la lueur des feux du camp. On entend une femme chanter, quelque part sous les murs. Un air du sud."),
     P("Quatre ans. Le duché a faim. Les Targaiens tiennent le sud. Un Oberleutnant borgne siège à la droite du Duc. Moi, à sa gauche."),
@@ -321,7 +321,7 @@
     P("Et c'est contre nous qu'elle s'en sert."),
     P("Le Gouverneur dit qu'il l'adore. Je crois que c'est la phrase la plus inquiétante que je l'aie entendu prononcer."),
     N("La fenêtre s'éteint."),
-    FIN()
+    FIN("c5_depart")
   ]);
 
   // l'âge d'Alexandra dans chaque scène du chapitre (utile quand on reprend depuis l'arbre)
@@ -343,7 +343,7 @@
     l.push("Te voilà conseillère spéciale du duché.");
     l.push(d.sabotageCapitaine ? "Tu as vendu la route du capitaine aux déserteurs." : d.capitaineChance ? "Tu as laissé sa chance au capitaine." : "Le capitaine a deux semaines.");
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
-    l.push(`Tentatives : ${e.tentatives || 1}. Le chapitre V n'est pas encore écrit.`);
+    l.push(`Tentatives : ${e.tentatives || 1}.`);
     return l.filter(Boolean);
   };
 })();

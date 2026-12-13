@@ -230,3 +230,12 @@ Retour sur le chapitre 1 en visual novel : l'écriture et les scènes ajoutées 
 - **Morts gore** : `EFFET('mort')`, `EFFET('decoupe')` (coup de lame), `EFFET('mort-balle')`, avec `:qui` pour viser le personnage (ex. `EFFET('decoupe:senechal')`). Le sang reste sur la bande du haut jusqu'à la scène suivante. Appliqué aux morts du chapitre 2.
 - **Code auteur** : `Keogo811` dans « Code » (titre ou menu) débloque tout l'arbre, y compris les scènes jamais jouées (elles partent de l'état de la dernière scène jouée avant elles).
 - **Équilibrage** : le chapitre 4 étant long, ses gains sont ralentis (`LC.ECHELLE_CHAPITRE` dans `js/vn.js` : traits × 0,45, Colonie × 0,6, Alexandra × 0,8).
+
+### Ajouts du chapitre 5 (et consignes de Keogo, 13 décembre 2026)
+- **Uniforme** : Adelheid porte l'uniforme de la Colonie dans la plupart des scènes à partir du retour de la déportation (option `tenue` des scènes). Alexandra a une variante en uniforme (`alexandra-ado`, variante 1) ; option de scène `tenueAlex` (`'colonie'` ou fonction de l'état).
+- **Le Gouverneur** porte désormais la casquette. Caractère à garder, comme Karl : fidèles sans cœur, ils comprennent la logique.
+- **Licht Stein, « Lili »** (surnom donné par sa sœur), 17 ans, cadet pointeur de chars à Trières. Fier de son pays, de sa sœur et de son père, gentil, modeste, un peu innocent, capable d'obéir à des ordres durs quand sa sœur le soutient. Portrait `licht` (variante 1 : calot), `tests-de-style/12-licht-uniformes.html`.
+- **Visite à Trières avec Alexandra** (après l'acte 23) : le Panzer IV, « le Reich garde ses derniers modèles pour la Patrie ; sur Argoos, les modèles obsolètes suffisent largement ». Licht rejoint la garnison du gisement si Colonie ≥ 60 et Famille ≥ 65 au moment de la visite (`LC.LICHT_SEUILS`).
+- **Acte 20** : le joueur choisit de rester au château (scène courte du point de vue d'Alexandra) ou de suivre la bataille en secret, au fusil.
+- **Contexte** : le Leader (Führer) est Io. Eva Achenhaus est sa subordonnée directe et sa pupille, cheffe de la Gestapo ; son visuel viendra de Keogo.
+- **Plus tard (vers l'arc 40)** : rébellion entre radicaux (le Gouverneur, ligne dure) et réformateurs (un peu plus conciliants avec les médiévaux, pas des gentils non plus). Le Gouverneur sera tué. Adelheid choisira qui soutenir. Le drapeau `doutePatrie` (acte 22) prépare ce choix.

@@ -18,7 +18,8 @@
     brun:  { D: '#35200f', M: '#62402a', L: '#946645' },
     bleu:  { D: '#22406a', M: '#4c7db6', L: '#9dc2e8' },
     glace: { D: '#3b5368', M: '#7fa3bf', L: '#cfe2ef' },
-    gris:  { D: '#383d46', M: '#69727e', L: '#a7afb9' }
+    gris:  { D: '#383d46', M: '#69727e', L: '#a7afb9' },
+    violet:{ D: '#3a1d68', M: '#7a4cc4', L: '#c4a1ff' }
   };
   const OMBRE = '#17141b', OMBRE2 = '#211d26';
 
@@ -436,7 +437,7 @@
 
   /* ================= ALEXANDRA ================= */
   const CHEV_ALEX = { D: '#3e2a1d', M: '#6d4a31', S: '#55392a', H: '#a8784f', L: '#c8976a' };
-  function alexandra(canvas, lieu, phase) {
+  function alexandra(canvas, lieu, phase, uniforme) {
     const g = preparer(canvas, lieu), { set, ell } = g, H = CHEV_ALEX;
     const P = {
       enfant: { peau: PEAU.enfant, top: 30, chin: 70, cheekY: 55, largeur: 18.5, forme: 'rond', menton: 6, yeuxY: 52, taille: 'enfant', nezY: 61, boucheY: 66, l: 2, epaules: 24, finCheveux: 88, robe: ['#e7b3bf', '#c98f9e', '#f2c8d1'] },
@@ -452,9 +453,12 @@
     }
     // robe
     const [R, RS, RL] = P.robe;
-    const hwB = buste(g, { cou: phase === 'enfant' ? 10 : 11, epaules: P.epaules, M: R, S: RS, L: RL, y0: 79 });
+    const hwB = uniforme ? null : buste(g, { cou: phase === 'enfant' ? 10 : 11, epaules: P.epaules, M: R, S: RS, L: RL, y0: 79 });
+    if (uniforme) uniformeCadette(g, P.epaules + 1);
     cou(g, p, 44, 52, P.chin - 3, 80);
-    if (phase === 'enfant') {
+    if (uniforme) {
+      // rien de plus : le col de la chemise suffit
+    } else if (phase === 'enfant') {
       // col rond blanc brodé et petit nœud
       for (let y = 77; y <= 83; y++) for (let x = 38; x <= 58; x++) {
         const d = Math.hypot((x - 48) / 10.5, (y - 77) / 6);
@@ -528,7 +532,10 @@
       meche(g, H, 48 - P.largeur + 2, P.top + 10, P.chin + (phase === 'enfant' ? 5 : 9), 3, -1, 1, 1.3);
       meche(g, H, 48 + P.largeur - 2, P.top + 10, P.chin + (phase === 'enfant' ? 5 : 9), 3, 1, 3, 1.3);
     }
-    if (phase === 'ado') {
+    if (phase === 'ado' && uniforme) {
+      // les cheveux tirés en arrière par un ruban sombre, comme le veut le règlement
+      for (let x = 29; x <= 67; x++) { const y = P.top - 2 + Math.round(Math.pow((x - 48) / 19, 2) * 9); if (Math.pow((x - 48) / (P.largeur + 3.5), 2) + Math.pow((y - P.top - 13) / 22, 2) <= 1) { set(x, y, '#2a2834'); set(x, y + 1, '#16151c'); } }
+    } else if (phase === 'ado') {
       // ruban rose dans les cheveux
       for (let x = 29; x <= 67; x++) { const y = P.top - 2 + Math.round(Math.pow((x - 48) / 19, 2) * 9); if (Math.pow((x - 48) / (P.largeur + 3.5), 2) + Math.pow((y - P.top - 13) / 22, 2) <= 1) { set(x, y, '#d58c9c'); set(x, y + 1, '#b7707f'); } }
       g.ell(64, P.top + 6, 2.5, 2, () => '#d58c9c'); g.ell(68, P.top + 9, 2.5, 2, () => '#c27a8a'); set(66, P.top + 7, '#a5606f');
@@ -946,6 +953,56 @@
     }
     return hwB;
   }
+  // Vareuse de cadet : noire, col fermé, pattes grises unies, une rangée de boutons d'argent
+  function uniformeCadette(g, epaules) {
+    // la tenue de la troupe, chemise grise et cravate noire, pattes de col sans grade
+    const hwB = uniformeColonie(g, epaules, false);
+    for (let x = 33; x <= 36; x++) g.set(x, 81, '#4a4d58');
+    for (let x = 60; x <= 63; x++) g.set(x, 81, '#4a4d58');
+    return hwB;
+  }
+
+  /* ================= LICHT STEIN, LE PETIT FRÈRE (chapitre V) =================
+     Dix-sept ans. Le visage de sa sœur, en garçon : ovale fin, peau claire, cheveux noir-bleu, yeux violets.
+     Vareuse de cadet de Trières. Variante 1 : le calot de cadet. */
+  function licht(canvas, lieu, v) {
+    const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.clair;
+    const H = { D: '#121019', M: '#1d2030', S: '#2f3650', L: '#4d5779' };
+    ell(48, 40, 18, 17, () => H.D);
+    uniformeCadette(g, 30);
+    cou(g, p, 43, 53, 67, 78);
+    const hw = tete(g, { peau: p, top: 30, chin: 71, cheekY: 50, largeur: 16, forme: 'ovale', menton: 5 });
+    for (let y = 62; y <= 70; y++) set(Math.ceil(48 - hw(y)) + 1, y, p.S);                 // mâchoire fine, encore un peu d'enfance
+    yeux(g, { y: 48, ecart: 7.5, couleur: 'violet', taille: 'grand', homme: true, reflets: 2, cils: '#0c0911', sourcils: { couleur: '#211a2b', forme: 'arque' } }, p);
+    rougeurs(g, [39, 57], 56, '#ecc3bc');
+    nezDroit(g, 50, 57, p);
+    bouche(g, { y: 63, l: 3, D: '#a8646c', M: '#c48088', levre: false, sourire: true }, p);
+    // cheveux noir-bleu : la coupe de sa sœur en plus court, frange droite sur le front, côtés jusqu'aux oreilles
+    const frangeY = x => 35 + Math.round((x - 34) * 0.12) + Math.round(Math.abs(Math.sin(x / 1.4)) * 1.6) + (x > 41 && x < 44 ? -3 : 0);
+    for (let x = 29; x <= 67; x++) {
+      const d = Math.abs(x - 48), bas = d < 13 ? frangeY(x) : 54 - Math.max(0, d - 16) * 2.5;
+      for (let y = 19; y <= bas; y++) {
+        if (Math.pow((x - 48) / 19.5, 2) + Math.pow((y - 38) / 20, 2) > 1) continue;
+        let c = (x * 2 + y) % 6 === 0 ? H.S : H.M;
+        if (y > 21 && y < 27 && x > 44 && x < 60 && (x * 3 + y) % 5 === 0) c = H.L;     // reflet bleuté, comme chez elle
+        if (x === 42 && y < 34) c = H.D;                                                // la raie
+        if (y === bas) c = H.D;
+        set(x, y, c);
+      }
+    }
+    for (let x = 34; x <= 62; x++) if (x % 4 === 1) set(x, frangeY(x) - 1, H.D);                // mèches de la frange
+    if (v === 1) {
+      // calot de cadet, posé de biais, liseré gris
+      for (let y = 15; y <= 25; y++) for (let x = 30; x <= 64; x++) {
+        const t = (x - 30) / 34, haut = 22 - Math.sin(t * Math.PI) * 6 - t * 2;
+        if (y < haut || y > 25 - t * 2) continue;
+        set(x, y, y >= 24 - t * 2 ? '#3d4048' : ((x + y) % 4 === 0 ? '#2a2834' : '#1a1922'));
+      }
+      set(36, 21, '#c8ccd6'); set(37, 21, '#a3a9bc'); set(36, 20, '#e0e4ec');
+    }
+    finir(g, canvas);
+  }
+
   // Casquette d'officier (même dessin que celle d'Adelheid, plus large)
   function casquette(g, o) {
     const { set, ell } = g;
@@ -1070,6 +1127,8 @@
       set(x, y, c);
     }
     for (let x = 42; x <= 60; x++) set(x, 22 + Math.round(Math.pow((x - 51) / 9, 2) * 3), H.L);
+    casquette(g, { ombre: false });
+    for (let x = 25; x <= 71; x++) set(x, 30, (x % 4 === 0) ? '#8a2c3a' : g.get(x, 30));      // passepoil rouge des officiers supérieurs
     finir(g, canvas);
   }
 
@@ -1312,7 +1371,8 @@
   LC.EXPRESSIONS_PERSOS = Object.fromEntries(Object.entries(EXPRESSIONS).map(([k, v]) => [k, v.nom]));
   LC.PERSONNAGES = {
     'alexandra-enfant': { nom: 'Alexandra, 9 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baille'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'enfant')) },
-    'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'ado')) },
+    'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie'], expressions: ALEX, dessiner: avec((c, l, v) => alexandra(c, l, 'ado', v === 1)) },
+    licht:      { nom: 'Licht Stein', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: ['Tête nue', 'Calot de cadet'], expressions: ['neutre', 'joie', 'rire', 'triste', 'larmes', 'surprise', 'inquiet', 'determination', 'peur', 'moue'], dessiner: avec(licht) },
     'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l) => alexandra(c, l, 'adulte')) },
     general:   { nom: 'Le général de Reyon', groupe: 'Personnages', speciales: ['regard', 'plisse', 'sourire'], expressions: ['neutre', 'mepris', 'colereFroide', 'sourireCruel', 'surprise', 'mefiance'], dessiner: avec(general) },
     lothar:    { nom: 'Lothar', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: VAR_LOTHAR.map(v => v.nom), expressions: ['neutre', 'joie', 'peur', 'larmes', 'determination', 'inquiet', 'surprise'], dessiner: avec(lothar) },

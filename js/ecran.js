@@ -249,14 +249,14 @@
   /* ---------- scènes ---------- */
   ui.scene = function (s) {
     $('titre').hidden = true; $('echec').hidden = true; $('fin').hidden = true;
-    poserDecor(s.lieu || 'noir', true);
-    haut.classList.toggle('nuit', !!s.nuit);
+    poserDecor(R.texte(s.lieu) || 'noir', true);
+    haut.classList.toggle('nuit', !!R.texte(s.nuit));
     haut.querySelectorAll('.calque').forEach(c => c.remove());
     haut.classList.remove('ensanglante');
     [...etatEcran.presents.keys()].forEach(q => retirerPerso(q, true));
     etatEcran.parle = null;
     etatEcran.adelExpr = s.adelExpr || 'neutre';
-    const look = s.tenue || 'infiltree';
+    const look = R.texte(s.tenue) || 'infiltree';
     if (!etatEcran.adelAnim || look !== etatEcran.adelLook) { etatEcran.adelLook = look; relancerAdel(); }
     else etatEcran.adelAnim.expression(etatEcran.adelExpr);
     poserAdel(s.adel !== false);

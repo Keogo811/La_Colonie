@@ -278,7 +278,7 @@
     D("duc", "neutre", "Naturellement. Mademoiselle Stein vous fera visiter le château et vous exposera nos… difficultés, plus en détail."),
     SORT("duc"),
     N("Une fois les présentations faites, Alexandra s'approche de sa préceptrice. Sa voix porte une curiosité mêlée d'inquiétude."),
-    D("alexandra", "inquiet", e => appel(e) + ", pourquoi tu sembles si… écrasée, devant Karl ?"),
+    D("alexandra", "inquiet", e => Appel(e) + ", pourquoi tu sembles si… écrasée, devant Karl ?"),
     P("Elle a vu. Le changement de ma posture, de ma voix. Elle a tout vu."),
     A("neutre", "Il est mon supérieur en grade. C'est la discipline de la hiérarchie militaire de ma patrie, petite duchesse."),
     D("alexandra", "surprise", "Tu m'en as un peu parlé dans tes leçons, mais si tu es gradée…"),

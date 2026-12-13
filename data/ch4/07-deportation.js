@@ -187,14 +187,14 @@
         N("Dans la foule, plusieurs paysans se jettent sur elle. Ils lui saisissent les bras. Un coup de genou dans le bas-ventre du premier. Elle saisit le bras du deuxième, l'immobilise au sol et lui déboîte l'épaule d'un geste sec. L'homme hurle."),
         EFFET("secousse"),
         N("La mêlée enfle. Elle encaisse ses premiers coups. Elle rend le double de chacun."),
-        D("alexandra", "peur", e => appel(e) + "… qu'est-ce qu'elle fait ?"),
+        D("alexandra", "peur", e => Appel(e) + "… qu'est-ce qu'elle fait ?"),
         EFFET("tir"),
         N("Un boum assourdissant fige la scène. Karl a tiré en l'air. Le bruit, inconnu ici, terrorise tout le monde. Les paysans, les chevaliers."),
         D("karl", "mepris", "Barbares."),
         D("karl", "colereFroide", "Obéissez. Ou le prochain qui résiste n'aura pas que les os brisés, mais le corps entier perforé. Et je vous assure que ce sera pire : nous vous laisserons sur place à l'arrivée des Targaiens."),
         N("La bagarre cesse d'un coup. Adelheid s'est figée, une main prête à fracasser une mâchoire, une jambe qui maintient un autre homme au sol. Une marque bleue lui monte à la joue. Elle est calme, impassible. Ni fatiguée, ni en colère."),
         N("Elle se redresse, secoue son uniforme pour en ôter le sang, et se range derrière Karl."),
-        D("alexandra", "peur", e => appel(e) + "… tu as été… assez violente."),
+        D("alexandra", "peur", e => Appel(e) + "… tu as été… assez violente."),
         P("Assez. Elle a cherché un mot qui ne m'accuse pas tout à fait. Elle l'a trouvé.")
       ] },
       { t: "Le désarmer proprement. Une clé de bras, au sol, rien de plus.", tag: "Maîtrise", effets: { colonie: 2, alexandra: -1, soupcons: 2, traits: { discipline: 2 }, rel: { karl: -1 }, drapeaux: { bagarre: "propre" } }, suite: [
@@ -222,7 +222,7 @@
         D("karl", "colereFroide", "Trois heures. Le prochain qui résiste n'aura pas que les os brisés, mais le corps entier perforé."),
         N("Plus personne ne résiste. Le village entier s'est tu."),
         N("Alexandra est restée près du muret. Elle regarde le corps. Elle ne pleure pas. Elle respire très vite, par la bouche, comme un animal qui a couru."),
-        D("alexandra", "peur", e => appel(e) + ". Ils te suivaient. J'ai vu. Ils allaient te suivre."),
+        D("alexandra", "peur", e => Appel(e) + ". Ils te suivaient. J'ai vu. Ils allaient te suivre."),
         P("Elle a vu. Elle a vu que j'avais raison, et que ça n'a servi à rien. C'est la pire leçon que je pouvais lui donner. Ce n'est pas moi qui l'ai donnée.")
       ] },
       { t: "Refuser. « Non, Oberleutnant. Pas devant l'héritière. »", tag: "Refus", verrou: e => e.traits.empathie >= 12 || e.jauges.alexandra >= 60, raison: "Tu n'en as pas la force. Pas encore.", effets: { colonie: -8, alexandra: 2, rel: { karl: -3 }, traits: { empathie: 1 }, drapeaux: { frondeurMort: true, refusKarl: true, bagarre: "refus" } }, suite: [
@@ -332,7 +332,7 @@
     ]),
     SORT("villageoise"),
     N("Alexandra marche en silence, bouleversée. Elle vient d'assister à sa première leçon pratique des méthodes de la Colonie."),
-    D("alexandra", "triste", e => appel(e) + "… C'est ça, gouverner ?"),
+    D("alexandra", "triste", e => Appel(e) + "… C'est ça, gouverner ?"),
     N("Adelheid regarde la file des paysans déplacés devant elles. Les torches. Les dos courbés."),
     CHOIX([
       { t: "« C'est la méthode la plus efficace que nous connaissions. Dans mon monde, les autres ont failli détruire ma patrie. »", tag: "Doctrine", effets: { colonie: 3, traits: { discipline: 1, lucidite: 1 } }, suite: [

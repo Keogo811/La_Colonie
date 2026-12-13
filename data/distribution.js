@@ -7,7 +7,7 @@
   LC.VARIANTE_AGENT = 0;
   LC.DISTRIBUTION = {
     // Alexandra grandit au chapitre IV : le portrait d'adolescente à partir de treize ans
-    alexandra:  { perso: e => (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', nom: 'Alexandra' },
+    alexandra:  { perso: e => (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', variante: e => e.drapeaux.alexTenue === 'colonie' ? 1 : 0, nom: 'Alexandra' },
     duc:        { perso: 'duc', variante: 0, nom: 'Le Duc' },
     duchesse:   { perso: 'duchesse', nom: 'La Duchesse' },
     clovis:     { perso: 'clovis', variante: 0, nom: 'Clovis' },
@@ -70,6 +70,13 @@
     emissaire:  { perso: 'chevalier', variante: 2, nom: 'L\'émissaire' },
     frondeur:   { perso: 'paysan', variante: 3, nom: 'L\'homme à la pierre' },
     villageoise:{ perso: 'paysan', variante: 2, nom: 'La vieille femme' },
-    blesse:     { perso: 'paysan', variante: 0, nom: 'Le blessé' }
+    blesse:     { perso: 'paysan', variante: 0, nom: 'Le blessé' },
+
+    // chapitre V
+    licht:      { perso: 'licht', variante: e => e.drapeaux.lichtCalot ? 1 : 0, nom: 'Licht' },
+    malvern:    { perso: 'noble-homme', variante: 2, nom: 'Le comte de Malvern' },
+    ingenieur:  { perso: 'officier-colonie', variante: 0, nom: 'L\'ingénieur en chef' },
+    deserteur:  { perso: 'paysan', variante: 3, nom: 'Le déserteur' },
+    eclaireur:  { perso: 'chevalier', variante: 1, nom: 'L\'éclaireur' }
   };
 })();
