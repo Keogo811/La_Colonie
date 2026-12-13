@@ -27,7 +27,7 @@
     N('Ils s\'arrêtent dans une petite clairière.'),
     SI(e => !e.drapeaux.seule, [
       N('D\'un coup, ils surgissent.'),
-      EFFET('coup'), EFFET('sang'),
+      EFFET('decoupe'),
       N('Une hache s\'abat sur le crâne du vieux sergent avec une violence inouïe. Le choc résonne comme un marteau sur une enclume. Il s\'effondre sans un cri.'),
       N('Lothar est maîtrisé avant d\'avoir pu dégainer. Des mains plaquent un linge sur sa bouche, d\'autres lui tordent les bras.'),
       ENTRE('lothar', 'peur')
@@ -87,7 +87,7 @@
     D('senechal', 'rireMoqueur', 'Ah !'),
     N('Satisfait, moqueur, il s\'approche pour admirer de près l\'humiliation de l\'étrangère.'),
     N('Un pas. Deux pas. Assez près pour sentir son haleine de vin.'),
-    EFFET('coup'), EFFET('sang'),
+    EFFET('decoupe:senechal'),
     N('D\'un geste bref, sans spectacle, sous la cape, la dague lui tranche la gorge.'),
     N('Il met plusieurs secondes à comprendre. Puis il tombe.'),
     SORT('senechal'),
@@ -101,7 +101,7 @@
     N('L\'homme à la hache lève son arme. Il est à trois pas.'),
     CHOIX([
       { t: 'Tirer sur le sénéchal. Le chef d\'abord.', tag: 'Tir', si: e => e.drapeaux.pistoletPris, effets: e => ({ drapeaux: { tirs: (e.drapeaux.tirs || 0) + 1, senechalMort: true, blessure: 'grave' } }), suite: [
-        EFFET('tir'),
+        EFFET('mort-balle'),
         N('La détonation déchire la forêt. Le sénéchal tombe à la renverse, un trou noir au milieu du front.'),
         SORT('senechal'),
         EFFET('coup'),
@@ -111,7 +111,7 @@
       ] },
       { t: 'Esquiver la hache et égorger le sénéchal au passage.', tag: 'Dague', effets: { drapeaux: { senechalMort: true } }, suite: [
         N('Elle plonge sous la hache. Le fer siffle au-dessus de sa tête et mord le tronc derrière elle.'),
-        EFFET('coup'), EFFET('sang'),
+        EFFET('decoupe:senechal'),
         N('Deux pas. Le sénéchal recule, trop tard. La dague trouve sa gorge.'),
         SORT('senechal'),
         SI(e => e.drapeaux.pistoletPris, [ALLER('c2_combat_pistolet')], [ALLER('c2_combat_dague')])
@@ -131,7 +131,7 @@
       [P('Trois. La hache, à gauche, visage découvert. La cuirasse, au centre. Celui qui tient Lothar, à droite.')]),
     CHOIX([
       { t: 'La hache, au visage.', tag: 'Tir', effets: tirer(1), suite: [
-        EFFET('tir'),
+        EFFET('mort-balle'),
         N('Le coup part. Pleine tête. L\'homme à la hache s\'écroule sans un bruit, comme un sac qu\'on lâche.'),
         SORT('hache'),
         EFFETS({ drapeaux: { hacheMorte: true } })
@@ -142,13 +142,13 @@
         P('La plaque. Je le savais. Je l\'avais vu ce matin.', 'surprise'),
         EFFET('tir'),
         N('Elle tire encore. Trop tard. L\'homme est sur elle, et la hache arrive de l\'autre côté.'),
-        EFFET('coup'), EFFET('sang'),
+        EFFET('decoupe'),
         ECHEC(ECHEC_MORTE[0], ECHEC_MORTE[1])
       ] },
       { t: '« Lothar, à terre ! » Tirer sur celui qui le tient.', tag: 'Tir', si: e => !e.drapeaux.seule, effets: e => ({ drapeaux: { tirs: (e.drapeaux.tirs || 0) + 1, lotharLibre: true } }), suite: [
         A('colere', 'À TERRE !'),
         N('Le garçon se laisse tomber de tout son poids. Le brigand qui le tenait reste debout, une seconde, à découvert.'),
-        EFFET('tir'),
+        EFFET('mort-balle'),
         N('Une seconde suffit.'),
         SORT('brigand'),
         EFFETS({ drapeaux: { brigandMort: true } })
@@ -159,13 +159,13 @@
       CHOIX([
         { t: 'Parer avec le bras gauche. Planter la dague de la main droite.', tag: 'Corps à corps', effets: { drapeaux: { blessure: 'mutilee', hacheMorte: true } }, suite: [
           N('Elle est percutée de plein fouet par sa masse. Elle dévie le fer sur le côté, mais il lui tranche sévèrement la main gauche.'),
-          EFFET('coup'), EFFET('sang'),
+          EFFET('decoupe:hache'),
           N('Tous deux à terre. Toujours plus rapide, elle plante la dague dans sa carotide, de la main droite.'),
           SORT('hache')
         ] },
         { t: 'Reculer. Tirer encore, au visage.', tag: 'Tir', effets: e => ({ drapeaux: { tirs: (e.drapeaux.tirs || 0) + 2, hacheMorte: true } }), suite: [
           N('Elle recule de deux pas, trébuche sur une racine, se rattrape. Le bras tendu.'),
-          EFFET('tir'),
+          EFFET('mort-balle'),
           N('Le premier coup rate. Le deuxième, non.'),
           SORT('hache'),
           P('Cinq coups de tonnerre dans une forêt silencieuse. Tout le camp est réveillé.')
@@ -179,7 +179,7 @@
           EFFET('tir'),
           N('La première balle ricoche sur la cuirasse. La deuxième entre sous le menton, sans assez de force pour le tuer net.'),
           N('Il s\'écroule de douleur, la main sur la gorge.'),
-          N('Elle marche vers lui. Elle l\'achève. Sans scrupule.'),
+          N('Elle marche vers lui. Elle l\'achève. Sans scrupule.'), EFFET('mort'),
           SORT('brigand2'),
           P('Mon neuf millimètres traverse une fois sur deux, selon l\'angle. Trop hasardeux. Il faudra un calibre supérieur pour la Colonie.'),
           EFFETS({ drapeaux: { calibreNote: true } })
@@ -196,7 +196,7 @@
       N(e => e.drapeaux.seule ? 'Le dernier, celui à l\'arbalète, a vu tomber les autres. Il court vers les arbres.' : 'Celui qui tenait Lothar a lâché le garçon. Il court vers les arbres.'),
       CHOIX([
         { t: 'Le laisser fuir.', tag: 'Économie', effets: { drapeaux: { brigandEnfui: true } }, suite: [N('Il disparaît dans le noir. Quelqu\'un, quelque part, saura qu\'une étrangère a tué le sénéchal avec le tonnerre.'), EFFETS({ soupcons: 6 })] },
-        { t: 'Tirer dans le dos.', tag: 'Tir', effets: tirer(1), suite: [EFFET('tir'), N('Il tombe face contre terre, à la lisière.'), SORT('brigand')] }
+        { t: 'Tirer dans le dos.', tag: 'Tir', effets: tirer(1), suite: [EFFET('mort-balle'), N('Il tombe face contre terre, à la lisière.'), SORT('brigand')] }
       ], { minuteur: 5 })
     ]),
     ALLER('c2_pluie')
@@ -212,7 +212,7 @@
     CHOIX([
       { t: 'Libérer Lothar : trancher la main qui le tient.', tag: 'Alliance', si: e => !e.drapeaux.seule, effets: { drapeaux: { lotharLibre: true, brigandMort: true } }, suite: [
         N('Elle bondit sur l\'homme qui tient le garçon. La lame passe sur son poignet, puis sous son menton.'),
-        EFFET('sang'),
+        EFFET('decoupe:brigand'),
         SORT('brigand'),
         A('colere', 'Ton épée, Lothar !'),
         N('Le garçon arrache l\'épée du mort. Il tremble de la tête aux pieds. Il se met en garde quand même.'),
@@ -226,7 +226,7 @@
             SI(e => !e.drapeaux.discorde, [
               N('L\'homme en cuirasse frappe de côté. Elle lève la main gauche par réflexe. Le tranchant l\'ouvre de la paume au poignet.'),
               EFFET('sang'),
-              N('Lothar, à genoux, lui plante son épée dans la cuisse. L\'homme tombe. Elle l\'achève à la jointure du casque.'),
+              N('Lothar, à genoux, lui plante son épée dans la cuisse. L\'homme tombe. Elle l\'achève à la jointure du casque.'), EFFET('mort'),
               SORT('brigand2')
             ])
           ] },
@@ -246,7 +246,7 @@
         SORT('brigand2'),
         N('Mais la hache. La hache arrive de côté. Elle la dévie avec le bras gauche et le fer lui tranche la main.'),
         EFFET('sang'),
-        N('Elle roule, se relève, plante la dague dans la gorge de l\'homme à la hache.'),
+        N('Elle roule, se relève, plante la dague dans la gorge de l\'homme à la hache.'), EFFET('mort'),
         SORT('hache'),
         SI(e => !e.drapeaux.seule, [
           N('Le dernier, celui qui tenait Lothar, n\'a pas lâché le garçon. Il lui tranche la gorge et s\'enfuit dans le noir.'),
@@ -262,7 +262,7 @@
       { t: 'Les affronter tous ensemble. Elle est plus rapide qu\'eux.', tag: 'Orgueil', effets: {}, suite: [
         N('Elle attaque. Elle est plus rapide qu\'eux, c\'est vrai. Elle en blesse un, en fait reculer un autre.'),
         N('Mais ils sont trois, et ils ont de l\'acier sur le corps. Elle, une robe.'),
-        EFFET('coup'), EFFET('sang'),
+        EFFET('decoupe'),
         ECHEC(ECHEC_MORTE[0], ECHEC_MORTE[1])
       ] },
       { t: 'Fuir dans le noir. Seule.', tag: 'Fuite', effets: { soupcons: 3, drapeaux: { fuite: true, blessure: 'legere' } }, suite: [
@@ -286,7 +286,7 @@
     SI(e => !e.drapeaux.seule, [
       D('senechal', 'neutre', 'Le garde a tout entendu.'),
       N('Un geste. Le brigand qui tient Lothar lui tranche la gorge. Le garçon s\'affaisse dans les fougères, les yeux ouverts.'),
-      EFFET('sang'),
+      EFFET('decoupe:lothar'),
       EFFETS({ drapeaux: { lotharMort: true } }),
       P('Il avait une mère à Rondepierre.', 'triste')
     ]),
@@ -381,7 +381,7 @@
       { t: 'Crier. Les gardes sont à trois pas.', tag: 'Alerte', effets: { soupcons: -3, drapeaux: { blessure: 'aucune' } }, suite: [
         A('colere', 'GARDES !'),
         N('Le vieux sergent entre en même temps que la lame. Il prend le coup qui lui était destiné. Lothar abat le brigand.'),
-        EFFET('sang'),
+        EFFET('decoupe'),
         SORT('brigand'),
         EFFETS({ drapeaux: { sergentMort: true } })
       ] }
@@ -424,7 +424,7 @@
         SI(e => e.drapeaux.lotharDette, [P('Il me doit sa mère. Il me doit sa vie, maintenant.')]),
         CHOIX([
           { t: 'Lui trancher la gorge. Un coup aussi bref qu\'une respiration.', tag: 'Nécessité', effets: e => ({ soupcons: -3, traits: {}, drapeaux: { lotharMort: true, lotharTue: true } }), suite: [
-            EFFET('sang'),
+            EFFET('decoupe:lothar'),
             N('Elle ne dit rien. La dague passe sous son menton avant qu\'il ait fini sa phrase.'),
             N('Il meurt les yeux pleins de larmes.'),
             SORT('lothar'),
@@ -468,7 +468,7 @@
             P('Un garde qui me doit la vie, au château. Un témoin qui dira partout que la préceptrice s\'est battue pour un de ses hommes.')
           ] },
           { t: 'Le tuer quand même. Un témoin reste un témoin.', tag: 'Froideur', effets: { soupcons: 2, drapeaux: { lotharMort: true, lotharTue: true } }, suite: [
-            EFFET('sang'),
+            EFFET('decoupe:lothar'),
             N('Elle lui tranche la gorge. Il meurt sans comprendre.'),
             SORT('lothar'),
             P('Il aurait raconté comment je me bats. Le capitaine aurait écouté.'),

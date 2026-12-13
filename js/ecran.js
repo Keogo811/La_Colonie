@@ -63,7 +63,8 @@
     el.addEventListener('click', e => { e.stopPropagation(); const p = etatEcran.presents.get(qui); if (p) { p.anim.auHasard(); sursaut(el); } });
     $('scene-persos').appendChild(el);
     const variante = typeof d.variante === 'function' ? d.variante(LC.etat) : (d.variante || 0);
-    const anim = LC.animerPersonnage(c, d.perso, 'transparent', variante, expr || d.expr || 'neutre');
+    const perso = typeof d.perso === 'function' ? d.perso(LC.etat) : d.perso;
+    const anim = LC.animerPersonnage(c, perso, 'transparent', variante, expr || d.expr || 'neutre');
     etatEcran.presents.set(qui, { el, anim, expr: expr || 'neutre' });
     disposer();
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('entre')));
@@ -251,6 +252,7 @@
     poserDecor(s.lieu || 'noir', true);
     haut.classList.toggle('nuit', !!s.nuit);
     haut.querySelectorAll('.calque').forEach(c => c.remove());
+    haut.classList.remove('ensanglante');
     [...etatEcran.presents.keys()].forEach(q => retirerPerso(q, true));
     etatEcran.parle = null;
     etatEcran.adelExpr = s.adelExpr || 'neutre';
@@ -259,7 +261,8 @@
     else etatEcran.adelAnim.expression(etatEcran.adelExpr);
     poserAdel(s.adel !== false);
     (s.presents || []).forEach(p => { const [q, e] = p.split(':'); ajouterPerso(q, e); });
-    $('lieu-acte').textContent = [s.acte ? 'Acte ' + s.acte : '', s.nomLieu || ''].filter(Boolean).join(' · ');
+    const nomLieu = R.texte(s.nomLieu) || '';
+    $('lieu-acte').textContent = [s.acte ? 'Acte ' + s.acte : '', nomLieu].filter(Boolean).join(' · ');
     if (s.carte || (s.acte && s.acte !== etatEcran.acte && s.titre)) {
       const c = $('carte-acte'); c.hidden = true; void c.offsetWidth;
       $('carte-acte-titre').textContent = s.carte ? s.carte[0] : 'Acte ' + s.acte;
@@ -267,7 +270,7 @@
       c.hidden = false;
     }
     if (s.acte) etatEcran.acte = s.acte;
-    etatEcran.histo.push({ c: 'scene', nom: '', t: s.nomLieu || '' });
+    etatEcran.histo.push({ c: 'scene', nom: '', t: nomLieu });
     dessinerJauges();
   };
   ui.entre = (q, e) => ajouterPerso(q, e);
@@ -322,8 +325,91 @@
     for (let j = 50; j < 66; j++) { P(52, j, '#4a6a3a'); if (j % 4 === 0) { P(53, j - 1, '#4a6a3a'); P(54, j - 2, '#4a6a3a'); } P(56, j - 3, '#4a6a3a'); }
     haut.appendChild(c);
   }
-  ui.effet = function (nom) {
-    if (etatEcran.rapide) return;
+  /* ---------- morts : le sang reste sur la bande du haut jusqu'à la scène suivante ---------- */
+  const PERSISTANTS = ['mort', 'decoupe', 'mort-balle'];
+  ui.persistant = nom => PERSISTANTS.includes(String(nom).split(':')[0]);
+  const ROUGES = ['#7d0c12', '#6a0a0e', '#560709', '#8f1218', '#430507'];
+  function toileSang() {
+    let c = haut.querySelector('.calque.ensanglante');
+    if (!c) {
+      c = document.createElement('canvas'); c.width = Math.round(largeurEcran / 4); c.height = 100;
+      c.className = 'calque ensanglante'; haut.insertBefore(c, $('hud'));
+    }
+    haut.classList.add('ensanglante');
+    return c;
+  }
+  function mort(nom, statique, victime) {
+    const c = toileSang(), x = c.getContext('2d'), W = c.width, H = c.height;
+    const rnd = Math.random, P = (i, j, col) => { if (i >= 0 && j >= 0 && i < W && j < H) { x.fillStyle = col; x.fillRect(i | 0, j | 0, 1, 1); } };
+    const largeurPersos = W - (etatEcran.adelVisible ? 100 : 0);
+    // le point d'impact : sur le personnage qui vient de parler, sinon au centre de la scène
+    let cx = largeurPersos * (0.3 + rnd() * 0.4), cy = 42 + rnd() * 18;
+    const p = (victime && etatEcran.presents.get(victime)) || (etatEcran.parle && etatEcran.presents.get(etatEcran.parle));
+    if (p) { const r = p.el.getBoundingClientRect(), e = ecran.getBoundingClientRect(), s = e.width / largeurEcran; cx = ((r.left + r.width / 2 - e.left) / s) / 4; }
+    const lame = nom === 'decoupe', balle = nom === 'mort-balle';
+    const angleLame = (rnd() < 0.5 ? -1 : 1) * (0.25 + rnd() * 0.35);
+    // les gouttes : projetées le long de la lame, en cône pour une balle, en gerbe sinon
+    const gouttes = [];
+    const n = balle ? 220 : lame ? 300 : 260;
+    for (let k = 0; k < n; k++) {
+      let a, d;
+      if (lame) { a = angleLame + (rnd() < 0.5 ? 0 : Math.PI) + (rnd() - 0.5) * 0.7; d = Math.pow(rnd(), 1.5) * 95; }
+      else if (balle) { a = (rnd() < 0.5 ? 0 : Math.PI) + (rnd() - 0.5) * 0.9; d = Math.pow(rnd(), 1.3) * 80; }
+      else { a = rnd() * 6.283; d = Math.pow(rnd(), 1.7) * 70; }
+      gouttes.push({ a, d, l: 1 + Math.round(rnd() * (d > 30 ? 4 : 2)), col: ROUGES[k % ROUGES.length], t: d / 95 });
+    }
+    // grosses taches
+    const taches = []; for (let k = 0; k < (lame ? 7 : 5); k++) taches.push({ i: cx + (rnd() - 0.5) * 50, j: cy + (rnd() - 0.5) * 22, r: 2 + rnd() * 4.5 });
+    // traînées qui coulent depuis le haut de la bande et depuis les taches
+    const coulures = [];
+    for (let k = 0; k < 16; k++) {
+      const depuisHaut = k < 6;
+      coulures.push({ i: depuisHaut ? Math.round(cx + (rnd() - 0.5) * 120) : Math.round(cx + (rnd() - 0.5) * 70), j: depuisHaut ? 0 : Math.round(cy + (rnd() - 0.5) * 20), lon: 6 + rnd() * (depuisHaut ? 34 : 26), v: 0.6 + rnd() * 1.2, y: 0 });
+    }
+    // éclaboussures sur le haut de la bande, comme sur une vitre
+    for (let k = 0; k < 40; k++) { const i = cx + (rnd() - 0.5) * 140, j = Math.pow(rnd(), 2) * 8; P(i, j, ROUGES[k % 5]); if (k % 3 === 0) P(i + 1, j, ROUGES[(k + 1) % 5]); }
+    const dessinerGouttes = (t0, t1) => gouttes.forEach(g => {
+      if (g.t < t0 || g.t > t1) return;
+      const ci = Math.cos(g.a), sj = Math.sin(g.a) * 0.55;
+      for (let q = 0; q < g.l; q++) P(cx + ci * (g.d + q), cy + sj * (g.d + q), g.col);
+    });
+    const dessinerTaches = f => taches.forEach(tc => {
+      const r = tc.r * f;
+      for (let j = -r; j <= r; j++) for (let i = -r * 1.4; i <= r * 1.4; i++) if ((i / 1.4) ** 2 + j * j <= r * r * (0.75 + 0.5 * ((Math.abs(i * 7 + j * 3) % 5) / 5))) P(tc.i + i, tc.j + j, (i + j) % 4 ? '#5e080c' : '#7d0c12');
+    });
+    const dessinerCoulures = () => coulures.forEach(co => {
+      const fin = Math.min(co.lon, co.y);
+      for (let j = 0; j < fin; j++) P(co.i, co.j + j, j > fin - 2 ? '#3d0406' : '#5a080b');
+      if (co.y >= co.lon) { P(co.i - 1, co.j + co.lon, '#4a0608'); P(co.i, co.j + co.lon + 1, '#3d0406'); P(co.i + 1, co.j + co.lon, '#4a0608'); }
+    });
+    const entaille = () => {
+      if (!lame) return;
+      const lon = 120, ci = Math.cos(angleLame), sj = Math.sin(angleLame) * 0.55;
+      for (let q = -lon / 2; q < lon / 2; q++) { P(cx + ci * q, cy + sj * q, '#2e0204'); if (Math.abs(q) < lon / 3) P(cx + ci * q, cy + sj * q + 1, '#6a0a0e'); }
+    };
+    if (statique) { entaille(); dessinerGouttes(0, 2); dessinerTaches(1); coulures.forEach(co => co.y = co.lon); dessinerCoulures(); return; }
+    // l'animation : le coup, la gerbe, puis le sang qui coule
+    if (lame) {
+      const t = document.createElement('div'); t.className = 'calque trait-lame';
+      t.style.left = (cx * 4 - 700) + 'px'; t.style.top = (cy * 4) + 'px'; t.style.transform = `rotate(${Math.atan2(Math.sin(angleLame) * 0.55, Math.cos(angleLame))}rad) scaleX(0)`;
+      haut.appendChild(t); requestAnimationFrame(() => requestAnimationFrame(() => { t.style.transform = t.style.transform.replace('scaleX(0)', 'scaleX(1)'); t.classList.add('part'); }));
+      setTimeout(() => t.remove(), 900);
+    }
+    calque(balle ? 'tir' : 'coup-rouge', 600); rejouer(haut, 'secousse');
+    let f = 0;
+    const tick = setInterval(() => {
+      if (!c.isConnected) return clearInterval(tick);
+      f++;
+      if (f <= 6) { dessinerGouttes((f - 1) / 6 * 1.01, f / 6 * 1.01 + (f === 6 ? 1 : 0)); dessinerTaches(f / 6); if (f === 2) entaille(); }
+      else { coulures.forEach(co => co.y = Math.min(co.lon, co.y + co.v)); dessinerCoulures(); }
+      if (f > 80) clearInterval(tick);
+    }, 1000 / 14);
+  }
+
+  ui.effet = function (nom, statique) {
+    const [base, victime] = String(nom).split(':');
+    if (PERSISTANTS.includes(base)) return mort(base, statique || etatEcran.rapide, victime);
+    if (etatEcran.rapide || statique) return;
     switch (nom) {
       case 'secousse': rejouer(haut, 'secousse'); break;
       case 'flash': calque('flash', 700); break;
@@ -374,7 +460,7 @@
   };
 
   /* ---------- fenêtres ---------- */
-  const voiles = ['historique', 'fiche', 'menu', 'apropos', 'arbre'];
+  const voiles = ['historique', 'fiche', 'menu', 'apropos', 'arbre', 'code'];
   const voileOuvert = () => voiles.some(v => !$(v).hidden) || !$('titre').hidden || !$('echec').hidden || !$('fin').hidden;
   function ouvrir(id) {
     if (id === 'historique') {
@@ -422,6 +508,17 @@
   $('b-nouvelle').onclick = () => { etatEcran.histo = []; R.nouvellePartie(); };
   $('b-continuer').onclick = () => { etatEcran.histo = []; R.continuer(); };
   $('b-apropos').onclick = () => ouvrir('apropos');
+  /* code auteur : débloque tout l'arbre des choix */
+  const ouvrirCode = () => { voiles.forEach(v => $(v).hidden = true); $('code-champ').value = ''; $('code-retour').textContent = LC.arbre.estDebloque() ? 'L\'arbre est déjà débloqué.' : ''; ouvrir('code'); setTimeout(() => $('code-champ').focus(), 30); };
+  $('b-code').onclick = ouvrirCode; $('m-code').onclick = ouvrirCode;
+  $('code-form').addEventListener('submit', e => {
+    e.preventDefault();
+    if ($('code-champ').value.trim() === 'Keogo811') {
+      LC.arbre.debloquer();
+      $('code-retour').textContent = 'Arbre débloqué : tous les chapitres et toutes les scènes sont accessibles.';
+      setTimeout(() => { $('code').hidden = true; LC.arbre.ouvrir(); }, 900);
+    } else $('code-retour').textContent = 'Code inconnu.';
+  });
   const ouvrirArbre = e => { if (e) e.stopPropagation(); clearTimeout(etatEcran.minuteurAuto); LC.arbre.ouvrir(); };
   $('b-arbre').onclick = ouvrirArbre; $('b-arbre-titre').onclick = ouvrirArbre; $('fin-arbre').onclick = ouvrirArbre;
   function pleinEcran() {

@@ -6,7 +6,8 @@
   LC.VARIANTE_LOTHAR = 0;
   LC.VARIANTE_AGENT = 0;
   LC.DISTRIBUTION = {
-    alexandra:  { perso: 'alexandra-enfant', nom: 'Alexandra' },
+    // Alexandra grandit au chapitre IV : le portrait d'adolescente à partir de treize ans
+    alexandra:  { perso: e => (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', nom: 'Alexandra' },
     duc:        { perso: 'duc', variante: 0, nom: 'Le Duc' },
     duchesse:   { perso: 'duchesse', nom: 'La Duchesse' },
     clovis:     { perso: 'clovis', variante: 0, nom: 'Clovis' },
@@ -52,6 +53,23 @@
     envoyeReyon:{ perso: 'noble-homme', variante: 1, nom: 'L\'envoyé de Reyon' },
     garcon:     { perso: 'clovis', variante: 2, nom: 'Le garçon de Germie' },
     officier:   { perso: 'officier-colonie', variante: 0, nom: 'Le lieutenant' },
-    officiere:  { perso: 'officier-colonie', variante: 1, nom: 'L\'officière' }
+    officiere:  { perso: 'officier-colonie', variante: 1, nom: 'L\'officière' },
+
+    // chapitre IV
+    gouverneur: { perso: 'gouverneur', nom: 'Le Gouverneur' },
+    aide:       { perso: 'officier-colonie', variante: 0, nom: 'L\'aide de camp' },
+    prisonnier: { perso: 'paysan', variante: 1, nom: 'Le prisonnier' },
+    karl:       { perso: 'karl', nom: 'Karl Strategger' },
+    ludovic:    { perso: 'ludovic', nom: e => e.drapeaux.nomLudovic ? 'Ludovic' : 'L\'aide de Karl' },
+    intendant:  { perso: 'noble-homme', variante: 1, nom: 'L\'intendant' },
+    tresorier:  { perso: 'noble-homme', variante: 3, nom: 'Le trésorier' },
+    conseiller: { perso: 'noble-homme', variante: 2, nom: 'Le vieux conseiller' },
+    conseiller2:{ perso: 'noble-homme', variante: 0, nom: 'Le baron de Sorel' },
+    maire:      { perso: 'paysan', variante: 1, nom: 'Le maire de Roncel' },
+    collecteur: { perso: 'noble-homme', variante: 3, nom: 'Le collecteur' },
+    emissaire:  { perso: 'chevalier', variante: 2, nom: 'L\'émissaire' },
+    frondeur:   { perso: 'paysan', variante: 3, nom: 'L\'homme à la pierre' },
+    villageoise:{ perso: 'paysan', variante: 2, nom: 'La vieille femme' },
+    blesse:     { perso: 'paysan', variante: 0, nom: 'Le blessé' }
   };
 })();

@@ -1033,6 +1033,46 @@
     finir(g, canvas);
   }
 
+  /* ================= LE GOUVERNEUR DE LA COLONIE (chapitre IV) =================
+     Grand, jeune, beau, svelte, sans cicatrice. Cheveux blond cendré coiffés en arrière, raie nette.
+     Visage étroit et rasé de près, sourire facile. Tenue d'officier supérieur : col blanc, pattes argentées,
+     aigle d'argent sur la poitrine, cordon tressé à l'épaule. */
+  function gouverneur(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.clair;
+    const H = { D: '#7a6a4a', M: '#b59c6a', S: '#9a8458', L: '#d7c08c', R: '#ecdcae' };
+    ell(48, 41, 17.5, 17, () => H.D);
+    uniformeColonie(g, 30, true);
+    // cordon tressé argenté sur l'épaule droite (côté gauche de l'image)
+    for (let k = 0; k < 22; k++) { const x = 22 + k, y = 81 + Math.round(Math.sin(k / 3.5) * 2 + k * 0.45); set(x, y, k % 2 ? '#c8ccd6' : '#8d93a3'); set(x, y + 1, '#5d6272'); }
+    // aigle d'argent sur la poitrine gauche (côté droit de l'image)
+    [[60, 88], [61, 87], [62, 88], [63, 88], [64, 87], [65, 88], [59, 87], [66, 87], [62, 89], [63, 89], [62.5, 90]].forEach(([x, y]) => set(Math.round(x), y, '#dfe3ea'));
+    set(62, 87, '#a3a9bc'); set(63, 87, '#a3a9bc');
+    // rubans de décoration au-dessus
+    for (let x = 58; x <= 67; x++) { set(x, 84, x % 3 === 0 ? '#1a1a1a' : (x % 3 === 1 ? '#e8e8e8' : '#8a2c3a')); set(x, 85, '#0b0a0f'); }
+    cou(g, p, 43, 53, 67, 76);
+    const hw = tete(g, { peau: p, top: 29, chin: 72, cheekY: 49, largeur: 15.5, forme: 'ovale', menton: 6 });
+    // pommettes hautes, mâchoire fine, fossette de sourire
+    for (let y = 52; y <= 59; y++) set(Math.ceil(48 - hw(y)) + 3, y, p.S);
+    for (let y = 63; y <= 71; y++) set(Math.ceil(48 - hw(y)) + 1, y, p.S);
+    yeux(g, { y: 47, ecart: 7.5, couleur: 'bleu', taille: 'normal', homme: true, reflets: 2, sourcils: { couleur: H.S, forme: 'arque' } }, p);
+    nezDroit(g, 50, 57, p);
+    bouche(g, { y: 63, l: 3, D: '#9a5e58', M: '#b87a72', levre: false, sourire: true }, p);
+    if (!EX.bouche) { set(43, 62, p.S); set(53, 62, p.S); }        // le sourire ne le quitte pas
+    set(48, 68, p.S);
+    // cheveux coiffés en arrière, raie à gauche, ondulation brillante
+    for (let x = 31; x <= 65; x++) for (let y = 20; y <= 34 + (Math.abs(x - 48) > 13 ? 7 : 0); y++) {
+      if (Math.pow((x - 48) / 18, 2) + Math.pow((y - 38) / 18.5, 2) > 1) continue;
+      if (y > 31 && Math.abs(x - 48) > 9 && Math.abs(x - 48) < 14) continue;
+      let c = H.M;
+      if (x === 41 && y < 31) c = H.D;                                 // la raie
+      else if (x < 41) c = (x + y) % 4 === 0 ? H.S : H.M;
+      else c = ((x - 41) + Math.round(Math.sin(y / 2.2) * 2)) % 6 === 0 ? H.R : ((x + y) % 5 === 0 ? H.L : H.M);
+      set(x, y, c);
+    }
+    for (let x = 42; x <= 60; x++) set(x, 22 + Math.round(Math.pow((x - 51) / 9, 2) * 3), H.L);
+    finir(g, canvas);
+  }
+
   /* ================= NOBLES ================= */
   const VAR_NOBLE_H = [
     { nom: 'Bordeaux', M: '#6e1f2a', S: '#4e141c', L: '#8a2d38', motif: 'losanges', c1: '#d4af5a', c2: '#f0d88a', chapeau: '#3a1015', plume: '#e8e0d0', barbe: 'courte', cheveux: '#5a3a22', peau: 'mat' },
@@ -1283,6 +1323,7 @@
     senechal:  { nom: 'Le sénéchal', groupe: 'Personnages', speciales: ['regardCoin', 'cruel', 'plisse'], expressions: ['neutre', 'sourireCruel', 'colere', 'mepris', 'peur', 'surprise'], dessiner: avec(senechal) },
     capitaine: { nom: 'Le capitaine', groupe: 'Personnages', speciales: ['regard', 'fronce', 'soupir'], expressions: ['neutre', 'colereCri', 'rire', 'triste', 'inquiet', 'surprise', 'fatigue'], dessiner: avec(capitaine) },
     karl:      { nom: 'Karl Strategger', groupe: 'Personnages', speciales: ['moqueur', 'regardCoin', 'exaspere'], expressions: ['neutre', 'mepris', 'rireMoqueur', 'colereFroide', 'exaspere', 'surprise'], dessiner: avec(karl) },
+    gouverneur: { nom: 'Le Gouverneur', groupe: 'Personnages', speciales: ['sourire', 'moqueur', 'regardCoin', 'rire'], expressions: ['neutre', 'joie', 'rire', 'rireMoqueur', 'sourireCruel', 'colereFroide', 'surprise', 'mepris', 'determination'], dessiner: avec(gouverneur) },
     ludovic:   { nom: 'Ludovic', groupe: 'Personnages', speciales: ['regard', 'plisse', 'soupir'], expressions: ['neutre', 'mefiance', 'joie', 'inquiet', 'colere', 'peur'], dessiner: avec(ludovic) },
     nourrice:  { nom: 'La nourrice', groupe: 'Personnages', speciales: ['sourire', 'regard', 'baisse'], expressions: ['neutre', 'joie', 'inquiet', 'triste', 'severe'], dessiner: avec(nourrice) },
     'noble-homme':  { nom: 'Noble', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_H.map(v => v.nom), dessiner: avec(nobleHomme) },

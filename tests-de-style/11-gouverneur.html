@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Le Gouverneur et le chapitre IV</title>
+<style>
+body{background:#0b0a0f;color:#e6e0ec;font-family:Georgia,serif;margin:30px}
+h1{font-weight:normal;letter-spacing:.1em}h2{font-weight:normal;margin-top:34px;color:#b892ff}
+.ligne{display:flex;gap:26px;flex-wrap:wrap}
+figure{margin:0;text-align:center;width:200px}
+canvas{width:200px;height:200px;image-rendering:pixelated;border:1px solid #2f2b3a}
+figcaption{font-size:16px;margin-top:6px}
+</style></head><body>
+<h1>Le Gouverneur de la Colonie</h1>
+<p>Grand, jeune, beau, svelte, sans cicatrice. Le sourire ne le quitte pas.</p>
+<h2>Expressions</h2><div class="ligne" id="gouv"></div>
+<h2>Chapitre IV : Karl, Ludovic, Alexandra à quatorze ans</h2><div class="ligne" id="autres"></div>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script src="../js/portraits-persos.js"></script>
+<script>
+const LC=window.LA_COLONIE;
+function fig(zone,cle,v,expr,titre){const f=document.createElement('figure');const c=document.createElement('canvas');f.appendChild(c);const cap=document.createElement('figcaption');cap.textContent=titre;f.appendChild(cap);document.getElementById(zone).appendChild(f);LC.animerPersonnage(c,cle,'default',v,expr);}
+LC.PERSONNAGES.gouverneur.expressions.forEach(e=>fig('gouv','gouverneur',0,e,LC.EXPRESSIONS_PERSOS[e]||e));
+[['karl','neutre','Karl Strategger'],['ludovic','neutre','Ludovic'],['alexandra-ado','neutre','Alexandra, 14 ans'],['alexandra-ado','determination','Alexandra, déterminée']].forEach(([k,e,t])=>fig('autres',k,0,e,t));
+</script></body></html>

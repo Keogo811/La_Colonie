@@ -60,6 +60,7 @@
         <button id="b-arbre-titre">Arbre des choix</button>
         <button id="b-plein">Plein écran</button>
         <button id="b-apropos">À propos</button>
+        <button id="b-code" class="discret">Code</button>
       </div>
       <p class="credit">D'après le roman de Keogo</p>
     </div>
@@ -118,8 +119,21 @@
         <button id="m-plein">Plein écran</button>
         <button id="m-chapitre">Recommencer le chapitre</button>
         <button id="m-titre">Retour au titre</button>
+        <button id="m-code" class="discret">Code</button>
       </div>
       <p class="note">La partie est sauvegardée au début de chaque scène.</p>
+    </div>
+  </div>
+
+  <div id="code" class="voile" hidden>
+    <div class="fenetre">
+      <h2>Code</h2>
+      <form id="code-form" autocomplete="off">
+        <input id="code-champ" type="text" spellcheck="false" autocapitalize="off" placeholder="…">
+        <button type="submit">Valider</button>
+      </form>
+      <p id="code-retour" class="note"></p>
+      <button class="fermer">Fermer</button>
     </div>
   </div>
 
@@ -165,6 +179,14 @@
 <script src="data/ch3/07-hiver.js"></script>
 <script src="data/ch3/08-retours.js"></script>
 <script src="data/ch3/09-nuits.js"></script>
+<script src="data/ch4/01-onze.js"></script>
+<script src="data/ch4/02-douze.js"></script>
+<script src="data/ch4/03-treize.js"></script>
+<script src="data/ch4/04-duc.js"></script>
+<script src="data/ch4/05-confidences.js"></script>
+<script src="data/ch4/06-trieres.js"></script>
+<script src="data/ch4/07-deportation.js"></script>
+<script src="data/ch4/08-generosite.js"></script>
 <script src="js/arbre.js"></script>
 <script src="js/ecran.js"></script>
 </body>

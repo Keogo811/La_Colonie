@@ -70,34 +70,43 @@
       R.entrer(scene, true);
     },
     allerALaScene(id) {
-      const snap = A.scenes[id]; if (!snap) return;
       const ch = chapitreDe(id);
+      let snap = A.scenes[id];
+      if (!snap) {
+        if (!A.debloque) return;
+        // mode auteur : scène jamais vue, on part de l'état de la scène vue la plus proche avant elle
+        const avant = ordreScenes.slice(0, ordreScenes.indexOf(id)).reverse().find(x => A.scenes[x]);
+        snap = avant ? copie(A.scenes[avant]) : LC.etatInitial();
+        snap.chapitre = ch; snap.scene = id;
+      }
       LC.etat = copie(snap);
-      LC.etat.reprise = A.reprises[ch] ? copie(A.reprises[ch]) : null;
+      LC.etat.reprise = A.reprises[ch] ? copie(A.reprises[ch]) : (A.debloque ? copie(snap) : null);
       R.rejeu = null;
       R.entrer(id, true);
     },
+    debloquer() { A.debloque = true; ecrire(); },
+    estDebloque: () => !!A.debloque,
     oublier() { A = {}; lire(); try { localStorage.removeItem(CLE); } catch (e) { } }
   };
 
   /* ---------- l'écran de l'arbre ---------- */
   const $ = id => document.getElementById(id);
   const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const TITRES = { 1: 'La préceptrice étrangère', 2: 'Feu sur Vermillon', 3: 'Les fruits de l\'éducation', 4: '', 5: '', 6: '', 7: '' };
+  const TITRES = { 1: 'La préceptrice étrangère', 2: 'Feu sur Vermillon', 3: 'Les fruits de l\'éducation', 4: 'L\'automne du Duc', 5: '', 6: '', 7: '' };
   const ROMAINS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
   function texteOption(o) {
     let t; try { t = typeof o.t === 'function' ? o.t(LC.etat) : o.t; } catch (e) { t = '…'; }
     t = String(t).replace(/^«\s*|\s*»$/g, '');
     return t.length > 90 ? t.slice(0, 88) + '…' : t;
   }
-  function nomScene(id) { const s = LC.scenes[id]; return (s.nomLieu || id) + (s.adel === false ? ' (sans Adelheid)' : ''); }
+  function nomScene(id) { const s = LC.scenes[id]; let n = s.nomLieu; if (typeof n === 'function') { try { n = n(LC.etat); } catch (e) { n = null; } } return (n || id) + (s.adel === false ? ' (sans Adelheid)' : ''); }
 
   let selection = null;
   LC.arbre.ouvrir = function () {
     const chapitres = Array.from(new Set(ordreScenes.map(chapitreDe))).filter(Boolean).sort();
     let html = '';
     chapitres.forEach(ch => {
-      const fini = A.finis.includes(ch);
+      const fini = A.finis.includes(ch) || !!A.debloque, libre = !!A.debloque;
       const scenes = ordreScenes.filter(id => chapitreDe(id) === ch && LC.scenes[id].lignes.length > 2);
       const vues = scenes.filter(id => A.scenes[id]);
       if (!vues.length && !fini) { html += `<section class="a-chap verrou"><h3>Chapitre ${ROMAINS[ch]} <small>${echapper(TITRES[ch] || '')}</small></h3><p class="note">Pas encore atteint.</p></section>`; return; }
@@ -110,12 +119,15 @@
         const s = LC.scenes[id], vue = !!A.scenes[id];
         if (!vue && !fini) return;
         if (s.acte && s.acte !== acte) { acte = s.acte; html += `<div class="a-acte">Acte ${acte}</div>`; }
-        html += `<div class="a-scene${vue ? '' : ' jamais'}"><button class="a-nom" data-scene="${vue ? id : ''}" ${vue ? '' : 'disabled'}>${echapper(nomScene(id))}</button>`;
+        const ouverte = vue || libre;
+        html += `<div class="a-scene${vue ? '' : ' jamais'}"><button class="a-nom" data-scene="${ouverte ? id : ''}" ${ouverte ? '' : 'disabled'}>${echapper(nomScene(id))}</button>`;
         choixParScene[id].forEach(L => {
           const p = A.points[L.id];
           if (!p && !fini) return;
           html += `<div class="a-choix${p ? '' : ' jamais'}">`;
-          html += `<button class="a-point" data-point="${p ? L.id : ''}" ${p ? '' : 'disabled'} title="${p ? 'Reprendre à ce choix' : 'Choix jamais atteint'}">◆</button>`;
+          if (p) html += `<button class="a-point" data-point="${L.id}" title="Reprendre à ce choix">◆</button>`;
+          else if (libre) html += `<button class="a-point" data-scene="${id}" title="Choix jamais atteint : reprendre au début de la scène">◇</button>`;
+          else html += `<button class="a-point" disabled title="Choix jamais atteint">◆</button>`;
           L.options.forEach((o, n) => {
             const pris = p && p.pris.includes(n), vu = p && (p.vus || []).includes(n);
             html += `<span class="a-opt${pris ? ' pris' : vu ? ' vu' : ' cache'}${o.si ? ' cond' : ''}">${echapper(texteOption(o))}</span>`;
@@ -126,6 +138,7 @@
       });
       html += '</section>';
     });
+    if (A.debloque) html = '<p class="note">Arbre débloqué (code auteur). Une scène jamais jouée part de l\'état de la dernière scène jouée avant elle.</p>' + html;
     $('arbre-contenu').innerHTML = html;
     selection = null; majPied();
     $('arbre').hidden = false;

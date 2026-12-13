@@ -18,6 +18,9 @@
   // Les gains de jauge sont ralentis pour que Colonie, Famille et Alexandra montent sur plusieurs chapitres.
   // Les baisses et les soupçons ne sont pas ralentis.
   LC.ECHELLE_GAINS = { colonie: 0.45, famille: 0.6, alexandra: 0.6 };
+  // Le chapitre IV est long (quatre ans) : ses gains sont encore ralentis, pour garder de la marge aux chapitres V à VII.
+  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 } };
+  const echelleChap = (cle) => { const c = LC.ECHELLE_CHAPITRE[LC.etat.chapitre]; return c && c[cle] != null ? c[cle] : 1; };
 
   /* Paliers de la jauge Colonie (validés par Keogo) :
      0 : un assassin est envoyé (échec) · moins de 25 : méfiance des agents, plus aucun soutien, informations coupées
@@ -57,10 +60,10 @@
     JAUGES.forEach(j => {
       if (typeof fx[j] === 'number' && fx[j]) {
         let d = fx[j];
-        if (d > 0 && LC.ECHELLE_GAINS[j]) d = Math.max(1, Math.round(d * LC.ECHELLE_GAINS[j]));
+        if (d > 0 && LC.ECHELLE_GAINS[j]) d = Math.max(1, Math.round(d * LC.ECHELLE_GAINS[j] * echelleChap(j)));
         const av = e.jauges[j]; e.jauges[j] = borne(av + d, 0, 100); if (e.jauges[j] !== av) variations[j] = e.jauges[j] - av; }
     });
-    if (fx.traits) TRAITS.forEach(t => { const d0 = fx.traits[t]; if (typeof d0 === 'number' && d0) { const d = d0 > 0 ? d0 * LC.ECHELLE_TRAITS : d0; e.traits[t] = Math.round(borne(e.traits[t] + d, 0, LC.TRAIT_MAX) * 10) / 10; variations['trait:' + t] = d0; } });
+    if (fx.traits) TRAITS.forEach(t => { const d0 = fx.traits[t]; if (typeof d0 === 'number' && d0) { const d = d0 > 0 ? d0 * LC.ECHELLE_TRAITS * echelleChap('traits') : d0; e.traits[t] = Math.round(borne(e.traits[t] + d, 0, LC.TRAIT_MAX) * 10) / 10; variations['trait:' + t] = d0; } });
     if (fx.rel) Object.keys(fx.rel).forEach(p => { e.rel[p] = borne((e.rel[p] || 0) + fx.rel[p], -5, 5); });
     if (fx.drapeaux) Object.assign(e.drapeaux, fx.drapeaux);
     if (fx.fn) fx.fn(e);
@@ -127,6 +130,7 @@
       LC.etat.reprise = copie(LC.etat);
     }
     LC.etat.scene = id;
+    if (s.age != null) LC.etat.drapeaux.ageAlex = s.age;   // l'âge d'Alexandra, pour les reprises depuis l'arbre
     LC.sauver();
     R.chemin = [];
     if (LC.arbre) LC.arbre.entreeScene(s, depuisSauvegarde);
@@ -147,7 +151,7 @@
         case 'sort': LC.ui.sort(L.qui); break;
         case 'expr': LC.ui.expr(L.qui, L.e); break;
         case 'lieu': LC.ui.lieu(L.lieu); break;
-        case 'effet': if (!R.rejeu) LC.ui.effet(L.nom); break;
+        case 'effet': if (!R.rejeu) LC.ui.effet(L.nom); else if (LC.ui.persistant && LC.ui.persistant(L.nom)) LC.ui.effet(L.nom, true); break;
         case 'adel': LC.ui.adel(L.visible, L.look); break;
         case 'effets': { const v = LC.appliquerEffets(L.fx); if (!R.rejeu) LC.ui.variations(v); break; }
         case 'si': R.pile.push({ l: (L.test(LC.etat) ? L.alors : L.sinon) || [], i: 0 }); break;

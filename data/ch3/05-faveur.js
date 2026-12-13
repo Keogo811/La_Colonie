@@ -207,7 +207,7 @@
     P('Un an. Elle tient debout. Elle compte sans boulier. Elle joue aux échecs, elle a vu le fondateur pleurer dans la plaine, elle danse avec qui elle veut.'),
     P('Le Gouverneur appellera ça une réussite.'),
     P('Moi, je ne sais plus très bien comment appeler ça.'),
-    FIN()
+    FIN('c4_ouverture')
   ]);
 
   LC.bilans[3] = function (e) {
@@ -225,7 +225,7 @@
     if (d.duchesseEnnemie || d.duchesseDenoncee) l.push('La Duchesse est devenue une ennemie' + (d.duchesseDenoncee ? ', et la Colonie connaît son nom.' : '.'));
     else if (d.confidenceDuchesse2) l.push('La Duchesse te croit à moitié.');
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
-    l.push(`Tentatives : ${e.tentatives || 1}. Le chapitre IV n'est pas encore écrit.`);
+    l.push(`Tentatives : ${e.tentatives || 1}.`);
     return l.filter(Boolean);
   };
 })();
