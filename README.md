@@ -86,7 +86,7 @@ Tout est dessiné en code, sans aucun fichier image :
 - **portraits** : en 96 × 96, avec plusieurs tenues, expressions et animations (clignements, regards, souffle) ;
 - **décors** : 256 × 80, animés (flammes, neige, bannières, fumées).
 
-Sur l'écran titre, Adelheid, de trois quarts, en uniforme, fusil dans le dos, fixe le joueur sous sa visière ; son regard se déplace dans l'ombre.
+Sur l'écran titre, Adelheid (son portrait du jeu, prolongé jusqu'aux hanches) attend en uniforme, fusil dans le dos. Une bande d'ombre couvre son visage : seuls ses yeux en sortent, et son regard se déplace.
 
 ## Le son
 
