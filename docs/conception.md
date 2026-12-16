@@ -522,6 +522,10 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
   Quand la Direktorin entre, la musique passe à l'oppressante.
 - **Fonds d'ambiance :** vent, feu, foule, radio, machines, pluie, eau, nuit.
 - **Bruitages :** tous les `EFFET()` (tir, mort, mort-balle, découpe, secousse, éclair, flash, coup, sang, alarme, lettre…). S'y ajoute une liste prudente de mots de la narration : coups de feu, porte, cloche, glas, chevaux, moteur, radio, verre, lames, chiens, pas, etc.
+- **Bruitages de combat lus dans la narration :**
+  - tirs, rafales, explosions, coups d'épée ou de hache, morts et chutes ;
+  - une ligne peut en jouer deux à la suite, par exemple un tir puis une chute ;
+  - pas de doublon : si un `EFFET()` du script suit la ligne ou vient d'être joué, la narration ne rejoue pas le même son.
 - **Choix d'une scène :** une scène peut imposer `musique: 'deuil'` ou `ambiance: 'vent'` (ou `null`).
 - **Réglages :**
   - bouton « Son » (touche M) ;

@@ -116,6 +116,13 @@
     radio(t) { bruit(t, 1.4, { filtre: 'bandpass', f: 2400, q: 1.5, gain: 0.18, a: 0.05 }); ton(t, 1.2, { type: 'square', f: 1100, gain: 0.02, filtre: 2000 }); },
     verre(t) { for (let k = 0; k < 9; k++) ton(t + Math.random() * 0.4, 0.4 + Math.random() * 0.6, { f: 2500 + Math.random() * 3500, gain: 0.05, a: 0.001, rev: 0.4 }); bruit(t, 0.2, { filtre: 'highpass', f: 3000, gain: 0.3 }); },
     lames(t) { for (let k = 0; k < 3; k++) { const tt = t + k * 0.42; [1, 2.3, 3.9, 5.1].forEach((r, i) => ton(tt, 0.7, { f: 620 * r, gain: 0.07 / (i + 1), a: 0.001, rev: 0.4 })); bruit(tt, 0.05, { filtre: 'highpass', f: 3000, gain: 0.3 }); } },
+    explosion(t) { bruit(t, 0.1, { f: 2500, gain: 0.5 }); bruit(t, 1.8, { f: 350, f2: 45, gain: 0.75, a: 0.02, rev: 0.5 }); ton(t, 1.2, { f: 60, f2: 30, gain: 0.6 }); for (let k = 0; k < 5; k++) bruit(t + 0.3 + Math.random() * 0.9, 0.05, { filtre: 'highpass', f: 2500, gain: 0.1 }); },
+    epee(t) {          // une lame qui frappe : sifflement, choc métallique, résonance
+      bruit(t, 0.12, { filtre: 'bandpass', f: 3500, f2: 1200, q: 2, gain: 0.25 });
+      [1, 2.31, 3.87, 5.13, 7.2].forEach((r, i) => ton(t + 0.1, 0.9 - i * 0.12, { f: 540 * r * (0.97 + Math.random() * 0.06), gain: 0.09 / (i + 1), a: 0.001, rev: 0.45 }));
+      bruit(t + 0.1, 0.05, { filtre: 'highpass', f: 2800, gain: 0.45 });
+      if (Math.random() < 0.6) { const t2 = t + 0.35 + Math.random() * 0.2; [1, 2.4, 4.1].forEach((r, i) => ton(t2, 0.6, { f: 610 * r, gain: 0.06 / (i + 1), a: 0.001, rev: 0.4 })); bruit(t2, 0.04, { filtre: 'highpass', f: 3000, gain: 0.3 }); }
+    },
     rafale(t) { for (let k = 0; k < 9; k++) { const tt = t + k * 0.075; bruit(tt, 0.06, { filtre: 'highpass', f: 1600, gain: 0.5 }); bruit(tt, 0.12, { f: 700, f2: 150, gain: 0.4 }); } bruit(t + 0.7, 0.9, { f: 400, f2: 100, gain: 0.1, rev: 0.5 }); },
     tirsLoin(t) { for (let k = 0; k < 5; k++) bruit(t + k * 0.35 + Math.random() * 0.3, 0.5, { f: 500, f2: 120, gain: 0.25, rev: 0.6 }); },
     tonnerre(t) { bruit(t, 4, { f: 200, f2: 40, gain: 0.6, a: 0.6, rev: 0.5 }); },
@@ -369,27 +376,32 @@
   }
 
   /* ---------- bruitages tirés de la narration ---------- */
+  // Bruitages tirés de la narration. Chaque entrée : expression, effet, famille (pour ne pas doubler un EFFET() du script).
+  // Les combats d'abord (tirs, explosions, lames, morts), puis les bruits du décor. Une ligne peut en déclencher deux, dans l'ordre.
   const MOTS = [
-    [/coups? de feu|une détonation|un coup de fusil|tire une fois|tire deux fois/i, 'tirsLoin'],
-    [/rafale|la mitrailleuse (crache|tire|ouvre)/i, 'rafale'],
-    [/explos|un obus|la grenade/i, 'secousse'],
+    [/\brafales?\b|MG ?42 (tire|crache|balaie|ouvre)|mitrailleuses? (tire|crache|balaie|ouvre)|vide (le|son) chargeur/i, 'rafale', 'tir'],
+    [/coups? de feu|détonations?|fusillade|coups? de fusil|coups? de pistolet|ouvre(nt)? le feu|fait feu|font feu|\b(une|la|les|des|deux|trois) balles?\b|\b(tire|tirent|tira|tirèrent)\b(?! (dessus|sur (sa|la|une|son) (cigarette|pipe)|la langue|les rideaux?|le rideau|une chaise|un tabouret|la chaise|la porte derrière))|\btirez\b|\bfeu !/i, 'tir', 'tir'],
+    [/explos|\bobus\b|déflagration|grenades?\b|sautent en l'air|saute en l'air|fait sauter|font sauter|le pont saute/i, 'explosion', 'secousse'],
+    [/lames? s'(abat|entrechoqu|enfonce)|fer contre fer|croise(nt)? le fer|coups? d'épée|l'épée (s'abat|frappe|tranche|heurte|pare|s'enfonce|siffle|ricoche)|d'estoc|\bde taille\b|pare le coup|pare la lame|la hache (s'abat|frappe|tombe|s'enfonce)|coups? de hache|transperce (la|le|sa|son) (poitrine|ventre|gorge|cuirasse|cou|flanc|épaule)|\btranche\b|égorge|dégaine|tire l'épée|tire son épée|tirent l'épée|les épées/i, 'epee', 'lame'],
+    [/\btombe(nt)? (mort|morts|en arrière|à genoux|à la renverse|dans l'herbe|dans la boue|face contre|contre|sur le dos|sur les pavés|de cheval|de sa selle)|s'effondre|s'écroule|\bmeurt\b|\bmeurent\b|est tué|sont tués|abattu|s'affaisse|ne se relève pas/i, 'chute', 'mort'],
     [/(frappe|frappent|cogne) à la porte|on frappe/i, 'frappe'],
-    [/la porte (s'ouvre|se referme|claque|s'est ouverte)|claque la porte|pousse la porte/i, 'porte'],
+    [/la porte (s'ouvre|se referme|claque|s'est ouverte)|claque la porte|pousse la porte|enfonce la porte/i, 'porte'],
     [/\bglas\b/i, 'glas'],
-    [/\bcloches?\b/i, 'cloche'],
-    [/au galop|des sabots|les chevaux (arrivent|passent)|cavaliers arrivent/i, 'chevaux'],
-    [/\bmoteur|les chenilles|un camion|le char (avance|démarre|recule)/i, 'moteur'],
+    [/cloches? (sonne|sonnent|se met|se mettent)|son d'une cloche|la cloche (tombe|sonne)|sonner les cloches|le tocsin/i, 'cloche'],
+    [/au galop|des sabots|les chevaux (arrivent|passent|chargent)|cavaliers (arrivent|chargent)|\bcharge\b de cavalerie|la cavalerie charge/i, 'chevaux'],
+    [/\bmoteur|les chenilles|un camion|le char (avance|démarre|recule|tourne)/i, 'moteur'],
     [/grésill|la radio crache|le casque siffle/i, 'radio'],
-    [/le verre (se brise|éclate)|vitre (vole|éclate)/i, 'verre'],
-    [/fer contre fer|les lames|croisent le fer|l'épée (frappe|heurte)/i, 'lames'],
+    [/le verre (se brise|éclate)|vitres? (vole|volent|éclate|éclatent)/i, 'verre'],
     [/\btonnerre\b/i, 'tonnerre'],
     [/un chien aboie|des chiens aboient/i, 'chien'],
-    [/un cri,|un hurlement|hurle\b/i, 'cri'],
+    [/(?<!sans )un cri\b|un hurlement|\bhurle\b|\bhurlent\b|\bcrie\b de douleur/i, 'cri'],
     [/des bottes|des pas dans le couloir|bruit de pas/i, 'pas'],
-    [/lance-flammes (crache|s'allume)|le jet de feu/i, 'lanceFlammes'],
-    [/prend feu|les flammes montent|ça brûle/i, 'feuPrise'],
+    [/lance-flammes (crache|s'allume)|le jet de feu|lance-flammes crache/i, 'lanceFlammes'],
+    [/prend feu|les flammes montent|ça brûle|s'embrase/i, 'feuPrise'],
     [/le papier|déplie la lettre|décachète/i, 'lettre']
   ];
+  const FAMILLE_EFFET = { tir: 'tir', 'mort-balle': 'tir', rafale: 'tir', secousse: 'secousse', eclair: 'secousse', decoupe: 'lame', mort: 'mort', coup: 'mort' };
+  const derniereFamille = {};
   let dernierMot = 0;
 
   /* ---------- interface publique ---------- */
@@ -404,6 +416,9 @@
     volume(cle, v) { reglage[cle] = v; sauver(); if (ctx) { busMus.gain.value = reglage.musique; busAmb.gain.value = reglage.musique * 0.9; busFx.gain.value = reglage.effets; } },
     effet(nom) {
       if (!pret()) return; const base = String(nom).split(':')[0];
+      const fam = FAMILLE_EFFET[base];
+      if (fam && Date.now() - (derniereFamille[fam] || 0) < 1200) return;      // la narration vient de le jouer
+      if (fam) derniereFamille[fam] = Date.now();
       if (FX[base]) FX[base](ctx.currentTime + 0.02);
     },
     scene(s) { sceneMus = null; choisir(valeur(s.lieu), s); },
@@ -411,10 +426,19 @@
     entre(qui) { if (qui === 'eva' && sceneMus !== 'oppression') { sceneMus = 'oppression'; jouerMusique('oppression'); } },
     musique: jouerMusique,
     fond: jouerFond,
-    texte(t) {
+    texte(t, aVenir) {
       if (!pret() || typeof t !== 'string') return;
-      const maintenant = Date.now(); if (maintenant - dernierMot < 2500) return;
-      for (const [re, fx] of MOTS) if (re.test(t)) { dernierMot = maintenant; FX[fx](ctx.currentTime + 0.05); return; }
+      const prevus = new Set((aVenir || []).map(n => FAMILLE_EFFET[String(n).split(':')[0]]).filter(Boolean));   // l'EFFET() qui suit la ligne jouera lui-même le son
+      const maintenant = Date.now(); if (maintenant - dernierMot < 900) return;
+      let n = 0, d = 0.05;
+      for (const [re, fx, fam] of MOTS) {
+        if (n >= 2 || !re.test(t)) continue;
+        if (fam && (prevus.has(fam) || maintenant - (derniereFamille[fam] || 0) < 1800)) continue;      // l'EFFET() du script vient de le jouer
+        if (n === 1 && !fam) continue;                                               // un seul bruit de décor par ligne
+        FX[fx](ctx.currentTime + d); n++; d += fx === 'tir' || fx === 'rafale' ? 0.45 : 0.3;
+        if (fam) derniereFamille[fam] = maintenant;
+      }
+      if (n) dernierMot = maintenant;
     },
     echec() { jouerFond(null); jouerMusique('deuil'); if (pret()) FX.echec(ctx.currentTime); },
     fin() { if (pret()) FX.finChapitre(ctx.currentTime); },

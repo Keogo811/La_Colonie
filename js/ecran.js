@@ -193,7 +193,11 @@
     viderChoix();
     etatEcran.histo.push({ c: classe, nom: hnom, t });
     if (etatEcran.histo.length > 400) etatEcran.histo.shift();
-    if (LC.son && L.type === 'n' && !etatEcran.rapide) LC.son.texte(t);
+    if (LC.son && L.type === 'n' && !etatEcran.rapide) {
+      const f = R.pile && R.pile[R.pile.length - 1], aVenir = [];
+      if (f) for (let k = f.i; k < Math.min(f.l.length, f.i + 4); k++) { const x = f.l[k]; if (!x || ['n', 'p', 'a', 'd', 'voix', 'choix'].includes(x.type)) break; if (x.type === 'effet') aVenir.push(x.nom); }
+      LC.son.texte(t, aVenir);
+    }
     ecrire(t);
   };
 
