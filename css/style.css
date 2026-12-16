@@ -128,7 +128,7 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 
 #titre #titre-decor { position: absolute; left: 0; top: 0; width: 100%; height: 400px; object-fit: cover; opacity: .55; }
 #titre::after { content: ''; position: absolute; left: 0; right: 0; top: 200px; height: 200px; background: linear-gradient(180deg, transparent, #050407); pointer-events: none; }
-#titre-adel { position: absolute; right: 0; bottom: 0; width: 480px; height: 720px; z-index: 1; pointer-events: none; }
+#titre-adel { position: absolute; right: 0; bottom: 0; width: 500px; height: 720px; z-index: 1; pointer-events: none; }
 #titre::before { content: ''; position: absolute; right: 0; top: 0; width: 620px; height: 100%; background: linear-gradient(90deg, transparent, rgba(5,4,7,.85) 45%); z-index: 1; pointer-events: none; }
 .titre-contenu { position: relative; z-index: 2; text-align: center; width: 760px; margin: 80px 440px 0 0; }
 .titre-contenu .menu { width: 520px; margin: 0 auto; }

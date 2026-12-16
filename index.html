@@ -9,7 +9,7 @@
 <title>La Colonie</title>
 <meta name="description" content="Visual novel tiré du roman La Colonie de Keogo.">
 <meta http-equiv="Cache-Control" content="no-cache">
-<link rel="stylesheet" href="css/style.css?v=11.5">
+<link rel="stylesheet" href="css/style.css?v=11.6">
 <script>
 /* Si un fichier du jeu plante (vieux fichier en cache, navigateur trop ancien…), on l'écrit à l'écran au lieu de rester noir. */
 window.addEventListener('error', function (ev) {
@@ -61,7 +61,7 @@ window.addEventListener('error', function (ev) {
   <!-- ===== ÉCRANS PAR-DESSUS ===== -->
   <div id="titre" class="voile plein">
     <canvas id="titre-decor" width="256" height="80"></canvas>
-    <canvas id="titre-adel" width="96" height="144" aria-hidden="true"></canvas>
+    <canvas id="titre-adel" width="100" height="144" aria-hidden="true"></canvas>
     <div class="titre-contenu">
       <h1>LA COLONIE</h1>
       <p class="sous-titre">« L'éducation est la plus redoutable des armes de conquête. »</p>
@@ -75,7 +75,7 @@ window.addEventListener('error', function (ev) {
         <button id="b-apropos">À propos</button>
         <button id="b-code" class="discret">Code</button>
       </div>
-      <p class="credit">D'après le roman de Keogo · <span id="version">version 11.5</span> · chapitres I à XI</p>
+      <p class="credit">D'après le roman de Keogo · <span id="version">version 11.6</span> · chapitres I à XI</p>
     </div>
   </div>
 
@@ -211,90 +211,90 @@ window.addEventListener('error', function (ev) {
 <div id="tourner">Tourne ton écran à l'horizontale.</div>
 
 
-<script src="js/portraits-base.js?v=11.5"></script>
-<script src="js/portraits-adelheid.js?v=11.5"></script>
-<script src="js/titre-adel.js?v=11.5"></script>
-<script src="js/portraits-persos.js?v=11.5"></script>
-<script src="js/decors.js?v=11.5"></script>
-<script src="js/script.js?v=11.5"></script>
-<script src="js/vn.js?v=11.5"></script>
-<script src="data/distribution.js?v=11.5"></script>
-<script src="data/ch1/01-route.js?v=11.5"></script>
-<script src="data/ch1/02-banquet.js?v=11.5"></script>
-<script src="data/ch1/03-premiere-nuit.js?v=11.5"></script>
-<script src="data/ch1/04-premiere-lecon.js?v=11.5"></script>
-<script src="data/ch1/05-semaines.js?v=11.5"></script>
-<script src="data/ch1/06-terres.js?v=11.5"></script>
-<script src="data/ch1/07-lettre.js?v=11.5"></script>
-<script src="data/ch2/01-alerte.js?v=11.5"></script>
-<script src="data/ch2/02-expedition.js?v=11.5"></script>
-<script src="data/ch2/03-clairiere.js?v=11.5"></script>
-<script src="data/ch2/04-retour.js?v=11.5"></script>
-<script src="data/ch2/05-haltes.js?v=11.5"></script>
-<script src="data/ch3/01-verrier.js?v=11.5"></script>
-<script src="data/ch3/02-projection.js?v=11.5"></script>
-<script src="data/ch3/03-lothar.js?v=11.5"></script>
-<script src="data/ch3/04-examen.js?v=11.5"></script>
-<script src="data/ch3/05-faveur.js?v=11.5"></script>
-<script src="data/ch3/06-saisons.js?v=11.5"></script>
-<script src="data/ch3/07-hiver.js?v=11.5"></script>
-<script src="data/ch3/08-retours.js?v=11.5"></script>
-<script src="data/ch3/09-nuits.js?v=11.5"></script>
-<script src="data/ch4/01-onze.js?v=11.5"></script>
-<script src="data/ch4/02-douze.js?v=11.5"></script>
-<script src="data/ch4/03-treize.js?v=11.5"></script>
-<script src="data/ch4/04-duc.js?v=11.5"></script>
-<script src="data/ch4/05-confidences.js?v=11.5"></script>
-<script src="data/ch4/06-trieres.js?v=11.5"></script>
-<script src="data/ch4/07-deportation.js?v=11.5"></script>
-<script src="data/ch4/08-generosite.js?v=11.5"></script>
-<script src="data/ch5/01-gloire.js?v=11.5"></script>
-<script src="data/ch5/02-huile.js?v=11.5"></script>
-<script src="data/ch5/03-piliers.js?v=11.5"></script>
-<script src="data/ch5/04-riviere.js?v=11.5"></script>
-<script src="data/ch5/05-trieres.js?v=11.5"></script>
-<script src="data/ch6/01-sang.js?v=11.5"></script>
-<script src="data/ch6/02-massacre.js?v=11.5"></script>
-<script src="data/ch6/03-merite.js?v=11.5"></script>
-<script src="data/ch6/04-coercition.js?v=11.5"></script>
-<script src="data/ch6/05-ombres.js?v=11.5"></script>
-<script src="data/ch6/06-veilles.js?v=11.5"></script>
-<script src="data/ch7/01-assaut.js?v=11.5"></script>
-<script src="data/ch7/02-attente.js?v=11.5"></script>
-<script src="data/ch7/03-siege.js?v=11.5"></script>
-<script src="data/ch7/04-trophee.js?v=11.5"></script>
-<script src="data/ch8/01-suzerain.js?v=11.5"></script>
-<script src="data/ch8/02-tutelle.js?v=11.5"></script>
-<script src="data/ch8/03-trieres.js?v=11.5"></script>
-<script src="data/ch8/04-romen.js?v=11.5"></script>
-<script src="data/ch8/05-routes.js?v=11.5"></script>
-<script src="data/ch8/06-entre-deux.js?v=11.5"></script>
-<script src="data/ch8/07-veillees.js?v=11.5"></script>
-<script src="data/ch9/01-grandir.js?v=11.5"></script>
-<script src="data/ch9/02-insurrection.js?v=11.5"></script>
-<script src="data/ch9/03-radicaux.js?v=11.5"></script>
-<script src="data/ch9/04-reformateurs.js?v=11.5"></script>
-<script src="data/ch9/05-medieval.js?v=11.5"></script>
-<script src="data/ch9/07-supplements.js?v=11.5"></script>
-<script src="data/ch9/08-epaisseur.js?v=11.5"></script>
-<script src="data/ch9/09-camps.js?v=11.5"></script>
-<script src="data/ch9/10-cave.js?v=11.5"></script>
-<script src="data/ch9/06-bilan.js?v=11.5"></script>
-<script src="data/ch10/01-traque.js?v=11.5"></script>
-<script src="data/ch10/02-deuil.js?v=11.5"></script>
-<script src="data/ch10/03-vermillon.js?v=11.5"></script>
-<script src="data/ch10/04-reformateurs.js?v=11.5"></script>
-<script src="data/ch10/05-medieval.js?v=11.5"></script>
-<script src="data/ch10/06-bilan.js?v=11.5"></script>
-<script src="data/ch11/01-ordres.js?v=11.5"></script>
-<script src="data/ch11/02-colonie.js?v=11.5"></script>
-<script src="data/ch11/03-alexandra.js?v=11.5"></script>
-<script src="data/ch11/04-veille.js?v=11.5"></script>
-<script src="data/ch11/05-reformateurs.js?v=11.5"></script>
-<script src="data/ch11/06-bilan.js?v=11.5"></script>
-<script src="js/arbre.js?v=11.5"></script>
-<script src="js/son.js?v=11.5"></script>
-<script src="js/ecran.js?v=11.5"></script>
-<script src="js/sauvegarde.js?v=11.5"></script>
+<script src="js/portraits-base.js?v=11.6"></script>
+<script src="js/portraits-adelheid.js?v=11.6"></script>
+<script src="js/titre-adel.js?v=11.6"></script>
+<script src="js/portraits-persos.js?v=11.6"></script>
+<script src="js/decors.js?v=11.6"></script>
+<script src="js/script.js?v=11.6"></script>
+<script src="js/vn.js?v=11.6"></script>
+<script src="data/distribution.js?v=11.6"></script>
+<script src="data/ch1/01-route.js?v=11.6"></script>
+<script src="data/ch1/02-banquet.js?v=11.6"></script>
+<script src="data/ch1/03-premiere-nuit.js?v=11.6"></script>
+<script src="data/ch1/04-premiere-lecon.js?v=11.6"></script>
+<script src="data/ch1/05-semaines.js?v=11.6"></script>
+<script src="data/ch1/06-terres.js?v=11.6"></script>
+<script src="data/ch1/07-lettre.js?v=11.6"></script>
+<script src="data/ch2/01-alerte.js?v=11.6"></script>
+<script src="data/ch2/02-expedition.js?v=11.6"></script>
+<script src="data/ch2/03-clairiere.js?v=11.6"></script>
+<script src="data/ch2/04-retour.js?v=11.6"></script>
+<script src="data/ch2/05-haltes.js?v=11.6"></script>
+<script src="data/ch3/01-verrier.js?v=11.6"></script>
+<script src="data/ch3/02-projection.js?v=11.6"></script>
+<script src="data/ch3/03-lothar.js?v=11.6"></script>
+<script src="data/ch3/04-examen.js?v=11.6"></script>
+<script src="data/ch3/05-faveur.js?v=11.6"></script>
+<script src="data/ch3/06-saisons.js?v=11.6"></script>
+<script src="data/ch3/07-hiver.js?v=11.6"></script>
+<script src="data/ch3/08-retours.js?v=11.6"></script>
+<script src="data/ch3/09-nuits.js?v=11.6"></script>
+<script src="data/ch4/01-onze.js?v=11.6"></script>
+<script src="data/ch4/02-douze.js?v=11.6"></script>
+<script src="data/ch4/03-treize.js?v=11.6"></script>
+<script src="data/ch4/04-duc.js?v=11.6"></script>
+<script src="data/ch4/05-confidences.js?v=11.6"></script>
+<script src="data/ch4/06-trieres.js?v=11.6"></script>
+<script src="data/ch4/07-deportation.js?v=11.6"></script>
+<script src="data/ch4/08-generosite.js?v=11.6"></script>
+<script src="data/ch5/01-gloire.js?v=11.6"></script>
+<script src="data/ch5/02-huile.js?v=11.6"></script>
+<script src="data/ch5/03-piliers.js?v=11.6"></script>
+<script src="data/ch5/04-riviere.js?v=11.6"></script>
+<script src="data/ch5/05-trieres.js?v=11.6"></script>
+<script src="data/ch6/01-sang.js?v=11.6"></script>
+<script src="data/ch6/02-massacre.js?v=11.6"></script>
+<script src="data/ch6/03-merite.js?v=11.6"></script>
+<script src="data/ch6/04-coercition.js?v=11.6"></script>
+<script src="data/ch6/05-ombres.js?v=11.6"></script>
+<script src="data/ch6/06-veilles.js?v=11.6"></script>
+<script src="data/ch7/01-assaut.js?v=11.6"></script>
+<script src="data/ch7/02-attente.js?v=11.6"></script>
+<script src="data/ch7/03-siege.js?v=11.6"></script>
+<script src="data/ch7/04-trophee.js?v=11.6"></script>
+<script src="data/ch8/01-suzerain.js?v=11.6"></script>
+<script src="data/ch8/02-tutelle.js?v=11.6"></script>
+<script src="data/ch8/03-trieres.js?v=11.6"></script>
+<script src="data/ch8/04-romen.js?v=11.6"></script>
+<script src="data/ch8/05-routes.js?v=11.6"></script>
+<script src="data/ch8/06-entre-deux.js?v=11.6"></script>
+<script src="data/ch8/07-veillees.js?v=11.6"></script>
+<script src="data/ch9/01-grandir.js?v=11.6"></script>
+<script src="data/ch9/02-insurrection.js?v=11.6"></script>
+<script src="data/ch9/03-radicaux.js?v=11.6"></script>
+<script src="data/ch9/04-reformateurs.js?v=11.6"></script>
+<script src="data/ch9/05-medieval.js?v=11.6"></script>
+<script src="data/ch9/07-supplements.js?v=11.6"></script>
+<script src="data/ch9/08-epaisseur.js?v=11.6"></script>
+<script src="data/ch9/09-camps.js?v=11.6"></script>
+<script src="data/ch9/10-cave.js?v=11.6"></script>
+<script src="data/ch9/06-bilan.js?v=11.6"></script>
+<script src="data/ch10/01-traque.js?v=11.6"></script>
+<script src="data/ch10/02-deuil.js?v=11.6"></script>
+<script src="data/ch10/03-vermillon.js?v=11.6"></script>
+<script src="data/ch10/04-reformateurs.js?v=11.6"></script>
+<script src="data/ch10/05-medieval.js?v=11.6"></script>
+<script src="data/ch10/06-bilan.js?v=11.6"></script>
+<script src="data/ch11/01-ordres.js?v=11.6"></script>
+<script src="data/ch11/02-colonie.js?v=11.6"></script>
+<script src="data/ch11/03-alexandra.js?v=11.6"></script>
+<script src="data/ch11/04-veille.js?v=11.6"></script>
+<script src="data/ch11/05-reformateurs.js?v=11.6"></script>
+<script src="data/ch11/06-bilan.js?v=11.6"></script>
+<script src="js/arbre.js?v=11.6"></script>
+<script src="js/son.js?v=11.6"></script>
+<script src="js/ecran.js?v=11.6"></script>
+<script src="js/sauvegarde.js?v=11.6"></script>
 </body>
 </html>
