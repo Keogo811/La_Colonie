@@ -572,7 +572,9 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
 
 Consignes de Keogo : la route suit son propre fil, avec des liens logiques vers la route radicale. Les choix sont des intentions, pas des cases à cocher. Certaines réponses sont des pièges, et les réussites doivent être méritées. Les soupçons sont ceux de la Direction : la variable est volontairement beaucoup plus dure, et on ne peut gagner qu'au-dessus de 70.
 
-**Le principe.** Berlin veut la « conquête d'Argoos » pour le 1er septembre : trois provinces, des barils, des routes sûres. Vahl la fait par des traités. Un des quatre commissaires de la Direktorin reste à Trières et note tout. Il n'y a pas de coalition comme sur la route radicale : sans la terreur des radicaux, les royaumes médiévaux se divisent au lieu de s'unir.
+**Le principe.** Berlin veut, pour le 1er septembre, la région du sud tenue : le gisement au volume fixé, les duchés de l'est liés par traité, la route du col sûre. La conquête d'Argoos, c'est pour plus tard. Vahl veut y arriver par des traités.
+
+**Le commissaire** est l'un des quatre commissaires de la Direktorin, laissé à Trières. C'est un radical : il réagit avec mépris à chaque action (« Des armes. À ces sous-hommes barbares ? »). Il n'intervient jamais. Il suit ses ordres : il note chaque action, puis son résultat, dans son carnet (`ref12.carnet`). À la fin d'août, il relit tout à Adel, qui peut joindre une observation : rien, ses résultats chiffrés (ça aide seulement s'ils sont bons), une contestation (c'est un piège), ou la lettre de Vahl. Il n'y a pas de coalition comme sur la route radicale : sans la terreur des radicaux, les royaumes médiévaux se divisent au lieu de s'unir.
 
 **L'état** (`drapeaux.ref12`) :
 - `ligue` : ce que valent les promesses de la Colonie ;
@@ -596,7 +598,7 @@ Au début du chapitre, les soupçons sont ramenés entre 40 et 55. À 100, le co
    - la protection, qui n'est tenue que s'il y a de la force ;
    - la Ligue d'Alexandra, avec sa propre levée.
 5. Juin, devant Reyon : intervenir sous la bannière de la Ligue (il faut de la force, sinon Licht meurt), ne pas bouger, ou demander à Berlin, qui répond trop tard.
-6. Le rapport au commissaire : tout dire (moins de soupçons, mais Berlin défait ce qui a été construit), mentir, lui donner ce qu'il sait déjà (la lucidité dit ce qu'il a vraiment), ou donner Vahl.
+6. Le rapport : le commissaire relit son carnet, et Adel joint une observation, ou rien.
 7. Le 1er septembre, trois issues :
    - **Victoire** : Ligue ≥ 7, force ≥ 2, pétrole ≥ 2, pas de coup de Sorel. Les soupçons sont forcés à 72 au moins, et Adel est convoquée seule au portail en octobre.
    - **Résultat partiel** : la cour martiale se réunira en avril.

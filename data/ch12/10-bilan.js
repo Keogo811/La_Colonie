@@ -7,13 +7,13 @@
     const l = [], d = e.drapeaux, b = d.b12;
     if (d.ref12 && !b) {
       const r = d.ref12;
-      l.push({ victoire: "Le sud a donné à Berlin sa meilleure province d'Argoos. La cour martiale est ajournée.", partiel: "Résultats insuffisants. La cour martiale se réunira en avril, Vahl le premier." }[d.fin12f] || "");
+      l.push({ victoire: "Le sud est tenu au 1er septembre, au-delà de ce que Berlin demandait. La cour martiale est ajournée.", partiel: "Résultats insuffisants. La cour martiale se réunira en avril, Vahl le premier." }[d.fin12f] || "");
       l.push({ fusils: r.controle ? "Deux cents fusils de Trières à Reyon, comptés chaque soir." : "Cinq cents fusils de Trières à Reyon. Ferrand en a racheté plus de cent.", charte: "Alexandra a obtenu de Ferrand une charte pour Reyon, avec la menace de l'huile.", echecMediation: "Ferrand a renvoyé Alexandra sans rien.", rien: "Tu as refusé d'aider Reyon." }[r.reyon] || "");
       l.push(r.reyonSauvee === true ? "La colonne de la Ligue a fait lever le siège de Reyon." : r.reyonSauvee === "seule" ? "Reyon a tenu seule." : r.reyon === "charte" ? "Reyon n'a pas été assiégée." : "Reyon est retombée à Ferrand. Douze bourgeois pendus aux créneaux.");
       l.push({ parole: "Tu as donné ta parole au Légat de Romen : la Sarre contre les clous de Ferrand.", officiel: "Tu as renvoyé le Légat de Romen vers Trières.", bluff: "Le Légat de Romen n'a pas cru à tes dix mille hommes." }[r.romen] || "");
       l.push({ marche: "À la Diète, tu as promis le marché et l'huile.", protection: "À la Diète, tu as promis la protection de la Colonie.", alexandra: "À la Diète, la Ligue est devenue celle d'Alexandra, avec sa propre levée." }[r.promesse] || "");
       l.push({ pris: "Sorel a été pris pendant la Diète.", fui: "Sorel s'est enfui en Germie.", coup: "Le coup de Sorel a failli réussir. Le capitaine est mort dans l'escalier de la tour." }[r.sorel] || "");
-      l.push({ tout: "Tu as tout dit au commissaire.", mensonge: "Tu as menti au commissaire.", mesure: "Tu as donné au commissaire ce qu'il savait déjà.", vahl: "Tu as donné Vahl au commissaire." }[r.rapport] || "");
+      l.push({ rien: "Tu n'as rien ajouté au carnet du commissaire.", resultats: "Tu as joint tes résultats au carnet du commissaire.", mensonge: "Tu as contesté le carnet du commissaire.", vahl: "Tu as donné Vahl au commissaire." }[r.rapport] || "");
       if (d.lichtMort12) l.push("Licht est mort devant Reyon, à côté de son char.");
       else if (!d.lichtMort) l.push("Licht est vivant.");
       l.push(`Soupçons de la Direction : ${Math.round(e.jauges.soupcons)}.`);
