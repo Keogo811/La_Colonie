@@ -1,7 +1,7 @@
 /* Chapitre XII — acte 55 : le soir du troisième jour, les morts, la poursuite. */
 (function () {
   const LC = window.LA_COLONIE;
-  const { d, appel, Appel, ducMort, vivant, chef, Chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie, issue } = LC.c12;
+  const { d, appel, Appel, ducMort, vivant, chef, Chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie, issue, pertes, blesses, debout, lettres } = LC.c12;
   const mort = (e, nom) => B(e).morts.includes(nom);
 
   LC.scene("c12r_soir3", { acte: 55, titre: "Le Pré", lieu: "colline-bataille", nomLieu: "Le soir du 9 avril", tenue: "colonie", garde: "faible", presents: [], pointReprise: true }, [
@@ -18,7 +18,7 @@
       N("Ferrand s'est enfui par la route de Varenne avec moins de deux cents cavaliers. Sa bannière personnelle est restée dans le pré, dans la boue, à côté de son porte-étendard. On la plie et on la porte au château.")
     ]),
     N("Dans le pré, les gens de la vallée sont sortis des murs avec des brouettes. Ils ramassent ce qui peut servir : des bottes, des ceintures, des casques, des couteaux. Personne ne les en empêche. Ils retournent les morts pour les fouiller et les laissent sur le ventre."),
-    N(e => "Chez nous : " + (B(e).baionnette ? "quarante et un" : "dix-neuf") + " morts dans la colonne et les pionniers. Le duché en compte plus de six cents. On ne saura jamais le nombre exact pour la levée : des hommes sont rentrés chez eux pendant la nuit sans rien dire à personne."),
+    N(e => "Chez nous : " + lettres(pertes(e)) + " morts dans la colonne et les pionniers, " + lettres(blesses(e)) + " blessés à l'infirmerie du château. Il reste " + lettres(debout(e)) + " hommes debout sur les cent sept partis du gisement. Le duché en compte plus de six cents. On ne saura jamais le nombre exact pour la levée : des hommes sont rentrés chez eux pendant la nuit sans rien dire à personne."),
     SI(e => mort(e, "Licht"), [
       LIEU("village-brule"),
       N("Le char finit de brûler vers neuf heures du soir. On attend encore une heure qu'il refroidisse. C'est Karl qui monte sur la caisse et ouvre la trappe. Il regarde dedans longtemps, puis redescend, et dit seulement qu'il ne faut pas que la sœur regarde."),

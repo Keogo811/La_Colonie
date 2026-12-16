@@ -1,7 +1,7 @@
 /* Chapitre XII — acte 53 : le deuxième jour. Les pavois roulants, les tonneaux de pétrole, la nuit, la radio, les lettres de Ferrand. */
 (function () {
   const LC = window.LA_COLONIE;
-  const { d, appel, Appel, ducMort, vivant, chef, Chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie } = LC.c12;
+  const { d, appel, Appel, ducMort, vivant, chef, Chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie, perte } = LC.c12;
 
   LC.scene("c12r_tonneaux", { acte: 53, titre: "Les Tonneaux", lieu: "colline-bataille", nomLieu: "Le 8 avril, à l'aube", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
     N("À l'aube du 8, il y a dans le pré des choses qui n'y étaient pas la veille. Des sortes de murs en planches, hauts comme deux hommes, montés sur des roues de charrette. Une trentaine, alignés à six cents mètres du barbelé."),
@@ -38,7 +38,7 @@
         N("Le pétrole entre par la meurtrière. Quatre servants sortent en flammes par l'arrière de la casemate. On les roule dans la boue. Deux survivent, mais ils ne verront plus jamais d'un œil. Les deux autres meurent à l'infirmerie avant midi, sans avoir repris connaissance."),
         EFFET("mort"),
         N("La casemate nord brûle jusqu'au soir. On ne peut pas sauver la mitrailleuse."),
-        EFFETS({ fn: et(sc(-1), mo(-1), mu(-0.5)) })
+        EFFETS({ fn: et(sc(-1), mo(-1), mu(-0.5), perte(2, 2)) })
       ] },
       { t: "« Grenades sur les pavois. Haas, prenez six hommes et allez les chercher dans le fossé. »", tag: "Sortie", effets: { colonie: 2, fn: et(sc(1), e => { B(e).tonneaux = "sortie"; }) }, suite: [
         A("neutre", "Haas. Six hommes, des grenades, par la sape du fossé. Vous les prenez sur le flanc, à vingt mètres. Les tonneaux d'abord."),
@@ -49,7 +49,7 @@
         N("Ziegler brûle debout. Haas le plaque au sol et l'enroule dans sa propre capote, en se brûlant les mains. Ziegler ne crie pas. Quand on le ramène à la tranchée, il ne respire déjà plus."),
         EFFET("mort"),
         N("Les pavois les plus proches reculent. Ceux qui poussaient ont vu leurs tonneaux sauter, ils n'en veulent plus."),
-        EFFETS({ fn: mo(1) })
+        EFFETS({ fn: et(mo(1), perte(1, 1)) })
       ] }
     ]),
     N("Vers onze heures, Ferrand fait rentrer ses pavois. Il en reste dix-neuf. On les voit remonter le pré, lentement, et il y a des hommes accrochés derrière qui ne peuvent plus marcher."),
@@ -79,7 +79,7 @@
     SI(e => A_(e).D === 0, [
       V("Le poste du château", "Ils sont dans la cour basse ! La levée a cédé au mur ouest, ils sont trop… ils ouvrent la poterne…"),
       N("Pendant vingt minutes, la radio ne dit plus rien. Puis elle revient. Le capitaine et les gardes de la duchesse ont repris la cour basse à la hache, en refermant la poterne. Ceux qui étaient entrés n'ont pas pu ressortir."),
-      N("Quatre-vingts morts dans la cour basse, la moitié sont à nous. On ne fait pas de prisonniers dans un endroit aussi petit."),
+      N("Quatre-vingts morts dans la cour basse, la moitié sont des gens du château. On ne fait pas de prisonniers dans un endroit aussi petit."),
       EFFETS({ fn: sc(-1) })
     ]),
     SI(e => d(e).prepArmes === "quarante" || d(e).prepArmes === "garde", [

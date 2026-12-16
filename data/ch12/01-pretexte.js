@@ -22,6 +22,20 @@
   const mourir = (cle, nom) => e => { d(e)[cle] = true; if (!B(e).morts.includes(nom)) B(e).morts.push(nom); };
   const estOuvert = e => !A_(e).baronPris;                 // Sorel (ou ses fils) ont ouvert la route de l'est par Hautbois
   const genie = e => d(e).prepGenie;
+  // les pertes de la colonne : 107 hommes au départ (32 soldats, 68 pionniers, l'équipage du char, l'opérateur, deux chauffeurs)
+  const EFFECTIF = 107;
+  const perte = (morts, blesses) => e => { B(e).pertes = (B(e).pertes || 0) + morts; B(e).blesses = (B(e).blesses || 0) + blesses; };
+  const pertes = e => B(e).pertes || 0, blesses = e => B(e).blesses || 0;
+  const debout = e => EFFECTIF - pertes(e) - blesses(e);
+  const UNITES = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"];
+  const DIZAINES = { 2: "vingt", 3: "trente", 4: "quarante", 5: "cinquante", 6: "soixante" };
+  const lettres = n => {
+    if (n < 20) return UNITES[n];
+    if (n < 70) { const t = DIZAINES[Math.floor(n / 10)], u = n % 10; return u === 0 ? t : u === 1 ? t + " et un" : t + "-" + UNITES[u]; }
+    if (n < 80) return n === 71 ? "soixante et onze" : "soixante-" + UNITES[n - 60];
+    if (n < 100) return n === 80 ? "quatre-vingts" : "quatre-vingt-" + UNITES[n - 80];
+    return n === 100 ? "cent" : "cent " + lettres(n - 100);
+  };
 
   // ce que les préparatifs du chapitre XI valent pour la bataille
   function scoreInitial(e) {
@@ -40,13 +54,13 @@
   // l'issue de la bataille : 'tenu' (il repart en ordre), 'deroute' (il fuit), 'ecrase' (son armée n'existe plus)
   // (si Adel n'a pas fait sortir les troupes au moment décisif, Ferrand repart en ordre quoi qu'il arrive)
   const issue = e => B(e).plafond ? "tenu" : B(e).s >= 30 ? "ecrase" : B(e).s >= 21 ? "deroute" : "tenu";
-  LC.c12 = { d, appel, Appel, rom, ducMort, vivant, chef, Chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie, issue, scoreInitial };
+  LC.c12 = { d, appel, Appel, rom, ducMort, vivant, chef, Chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie, issue, scoreInitial, EFFECTIF, perte, pertes, blesses, debout, lettres };
 
   LC.scene("c12_debut", { debutChapitre: 12, acte: 51, titre: "Sueur et sang", carte: ["Chapitre XII", "Sueur et sang"], lieu: "remparts-hiver", nomLieu: "Vermillon", tenue: "colonie", garde: "forte", presents: [] }, [
     EFFETS({ fn: e => {
       e.drapeaux.colonieFigee = true; e.jauges.colonie = 100; e.jauges.soupcons = 0;
       if (!e.drapeaux.prepAlex) e.drapeaux.prepAlex = prepAlex(e);
-      e.drapeaux.b12 = { s: scoreInitial(e), mun: 3, moral: 0, ambition: "tenir", morts: [], conquete: 0 };
+      e.drapeaux.b12 = { s: scoreInitial(e), mun: 3, moral: 0, ambition: "tenir", morts: [], conquete: 0, pertes: 0, blesses: 0 };
     } }),
     ALLER("c12r_feux")
   ]);

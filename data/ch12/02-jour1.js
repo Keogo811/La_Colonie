@@ -1,7 +1,8 @@
 /* Chapitre XII — acte 52 : le premier jour. L'attaque du col (ou du gué), la discipline de tir, les prisonniers, la route de l'est. */
 (function () {
   const LC = window.LA_COLONIE;
-  const { d, appel, Appel, ducMort, vivant, chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie } = LC.c12;
+  const { d, appel, Appel, ducMort, vivant, chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie, perte } = LC.c12;
+  const nosBlesses = e => B(e).tir === "volonte" ? "onze" : "neuf";
 
   LC.scene("c12r_jour1", { acte: 52, titre: "Le Premier Jour", lieu: "colline-bataille", nomLieu: "Le 7 avril", tenue: "colonie", garde: "forte", presents: [] }, [
     N("Le 7, vers huit heures, les trompettes de Germie sonnent toutes en même temps sur trois kilomètres de crête. Ça dure longtemps. C'est fait pour ça."),
@@ -59,7 +60,7 @@
     N("À midi, un groupe de pionniers ramène quarante-trois prisonniers. Ce sont presque tous des gens de Reyon, des piquiers, quelques archers. Ils se sont couchés dans un fossé pendant le repli et ont attendu qu'on vienne les chercher."),
     N("On les fait asseoir dans la boue derrière le réservoir numéro deux. Ils ont les mains sur la tête depuis une heure, ils n'osent plus les baisser. Un garçon pleure sans faire de bruit, il doit avoir quatorze ans."),
     ENTRE("haas", "neutre"),
-    D("haas", "neutre", "Mon lieutenant. On a aussi onze blessés de chez nous à l'infirmerie, et vingt à trente de chez eux dans le pré, qui crient. Le médecin demande s'il doit aller les chercher."),
+    D("haas", "neutre", e => "Mon lieutenant. On a aussi " + nosBlesses(e) + " blessés de chez nous à l'infirmerie, et vingt à trente de chez eux dans le pré, qui crient. Le médecin demande s'il doit aller les chercher."),
     D("haas", "neutre", "Et pour ceux-là, on n'a personne pour les garder. Chaque homme qui les garde, c'est un fusil de moins dans la tranchée."),
     N("Autour, les hommes de la colonne se sont arrêtés pour entendre la réponse. Il y a ceux qui ont tiré toute la matinée, les yeux rouges, et deux pionniers qui ont un camarade à l'infirmerie."),
     CHOIX([
@@ -69,8 +70,8 @@
         D("haas", "neutre", "Jawohl."),
         N("Dans le pré, les cris durent jusqu'au soir, puis il y en a moins. Les hommes de la colonne les entendent en mangeant. Au bout d'un moment, plus personne ne relève la tête.")
       ] },
-      { t: "« Le médecin va dans le pré quand nos onze sont pansés. Les prisonniers, on les rend à Ferrand contre ses morts. »", tag: "Échanger", effets: { traits: { lucidite: 0.5, empathie: 0.5 }, fn: et(sc(1), e => { B(e).prisonniers = "echange"; }) }, suite: [
-        A("neutre", "Le médecin passe d'abord sur nos onze. Après, le pré. Les prisonniers, on les rend à Ferrand ce soir, avec un drapeau blanc. Je veux qu'il ait à les nourrir, lui."),
+      { t: e => "« Le médecin va dans le pré quand nos " + nosBlesses(e) + " sont pansés. Les prisonniers, on les rend à Ferrand contre ses morts. »", tag: "Échanger", effets: { traits: { lucidite: 0.5, empathie: 0.5 }, fn: et(sc(1), e => { B(e).prisonniers = "echange"; }) }, suite: [
+        A("neutre", e => "Le médecin passe d'abord sur nos " + nosBlesses(e) + ". Après, le pré. Les prisonniers, on les rend à Ferrand ce soir, avec un drapeau blanc. Je veux qu'il ait à les nourrir, lui."),
         D("haas", "neutre", "Et s'il les remet en ligne demain ?"),
         A("neutre", "Il les remettra en ligne. Et ils raconteront ce qu'ils ont vu derrière le barbelé à tous ceux qui seront à côté d'eux."),
         N("Le soir, les quarante-trois remontent le pré vers les lignes de Germie. Le garçon de quatorze ans se retourne trois fois. On voit les sergents de Ferrand les attendre à la lisière, et les séparer tout de suite des autres.")
@@ -166,6 +167,7 @@
   LC.scene("c12r_soir1", { acte: 52, lieu: "baraque-garnison", nomLieu: "Le gisement, le soir du 7", tenue: "colonie", nuit: true, garde: "faible", presents: [] }, [
     N("Le soir, Adelheid fait le tour des positions. Dans les casemates, on mange froid. Personne n'allume de lumière qui se voit de la crête."),
     N(e => "Bilan de la journée, d'après l'adjudant de compagnie : " + (B(e).tir === "volonte" ? "trois tués, onze blessés. Munitions : un tiers dépensé." : "deux tués, neuf blessés. Munitions : un cinquième dépensé.") + " En face, on ne compte pas. Le pré parle pour eux."),
+    EFFETS({ fn: e => B(e).tir === "volonte" ? perte(3, 11)(e) : perte(2, 9)(e) }),
     N("Un pionnier de vingt ans, Hauser, a eu la mâchoire emportée par un carreau d'arbalète au début de la matinée. Il est encore vivant à l'infirmerie. Il ne pourra plus jamais parler normalement. Il écrit sur un carnet pour demander si on a gagné."),
     CHOIX([
       { t: "« Dites-leur que le premier jour, c'est nous. »", tag: "Patriote", effets: { colonie: 1, fn: mo(1) }, suite: [

@@ -25,6 +25,7 @@
     const issue = LC.c12.issue(e);
     l.push({ tenir: "Tu avais promis à la Direktorin de tenir.", battre: "Tu avais promis à la Direktorin de battre Ferrand.", conquerir: "Tu avais promis à la Direktorin Varenne et l'est de Germie." }[b.ambition]);
     l.push({ tenu: "Germie est repartie en ordre par le col.", deroute: "L'armée de Germie s'est débandée.", ecrase: "L'armée de Germie a été détruite : plus de trois mille prisonniers." }[issue]);
+    l.push("La colonne a perdu " + (b.pertes || 0) + " hommes sur " + LC.c12.EFFECTIF + ", et ramené " + (b.blesses || 0) + " blessés.");
     if (b.baionnette) l.push("Les munitions ont manqué le troisième jour. La colonne s'est battue à la baïonnette.");
     l.push({ vises: "Les tonneaux de pétrole de Germie ont sauté chez eux.", attendus: "Un tonneau a atteint la casemate nord.", sortie: "Haas est allé chercher les tonneaux dans le fossé." }[b.tonneaux] || "");
     if (b.galva) l.push({ colonie: "La colonne a mené la poursuite, sous le drapeau de la Colonie.", duche: "Alexandra a mené la poursuite.", deux: "Les deux drapeaux ont mené la poursuite côte à côte." }[b.galva]);

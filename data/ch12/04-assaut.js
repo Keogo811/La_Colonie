@@ -1,7 +1,7 @@
 /* Chapitre XII — acte 54 : le troisième jour. L'assaut général, la poterne, « Baïonnette au canon ! », le char, le moment de sortir. */
 (function () {
   const LC = window.LA_COLONIE;
-  const { d, appel, Appel, ducMort, vivant, chef, Chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie, issue } = LC.c12;
+  const { d, appel, Appel, ducMort, vivant, chef, Chef, A_, B, sc, mu, mo, et, mourir, estOuvert, genie, issue, perte, lettres } = LC.c12;
 
   LC.scene("c12r_assaut", { acte: 54, titre: "Le Troisième Jour", lieu: "colline-bataille", nomLieu: "Le 9 avril", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
     N("Le 9, à l'aube, le pré fume. Ferrand a fait apporter toute la nuit de la paille mouillée et du fumier, en tas, tous les cinquante mètres, et il a fait mettre le feu à tout en même temps."),
@@ -61,7 +61,11 @@
       EFFETS({ fn: et(mourir("capitaineMort", "le capitaine"), sc(-1)) })
     ]),
     LIEU("colline-bataille"),
-    SI(e => B(e).mun <= 1, [ALLER("c12r_baionnette")], [ALLER("c12r_char")])
+    SI(e => B(e).mun <= 1, [ALLER("c12r_baionnette")], [
+      N("La matinée coûte quatre morts à la colonne, et sept blessés. Des carreaux d'arbalète, tirés au jugé dans la fumée, qui tombent dans la tranchée par-dessus le parapet."),
+      EFFETS({ fn: perte(4, 7) }),
+      ALLER("c12r_char")
+    ])
   ]);
 
   LC.scene("c12r_baionnette", { acte: 54, titre: "Baïonnette au canon", lieu: "colline-bataille", nomLieu: "Le gisement, le 9 avril, onze heures", tenue: "colonie", garde: "forte", presents: [] }, [
@@ -111,7 +115,8 @@
         EFFETS({ fn: mourir("haasMort", "le Feldwebel Haas") })
       ])
     ]),
-    N("Au bout de vingt minutes, les chevaliers reculent vers la fumée. Ils ne courent pas. Ils reculent à pas lents, ensemble, en se retournant, et personne ne les poursuit. Dans la tranchée et devant, il reste plus de trois cents corps. Il y en a vingt-six de la Colonie."),
+    N(e => "Au bout de vingt minutes, les chevaliers reculent vers la fumée. Ils ne courent pas. Ils reculent à pas lents, ensemble, en se retournant, et personne ne les poursuit. Dans la tranchée et devant, il reste plus de trois cents corps. Il y en a " + (B(e).baionnette === "tranchee" ? "douze" : "dix-neuf") + " de la Colonie, avec ceux que les carreaux ont tués dans la matinée. Et " + (B(e).baionnette === "tranchee" ? "quinze" : "vingt") + " blessés qu'on traîne vers l'infirmerie."),
+    EFFETS({ fn: e => B(e).baionnette === "tranchee" ? perte(12, 15)(e) : perte(19, 20)(e) }),
     D("karl", "neutre", "Ils reviendront dans une heure. Avec les mêmes. Il n'en a plus d'autres."),
     EFFETS({ fn: mu(0.5) }),
     N("Le chauffeur du camion de ravitaillement arrive au même moment par le chemin du château, sans phares, en roulant au pas. Il ramène quatre caisses de cartouches trouvées à l'armurerie du château, qui n'avaient jamais été comptées. Personne ne lui demande pourquoi il a fallu attendre midi pour les trouver."),
@@ -140,9 +145,9 @@
             EFFET("mort"),
             SI(vivant, [
               P("Il avait dit « compris ». C'est le dernier mot. Je lui avais dit « maintenant »."),
-              EFFETS({ fn: et(mourir("lichtMort12", "Licht"), e => { d(e).lichtMort = true; }, sc(1), mo(-2)) })
+              EFFETS({ fn: et(mourir("lichtMort12", "Licht"), e => { d(e).lichtMort = true; }, sc(1), mo(-2), perte(1, 2)) })
             ], [
-              EFFETS({ fn: et(mourir("chefCharMort", "le chef de char"), sc(1), mo(-2)) })
+              EFFETS({ fn: et(mourir("chefCharMort", "le chef de char"), sc(1), mo(-2), perte(1, 2)) })
             ])
           ], [
             N("Le char ne rencontre plus de tonneaux : les derniers ont sauté la veille, dans le pré, devant les mitrailleuses. L'infanterie de Ferrand se débande devant lui. Les chevaliers de la crête restent là, et regardent."),
@@ -180,7 +185,7 @@
         D("karl", "neutre", "C'est défendable."),
         N("À cinq heures, Germie se retire vers le col en bon ordre, avec ses blessés et ce qui lui reste de bagages. Les arbalétriers couvrent la retraite. Personne ne les poursuit.")
       ] },
-      { t: "Sortir maintenant, tout le monde, colonne et levée ensemble. Avant qu'il se reprenne.", tag: "Sortir", effets: { colonie: 3, fn: e => { B(e).sortie = "tot"; B(e).s += A_(e).L === 2 ? 0 : A_(e).D >= 1 ? 1 : -2; } }, suite: [
+      { t: "Sortir maintenant, tout le monde, colonne et levée ensemble. Avant qu'il se reprenne.", tag: "Sortir", effets: { colonie: 3, fn: e => { B(e).sortie = "tot"; B(e).s += A_(e).L === 2 ? 0 : A_(e).D >= 1 ? 1 : -2; perte(3, 5)(e); } }, suite: [
         A("colere", "Tout le monde sort ! La colonne au centre, la levée à gauche. Karl, prévenez le château !"),
         N("La colonne sort de la tranchée et traverse le barbelé par les passages des pionniers. La levée du duché descend du château en criant, avec les chevaliers qui restent."),
         SI(e => !B(e).morts.includes("le capitaine"), [
@@ -198,7 +203,7 @@
           SORT("capitaine")
         ])
       ] },
-      { t: "Attendre le signal du château, puis sortir. Alexandra voit ce que je ne vois pas.", tag: "Le signal", effets: { alexandra: 2, fn: e => { B(e).sortie = "signal"; B(e).s += [1, 3, 4][A_(e).L]; } }, suite: [
+      { t: "Attendre le signal du château, puis sortir. Alexandra voit ce que je ne vois pas.", tag: "Le signal", effets: { alexandra: 2, fn: e => { B(e).sortie = "signal"; B(e).s += [1, 3, 4][A_(e).L]; perte(1, 3)(e); } }, suite: [
         A("neutre", "On attend le signal du château. Que tout le monde se tienne prêt à sortir. Personne ne bouge avant."),
         N(e => A_(e).L >= 1 ? "Vingt minutes. Puis une fusée verte monte de la tour du château, la fusée de la Colonie qu'Alexandra a gardée pour ça depuis mars. Les chariots de Ferrand ont passé le moulin." : "Une heure. Le signal arrive tard, une fusée qui part de travers. Ceux de Germie ont eu le temps de reformer une ligne à la lisière, mais elle est mince."),
         EFFET("flash"),

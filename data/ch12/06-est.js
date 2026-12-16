@@ -1,7 +1,7 @@
 /* Chapitre XII — acte 56 : l'est de Germie. Saint-Lié (le village, l'arbalétrier, le collaborateur, la guérilla), Varenne (la ville, le bourgmestre, Anselme). */
 (function () {
   const LC = window.LA_COLONIE;
-  const { d, appel, Appel, ducMort, vivant, A_, B, sc, mo, et, mourir, issue } = LC.c12;
+  const { d, appel, Appel, ducMort, vivant, A_, B, sc, mo, et, mourir, issue, perte, debout, lettres } = LC.c12;
   const cq = n => e => { B(e).conquete += n; };
   const avecAlex = e => B(e).galva === "duche" || B(e).galva === "deux";
 
@@ -16,6 +16,7 @@
     EFFET("tir"), EFFET("mort"),
     N("Un carreau d'arbalète arrive du clocher et frappe un soldat de la colonne, Gefreiter Hahn, à la base du cou, au-dessus du col de sa vareuse. Il s'assoit sur la margelle du puits, porte la main au carreau, et tombe en arrière dans le puits avant que quelqu'un l'attrape."),
     N("On l'entend heurter la paroi deux fois, puis l'eau."),
+    EFFETS({ fn: perte(1, 0) }),
     SI(e => !d(e).haasMort, [
       ENTRE("haas", "neutre"),
       D("haas", "neutre", "Le clocher ! Un seul, mon lieutenant, il recharge !")
@@ -88,6 +89,7 @@
     // la guérilla
     LIEU("foret"),
     N("Dans la nuit du 13, le camion de ravitaillement tombe dans une embuscade, sur la route entre la borne et Saint-Lié. Un arbre en travers de la route, des pierres, des fourches. Le chauffeur s'en sort en marche arrière. Le soldat qui était à côté de lui a pris un coup de serpe dans le bras à travers la portière."),
+    EFFETS({ fn: perte(0, 1) }),
     N("Le matin, on retrouve trois jeunes gens de Saint-Lié couchés dans le fossé, à côté de l'arbre. Le chauffeur a tiré au jugé, en reculant, deux fois. Il ne savait pas qu'il les avait touchés. L'un des trois respire encore."),
     CHOIX([
       { t: "Des otages. Dix hommes de Saint-Lié au moulin de Vermillon. Le prochain arbre sur la route, on en fusille deux.", tag: "Otages", effets: { colonie: 2, traits: { empathie: -0.5, discipline: 0.5 }, fn: et(cq(1), e => { B(e).guerilla = "otages"; }) }, suite: [
@@ -117,7 +119,7 @@
     SI(e => issue(e) === "deroute", [
       N("Ferrand a laissé quatre mille hommes derrière les murs, avec le sénéchal de l'est, un homme du nom d'Aimery qui n'a jamais perdu une ville. Les portes sont fermées. On voit des arbalètes à tous les créneaux."),
       ENTRE("karl", "neutre"),
-      D("karl", "neutre", "On n'a pas de quoi faire un siège, Stein. Soixante fusils, la levée, un camion, et ce qui reste du char. S'il tient trois semaines, la levée rentre chez elle et on repart à pied."),
+      D("karl", "neutre", e => "On n'a pas de quoi faire un siège, Stein. " + lettres(Math.max(debout(e) - 12, 15)).replace(/^./, c => c.toUpperCase()) + " fusils, une fois qu'on a laissé la garde au col et au gisement. La levée, un camion, et ce qui reste du char. S'il tient trois semaines, la levée rentre chez elle et on repart à pied."),
       CHOIX([
         { t: "Leur faire peur. Le haut-parleur, la radio, les tirs de nuit. Qu'ils croient qu'on est mille.", tag: "Le bluff", effets: { traits: { lucidite: 0.5 }, fn: e => { B(e).conquete += B(e).hautParleur === "chants" ? 2 : 1; B(e).varenne = "bluff"; } }, suite: [
           A("neutre", "On a un haut-parleur, une radio, et des fusées. Pendant trois nuits, on les fait vivre comme si on était mille. Le jour, on ne bouge pas."),
@@ -125,14 +127,14 @@
           N("Trois nuits de chœurs militaires, de fusées éclairantes et de rafales tirées au hasard dans les toits. La quatrième nuit, une poterne s'ouvre. Ce n'est pas Aimery. Ce sont les drapiers de la ville, qui ont pendu deux sergents du roi au lustre de la halle pour avoir la clé."),
           EFFETS({ fn: e => { B(e).varennePrise = true; } })
         ] },
-        { t: "Donner l'assaut. Une nuit, au pétard, sur la porte du marché.", tag: "L'assaut", effets: { colonie: 3, fn: e => { B(e).varenne = "assaut"; if (B(e).s >= 25) { B(e).varennePrise = true; B(e).conquete += 1; } else B(e).conquete -= 1; } }, suite: [
+        { t: "Donner l'assaut. Une nuit, au pétard, sur la porte du marché.", tag: "L'assaut", effets: { colonie: 3, fn: e => { B(e).varenne = "assaut"; if (B(e).s >= 25) { B(e).varennePrise = true; B(e).conquete += 1; perte(6, 9)(e); } else { B(e).conquete -= 1; perte(11, 11)(e); } } }, suite: [
           A("neutre", "La porte du marché. Les pionniers posent la charge à deux heures. La colonne passe avant que la fumée retombe."),
           EFFET("explosion"), EFFET("secousse"), EFFET("rafale"),
           SI(e => B(e).varennePrise, [
             N("La porte saute avec ses deux battants et un morceau de la tour. La colonne entre dans la fumée. On se bat jusqu'au matin dans les rues, de maison en maison. Aimery se rend à l'aube dans la halle, avec six cents hommes. Il demande qu'on n'enchaîne pas ses chevaliers. On les enchaîne."),
-            N("Vingt-trois morts dans la colonne. Varenne est prise.")
+            N("Six morts dans la colonne, neuf blessés. Varenne est prise.")
           ], [
-            N("La porte saute, mais pas assez. Il reste un battant, et derrière, une barricade de charrettes que personne n'avait vue. La colonne entre à moitié et se fait prendre sous les arbalètes des maisons. On repart à l'aube avec trente et un morts et autant de blessés."),
+            N("La porte saute, mais pas assez. Il reste un battant, et derrière, une barricade de charrettes que personne n'avait vue. La colonne entre à moitié et se fait prendre sous les arbalètes des maisons. On repart à l'aube avec onze morts et autant de blessés. La colonne n'a plus les moyens de recommencer."),
             N("Varenne n'est pas prise. On n'en reparle pas pendant deux jours.")
           ])
         ] },
