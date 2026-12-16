@@ -20,7 +20,7 @@
     CHOIX([
       { t: "« Les tonneaux ! Visez les tonneaux en priorité ! Tout le reste peut attendre ! »", tag: "Les tonneaux", effets: { traits: { lucidite: 0.5, discipline: 0.5 }, fn: et(sc(2), mu(-0.5), e => { B(e).tonneaux = "vises"; }) }, suite: [
         A("colere", "Les tonneaux ! Toutes les pièces, sur les porteurs de tonneaux ! Laissez les pavois, ils n'iront nulle part sans eux !"),
-        N("L'ordre court le long de la tranchée en trois secondes. Les quatre mitrailleuses pivotent ensemble."),
+        N("L'ordre court le long de la tranchée en trois secondes. Les deux mitrailleuses pivotent ensemble."),
         EFFET("rafale"), EFFET("explosion"), EFFET("feuPrise"),
         N("Le premier tonneau prend une balle à cent cinquante mètres. Il n'explose pas tout de suite. Le pétrole coule sur les porteurs, la mèche est déjà allumée. Puis ça prend."),
         N("Les quatre porteurs courent encore une dizaine de mètres en flammes, dans quatre directions différentes. Le deuxième brancard leur rentre dedans, et son tonneau explose aussi. Il reste dans le pré un cercle d'herbe noire de vingt mètres, avec des choses au milieu qu'il vaut mieux ne pas regarder trop longtemps."),
@@ -99,7 +99,7 @@
     EFFET("radio"),
     V("Radio Trières", "…le chœur des pionniers de Brandebourg. « Wir bauen, wir halten. » Nous bâtissons, nous tenons."),
     N("C'est une chanson pour les pionniers, écrite en vitesse à Trières il y a trois ans, quand on coulait les premières fondations. Les pionniers du gisement la connaissent tous. Ils la chantent faux, toute la nuit, par petits groupes."),
-    V("Radio Trières", "Le Reichskommissar s'adresse aux soldats de la Colonie. « Camarades. Je sais ce que vous endurez. Je sais aussi que vous ne céderez pas. Une nation qui a franchi un portail entre deux mondes ne recule pas devant des chevaux. »"),
+    V("Radio Trières", "Message de la Chancellerie du Reich aux soldats de la Colonie, lu par la Direction. « Soldats. Berlin sait ce que vous endurez. Berlin sait aussi que vous ne céderez pas. Une nation qui a franchi un portail entre deux mondes ne recule pas devant des chevaux. »"),
     N("Vers minuit, l'opérateur a une idée. Il a un haut-parleur de chantier, qui servait pour les équipes de nuit du forage, et assez de fil pour le poser sur la crête du gisement, face au camp de Germie."),
     CHOIX([
       { t: "Mettre la radio de Trières à plein volume sur le camp de Germie. Les chœurs, les tambours, toute la nuit.", tag: "Les chants", effets: { colonie: 2, fn: et(sc(1), mo(1), e => { B(e).hautParleur = "chants"; }) }, suite: [
@@ -111,7 +111,7 @@
       { t: "Leur parler dans leur langue. Ceux qui jettent leur pique et passent la rivière à l'aube auront du pain et la vie.", tag: "Leur parler", effets: { traits: { lucidite: 0.5, empathie: 0.5 }, fn: et(sc(1), e => { B(e).hautParleur = "appel"; }) }, suite: [
         A("neutre", "Donnez-moi le micro."),
         A("neutre", "Gens de Reyon. Ferrand vous a fait marcher sur le barbelé hier, et sur nos mitrailleuses ce matin. Demain, il recommencera. Celui qui jette sa pique et passe la Sorne à l'aube, la main levée, aura du pain, et sa vie."),
-        A("neutre", "Ferrand a pris Reyon il y a trois ans. Il vous doit encore votre solde de l'été dernier. Nous, nous payons ce que nous promettons."),
+        A("neutre", "Ferrand a pris Reyon il y a deux ans. Il vous doit encore votre solde de l'été dernier. Nous, nous payons ce que nous promettons."),
         N("À l'aube, il en passe soixante-dix. On leur donne du pain, comme promis. Ils racontent que dans leur compagnie, il y en avait deux cents qui voulaient passer, et que les sergents ont pendu les quatre premiers à un chêne devant tout le monde."),
         P("Soixante-dix. Et les quatre du chêne. J'ai parlé dans un micro, et quatre hommes sont morts. C'était le marché.")
       ] },
@@ -126,7 +126,7 @@
   LC.scene("c12r_lettres", { acte: 53, lieu: "grande-salle", nomLieu: "Le château, la nuit du 8 au 9", tenue: "colonie", nuit: true, garde: "forte", presents: [] }, [
     N("À deux heures du matin, Adelheid monte au château par le chemin creux, avec Haas et deux hommes. Alexandra l'a fait demander."),
     ENTRE("alexandra", "froide"),
-    N("Alexandra est dans la grande salle, seule, à la table du conseil. Elle porte encore la cotte de mailles de l'après-midi. Il y a du sang séché sur le bas de sa manche et elle ne s'en est pas aperçue. Devant elle, quatre lettres, avec des sceaux brisés."),
+    N("Alexandra est dans la grande salle, seule, à la table du conseil. Elle porte encore le gambison de l'après-midi. Il y a du sang séché sur le bas de sa manche et elle ne s'en est pas aperçue. Devant elle, quatre lettres, avec des sceaux brisés."),
     D("alexandra", "neutre", "Elles sont arrivées ce soir, par un garçon de cuisine qui s'est fait payer en route. Ferrand écrit à quatre de mes barons. Ce sont les mêmes lettres, avec le même nombre de fautes."),
     D("alexandra", "neutre", "Il leur promet de garder leurs fiefs, s'ils ouvrent la poterne du nord demain, au signal. Il leur promet aussi ma main, pour son neveu. Il la promet aux quatre."),
     N("Elle a dit ça sans sourire. Elle pose le doigt sur la deuxième lettre."),
@@ -146,7 +146,7 @@
         A("neutre", "Lusse, tu le mets à la poterne avec le capitaine. Il l'a mérité.")
       ] },
       { t: "« Ça te regarde. C'est ton duché, tes barons, ton conseil. Je te fais confiance. »", tag: "Sa décision", effets: { alexandra: 3, traits: { empathie: 0.5 }, fn: e => { B(e).lettres = "alexandra"; B(e).s += A_(e).L; } }, suite: [
-        A("neutre", "Ce sont tes barons. Tu les connais depuis que tu es née. Moi, je les connais depuis six mois. Décide, toi."),
+        A("neutre", "Ce sont tes barons. Tu les connais depuis que tu es née. Moi, je les vois au conseil depuis sept ans, ce n'est pas la même chose. Décide, toi."),
         N("Alexandra la regarde un moment, comme si elle attendait autre chose. Puis elle rassemble les lettres en tas, et tapote le tas sur la table pour aligner les bords."),
         SI(e => A_(e).L >= 1, [
           D("alexandra", "neutre", "Alors je ferai ce que mon père aurait fait s'il avait été plus intelligent. Je les invite tous les trois à souper ce soir, à ma table. Ils ne quitteront pas ma vue avant la fin de la bataille. Et ils ne sauront jamais pourquoi.")

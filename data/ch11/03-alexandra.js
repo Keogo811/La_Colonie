@@ -9,7 +9,7 @@
   LC.scene("c11r_soiree", { acte: 49, titre: "La Duchesse", lieu: "cour-hiver", nomLieu: "La cour, au crépuscule", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
     EFFETS({ fn: e => { e.drapeaux.prepAlex = prepAlex(e); } }),
     N("Le 6 mars au soir, toutes les fenêtres de l'aile du conseil sont éclairées. Dans la cour, une dizaine de chevaux qu'Adelheid ne connaît pas sont attachés aux anneaux du mur, avec des selles à blason."),
-    P(e => "Depuis la radio, on ne s'est presque pas parlé, elle et moi. " + (ducMort(e) ? "C'est elle qui lève les hommes du duché." : "Le Duc lui a laissé la levée.") + " Je ne sais pas encore ce qu'elle a demandé aux barons."),
+    P(e => "Depuis la radio, on ne s'est presque pas parlé, elle et moi. " + (ducMort(e) ? "C'est elle qui lève les hommes du duché." : "Le Duc lui a laissé le duché à l'Épiphanie, et la levée avec.") + " Je ne sais pas encore ce qu'elle a demandé aux barons."),
     SI(vivant, [
       ENTRE("licht", "neutre"),
       N("Licht est assis sur le marchepied du char, sa gamelle sur les genoux. Elle refroidit. Il regarde les fenêtres du conseil."),
@@ -39,13 +39,13 @@
       ENTRE("duc", "fatigue"),
       N("Le Duc sort de l'aile du conseil pour prendre l'air. Depuis le siège, il a maigri. Son manteau bleu flotte sur lui, et il a raté une boutonnière."),
       D("duc", "neutre", "Elle a convoqué les neuf barons, Oberleutnant. Les neuf. Je n'ai jamais réussi à en avoir plus de six dans une salle sans qu'il y en ait deux qui sortent l'épée."),
-      D("duc", "neutre", "Je lui ai laissé le bout de la table. Je me suis assis sur le côté. Ils m'ont regardé pour savoir si c'était sérieux. Je me suis servi du vin."),
+      D("duc", "neutre", "Je lui ai laissé le bout de la table. Je me suis assis sur le côté, comme depuis l'Épiphanie, mais c'était la première fois devant les neuf. Ils m'ont regardé pour savoir si c'était sérieux. Je me suis servi du vin."),
       A("neutre", "C'était bien de le faire devant eux, Excellence."),
       D("duc", "neutre", "C'était surtout raisonnable. Elle sait ce que vos machines peuvent faire et ce qu'elles ne peuvent pas. Moi, je ne le saurai jamais. Ils s'en sont rendu compte avant moi."),
       SORT("duc")
     ], [
       ENTRE("duchesse", "inquiet"),
-      N("La Duchesse attend dans le couloir de l'aile du conseil, le voile relevé. Elle n'entre plus aux séances depuis que sa fille les préside, mais elle ne s'en éloigne pas."),
+      N("La duchesse mère attend dans le couloir de l'aile du conseil, le voile relevé. Elle n'entre plus aux séances depuis que sa fille les préside, mais elle ne s'en éloigne pas."),
       D("duchesse", "neutre", "Les neuf barons. Elle les a placés selon l'ancienneté de leur fief, pas selon leur fortune. Le baron de Lusse est arrivé le dernier, il s'est retrouvé en bout de table. Il ne savait pas s'il devait être vexé."),
       D("duchesse", "neutre", "Je ne vous ai jamais aimée, mademoiselle Stein, vous le savez. Ce soir, je suis contente qu'elle sache faire ça. Je ne sais pas d'où elle le tient."),
       A("neutre", "Pas seulement de moi, madame."),

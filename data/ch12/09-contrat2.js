@@ -6,7 +6,7 @@
 
   S("c12f_legat", { acte: 53, titre: "Le Légat", lieu: "grande-salle", nomLieu: "Vermillon, mi-mai", garde: "forte", presents: [], pointReprise: true }, [
     N("À la mi-mai, un convoi de Romen remonte la route du nord : trente cavaliers en manteaux gris, deux chariots couverts, et le Légat Severan, qui dit être venu « voir le printemps dans le sud » et demande l'hospitalité du château pour trois nuits."),
-    N("Romen ne fait rien sans raison, et ne dit jamais la raison le premier jour. Le premier soir, Severan parle de chevaux avec le Duc. Le deuxième, de la récolte. Le troisième, il demande à voir l'officière allemande, seule, après le souper."),
+    N(e => "Romen ne fait rien sans raison, et ne dit jamais la raison le premier jour. " + "Adelheid l'a déjà vu une fois, il y a presque deux ans, au col de la frontière, devant la porte de bronze. Il ne fait pas semblant de l'avoir oubliée. " + "Le premier soir, Severan parle de chevaux avec " + (ducMort(e) ? "le maître d'écurie" : "le Duc") + ". Le deuxième, de la récolte. Le troisième, il demande à voir l'officière allemande, seule, après le souper."),
     ENTRE("legat", "neutre"),
     D("legat", "neutre", "Je vais être bref, mademoiselle, parce que vous n'êtes pas autorisée à m'écouter et que je ne suis pas autorisé à vous parler. Romen regarde votre Colonie depuis quatre ans. Elle a failli mourir cet hiver. Elle ne mourra pas, je pense. Elle va grandir. La question pour Romen est : dans quelle direction ?"),
     D("legat", "neutre", "Ferrand nous achète de l'huile de baleine, des arbalètes, du fer. Nous pouvons continuer, ou arrêter. Romen n'a pas d'avis sur Reyon. Romen a un avis sur la Sarre : c'est notre frontière, et votre Colonie ne la passera pas, ni avec des soldats, ni avec des traités."),
@@ -55,7 +55,7 @@
       { t: "Refuser poliment. La garnison reste aux portes et dans la cour, sans entrer dans la salle.", tag: "La garde aux portes", effets: { fn: e => { d(e).sorelGarde = "portes"; } } },
       { t: "Accepter devant lui. En secret, mettre six hommes de la garnison dans la chapelle, à côté de la salle.", tag: "Le piège", si: e => e.traits.lucidite >= 12, effets: { soupcons: 2, fn: e => { d(e).sorelGarde = "piege"; } } }
     ]),
-    N("Le 28, la grande salle est pleine. Il y a des bannières que Vermillon n'avait pas vues depuis la mort de la vieille duchesse. Alexandra est assise au bout de la table, en tenue de duchesse, sans couronne. Le Duc est sur le côté, comme en février."),
+    N(e => "Le 28, la grande salle est pleine. Il y a des bannières que Vermillon n'avait pas vues depuis la mort de la vieille duchesse. Alexandra est assise au bout de la table, en tenue de duchesse, sans couronne." + (ducMort(e) ? "" : " Le Duc est sur le côté, comme en février.")),
     D("alexandra", "neutre", "Vous êtes venus savoir ce que la Colonie promet. Mademoiselle Stein va vous le dire, et vous déciderez. Moi, je signerai la première ou je ne signerai pas."),
     P("Ce que je promets ici, il faudra le tenir en juin, devant Ferrand. Et en septembre, devant Berlin."),
     CHOIX([
@@ -92,13 +92,13 @@
       EFFETS({ fn: et(aj("ligue", 2), e => { R(e).sorel = "pris"; }) })
     ]),
     SI(e => d(e).sorelGarde === "portes", [
-      N("La garnison est aux portes. Elle entend le bruit, enfonce la porte de la cour en quatre minutes. Il y a eu le temps pour un seul coup d'épée : un garde du Duc, au cou, qui meurt sur les dalles."),
+      N("La garnison est aux portes. Elle entend le bruit, enfonce la porte de la cour en quatre minutes. Il y a eu le temps pour un seul coup d'épée : un garde du château, au cou, qui meurt sur les dalles."),
       EFFET("epee"), EFFET("mort"),
       N("Sorel s'enfuit par les cuisines avec dix hommes et passe en Germie dans la nuit. Les ducs ont eu peur. Ils sont restés. Ils ont vu la Colonie entrer, et ce n'était pas pour eux."),
       EFFETS({ fn: et(aj("sang", 1), e => { R(e).sorel = "fui"; }) })
     ]),
     SI(e => d(e).sorelGarde === "reduite", [
-      N("Il n'y a pas d'Allemands dans la cour. Les quarante hommes de Sorel tiennent les portes. Ils prennent Alexandra à la table, par les bras. Le Duc se lève, un couteau de table à la main ; on le jette par terre."),
+      N(e => "Il n'y a pas d'Allemands dans la cour. Les quarante hommes de Sorel tiennent les portes. Ils prennent Alexandra à la table, par les bras." + (ducMort(e) ? " Clovis se lève, un couteau de table à la main ; on le jette par terre." : " Le Duc se lève, un couteau de table à la main ; on le jette par terre.")),
       EFFET("epee"), EFFET("cri"),
       SI(e => !ducMort(e), [
         N("C'est le capitaine qui les arrête, avec ce qu'il reste de la garde ducale, dans l'escalier de la tour. Il faut une demi-heure. Il meurt sur le palier, un poignard sous l'aisselle, à deux marches d'Alexandra."),

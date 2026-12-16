@@ -4,7 +4,7 @@
    Moins de 2 : la Direktorin abat Alexandra, puis Adel si elle réplique. Échec dans les deux cas. */
 (function () {
   const LC = window.LA_COLONIE;
-  const { d, appel, B, issue, C, roy, reyon, etat, pays, reine, maj, pal, ev, et } = LC.c13;
+  const { d, appel, A_, B, issue, C, roy, reyon, etat, pays, reine, maj, pal, ev, et, varenne } = LC.c13;
   const note = n => e => { C(e).note += n; };
   const repond = t => e => { const p = pal(e.traits[t]); C(e).note += p; (C(e).reponses = C(e).reponses || []).push(p); };
   const selon = (t, b2, b1, b0, bm) => SI(e => pal(e.traits[t]) === 2, b2, [SI(e => pal(e.traits[t]) === 1, b1, [SI(e => pal(e.traits[t]) === 0, b0, bm)])]);
@@ -20,7 +20,7 @@
     ENTRE("alexandra", "neutre"),
     D("eva", "neutre", e => {
       const i = issue(e), b = B(e);
-      let t = { ecrase: "Germie. Vous avez détruit son armée dans un pré, avec deux cents hommes de la colonne, une levée de paysans et un char. Berlin a demandé deux fois si le chiffre des prisonniers n'avait pas un zéro de trop.", deroute: "Germie. Son armée s'est débandée dans votre vallée. Ferrand a mis deux semaines à retrouver ses barons, et il ne les a pas tous retrouvés.", tenu: "Germie. Vous avez tenu. Ferrand est reparti en ordre, ce qui veut dire qu'il reviendra en ordre. Mais vous avez tenu, et c'est ce que vous m'aviez promis." }[i];
+      let t = { ecrase: "Germie. Vous avez détruit son armée dans un pré, avec cent hommes de la colonne, une levée de paysans et un char. Berlin a demandé deux fois si le chiffre des prisonniers n'avait pas un zéro de trop.", deroute: "Germie. Son armée s'est débandée dans votre vallée. Ferrand a mis deux semaines à retrouver ses barons, et il ne les a pas tous retrouvés.", tenu: "Germie. Vous avez tenu. Ferrand est reparti en ordre, ce qui veut dire qu'il reviendra en ordre. Mais vous avez tenu, et c'est ce que vous m'aviez promis." }[i];
       if (b.varennePrise) t += " Et Varenne, en trois jours.";
       if (roy(e)) t += " Et Berlin a un royaume de plus sur ses cartes. Ils l'ont colorié en vert, je ne sais pas pourquoi.";
       else if (reyon(e)) t += " Et un duché qui a doublé. Berlin aurait préféré une couronne. Moi aussi, un peu.";
@@ -33,7 +33,8 @@
     D("eva", "neutre", e => "Je lis les rapports de Stein depuis sept ans, " + maj(e) + ". Elle écrit beaucoup sur vous. Certaines semaines, elle n'écrit que sur vous. Je voudrais vérifier."),
     D("eva", "neutre", e => "Comment va votre " + (roy(e) ? "royaume" : "duché") + " ?"),
     SI(e => C(e).prep === "chiffres", [
-      D("alexandra", "neutre", e => (reyon(e) ? "Dix-neuf mille setiers de grain engrangés, Frau Direktorin, dont neuf mille à Reyon. " : "Onze mille setiers de grain engrangés, Frau Direktorin. ") + "Deux mille trois cents hommes de levée, dont cent quarante chevaliers. La foire de Varenne a rapporté quatre cents écus en mai. La garnison consomme…"),
+      D("alexandra", "neutre", e => { const a = A_(e), lev = Math.max(400, Math.round((a.tenus - 600) / 10) * 10), chev = Math.max(20, Math.round(a.chevaliers * 0.8));
+        return (reyon(e) ? "Dix-neuf mille setiers de grain engrangés, Frau Direktorin, dont neuf mille à Reyon. " : "Onze mille setiers de grain engrangés, Frau Direktorin. ") + lev + " hommes de levée, dont " + chev + " chevaliers" + (reyon(e) ? ", sans compter Reyon. " : ". ") + (varenne(e) ? "La foire de Varenne a rapporté quatre cents écus en mai. " : "Les péages du pont ont rapporté quatre-vingts écus en mai. ") + "La garnison consomme…"; }),
       D("eva", "neutre", "Je ne vous ai pas demandé de chiffres."),
       N("Alexandra s'arrête au milieu de la phrase. Elle a encore la bouche ouverte sur le mot suivant."),
       D("eva", "neutre", "Vous les avez appris pour moi. Qui vous les a fait apprendre ?"),
@@ -100,7 +101,7 @@
     EFFETS({ fn: repond("lucidite") }),
     selon("lucidite", [
       D("alexandra", "neutre", "Il ne reviendra pas par le col, il y a laissé ses chevaliers. Il paiera ses barons de l'est avec ce qui lui reste, il achètera de l'acier à Romen, et il attendra."),
-      D("alexandra", "neutre", "Il attendra que vous partiez. Il sait que vous partirez. Tout le monde ici le sait. Ce jour-là, il passera par Reyon, quand les Reyonnais auront oublié qu'ils le détestaient. Ça leur prendra deux ans, à peu près."),
+      D("alexandra", "neutre", e => "Il attendra que vous partiez. Il sait que vous partirez. Tout le monde ici le sait. " + (reyon(e) ? "Ce jour-là, il passera par Reyon, quand les Reyonnais auront oublié qu'ils le détestaient. Ça leur prendra deux ans, à peu près." : "Ce jour-là, il reviendra avec des fils qui auront grandi et des chevaliers qui n'auront jamais vu un char. Ça lui prendra deux ans, à peu près.")),
       N("La Direktorin ne bouge pas. Puis elle pose son stylo, très doucement, à côté de la chemise."),
       D("eva", "neutre", "Qui vous a dit que je partirais ?"),
       D("alexandra", "neutre", "Personne, Frau Direktorin. Vous regardez votre montre."),
@@ -132,7 +133,7 @@
         EFFETS({ fn: repond("empathie") }),
         selon("empathie", [
           SI(e => C(e).marcy === "arret", [D("alexandra", "neutre", "La sœur de cette femme habite Reyon. Dans un mois, tout Reyon saura que je me suis arrêtée sur la route d'Ostrelle. Ça ne m'a coûté que quarante minutes.")]),
-          D("alexandra", "neutre", "Assez pour que deux cents de vos soldats suffisent là où Ferrand en mettait mille. Ce que je ne dépense pas en garnisons, je le mets dans les routes. Et ils savent que je connais le nom de leurs morts. Il est plus difficile de trahir quelqu'un qui connaît votre nom."),
+          D("alexandra", "neutre", "Assez pour qu'une trentaine de vos soldats suffisent à tenir un pays où Ferrand en aurait mis mille. Ce que je ne dépense pas en garnisons, je le mets dans les routes. Et ils savent que je connais le nom de leurs morts. Il est plus difficile de trahir quelqu'un qui connaît votre nom."),
           D("eva", "neutre", "Vous calculez avec ça. Bien. C'est rare, à votre âge. C'est rare au mien.")
         ], [
           D("alexandra", "neutre", e => "Certains. Ceux de Vermillon. " + (reyon(e) ? "Ceux de Reyon, pas encore. " : "") + "Ils m'acclament parce que je ne suis pas Ferrand. Ce n'est pas la même chose."),
@@ -176,7 +177,7 @@
       ALLER("c13r_camp")
     ], [
       N("La Direktorin referme la chemise. Elle la pose bien droite devant elle, en alignant le bord sur celui du bureau."),
-      D("eva", "neutre", e => "Stein. Je vous ai laissé sept ans avec elle. Sept ans, des livres, des leçons de tir, une guerre civile, deux batailles. Et " + etat(e) + " entre les mains depuis deux mois."),
+      D("eva", "neutre", e => "Stein. Je vous ai laissé sept ans avec elle. Sept ans, des livres, des leçons de tir, une guerre civile, deux batailles. Et " + etat(e) + " entre les mains depuis " + (roy(e) || reyon(e) ? "deux mois" : d(e).ducMort12 ? "la mort de son père, en avril" : d(e).ducMort ? "le siège" : "l'Épiphanie") + "."),
       D("eva", "neutre", "Ce que j'ai devant moi ne tiendrait pas un hiver sans vous. Et vous, je ne vous laisserai pas là-bas éternellement. C'est vous que je viens de juger. Vous l'aviez compris avant elle, je pense."),
       N("Elle ouvre le tiroir de gauche et en sort un pistolet, petit, noir. Elle ne se lève pas."),
       EFFET("tir"),
@@ -190,7 +191,7 @@
           EFFET("tir"),
           ECHEC("Sommairement", [
             "Adelheid n'a pas le temps de finir sa phrase.",
-            "Le lendemain, Trières annonce que la souveraine de Vermillon et sa première conseillère sont mortes d'une fièvre contractée sur la route d'Ostrelle. Les deux cercueils partent pour le sud le même jour, fermés.",
+            "Le lendemain, Trières annonce que la souveraine de Vermillon et l'officière allemande qui l'avait élevée sont mortes d'une fièvre contractée sur la route d'Ostrelle. Les deux cercueils partent pour le sud le même jour, fermés.",
             "Près de Hambourg, un fermier reçoit une lettre à en-tête de la Direction de la Colonie. Elle est signée à la main. Elle ne dit pas de quoi est morte sa fille, seulement qu'elle a servi.",
             "La Direktorin jugeait Alexandra sur ce qu'Adelheid lui avait appris en sept ans : sa discipline, sa lucidité, son empathie. Il en fallait davantage."
           ])

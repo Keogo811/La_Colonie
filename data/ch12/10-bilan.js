@@ -30,7 +30,7 @@
     if (b.galva) l.push({ colonie: "La colonne a mené la poursuite, sous le drapeau de la Colonie.", duche: "Alexandra a mené la poursuite.", deux: "Les deux drapeaux ont mené la poursuite côte à côte." }[b.galva]);
     if (b.envahir) l.push(b.varennePrise ? "Saint-Lié et Varenne ont été prises." : "Saint-Lié a été prise. Varenne a tenu.");
     if (b.collabo === "maire") l.push("Le meunier de Saint-Lié porte le brassard de la Colonie.");
-    if (b.anselme === "prevot") l.push("Anselme est prévôt de Varenne.");
+    if (b.anselme === "prevot") l.push(b.paix === "rachat" || b.paix === "reyon" ? "Anselme a été prévôt de Varenne jusqu'à la paix." : "Anselme est prévôt de Varenne.");
     l.push({ treve: "Trêve d'un an avec Ferrand.", rien: "Pas de paix avec Ferrand.", indemnite: "Ferrand paie trente mille écus et livre Sorel.", vallee: "Ferrand cède la vallée haute de la Sorne.", rachat: "Ferrand a racheté Varenne cinquante mille écus.", varenne: "Varenne reste à la Colonie, sans traité.", reyon: "Ferrand a cédé Reyon pour récupérer Varenne." }[b.paix] || "");
     if (b.paix === "reyon") l.push(d.vermhen ? "Le royaume de Vermhen est proclamé. Alexandra est reine, tu es sa première conseillère." : "Alexandra est duchesse de Vermillon et de Reyon.");
     l.push(b.morts.length ? "Morts : " + b.morts.join(", ") + "." : "Aucun de ceux que tu connaissais n'est mort.");

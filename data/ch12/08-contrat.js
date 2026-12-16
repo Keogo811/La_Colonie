@@ -108,7 +108,7 @@
   ]);
 
   S("c12f_reyon", { acte: 52, titre: "Reyon", lieu: "salle-conseil", nomLieu: "Vermillon, le conseil, fin avril", garde: "forte", presents: [] }, [
-    N("Ferrand a passé l'hiver à faire ses comptes. Il a vu la Colonie se battre contre elle-même, et il a compris qu'elle ne s'en relèverait pas tout de suite. Il a levé une taxe de guerre sur toutes ses terres, pour l'armée qu'il prépare, dit-il, « contre les gens du portail ». À Reyon, la taxe est double. Reyon est à lui depuis trois ans, et on la lui fait payer."),
+    N("Ferrand a passé l'hiver à faire ses comptes. Il a vu la Colonie se battre contre elle-même, et il a compris qu'elle ne s'en relèverait pas tout de suite. Il a levé une taxe de guerre sur toutes ses terres, pour l'armée qu'il prépare, dit-il, « contre les gens du portail ». À Reyon, la taxe est double. Reyon est à lui depuis deux ans, et on la lui fait payer."),
     N("Le 20 avril, les bourgeois de Reyon chassent le bailli de Ferrand et ferment les portes. Les seigneurs du comté se rallient en une semaine. Il leur faut maintenant quelqu'un d'assez gros pour que Ferrand hésite."),
     ENTRE("alexandra", "neutre"),
     ENTRE("envoyeReyon", "neutre"),
@@ -134,7 +134,7 @@
       ] },
       { t: "Refuser les fusils. Proposer qu'Alexandra aille trouver Ferrand pour négocier la charte de Reyon.", tag: "Négocier", effets: { soupcons: 4, fn: e => { R(e).reyon = "mediation"; } }, suite: [
         A("neutre", "Pas de fusils. Une guerre à Reyon avec nos armes, c'est la nôtre, et Berlin n'en veut pas. La duchesse ira voir Ferrand. Une charte pour Reyon, la taxe ramenée au simple, et Reyon rouvre ses portes."),
-        D("alexandra", "neutre", e => "Moi. Chez Ferrand. " + Appel(e) + ", il a demandé ma main pour son neveu l'année dernière, et mon père lui a répondu par une insulte."),
+        D("alexandra", "neutre", e => "Moi. Chez Ferrand. " + Appel(e) + ", il a demandé ma main pour son neveu l'année dernière, et " + (ducMort(e) ? "je lui ai répondu par une insulte. C'est ma mère qui l'avait écrite." : "mon père lui a répondu par une insulte.")),
         A("neutre", "Justement. Il te recevra."),
         N("Alexandra part le 2 mai pour Varenne, avec douze cavaliers. L'envoyé de Reyon repart le même jour vers le nord sans avoir rien obtenu, mais sans protester.")
       ] },

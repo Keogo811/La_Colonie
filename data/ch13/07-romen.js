@@ -1,7 +1,7 @@
 /* Chapitre XIII — actes 63 et 64 : le gisement (l'atelier de toluène, ou le salpêtre pour Trières), l'école, la visite du Légat de Romen. */
 (function () {
   const LC = window.LA_COLONIE;
-  const { d, appel, Appel, B, C, roy, reyon, etat, Etat, pays, reine, Reine, maj, ev, va, et, lichtLa } = LC.c13;
+  const { d, appel, Appel, B, C, roy, reyon, etat, Etat, pays, reine, Reine, maj, ev, va, et, lichtLa, lie } = LC.c13;
   const atelier = e => C(e).usine === "vermhen" || C(e).usine === "partage";
   const bras = e => C(e).prisonniers > 0 || C(e).ostrelle === "installes" || C(e).ostrelle === "route";
 
@@ -14,13 +14,13 @@
         { t: "« Des Allemands seulement. Les gens d'ici apprendront le métier quand ils sauront l'allemand. »", tag: "Les nôtres", effets: { colonie: 2, fn: et(va("prod", 1), ev(1), e => { C(e).atelier = "allemands"; }) }, suite: [
           A("neutre", "On demandera d'autres ouvriers à Trières. En attendant, vous ferez avec quarante."),
           D("contremaitre", "neutre", "Alors le premier fût sortira à la fin de septembre. Pas avant."),
-          N("Le premier fût sort le 26 septembre. Il est bon. Les gens de Saint-Lié ne savent toujours pas ce qu'on fabrique derrière la nouvelle clôture, et c'est très bien comme ça.")
+          N("Le premier fût sort le 26 septembre. Il est bon. Les gens du bourg ne savent toujours pas ce qu'on fabrique derrière la nouvelle clôture, et c'est très bien comme ça.")
         ] },
         { t: "« Des apprentis d'ici, payés, sous vos contremaîtres. Ils apprendront l'allemand en même temps. »", tag: "Les apprentis", effets: { alexandra: 1, fn: et(va("prod", 2), va("attrait", 1), va("fuite", 1), e => { C(e).atelier = "apprentis"; }) }, suite: [
           A("neutre", "Cent vingt garçons d'ici, de quinze à vingt ans. Payés trois sous, logés. Vous choisissez les plus vifs. Ils apprendront l'allemand à l'atelier, ça ira plus vite qu'à l'école."),
           D("contremaitre", "neutre", "Des gamins de paysans dans une distillerie de toluène. Comme vous voudrez, Oberleutnant. Je le noterai, que vous avez voulu."),
           N("Il en choisit cent vingt sur trois cents. Au bout de trois semaines, les meilleurs lisent les cadrans mieux que les ouvriers de Trières. Le premier fût sort le 9 septembre."),
-          N("Le 15, un apprenti de Reyon est pris avec un croquis de la colonne de distillation sur une planche à pain. Il dit que c'était pour son père, qui est charpentier. Personne ne sait si c'est vrai. On le renvoie chez lui. On ne sait pas non plus ce qu'il a déjà montré.")
+          N(e => "Le 15, un apprenti " + (reyon(e) ? "de Reyon" : "du bourg") + " est pris avec un croquis de la colonne de distillation sur une planche à pain. Il dit que c'était pour son père, qui est charpentier. Personne ne sait si c'est vrai. On le renvoie chez lui. On ne sait pas non plus ce qu'il a déjà montré.")
         ] },
         { t: e => C(e).prisonniers > 0 ? "« Les prisonniers de Hohlstein, sous garde. Ils n'ont rien d'autre à faire. »" : "« Les gens d'Ostrelle, sous garde. Ils nous doivent bien ça. »", tag: "Sous garde", si: bras, effets: { fn: et(va("prod", 1), e => { C(e).atelier = "garde"; }) }, suite: [
           A("neutre", "Sous garde, à l'atelier. Ils porteront, ils nettoieront, ils feront ce qu'on leur montre. Les vôtres feront le reste."),
@@ -35,11 +35,11 @@
       N("Trières a fixé le quota le 10 août : huit tonnes de salpêtre brut avant la Saint-Michel, et tout le toluène que le gisement pourra distiller. Le toluène, ce n'est pas un problème. Le salpêtre, c'est autre chose."),
       N("On le trouve sur les murs des écuries, des caves, des bergeries, des églises : une croûte blanche qu'on gratte, qu'on fait bouillir avec de la cendre, qu'on filtre. Ça se fait depuis des siècles. Ça n'a jamais été fait pour huit tonnes en sept semaines."),
       CHOIX([
-        { t: "Des salpêtriers de la couronne, payés à la livre, qui grattent avec l'accord des propriétaires.", tag: "Payés", effets: { alexandra: 1, fn: et(va("prod", 1), va("attrait", 1), e => { C(e).salpetre = "payes"; }) }, suite: [
+        { t: e => "Des salpêtriers " + (roy(e) ? "de la couronne" : "du château") + ", payés à la livre, qui grattent avec l'accord des propriétaires.", tag: "Payés", effets: { alexandra: 1, fn: et(va("prod", 1), va("attrait", 1), e => { C(e).salpetre = "payes"; }) }, suite: [
           N("On paie un sou la livre de croûte. En deux semaines, tout le pays gratte ses murs lui-même et l'apporte au château dans des sacs. Il y a des disputes entre voisins sur qui a le droit de gratter quelle étable. Le quota est atteint le 25 septembre, juste.")
         ] },
         { t: "Réquisition : des équipes de la garnison passent dans chaque écurie, chaque cave, chaque église.", tag: "Réquisition", effets: { colonie: 2, fn: et(va("prod", 2), va("attrait", -1), va("ordre", -1), e => { C(e).salpetre = "requisition"; }) }, suite: [
-          N("Les équipes passent partout, avec des pioches et des sacs. Elles grattent aussi les murs de la crypte de Saint-Lié. Le curé proteste en chaire, puis au conseil, puis il ne proteste plus. Le quota est atteint le 12 septembre, avec trois cents kilos d'avance.")
+          N(e => "Les équipes passent partout, avec des pioches et des sacs. Elles grattent aussi les murs de la crypte de " + lie(e) + ". Le curé proteste en chaire, puis au conseil, puis il ne proteste plus. Le quota est atteint le 12 septembre, avec trois cents kilos d'avance.")
         ] },
         { t: "L'acheter en Germie, par les marchands de Varenne.", tag: "Acheter", effets: { fn: et(va("prod", 1), va("fuite", 1), e => { C(e).salpetre = "germie"; }) }, suite: [
           N("Les marchands de Varenne en trouvent quatre tonnes en trois semaines, au double du prix. Ferrand ne leur interdit rien. Il se fait seulement apporter, chaque semaine, la liste de ce qu'ils vendent, et à qui."),
@@ -75,7 +75,7 @@
         A("neutre", "Une école ici. Ouverte sur concours, à tous : fils de meuniers, de forgerons, de baillis, de seigneurs. Les seigneurs qui veulent que leur fils passe devant le fils du forgeron n'auront qu'à le faire travailler."),
         D("alexandra", "neutre", "Et les filles ?"),
         A("neutre", "Et les filles. Tu en es une."),
-        N("Le concours a lieu le 15 septembre, dans la grande salle. Il se présente deux cent soixante enfants. On en prend quarante. Le premier est le fils d'un tanneur de Reyon, la troisième une fille de meunier de Saint-Lié. Le fils du sire de Brécy est trente-huitième."),
+        N(e => "Le concours a lieu le 15 septembre, dans la grande salle. Il se présente deux cent soixante enfants. On en prend quarante. Le premier est le fils d'un tanneur " + (reyon(e) ? "de Reyon" : "du bourg") + ", la troisième une fille de meunier de " + lie(e) + ". Le fils du sire de Brécy est trente-huitième."),
         N("Trois seigneurs écrivent au conseil pour protester. Deux autres font donner des leçons particulières à leurs fils, par le curé, pour l'année prochaine.")
       ] }
     ]),
@@ -84,7 +84,7 @@
   ]);
 
   LC.scene("c13v_romen", { acte: 64, titre: "Le Légat", lieu: "grande-salle", nomLieu: "La grande salle, le 4 septembre", tenue: "colonie", garde: "faible", presents: [] }, [
-    N("Le 2 septembre, une ambassade de Romen passe la frontière du nord. Douze cavaliers en armure laquée rouge sombre, des mulets, des domestiques, et le Légat Severan, en manteau blanc. Adelheid l'a déjà reçu une fois, le printemps où il était venu « voir le printemps dans le sud ». Il voyage en litière, maintenant. Il arrive à Vermillon le 4."),
+    N("Le 2 septembre, une ambassade de Romen passe la frontière du nord. Douze cavaliers en armure laquée rouge sombre, des mulets, des domestiques, et le Légat Severan, en manteau blanc. Adelheid l'a vu une fois, il y a deux ans, au col de la frontière, devant la porte de bronze, pendant que le Gouverneur lui parlait de chars. Il avait la barbe moins grise. Il voyage en litière, maintenant. Il arrive à Vermillon le 4."),
     ENTRE("legat", "neutre"),
     N("Le Légat Severan salue la souveraine dans sa langue à elle, avec un accent qui arrondit tout. Il apporte des cadeaux : une épée d'acier de Romen, un miroir de verre clair, et une boîte de clous de girofle, ce qui vaut plus cher que l'épée."),
     D("legat", "neutre", e => "L'empereur salue " + (roy(e) ? "la nouvelle reine de Vermhen" : "la duchesse de Vermillon") + ". Il a appris avec intérêt ce qui s'est passé dans la vallée de la Sorne au printemps, et avec un intérêt plus grand ce qui s'est passé dans la plaine de Trières."),

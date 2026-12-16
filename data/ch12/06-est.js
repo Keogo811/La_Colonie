@@ -22,7 +22,7 @@
     ], [
       V("Un soldat", "Le clocher ! Il n'y en a qu'un, il recharge !")
     ]),
-    D("cure", "neutre", "C'est le fils Arnoul. Il a seize ans. Son père est mort au gué, avec les autres. Je vous en prie."),
+    D("cure", "neutre", e => "C'est le fils Arnoul. Il a seize ans. Son père est mort " + ({ gue: "au gué", col: "au col" }[d(e).prepGenie] || "dans le pré, devant les puits") + ", avec les autres. Je vous en prie."),
     CHOIX([
       { t: "« Brûlez le clocher. Avec lui dedans. Que tout le village le voie. »", tag: "Le feu", effets: { colonie: 3, traits: { empathie: -1 }, fn: et(cq(-1), e => { B(e).saintlie = "feu"; }) }, suite: [
         A("mepris", "Brûlez le clocher. De la paille contre la porte, et de l'huile du camion."),
@@ -48,7 +48,7 @@
           ENTRE("alexandra", "neutre"),
           D("alexandra", "neutre", "Comment tu t'appelles ?"),
           D("arbaletrier", "neutre", "Jehan Arnoul."),
-          D("alexandra", "neutre", e => "Ton père était au gué, Jehan. " + (d(e).ducMort12 ? "Le mien est mort au pont de Hautbois. Nous voilà quittes, tous les deux." : d(e).ducMort ? "Le mien est mort aussi. Je n'en ai pas tué un seul de plus pour autant." : "Le mien était à Hautbois. Il est rentré. C'est la seule différence entre nous.") + " Tu vivras, et tu travailleras au château jusqu'à la paix."),
+          D("alexandra", "neutre", e => "Ton père était " + ({ gue: "au gué", col: "au col" }[d(e).prepGenie] || "dans le pré") + ", Jehan. " + (d(e).ducMort12 ? "Le mien est mort au pont de Hautbois. Nous voilà quittes, tous les deux." : d(e).ducMort ? "Le mien est mort aussi. Je n'en ai pas tué un seul de plus pour autant." : "Le mien était à Hautbois. Il est rentré. C'est la seule différence entre nous.") + " Tu vivras, et tu travailleras au château jusqu'à la paix."),
           N("Le village a entendu. Le soir, on vient demander qui il faut nourrir et combien. Deux femmes viennent dire à la duchesse que leurs maris sont au camp de prisonniers, au moulin de Vermillon, et elle leur donne un laissez-passer pour aller les voir."),
           SORT("alexandra")
         ], [
@@ -61,7 +61,7 @@
     LIEU("auberge"),
     N("Le soir, un homme demande à parler à « celle qui commande ». C'est le meunier de Saint-Lié, Thibaut Gros, cinquante ans, gras, les mains pleines de farine. Il entre dans l'auberge son bonnet à la main et ne s'assoit pas."),
     ENTRE("meunier", "neutre"),
-    D("meunier", "neutre", "J'ai entendu ce que vous avez dit à Reyon, par le diable qui chante. Que vous payez ce que vous promettez."),
+    D("meunier", "neutre", e => ({ appel: "J'ai entendu ce que vous avez dit à ceux de Reyon, par le diable qui chante. Que vous payez ce que vous promettez.", chants: "J'ai entendu votre diable qui chante, la nuit, de l'autre côté de la Sorne. Et on dit chez nous que vous payez ce que vous promettez." }[B(e).hautParleur] || "On dit chez nous que vous payez ce que vous promettez. Je suis venu voir si c'est vrai.")),
     D("meunier", "neutre", "Le bailli du roi m'a pris mon moulin il y a quatre ans pour une dette de son frère. Je sais qui dans ce village a caché des arcs et des piques dans le foin. Je sais aussi qui fait passer des messages au bois, la nuit. Je peux vous le dire."),
     D("meunier", "neutre", "Je veux mon moulin. Et que personne ne sache que c'est moi."),
     P("Le premier. Il y en aura d'autres, dans chaque village, avec chaque fois une bonne raison et un moulin."),
@@ -113,11 +113,11 @@
   ]);
 
   LC.scene("c12r_varenne", { acte: 56, titre: "Varenne", lieu: "bourg-reyon", nomLieu: "Varenne, le 15 avril", tenue: "colonie", garde: "forte", presents: [] }, [
-    N("Varenne a trois mille habitants, des murs de la fin du siècle dernier, une halle, deux couvents et une foire aux draps qui fait vivre la moitié de l'est de Germie. Les greniers de la ville ont brûlé le mois dernier. Tout le monde sait qui les a brûlés."),
+    N(e => "Varenne a trois mille habitants, des murs de la fin du siècle dernier, une halle, deux couvents et une foire aux draps qui fait vivre la moitié de l'est de Germie. " + (d(e).prepAction === "raid" ? "Les greniers de la ville ont brûlé le mois dernier. Tout le monde sait qui les a brûlés." : "Les greniers sont pleins : Ferrand y avait entassé le fourrage de sa campagne.")),
     SI(e => issue(e) === "deroute", [
       N("Ferrand a laissé quatre mille hommes derrière les murs, avec le sénéchal de l'est, un homme du nom d'Aimery qui n'a jamais perdu une ville. Les portes sont fermées. On voit des arbalètes à tous les créneaux."),
       ENTRE("karl", "neutre"),
-      D("karl", "neutre", "On n'a pas de quoi faire un siège, Stein. Deux cents hommes, un camion, et ce qui reste du char. S'il tient trois semaines, la levée rentre chez elle et on repart à pied."),
+      D("karl", "neutre", "On n'a pas de quoi faire un siège, Stein. Soixante fusils, la levée, un camion, et ce qui reste du char. S'il tient trois semaines, la levée rentre chez elle et on repart à pied."),
       CHOIX([
         { t: "Leur faire peur. Le haut-parleur, la radio, les tirs de nuit. Qu'ils croient qu'on est mille.", tag: "Le bluff", effets: { traits: { lucidite: 0.5 }, fn: e => { B(e).conquete += B(e).hautParleur === "chants" ? 2 : 1; B(e).varenne = "bluff"; } }, suite: [
           A("neutre", "On a un haut-parleur, une radio, et des fusées. Pendant trois nuits, on les fait vivre comme si on était mille. Le jour, on ne bouge pas."),
@@ -166,7 +166,7 @@
       // Anselme
       ENTRE("marchandGermie", "neutre"),
       SI(e => d(e).prepAction === "anselme", [
-        N("Anselme attend dans l'antichambre de la halle, rasé de près, avec un habit neuf. Il a passé l'hiver à dire à Ferrand ce qu'Adelheid voulait qu'il entende. Ferrand ne l'a jamais su, ou trop tard."),
+        N("Anselme attend dans l'antichambre de la halle, rasé de près, avec un habit neuf. Il a passé le mois de mars à dire à Ferrand ce qu'Adelheid voulait qu'il entende. Ferrand ne l'a jamais su, ou trop tard."),
         D("marchandGermie", "neutre", e => d(e).anselmeDose === "carte" ? "On m'a soupçonné, après la carte. Ils m'ont mis aux fers quinze jours. Je suis sorti quand la ville a ouvert ses portes. Vous me devez quinze jours, Madame." : "Vous m'aviez promis que je ne le regretterais pas. Je viens voir si c'est vrai.")
       ], [
         N("Anselme, le cartographe de Ferrand, qui tenait boutique à Vermillon avant la guerre, attend dans l'antichambre de la halle avec un rouleau de cartes sous le bras. Il a dessiné toutes les routes de l'est de Germie. Il les a vendues au roi pendant vingt ans. Il vient les proposer à quelqu'un d'autre.")

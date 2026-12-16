@@ -29,7 +29,7 @@
       ])
     ]),
     SI(e => d(e).prepAction === "lettre", [
-      N("Le 3 avril, un héraut de Germie se présente au pont du moulin, escorté de six lances, avec un drapeau blanc. Il apporte une lettre au sceau vert, adressée à l'Oberleutnant Stein et à la duchesse ensemble."),
+      N(e => "Le 3 avril, un héraut de Germie se présente " + (d(e).prepGenie === "gue" ? "de l'autre côté de la Sorne, devant les piles du pont sauté, " : "au pont du moulin, ") + "escorté de six lances, avec un drapeau blanc. Il apporte une lettre au sceau vert, adressée à l'Oberleutnant Stein et à la duchesse ensemble."),
       N(e => "« Je n'ai oublié ni l'hiver ni le roi de Reyon. " + (d(e).lettreSceau ? "Ni la jeune fille qui l'a regardé partir sans baisser les yeux. " : "") + "Je viendrai pourtant, parce que les choses changent dans la plaine et que je ne veux pas rester à l'écart. Je n'ai pas l'intention de brûler Vermillon. C'est un duché que je veux, pas des ruines. — F. »"),
       P("Il prévient de sa venue. Et il veut que tout le duché sache qu'il épargnera ceux qui ne se battent pas. Cette lettre-là va circuler chez les barons avant la fin de la semaine.")
     ]),

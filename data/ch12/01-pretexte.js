@@ -119,7 +119,7 @@
         ])
       ] },
       { t: "Répondre à sa place. Qu'ils entendent la Colonie, pas une enfant.", tag: "Répondre", effets: { colonie: 2, alexandra: -2, fn: e => { d(e).b12.reponseHeraut = "adel"; } }, suite: [
-        A("mepris", "Votre roi parle de liberté avec douze mille hommes et des échelles neuves. Il a avalé Reyon il y a trois ans, et personne à Reyon n'a vu de franchises depuis."),
+        A("mepris", "Votre roi parle de liberté avec douze mille hommes et des échelles neuves. Il a avalé Reyon il y a deux ans, et personne à Reyon n'a vu de franchises depuis."),
         A("neutre", "Vous direz à Ferrand une chose de ma part. Chaque homme qu'il nous tuera, il le paiera, et pas d'un pour un. Qu'il fasse son calcul avant de descendre."),
         N("Le héraut la regarde un moment, puis regarde Alexandra, qui n'a pas ouvert la bouche. Il fait demi-tour sans saluer."),
         D("alexandra", "froide", e => "La prochaine fois, " + appel(e) + ", tu me laisseras parler devant mes gens. Ils viennent de voir qui commande ici. Ce n'est pas ce que je voulais qu'ils voient."),

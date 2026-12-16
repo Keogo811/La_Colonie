@@ -6,7 +6,7 @@
   const vermhenPossible = e => issue(e) === "ecrase" && B(e).envahir && B(e).varennePrise && B(e).conquete >= 4;
   LC.c12.vermhenPossible = vermhenPossible;
 
-  LC.scene("c12r_paix", { acte: 57, titre: "Ferrand", lieu: "tente-duc", nomLieu: "La borne de la frontière, le 21 avril", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
+  LC.scene("c12r_paix", { acte: 57, titre: "Ferrand", lieu: "tente-duc", nomLieu: "La borne de la frontière", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
     N(e => issue(e) === "tenu" ? "Ferrand demande une trêve le 12. On se retrouve à la borne de la frontière le 14, sous une tente, sans tables : il n'a pas voulu qu'on s'assoie." : "Ferrand demande à négocier le 19. On monte une tente à la borne de la frontière, avec une table, deux bancs, et une cruche d'eau qu'on ne boit pas."),
     ENTRE("roi-germie", "mefiance"),
     N(e => "Ferrand II de Germie a la cinquantaine, une barbe auburn où le gris gagne depuis l'automne, et cette façon de regarder les choses comme un marchand regarde une marchandise. " + (issue(e) === "ecrase" ? "Il est venu avec douze cavaliers. Il n'en a plus beaucoup d'autres." : "Il est venu avec cent cavaliers et il les a laissés à cinq cents pas, pour qu'on les voie.")),
@@ -67,8 +67,14 @@
         N("Les chiffres sont justes. Adelheid les a faits elle-même la veille, et il le voit à sa figure."),
         CHOIX([
           { t: "Accepter. Cinquante mille écus, six villages et Sorel, c'est plus que ce qu'on espérait en mars.", tag: "Vendre Varenne", effets: { colonie: 2, alexandra: 2, fn: e => { B(e).paix = "rachat"; } }, suite: [
-            A("neutre", "Cinquante mille. Varenne garde ses chartes et le prévôt que j'y ai mis. Vous ne le toucherez pas."),
-            D("roi-germie", "rire", "Votre cartographe ? Gardez-le. Je ne veux pas d'un homme qui a déjà changé de maître une fois."),
+            SI(e => B(e).anselme === "prevot", [
+              A("neutre", "Cinquante mille. Varenne garde ses chartes et le prévôt que j'y ai mis. Vous ne le toucherez pas."),
+              D("roi-germie", "rire", "Votre cartographe ? Gardez-le. Je ne veux pas d'un homme qui a déjà changé de maître une fois."),
+              N("Anselme rentre à Vermillon avec la colonne. Il a été prévôt dix jours.")
+            ], [
+              A("neutre", "Cinquante mille. Varenne garde ses chartes, et vous ne pendrez personne pour nous avoir ouvert les portes."),
+              D("roi-germie", "neutre", "Chez moi, je pends qui je veux. Je ne vais pas commencer par des drapiers qui me paient.")
+            ]),
             N("On signe. Le soir, à la radio, Trières annonce « une paix victorieuse dans le sud ». La colonne évacue Varenne le 25. Les drapiers la regardent partir sans montrer s'ils sont tristes ou contents.")
           ] },
           { t: "Refuser. On garde Varenne, en protectorat. Il reviendra la chercher s'il ose.", tag: "Garder Varenne", effets: { colonie: 4, alexandra: -1, fn: e => { B(e).paix = "varenne"; } }, suite: [
@@ -95,7 +101,7 @@
       { t: "« Un royaume. Vermhen. Alexandra reine, sous la protection de la Colonie, et moi à côté d'elle. »", tag: "Vermhen", effets: { colonie: 6, alexandra: 4, fn: e => { d(e).vermhen = true; } }, suite: [
         A("neutre", "Un royaume, Frau Direktorin. Vermillon et Reyon. Il faut lui donner un nom que Berlin puisse écrire, et que les gens d'ici puissent prononcer. Vermhen."),
         A("neutre", "Alexandra reine. Moi, première conseillère. Une loi qui vient de Trières, une couronne d'ici. Les barons, les drapiers, les meuniers qui nous servent aujourd'hui ne servent pas des étrangers. Ils servent leur reine. Et leur reine sert la Colonie."),
-        A("neutre", "Les autres royaumes de la Coalition ont un exemple : un roi médiéval qui a choisi notre côté et qui y a gagné. Tant qu'il n'y en avait pas, chacun d'eux n'avait que Trières à craindre. Maintenant, ils auront Vermhen à envier."),
+        A("neutre", "Les autres royaumes de la Coalition ont un exemple : une souveraine d'ici qui a choisi notre côté et qui y a gagné. Tant qu'il n'y en avait pas, chacun d'eux n'avait que Trières à craindre. Maintenant, ils auront Vermhen à envier."),
         V("La Direktorin Achenhaus", "Vermhen. Ça sonne comme un nom de gare de marchandises. C'est bien, Berlin aimera."),
         V("La Direktorin Achenhaus", "Je transmets. Vous aurez la réponse dans trois jours. Préparez votre couronne en attendant, Stein, on ne sait jamais. Fin.")
       ] },
@@ -108,8 +114,8 @@
       N("Le 29, la réponse arrive. Berlin reconnaît « le royaume de Vermhen, allié et protégé du Reich ». Il y a un paragraphe sur les droits d'extraction du gisement, un autre sur la garnison, un autre sur la monnaie. Le mot « reine » n'apparaît qu'une seule fois, à la deuxième page."),
       N("Le 1er mai, dans la grande salle de Vermillon, on couronne Alexandra."),
       ENTRE("alexandra", "neutre"),
-      N("Il n'y a pas d'évêque : celui de Reyon a refusé de venir. Le curé de Saint-Lié est là, parce qu'Alexandra l'a fait demander. C'est lui qui tient la couronne. Il a fallu la fabriquer en quatre jours avec l'or de la chapelle et une partie de la vaisselle de Ferrand, laissée dans le pré."),
-      N(e => "Dans la salle : les barons de Vermillon, " + (d(e).ducMort ? "" : "le vieux Duc, qui a refusé un siège, ") + "six seigneurs de Reyon qui ont fait trois jours de route, le bourgmestre de Varenne venu sans y être obligé, Anselme en habit neuf, le meunier de Saint-Lié tout au fond, et, contre le mur, en uniforme, les soldats de la colonne et des pionniers. Karl est au premier rang de ceux-là."),
+      N(e => "Il n'y a pas d'évêque : celui de Reyon a refusé de venir. " + (B(e).saintlie === "cure" ? "Le curé de Saint-Lié est là, parce qu'Alexandra l'a fait demander. C'est lui qui tient la couronne." : "C'est le chapelain du château qui tient la couronne. Il a les mains qui tremblent.") + " Il a fallu la fabriquer en quatre jours avec l'or de la chapelle et une partie de la vaisselle de Ferrand, laissée dans le pré."),
+      N(e => "Dans la salle : les barons de Vermillon, " + (d(e).ducMort ? "" : "le vieux Duc, qui a refusé un siège, ") + "six seigneurs de Reyon qui ont fait trois jours de route, le bourgmestre de Varenne venu sans y être obligé, Anselme en habit neuf, " + (B(e).collabo ? "le meunier de Saint-Lié tout au fond, " : "") + "et, contre le mur, en uniforme, les soldats de la colonne et des pionniers. Karl est au premier rang de ceux-là."),
       SI(e => A_(e).E === 2, [
         N("Alexandra pose la couronne sur sa tête elle-même. Elle se tourne vers la salle. Elle ne dit pas qu'elle est reine. Elle lit la liste des morts du duché, du pré, de Hautbois, de la poterne, de Saint-Lié. Ça prend vingt minutes. Personne ne s'assoit."),
         N("À la fin, elle dit seulement : « Ils sont morts pour un duché. Ce royaume est à eux. »")

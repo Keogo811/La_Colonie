@@ -26,13 +26,13 @@
       N("Les carrés tiennent un moment parce que les sergents frappent ceux qui reculent. Puis ils ne tiennent plus. Les sergents tombent les premiers : ce sont eux qui sont debout.")
     ]),
     ENTRE("karl", "neutre"),
-    D("karl", "neutre", e => ({ troupes: "Stein. Mes chefs de pièce demandent des ordres de tir. Ils ont des cibles partout, ils voudraient tout prendre. Je leur dis quoi ?", "etat-major": "Les chefs de pièce demandent ce qu'ils font des munitions. Ils ont six mille cartouches par pièce, et la journée commence à peine. Ça part vite, à ce rythme.", gisement: "Au gisement, mes chefs de pièce veulent tirer sur tout ce qui bouge. Je les retiens pour l'instant. Votre décision, Stein, c'est votre bataille." }[d(e).karlRole] || "Les chefs de pièce demandent des ordres de tir.")),
+    D("karl", "neutre", e => ({ troupes: "Stein. Mes chefs de pièce demandent des ordres de tir. Ils ont des cibles partout, ils voudraient tout prendre. Je leur dis quoi ?", "etat-major": "Les chefs de pièce demandent ce qu'ils font des munitions. Ils ont deux mille cartouches par pièce, et la journée commence à peine. Ça part vite, à ce rythme.", gisement: "Au gisement, mes chefs de pièce veulent tirer sur tout ce qui bouge. Je les retiens pour l'instant. Votre décision, Stein, c'est votre bataille." }[d(e).karlRole] || "Les chefs de pièce demandent des ordres de tir.")),
     CHOIX([
       { t: "Feu à volonté. Qu'ils comprennent tout de suite ce que ça coûte de descendre.", tag: "À volonté", effets: { colonie: 2, fn: et(sc(2), mu(-1), mo(1), e => { B(e).tir = "volonte"; }) }, suite: [
         A("neutre", "Feu à volonté sur tout ce qui avance. Je veux que le premier jour leur reste dans la tête jusqu'à la fin de la guerre."),
         D("karl", "neutre", "Je transmets."),
         EFFET("rafale"),
-        N("Les quatre mitrailleuses tirent pendant presque une heure. On change les canons deux fois. Les servants de la pièce du milieu se brûlent les mains en le faisant, et continuent."),
+        N("Les deux mitrailleuses tirent pendant presque une heure. On change les canons deux fois. Les servants de la pièce de gauche se brûlent les mains en le faisant, et continuent."),
         N("En face, Ferrand fait sonner le repli à dix heures. Les prés sont couverts. Personne ne vient chercher les blessés."),
         P("On a vidé un tiers des caisses en une matinée. Il reste encore deux jours, au moins.")
       ] },

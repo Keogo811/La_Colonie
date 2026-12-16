@@ -28,7 +28,12 @@
   const va = (k, n) => e => { C(e)[k] = (C(e)[k] || 0) + n; };
   const et = (...f) => e => f.forEach(x => x(e));
   const lichtLa = e => vivant(e) && !d(e).lichtMort12;
-  LC.c13 = { d, appel, Appel, ducMort, vivant, A_, B, issue, C, roy, reyon, etat, Etat, pays, reine, Reine, maj, pal, ev, va, et, lichtLa };
+  // Saint-Lié est un village de Germie : il n'est resté au duché que si la paix l'a laissé (Reyon, Varenne gardée, vallée haute)
+  const lieANous = e => !!B(e) && !!B(e).envahir && ["reyon", "varenne", "vallee", "rachat"].includes(B(e).paix);
+  const lie = e => lieANous(e) ? "Saint-Lié" : "Malbec";
+  const varenne = e => !!B(e) && B(e).paix === "varenne";   // Varenne gardée en protectorat
+  const cour = e => roy(e) ? "la couronne" : "le château";
+  LC.c13 = { d, appel, Appel, ducMort, vivant, A_, B, issue, C, roy, reyon, etat, Etat, pays, reine, Reine, maj, pal, ev, va, et, lichtLa, lieANous, lie, varenne, cour };
 
   LC.scene("c13_debut", { debutChapitre: 13, acte: 58, titre: "Le Triomphe", carte: ["Chapitre XIII", "Le Triomphe"], lieu: "station-radio", nomLieu: "La tour est", tenue: "colonie", nuit: true, garde: "faible", presents: [] }, [
     EFFETS({ fn: e => {
@@ -48,7 +53,7 @@
     P("Moins de dix mille repassés, huit mille sept cents pris. Il en manque soixante-dix mille, à peu près. En deux mois et demi, sur une plaine de quarante kilomètres."),
     ENTRE("karl", "neutre"),
     N("Karl est monté avec une bouteille de schnaps qu'il n'ouvre pas. Il la pose sur la table de l'opérateur, à côté du cahier."),
-    D("karl", "neutre", "Soixante-dix mille. Vous avez fait le calcul aussi, Stein. Je l'ai vu à votre figure. Nous, on était fiers de nos trois mille prisonniers."),
+    D("karl", "neutre", e => "Soixante-dix mille. Vous avez fait le calcul aussi, Stein. Je l'ai vu à votre figure. " + { ecrase: "Nous, on était fiers de nos trois mille prisonniers.", deroute: "Nous, on était fiers d'avoir fait courir Ferrand.", tenu: "Nous, on était fiers d'avoir tenu un pré." }[issue(e)]),
     N("À onze heures moins dix, l'indicatif change. L'opérateur baisse le haut-parleur et tend le casque."),
     EFFET("radio"),
     V("La Direktorin Achenhaus", "Stein. Vous avez entendu le communiqué. Je n'ai rien à y ajouter, il est exact. Je l'ai relu moi-même."),
@@ -62,7 +67,7 @@
     LIEU("etude"),
     N(e => "Le lendemain matin, Adelheid monte au bureau qu'Alexandra a gardé : l'ancienne salle d'étude, avec la même table, le même tableau noir, et maintenant des piles de registres de " + (reyon(e) ? "Reyon" : "Vermillon") + " jusque sur le rebord de la fenêtre."),
     ENTRE("alexandra", "neutre"),
-    D("alexandra", "neutre", e => "Je sais. L'opérateur l'a dit au capitaine, qui l'a dit à la nourrice. Tout le château le sait. Elle m'invite, ou elle me convoque, " + appel(e) + " ?"),
+    D("alexandra", "neutre", e => "Je sais. L'opérateur l'a dit " + (d(e).capitaineMort ? "au sergent de garde" : "au capitaine") + ", qui l'a dit à la nourrice. Tout le château le sait. Elle m'invite, ou elle me convoque, " + appel(e) + " ?"),
     A("neutre", e => "Elle te convoque. Elle appelle ça une invitation parce que tu " + (roy(e) ? "portes une couronne." : "es duchesse.")),
     D("alexandra", "neutre", "Qu'est-ce que je dois savoir ?"),
     P("Ce que je lui dis maintenant, elle l'aura dans la tête jusqu'à Trières. Elle a seize ans, elle a gagné une guerre, et elle n'a jamais vu la Direktorin d'aussi près que moi."),
@@ -83,14 +88,14 @@
       ] },
       { t: "Lui faire apprendre par cœur les chiffres du pays : le grain, la levée, les impôts, la garnison.", tag: "Les chiffres", effets: { traits: { discipline: 0.5 }, fn: e => { C(e).prep = "chiffres"; } }, suite: [
         A("neutre", "Elle va te poser des questions. Elle pose toujours une question avec un chiffre dedans. Je vais te faire trois pages, tu les sauras avant de partir."),
-        N("Alexandra apprend les trois pages en deux soirées. Au petit déjeuner du 17, elle récite sans se tromper : le grain en setiers, les hommes de la levée par baronnie, les taxes de la foire de Varenne, les rations de la garnison."),
+        N(e => "Alexandra apprend les trois pages en deux soirées. Au petit déjeuner du 17, elle récite sans se tromper : le grain en setiers, les hommes de la levée par baronnie, " + (varenne(e) ? "les taxes de la foire de Varenne" : "les péages du pont") + ", les rations de la garnison."),
         P("Si elle demande un chiffre, elle l'aura. Il n'y a qu'à Trières qu'on prend ça pour de l'intelligence. Ici aussi, depuis que j'y suis.")
       ] },
       { t: "Ne rien lui dire de plus. La Direktorin veut voir ce qu'elle est, pas ce qu'on lui aura fait répéter.", tag: "Rien", effets: { fn: e => { C(e).prep = "rien"; } }, suite: [
         A("neutre", "Elle veut te voir. Tu viendras comme tu es tous les matins au conseil."),
         N("Alexandra la regarde longtemps. Sept ans, ça suffit pour savoir lire une figure, dans les deux sens."),
         D("alexandra", "neutre", e => "Tu as peur pour moi, " + appel(e) + "."),
-        N("Adelheid prend le registre du dessus de la pile, l'ouvre à la page des moulins et lui demande combien Saint-Lié a moulu en mai. Alexandra répond. Elles ne reparlent pas de Trières.")
+        N(e => "Adelheid prend le registre du dessus de la pile, l'ouvre à la page des moulins et lui demande combien " + lie(e) + " a moulu en mai. Alexandra répond. Elles ne reparlent pas de Trières.")
       ] }
     ]),
     SORT("alexandra"),
@@ -101,7 +106,7 @@
     N("Ils partent le 18 avec deux camions, le demi-chenillé et la voiture du château, que le cocher refuse de laisser conduire à quelqu'un d'autre. Le 19 au matin, ils passent la borne d'Ostrelle."),
     N("L'escorte attend à la borne : six soldats à bicyclette et un sergent sur une moto à side-car, avec un brassard rouge et un fusil-mitrailleur posé dans le panier comme un paquet de linge."),
     ENTRE("soldat-rad", "neutre"),
-    D("soldat-rad", "neutre", "Mon lieutenant ! Vous venez du sud ? Il paraît que vous avez fait ça aussi, chez vous. Germie, c'était combien ? Trois mille prisonniers ? On en a eu trois mille rien qu'au camp de la Plaine-Haute, dans leurs lits."),
+    D("soldat-rad", "neutre", e => "Mon lieutenant ! Vous venez du sud ? Il paraît que vous avez fait ça aussi, chez vous. " + (issue(e) === "ecrase" ? "Germie, c'était combien ? Trois mille prisonniers ? On en a eu trois mille rien qu'au camp de la Plaine-Haute, dans leurs lits." : "Germie, vous les avez renvoyés chez eux, c'est ça ? Nous, on en a eu trois mille rien qu'au camp de la Plaine-Haute, dans leurs lits.")),
     D("soldat-rad", "neutre", "Ici, on a fait le ménage. Plus un village debout sur quarante kilomètres, jusqu'à la rivière. La terre est propre, maintenant. Mon frère arrive à la prochaine ouverture du portail, avec sa femme. On lui a promis une ferme sur le plateau. Une vraie, pas un lopin de Poméranie."),
     SORT("soldat-rad"),
     N("Le premier village s'appelait Marcy, d'après une pierre gravée au bord de la route. Il en reste les murs de l'église, sans toit, et le puits. Le deuxième, on ne sait pas : le panneau a brûlé avec le reste."),
@@ -116,9 +121,9 @@
       { t: "Faire avancer le camion. Ce n'est ni le moment ni l'endroit, et l'escorte regarde.", tag: "Avancer", effets: { alexandra: -1, traits: { discipline: 0.5 }, fn: e => { C(e).marcy = "avance"; } }, suite: [
         A("neutre", "Lâche la poignée. Chauffeur, doublez-les par le bas-côté."),
         N("Alexandra lâche la poignée. Le camion descend dans le bas-côté, remonte, passe la colonne. La femme a cessé de crier. Alexandra ne se retourne pas, et Adelheid ne sait pas si c'est un effort ou non."),
-        D("alexandra", "neutre", "Elle a dit Reyon. Sa sœur est peut-être chez moi."),
+        D("alexandra", "neutre", e => reyon(e) ? "Elle a dit Reyon. Sa sœur est peut-être chez moi." : "Elle a dit Reyon. C'est chez Ferrand."),
         A("neutre", "Peut-être."),
-        D("alexandra", "neutre", "Je ferai chercher.")
+        D("alexandra", "neutre", e => reyon(e) ? "Je ferai chercher." : "Je ferai demander par les marchands de sel.")
       ] },
       { t: "La laisser descendre et parler à cette femme.", tag: "Descendre", effets: { alexandra: 2, traits: { empathie: 0.5 }, fn: e => { C(e).marcy = "arret"; } }, suite: [
         N("Alexandra descend. Le sergent arrête la colonne d'un coup de sifflet : il ne sait pas quoi faire d'autre devant une jeune fille en écharpe vermillon, accompagnée par des officiers."),
@@ -129,7 +134,7 @@
           N("Elle ne sait pas quoi dire de plus. Elle reste là, avec son papier plié, pendant que la femme pleure. Le sergent tousse.")
         ]),
         N("Le sergent écrit lui aussi, sur son carnet de route : l'heure, l'endroit, le nombre de minutes. Quarante. Adelheid le voit faire, et le sergent voit qu'elle le voit."),
-        D("alexandra", "neutre", "Elle s'appelle Jeanne Aubry. Sa sœur habite Reyon. Je la ferai chercher.")
+        D("alexandra", "neutre", e => "Elle s'appelle Jeanne Aubry. Sa sœur habite Reyon. " + (reyon(e) ? "Je la ferai chercher." : "C'est chez Ferrand. Je ferai passer son nom par les marchands de sel."))
       ] },
       { t: "Demander au sergent combien ils sont, d'où ils viennent et où ils vont, et le noter.", tag: "Compter", effets: { traits: { lucidite: 0.5 }, fn: e => { C(e).marcy = "compte"; } }, suite: [
         A("neutre", "Sergent ! Combien, d'où, pour où ?"),

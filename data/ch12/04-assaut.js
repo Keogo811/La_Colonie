@@ -9,7 +9,7 @@
     ENTRE("karl", "colereFroide"),
     D("karl", "colereFroide", "Il a compris. Il ne peut pas tirer, alors il nous empêche de voir. Quand il sortira de là-dedans, il sera à cinquante mètres, et il viendra avec tout ce qu'il a."),
     EFFET("tirsLoin"),
-    N("Dans la fumée, on entend des trompettes, des tambours, des chevaux. Puis on entend une seule voix, très loin, qui crie quelque chose, et douze mille hommes qui lui répondent en même temps."),
+    N("Dans la fumée, on entend des trompettes, des tambours, des chevaux. Puis on entend une seule voix, très loin, qui crie quelque chose, et des milliers d'hommes qui lui répondent en même temps."),
     CHOIX([
       { t: "Prendre place à la tranchée avec les hommes. Qu'ils me voient.", tag: "En ligne", effets: { colonie: 2, fn: et(mo(2), sc(1), e => { B(e).place = "ligne"; }) }, suite: [
         A("neutre", "Je prends la tranchée du centre. Karl, vous gardez le poste."),
@@ -65,7 +65,7 @@
   ]);
 
   LC.scene("c12r_baionnette", { acte: 54, titre: "Baïonnette au canon", lieu: "colline-bataille", nomLieu: "Le gisement, le 9 avril, onze heures", tenue: "colonie", garde: "forte", presents: [] }, [
-    N("À onze heures, la mitrailleuse du centre s'arrête. Le chef de pièce lève le bras et crie qu'il n'a plus de bandes. Une minute plus tard, celle de droite."),
+    N(e => B(e).tonneaux === "attendus" ? "À onze heures, la seule mitrailleuse qui reste, celle de la casemate sud, s'arrête. Le chef de pièce lève le bras et crie qu'il n'a plus de bandes." : "À onze heures, la mitrailleuse de gauche s'arrête. Le chef de pièce lève le bras et crie qu'il n'a plus de bandes. Une minute plus tard, celle de droite."),
     N("Dans la tranchée, les hommes fouillent leurs cartouchières. Il leur reste à chacun quinze, dix, cinq cartouches. Les caisses de réserve sont vides depuis le matin. Les chevaliers de Ferrand ne savent pas ce qui se passe, mais ils entendent que le bruit a changé."),
     ENTRE("karl", "colereFroide"),
     N("Karl monte sur le parapet. Il reste debout au milieu de la fumée, en plein jour, pendant que des flèches passent. Il a la voix d'un homme qui a fait ça dans une autre vie, dans d'autres tranchées, et qui n'a rien oublié."),
@@ -123,8 +123,8 @@
     N("À midi, la fumée se lève d'un coup. Le vent a tourné. On voit tout le pré, jusqu'à la lisière du bois de Malbec."),
     N("Ferrand a encore sa réserve. Quatre cents chevaliers à cheval, en ligne, sur la crête du bois. Il ne les a pas engagés depuis trois jours. Il les garde pour le moment où quelque chose cédera."),
       EFFET("radio"),
-      SI(vivant, [V("Licht", e => B(e).charEst ? "Ici le char. On est revenus de Hautbois, on est derrière la crête du château, à un kilomètre de ta tranchée. Moteur chaud. J'attends." : ({ reserve: "Ici le char, dans la forêt de Malbec. Je vois leurs chevaliers, à huit cents mètres. Ils ne me voient pas. J'attends.", chateau: "Ici le char, devant la porte du château. Je peux être au pré dans dix minutes. J'attends.", gisement: "Ici le char, au gisement, dans mon trou. Je peux sortir quand tu veux. J'attends.", col: "Ici le char. Je redescends du col par la route, je suis à trois kilomètres. J'attends." }[d(e).prepChar] || "Ici le char. J'attends."))],
-    [V("Le chef de char", e => B(e).charEst ? "Ici le char. Revenus de Hautbois, derrière la crête du château. Moteur chaud. J'attends vos ordres, Frau Oberleutnant." : ({ reserve: "Ici le char, forêt de Malbec. Je vois leurs chevaliers à huit cents mètres. Ils ne me voient pas. J'attends vos ordres.", chateau: "Ici le char, devant la porte du château. Dix minutes jusqu'au pré. J'attends vos ordres.", gisement: "Ici le char, dans le trou du gisement. Prêt à sortir. J'attends vos ordres.", col: "Ici le char. Je redescends du col, à trois kilomètres. J'attends vos ordres." }[d(e).prepChar] || "Ici le char. J'attends vos ordres."))]),
+      SI(vivant, [V("Licht", e => B(e).charEst ? "Ici le char. On est revenus de Hautbois, on est derrière la crête du château, à un kilomètre de ta tranchée. Moteur chaud. J'attends." : ({ reserve: "Ici le char, dans la forêt de Malvau. Je vois leurs chevaliers, à huit cents mètres. Ils ne me voient pas. J'attends.", chateau: "Ici le char, devant la porte du château. Je peux être au pré dans dix minutes. J'attends.", gisement: "Ici le char, au gisement, dans mon trou. Je peux sortir quand tu veux. J'attends.", col: "Ici le char. Je redescends du col par la route, je suis à trois kilomètres. J'attends." }[d(e).prepChar] || "Ici le char. J'attends."))],
+    [V("Le chef de char", e => B(e).charEst ? "Ici le char. Revenus de Hautbois, derrière la crête du château. Moteur chaud. J'attends vos ordres, Frau Oberleutnant." : ({ reserve: "Ici le char, forêt de Malvau. Je vois leurs chevaliers à huit cents mètres. Ils ne me voient pas. J'attends vos ordres.", chateau: "Ici le char, devant la porte du château. Dix minutes jusqu'au pré. J'attends vos ordres.", gisement: "Ici le char, dans le trou du gisement. Prêt à sortir. J'attends vos ordres.", col: "Ici le char. Je redescends du col, à trois kilomètres. J'attends vos ordres." }[d(e).prepChar] || "Ici le char. J'attends vos ordres."))]),
       CHOIX([
         { t: "« Sors maintenant. Prends-les dans la fumée, avant qu'ils puissent se regrouper. »", tag: "Maintenant", effets: { fn: e => { B(e).charMoment = "tot"; } }, suite: [
           A("neutre", e => vivant(e) ? "Sors maintenant, Licht. Fonce sur leur infanterie au pied du barbelé. Je veux qu'ils cassent avant que leurs chevaliers bougent." : "Sortez maintenant. Sur leur infanterie, au pied du barbelé. Je veux qu'ils cassent avant que leurs chevaliers bougent."),
@@ -155,7 +155,7 @@
           A("neutre", "Alors ce sera long."),
           N("À une heure, les chevaliers de la crête descendent. Ils ont vu les mitrailleuses s'arrêter le matin, ils pensent qu'il n'y a plus rien. Quatre cents cavaliers en ligne, au trot puis au galop, sur le pré piétiné."),
           EFFET("chevaux"),
-          N(e => "Le char sort " + (d(e).prepChar === "reserve" ? "de la forêt de Malbec, dans leur dos" : "sur leur flanc") + " à deux cents mètres. Il tire avec le canon et la mitrailleuse de caisse en même temps. Dans la tranchée, les caisses du château sont distribuées. Les mitrailleuses reprennent toutes ensemble."),
+          N(e => "Le char sort " + (d(e).prepChar === "reserve" ? "de la forêt de Malvau, dans leur dos" : "sur leur flanc") + " à deux cents mètres. Il tire avec le canon et la mitrailleuse de caisse en même temps. Dans la tranchée, les caisses du château sont distribuées. " + (B(e).tonneaux === "attendus" ? "La mitrailleuse de la casemate sud reprend." : "Les deux mitrailleuses reprennent ensemble.")),
           EFFET("moteur"), EFFET("rafale"), EFFET("explosion"),
           N("Les chevaux tombent les premiers. Puis il y a des chevaliers à pied dans le pré, qui ne savent pas de quel côté se tourner. Puis il n'y a plus que des chevaux sans cavaliers qui courent dans tous les sens."),
           EFFETS({ fn: e => { B(e).s += d(e).prepChar === "reserve" ? 4 : 3; } })

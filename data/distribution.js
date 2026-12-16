@@ -9,7 +9,7 @@
     // Alexandra grandit au chapitre IV : le portrait d'adolescente à partir de treize ans
     alexandra:  { perso: e => e.drapeaux.alexAdulte ? 'alexandra-adulte' : (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', variante: e => ({ colonie: 1, duchesse: 2, reine: 3 })[e.drapeaux.alexTenue] || 0, nom: 'Alexandra' },
     duc:        { perso: 'duc', variante: 0, nom: 'Le Duc' },
-    duchesse:   { perso: 'duchesse', nom: 'La Duchesse' },
+    duchesse:   { perso: 'duchesse', nom: e => (e.chapitre || 1) >= 11 ? 'La duchesse mère' : 'La Duchesse' },   // à partir du chapitre XI, Alexandra est la duchesse
     clovis:     { perso: 'clovis', variante: e => (e.chapitre || 1) >= 8 ? 1 : 0, nom: 'Clovis' },
     senechal:   { perso: 'senechal', nom: 'Le sénéchal' },
     capitaine:  { perso: 'capitaine', nom: 'Le capitaine' },

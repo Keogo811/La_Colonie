@@ -23,6 +23,10 @@
   LC.c11 = { d, appel, Appel, rom, ducMort, vivant, chef, Chef, palier, prepAlex };
 
   LC.scene("c11_debut", { debutChapitre: 11, acte: 46, titre: "Tenir", carte: ["Chapitre XI", "Tenir"], lieu: "cour-hiver", nomLieu: "Vermillon", tenue: "colonie", garde: "forte", presents: [] }, [
+    SI(e => !ducMort(e), [
+      N("Le 6 janvier, jour des Rois, le Duc a remis le duché à sa fille dans la grande salle, devant le chapelain, le trésorier et quatre barons qui ont signé comme témoins. Il a gardé sa chambre, ses chevaux et une chaise au conseil, sur le côté."),
+      N("On disait déjà « la duchesse » pour Alexandra depuis la conférence de Trières, où le Gouverneur l'avait présentée ainsi. Depuis l'Épiphanie, c'est écrit. Sa mère est devenue la duchesse mère. Lui, on l'appelle « Monsieur le Duc » quand il est là, et « le vieux Duc » quand il n'y est pas.")
+    ]),
     SI(e => d(e).fin10 === "vahl", [ALLER("c11f_reconstruire")]),
     ALLER("c11r_radio")
   ]);
@@ -98,7 +102,7 @@
     D("karl", "neutre", "En face, Ferrand. Entre dix et quinze mille hommes, ça dépend de ce qu'il ose retirer de ses frontières. De bons chevaliers, de l'infanterie qui a battu Reyon, et des ingénieurs de siège. Il nous observe depuis trois ans, il sait ce que fait un char."),
     A("neutre", "Et le duché ?"),
     D("karl", "neutre", "La levée du duché, c'est l'affaire de la duchesse. Je n'ai pas les chiffres et je ne les commande pas."),
-    P(e => (ducMort(e) ? "Sophie est duchesse depuis le siège. La levée lui revient." : "Le Duc lui a confié la levée cet hiver.") + " Elle ne m'a rien demandé jusqu'ici. Je ne vais pas aller lui dire comment faire."),
+    P(e => (ducMort(e) ? "Sophie est duchesse depuis le siège. La levée lui revient." : "Le Duc lui a remis le duché à l'Épiphanie. La levée est à elle.") + " Elle ne m'a rien demandé jusqu'ici. Je ne vais pas aller lui dire comment faire."),
     N("Devant le dépôt du génie, le lieutenant des pionniers les attend à côté des caisses de mines. Il a une trentaine d'années, le visage maigre, le col de sa capote remonté jusqu'aux oreilles."),
     ENTRE("officier", "neutre"),
     D("officier", "neutre", "Frau Oberleutnant. En cinq semaines, mes hommes peuvent faire une chose correctement, ou trois à moitié. Je voudrais savoir laquelle avant de commander le sable."),

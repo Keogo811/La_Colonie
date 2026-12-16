@@ -38,8 +38,8 @@
         A("neutre", "Fais comme tu veux."),
         SI(e => e.traits.empathie >= 12, [
           N("Alexandra s'avance, remet le brassard, la plaque et la carte. Puis elle demande à Berthe combien elle a d'enfants. Trois. Leurs noms. Leur âge. Où ils sont. Deux au tri, le petit à la baraque six, avec une voisine."),
-          D("berthe", "neutre", "Madame est de Vermillon ? Mon mari livrait du pain à la foire de Varenne, avant."),
-          D("alexandra", "neutre", "Alors il connaissait le bourgmestre. Je le verrai en rentrant. Je lui dirai que vous êtes vivante."),
+          D("berthe", "neutre", "Madame est du sud ? Mon frère est charretier sur la route du sel. Il passe par Vermillon deux fois l'an. Il ne sait pas où je suis."),
+          D("alexandra", "neutre", "Alors je le ferai chercher au péage du pont. Je lui dirai que vous êtes vivante."),
           N("Berthe regarde la Direktorin avant de répondre, et ne répond pas."),
           D("eva", "neutre", "Elle lui a demandé les noms de ses enfants, Stein. C'est inutile ici. Chez vous, ça ne l'est peut-être pas. Je note.")
         ], [
@@ -73,7 +73,7 @@
         ])
       ] },
       { t: "« Donnez-les-moi. Avec d'autres. J'ai une route à construire, et ils savent porter des pierres. »", tag: "Des bras", effets: { alexandra: 1, traits: { empathie: 0.5 }, fn: e => { C(e).evasion = "vermhen"; C(e).prisonniers = 600; } }, suite: [
-        A("neutre", e => "Donnez-les-moi, Frau Direktorin. Avec d'autres. J'ai une route à faire de Vermillon " + (reyon(e) ? "jusqu'à Reyon" : "jusqu'au portail") + ", et ils savent porter des pierres."),
+        A("neutre", e => "Donnez-les-moi, Frau Direktorin. Avec d'autres. J'ai une route à faire de Vermillon " + (reyon(e) ? "jusqu'à Reyon" : "jusqu'à la route de Trières") + ", et ils savent porter des pierres."),
         D("eva", "neutre", "Vous me demandez des bras. C'est le seul argument que j'écoute, et vous le savez. Combien ?"),
         A("neutre", "Cinq cents."),
         D("eva", "neutre", "Six cents. Avec les familles : vous les nourrirez. Ces trois-là en font partie."),

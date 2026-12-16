@@ -684,3 +684,15 @@ Le cas du duché (sans Vermhen) est traité partout : « le royaume » ou « le 
 - des lieux : Calden, Ostrelle, Valdris (royaumes de la coalition), Marcy, la carrière de Hohlstein, le camp de Plaine-Haute, Les Fosses ;
 - des personnages : Berthe, le sire de Brécy, Jeanne Aubry, le commandant du camp, l'observatrice du ballon, le contremaître ;
 - des faits : les chiffres de Kessler, le toluène tiré du pétrole de Vermillon, les 38 collaborateurs.
+
+## Relecture de cohérence des chapitres XI à XIII (v13.1)
+
+Keogo a signalé des incohérences majeures dans les trois derniers chapitres. Décisions de canon prises pendant la relecture (à valider) :
+- **Le titre de duchesse.** Si le Duc est vivant, il remet le duché à Alexandra le 6 janvier, jour des Rois, devant quatre barons. C'est raconté au début du chapitre XI, sur les deux routes. Il garde sa chambre et une chaise au conseil. On l'appelle « le vieux Duc ». Sa femme devient « la duchesse mère » : c'est son nom à l'écran à partir du chapitre XI. Les chapitres IX et X disent déjà « la duchesse » pour Alexandra, comme un surnom (le Gouverneur, les marchands de Romen).
+- **Saint-Lié** est un village de Germie. Au chapitre XIII, il ne fait partie du pays que si la colonne l'a pris et que la paix l'a laissé : Reyon, Varenne gardée, vallée haute (paix `reyon`, `varenne`, `vallee`, `rachat`). Sinon, le village du duché qui sert à sa place est Malbec, et c'est le chapelain du château qui tient la plume au conseil.
+- **Varenne** n'est au pays que si elle est gardée en protectorat (`paix === "varenne"`). Sinon, Alexandra cite les péages du pont, pas la foire de Varenne.
+- **Les chiffres du sud** suivent l'inventaire du chapitre XI : deux MG42 (2 000 cartouches par pièce), 32 soldats et 68 pionniers. Si la casemate nord brûle, il ne reste qu'une mitrailleuse au troisième jour. La levée et les chevaliers récités à la Direktorin viennent de ce qu'Alexandra a levé, moins les pertes.
+- **Les dates.** Ferrand a pris Reyon il y a deux ans. Au chapitre XIII, le retour de Trières a lieu le 26 juin, et les 600 prisonniers arrivent le 6 juillet.
+- **Le pont du moulin** n'a sauté que si les pionniers ont miné le gué. Sinon, la route neuve remplace un vieux pont de bois.
+- **Le Légat Severan.** Adel l'a vu une fois, au col de la frontière, au chapitre VIII. Sa visite du printemps au sud n'existe que sur la route réformatrice.
+- **Radio Trières**, sur la route radicale, lit un message de la Chancellerie du Reich. Il n'y a plus de Reichskommissar.

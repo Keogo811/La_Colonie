@@ -20,7 +20,7 @@
     else if (c.lichtEcole === false) l.push("Licht reste au sud.");
     l.push({ livres: "Les réfugiés d'Ostrelle ont été livrés à Hohlstein.", installes: "Les réfugiés d'Ostrelle ont été installés sur les terres de Sorel.", route: "Les réfugiés d'Ostrelle travaillent sur la route, avec une terre promise dans deux ans." }[c.ostrelle] || "");
     l.push({ baillis: "Les seigneurs fidèles sont devenus baillis, payés en argent, un greffier de la Colonie à côté.", terres: "Les seigneurs fidèles ont reçu des terres et des titres.", rien: "Les seigneurs fidèles n'ont rien reçu." }[c.fideles] || "");
-    l.push({ prisonniers: "Le pont du moulin a été bâti par les prisonniers.", payes: "Le pont du moulin a été bâti par des ouvriers payés.", corvee: "Le pont du moulin a été bâti à la corvée." }[c.main] || "");
+    l.push({ prisonniers: "La route a été construite par les prisonniers de Hohlstein.", payes: "La route a été construite par des ouvriers payés.", corvee: "La route a été construite à la corvée." }[c.main] || "");
     l.push({ brule: "Le camp du typhus a été brûlé : soixante et onze morts.", medecin: "Le dispensaire de Trières a soigné le typhus : vingt-neuf morts." }[c.typhus] || "");
     l.push({ pendus: "Les meneurs des Fosses ont été pendus.", alexandra: "Alexandra est allée seule aux Fosses, et ils sont retournés au chantier.", pierre: "Aux Fosses, une pierre a tué un garde.", payes: "Les hommes des Fosses ont fini par être payés." }[c.fosses] || "");
     if (c.atelier === "garde") l.push("L'atelier de toluène a explosé : neuf morts.");
@@ -28,7 +28,7 @@
     l.push({ montrer: "Tu as tout montré au Légat Severan.", surveiller: "Tu as fait surveiller le Légat Severan.", renvoyer: "Tu as renvoyé le Légat Severan.", vendre: "Tu as vendu de l'huile au Légat Severan." }[c.legat] || "");
     l.push(c.brecySort === "trieres" ? "Le sire de Brécy a été livré à Trières." : c.brecySort === "juge" ? "Le sire de Brécy a été décapité à la foire." : c.brecySort === "retourne" ? "Le sire de Brécy écrit à Romen sous ta dictée." : c.brecyFui ? "Le sire de Brécy s'est enfui à Romen." : "");
     if (c.attentat) l.push("Un homme a tenté de tuer Alexandra à la foire.");
-    l.push({ vitrine: `La Direktorin a eu sa vitrine. ${d.vermhen ? "Vermhen" : "Le duché"} fait envie de l'autre côté des frontières.`, correct: "La Direktorin juge le travail correct. Pas suffisant pour la guerre.", fragile: "La Direktorin juge le travail fragile : un duché de plus." }[d.fin13] || "");
+    l.push({ vitrine: `La Direktorin a eu sa vitrine. ${d.vermhen ? "Vermhen" : "Le duché"} fait envie de l'autre côté des frontières.`, correct: "La Direktorin juge le travail correct. Pas suffisant pour la guerre.", fragile: `La Direktorin juge le travail fragile : ${d.vermhen ? "un royaume" : "un duché"} de plus.` }[d.fin13] || "");
     if (d.lichtMort12) l.push("Licht est mort au printemps.");
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
     l.push(`Tentatives : ${e.tentatives || 1}.`);
