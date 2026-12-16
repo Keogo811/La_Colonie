@@ -69,16 +69,16 @@
   ]);
 
   LC.scene("c10f_enveloppe", { acte: 42, titre: "L'Enveloppe", lieu: "etude", nomLieu: "La chambre de la préceptrice, à Vermillon", tenue: "colonie", nuit: true, garde: "faible", presents: [] }, [
-    N("De retour à Vermillon, elle ouvre enfin l'enveloppe du Leader. Elle l'a gardée un mois dans sa malle, sous ses uniformes, sans y toucher."),
-    N("Une seule feuille de papier épais, pliée en deux. Une écriture penchée, à l'encre noire, sans rature."),
-    N("« Leutnant Stein. Mon Gouverneur m'a écrit, le dernier mois, que vous étiez la seule personne de Trières qui lui disait non sans chercher à lui plaire. Il trouvait cela reposant. »"),
-    N("« Matthias Vahl aura besoin de cela plus que lui. Il n'a pas l'habitude qu'on le contredise : on l'a toujours trouvé trop raisonnable pour cela. Contredisez-le. — Io. »"),
+    N("De retour à Vermillon, elle ouvre enfin l'enveloppe de Berlin. Elle l'a gardée un mois dans sa malle, sous ses uniformes, sans y toucher."),
+    N("Une seule feuille de papier épais, pliée en deux, à l'en-tête de la Chancellerie. Une écriture penchée, à l'encre noire, sans rature. La signature est celle d'un conseiller dont elle n'a jamais entendu le nom."),
+    N("« Leutnant Stein. Le Gouverneur a écrit à Berlin, le dernier mois, que vous étiez la seule personne de Trières qui lui disait non sans chercher à lui plaire. Il trouvait cela reposant. »"),
+    N("« Matthias Vahl aura besoin de cela plus que lui. Il n'a pas l'habitude qu'on le contredise : on l'a toujours trouvé trop raisonnable pour cela. Contredisez-le. Berlin lira vos rapports avec attention. »"),
     N("En dessous, une ligne dactylographiée, d'une autre machine, ajoutée après coup : « Copie pour information : E. Achenhaus, Direction générale. »"),
-    P("Le Leader m'écrit pour me dire de contredire le nouveau Gouverneur. Et Eva Achenhaus a une copie de la lettre."),
+    P("Berlin m'écrit pour me dire de contredire le nouveau Gouverneur. Et la Direktorin Achenhaus a une copie de la lettre."),
     P("Elle n'est pas venue. Elle lit."),
     CHOIX([
       { t: "Montrer la lettre à Vahl.", tag: "Vahl", effets: { colonie: 1, traits: { discipline: 1 }, drapeaux: { lettreIo: "vahl" } }, suite: [
-        P("Je la lui montrerai. Il doit savoir qu'Eva lit son courrier avant lui. C'est la seule information de la lettre qui compte vraiment.")
+        P("Je la lui montrerai. Il doit savoir que la Direktorin lit son courrier avant lui. C'est la seule information de la lettre qui compte vraiment.")
       ] },
       { t: "La garder pour soi.", tag: "La garder", effets: { traits: { lucidite: 1 }, drapeaux: { lettreIo: "gardee" } }, suite: [
         P("Je la garde. Le jour où je contredirai Vahl, il vaut mieux qu'il ne sache pas que quelqu'un me l'a demandé.")
@@ -99,7 +99,7 @@
     ENTRE("vahl", "neutre"),
     SI(e => d(e).lettreIo === "vahl", [
       D("vahl", "neutre", "J'ai lu la lettre que vous m'avez montrée. Merci. Je savais qu'elle lisait le courrier de Berlin. Je ne savais pas qu'elle le signait."),
-      D("vahl", "neutre", "Et le conseil du Leader est bon. Je vous demanderai votre avis plus souvent. Vous me direz non quand il le faudra.")
+      D("vahl", "neutre", "Et le conseil de Berlin est bon. Je vous demanderai votre avis plus souvent. Vous me direz non quand il le faudra.")
     ]),
     D("vahl", "neutre", "Je vous nomme Oberleutnant, Stein, avec la responsabilité des affaires civiles du sud. Et j'ai une première mission pour vous."),
     D("vahl", "neutre", "La garnison de Vermillon était celle de Strategger. Ses hommes ont été réintégrés, faute de mieux : je n'ai pas assez de soldats pour remplacer tous ceux qui ont suivi le mauvais camp."), D("vahl", "neutre", "Mais certains ne se sont pas rendus avec leurs armes."),
@@ -107,7 +107,7 @@
     D("vahl", "neutre", "Je les veux vivants. Je veux un procès, comme pour Marquardt. Si nous les tuons en secret, nous ne valons pas mieux que ce que nous avons combattu, et tout le monde le saura dans six mois."),
     A("neutre", "Et s'ils tirent les premiers, Herr Gouverneur ?"),
     D("vahl", "neutre", "Alors vous ferez ce que vous jugerez nécessaire, et vous me l'écrirez. Je ne vous demande pas tout dans vos rapports, Stein."), D("vahl", "neutre", "Je vous demande ce qui est utile, et ce que vous en pensez. Le reste, je préfère ne pas le savoir."),
-    P("Le contraire exact de ce que demanderait Eva Achenhaus, si elle était assise à ce bureau. Et elle lit déjà le courrier de cet homme."),
+    P("Le contraire exact de ce que demanderait la Direktorin Achenhaus, si elle était assise à ce bureau. Et elle lit déjà le courrier de cet homme."),
     SORT("vahl"),
     ALLER("c10f_vermillon")
   ]);
@@ -184,10 +184,10 @@
   LC.scene("c10f_lettre", { acte: 45, lieu: "etude", nomLieu: "L'étude, une semaine plus tard", tenue: "colonie", garde: "faible", presents: [] }, [
     N("Une semaine plus tard, une lettre de Vahl. Écrite à la main, deux pages, avec des ratures. Il remercie pour le moulin. Hüttner et ses hommes seront jugés au printemps."),
     N("Au bas de la deuxième page, un paragraphe ajouté d'une autre encre, plus serré, comme écrit tard le soir."),
-    N("« Berlin a répondu à mon rapport sur les procès. Le Leader approuve. Mais il fait savoir que la Directrice générale Achenhaus inspectera la Colonie à la prochaine ouverture du portail, au printemps, " + "“pour s'assurer que la clémence n'a pas été confondue avec la faiblesse”. »"),
+    N("« Berlin a répondu à mon rapport sur les procès. Berlin approuve. Mais Berlin fait savoir que la Directrice générale Achenhaus inspectera la Colonie à la prochaine ouverture du portail, au printemps, " + "“pour s'assurer que la clémence n'a pas été confondue avec la faiblesse”. »"),
     N("« Je vous demande de préparer Vermillon à cette visite. Je ne sais pas encore ce que cela veut dire. Vous le saurez peut-être mieux que moi. — M. V. »"),
     P("Au printemps. Elle vient voir si Vahl tient. Elle viendra aussi voir qui l'a aidé à tenir."),
     EFFETS({ drapeaux: { fin10: "vahl" } }),
-    FIN()
+    FIN("c11_debut")
   ]);
 })();

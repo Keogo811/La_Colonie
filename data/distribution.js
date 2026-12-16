@@ -57,12 +57,14 @@
 
     // chapitre IV
     gouverneur: { perso: 'gouverneur', nom: 'Le Gouverneur' },
-    eva:        { perso: 'eva', nom: 'Eva Achenhaus' },
+    eva:        { perso: 'eva', nom: 'La Direktorin Achenhaus' },
     fiedler:    { perso: 'officier-colonie', variante: 2, nom: 'Hauptmann Fiedler' },
     kessler:    { perso: 'officier-colonie', variante: 3, nom: 'Leutnant Kessler' },
     'officier-rad': { perso: 'officier-colonie', variante: 4, nom: 'Un officier radical' },
     brandt:     { perso: 'officier-colonie', variante: 4, nom: 'Major Brandt' },
-    lenz:       { perso: 'officier-colonie', variante: 0, nom: 'Kriminalrat Lenz' },
+    // pas d'adjoint pour la Direktorin : sous elle, des commissaires égaux entre eux, chacun pour son dossier
+    commissaire: { perso: 'officier-colonie', variante: 1, nom: 'Un commissaire de la colonne' },
+    commissaire2: { perso: 'officier-colonie', variante: 0, nom: 'Un autre commissaire' },
     kroger:     { perso: 'soldat-colonie', variante: 0, nom: 'Feldwebel Kröger' },
     'prisonnier-ref': { perso: 'soldat-colonie', variante: 2, nom: 'Un prisonnier' },
     'prisonniere-ref': { perso: 'soldat-colonie', variante: 3, nom: 'Une prisonnière' },

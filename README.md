@@ -29,7 +29,8 @@ L'écran est fait de trois bandes horizontales : en haut le décor et les person
 | 7 | Chapitre 7 (actes 27 à 30) : Le Trophée | ✅ jouable |
 | 8 | Chapitre 8 (actes 31 à 35) : La Tutelle | ✅ jouable |
 | 9 | Chapitre 9 (actes 36 à 40) : La Fracture | ✅ jouable |
-| 10 | Chapitre 10 (actes 41 à 45) : Les Comptes | ✅ jouable, fin de la version actuelle (« À suivre ») |
+| 10 | Chapitre 10 (actes 41 à 45) : Les Comptes | ✅ jouable (fin de la route médiévale pour l'instant) |
+| 11 | Chapitre 11 (actes 46 à 50) : Tenir | ✅ jouable, fin de la version actuelle (« À suivre ») |
 | 5 | Portraits de tous les personnages, équilibrage, version 1.0 | à venir |
 
 Les décors larges sont provisoires : la bande du haut aura plus tard ses propres illustrations. Sur téléphone, tourner l'écran à l'horizontale et utiliser le bouton « Plein écran ».

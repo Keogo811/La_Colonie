@@ -452,7 +452,7 @@
   ui.finChapitre = function (suite) {
     etatEcran.rapide = false; etatEcran.auto = false; majBoutons(); viderChoix();
     const n = LC.etat.chapitre || 1, bilan = (LC.bilans && LC.bilans[n]) ? LC.bilans[n](LC.etat) : [];
-    $('fin-titre').textContent = 'Fin du chapitre ' + ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][n];
+    $('fin-titre').textContent = 'Fin du chapitre ' + ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'][n];
     $('fin-texte').innerHTML = bilan.map(p => `<p>${echapper(p)}</p>`).join('');
     etatEcran.suiteChapitre = suite && LC.scenes[suite] ? suite : null;
     $('fin-suite').hidden = !etatEcran.suiteChapitre;

@@ -99,7 +99,7 @@
     N("Alexandra s'approche. Les sentinelles la laissent faire, sur un signe du Gouverneur. Elle s'arrête à trois mètres. Elle regarde son reflet."), N("Elle penche la tête. Son reflet ne la suit pas tout à fait : il a un temps de retard, une demi-seconde, comme un écho."),
     D("alexandra", "surprise", "Il… il me regarde en retard."),
     D("gouverneur", "joie", "Il donne toujours cette impression. Les ingénieurs disent que c'est la distance."),
-    D("gouverneur", "neutre", "Dans un mois, il s'ouvrira. Six heures. Je passerai de l'autre côté, avec mon plan. J'irai voir le Leader."), D("gouverneur", "neutre", "Et peut-être Eva Achenhaus. Elle garde le portail, de l'autre côté."),
+    D("gouverneur", "neutre", "Dans un mois, il s'ouvrira. Six heures. Je passerai de l'autre côté, avec mon plan. J'irai voir le Leader."), D("gouverneur", "neutre", "Et peut-être la Direktorin Achenhaus. Elle garde le portail, de l'autre côté."),
     D("gouverneur", "sourireCruel", "Vous savez, madame, de l'autre côté de ce miroir, il y a quatre-vingts millions de gens qui ont faim de terres."), D("gouverneur", "sourireCruel", "Vous êtes leur voisine la plus proche. Ils vous jugeront sur ce que vous ferez."),
     CHOIX([
       { t: "« Elle leur fera bonne impression, Excellence. Elle fait toujours bonne impression. »", tag: "Rassurer", effets: { colonie: 2, rel: { gouverneur: 1 } }, suite: [

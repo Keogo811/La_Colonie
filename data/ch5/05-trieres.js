@@ -15,7 +15,7 @@
     SI(e => garantie(e) === "alexandra", [V("Le Gouverneur", "Une garantie de protection pour la petite. Proposée par vous, à Karl, au milieu d'une négociation. C'est moi qui la signe, cette garantie, Stein. Et je ne signe jamais rien sans avoir vu.")]),
     SI(e => garantie(e) === "duche", [V("Le Gouverneur", "Vous avez défendu le Duc contre Karl. Pour le calendrier, dites-vous. Peut-être. Je voudrais voir pour qui vous avez transpiré.")]),
     SI(e => garantie(e) === "aucune", [V("Le Gouverneur", "Karl me dit que la petite a posé des questions au conseil. Des bonnes. J'aime les gens qui posent des bonnes questions. Je les aime de près.")]),
-    V("Le Gouverneur", "Amenez-la-moi. À Trières. Elle a quatorze ans : c'est l'âge où Eva Achenhaus a été présentée au Leader. Vous voyez, je fais les choses dans les règles."),
+    V("Le Gouverneur", "Amenez-la-moi. À Trières. Elle a quatorze ans : c'est l'âge où la Direktorin Achenhaus a été présentée au Leader. Vous voyez, je fais les choses dans les règles."),
     V("Le Gouverneur", "Le véhicule sera au col après-demain. Heil Io."),
     N("Le grésillement s'arrête."),
     D("karl", "neutre", "Le Duc ne la laissera jamais partir chez nous."),

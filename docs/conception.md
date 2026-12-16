@@ -434,3 +434,56 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
 **Nouveaux visuels.**
 - Alexandra adulte en uniforme.
 - Décors : bureau-eva (les portraits d'Io), atelier-verrier.
+
+## Consignes de Keogo (16 décembre 2026) et chapitre XI (actes 46 à 50) : Tenir
+
+**Corrections et règles générales.**
+- Personne n'appelle Eva « Eva » dans le jeu. On dit « la Direktorin », ou « la Direktorin Achenhaus ». Le nom affiché est « La Direktorin Achenhaus ».
+- Elle n'a pas d'adjoint. Lenz est supprimé. La hiérarchie est verticale à son niveau et horizontale en dessous d'elle : quatre commissaires égaux, qui rendent compte à elle seule.
+- Le Leader (Io) n'intervient nulle part. Les lettres et les décisions viennent de « Berlin », ou de la Chancellerie. Les portraits et les slogans d'Io restent.
+- Romen est la première puissance du continent. Elle est au nord, pas au sud-est.
+- Le bilan de la guerre civile (route radicale) : 1420 morts, dont 312 civils allemands, et un peu plus de 7000 blessés.
+- Le portrait de la Direktorin porte l'ombre de la visière de sa casquette.
+- Ajout au chapitre X, route radicale : le caporal Heller, réformateur, fuit vers les médiévaux. Il est pris, torturé, puis exécuté par la Direktorin (« Honte. Traître. Pourriture. »).
+- Route radicale : il n'y a plus de Gouverneur. Berlin dirige directement, au nom de la Direktorin. C'est la route la plus avantageuse pour la Colonie à long terme, et la Colonie doit gagner à la fin du jeu.
+- Route réformatrice : la fin peut être une victoire de la Colonie ou une défaite face aux médiévaux. Elle reste toujours du côté de la Colonie.
+- Les routes médiévales sont mises de côté. Elles seront reprises quand les routes de la Colonie seront finies. La route médiévale s'arrête toujours au chapitre X.
+- Pas de nouveaux personnages importants. On en est à environ 65 % du jeu sur les routes de la Colonie.
+
+**Route radicale.**
+- La coalition (environ 90 000 hommes) attaque la Colonie. La Direktorin la défend et ne peut pas aider Vermillon. Par radio, elle donne à Adel l'autonomie et toutes les troupes de la région : « Tenez ou conquérez. »
+- Germie rassemble des troupes : 12 000 à 13 000 hommes.
+- **Les choix du joueur** (drapeaux) :
+  - le rôle de Karl (`karlRole`) ;
+  - les pionniers (`prepGenie`, `prepSentiers`) ;
+  - le Panzer IV (`prepChar`) ;
+  - les soldats (`prepSoldats`) ;
+  - le lance-flammes (`prepLF`) ;
+  - l'action contre Germie (`prepAction` : raid sur les greniers, Anselme, lettre à Ferrand, rien) ;
+  - les civils (`prepCivils`) ;
+  - les armes données aux médiévaux (`prepArmes`) ;
+  - le rapport (`rapport11`).
+- **Ce que prépare Alexandra seule.** Le joueur n'a aucune influence : tout est calculé par `LC.c11.prepAlex` à partir des traits, et le résultat est enregistré dans `drapeaux.prepAlex`.
+  - Hommes levés : 900, plus discipline × 40, empathie × 35 et lucidité × 10. On ajoute 150 si le duc est vivant.
+  - Désertions : 14 %, 6 % ou 2 %, selon le palier de discipline.
+  - Barons qui passent à Germie : 3, 1 ou 0, selon le palier d'empathie.
+  - Si la lucidité est à 15 ou plus, elle voit venir la trahison du baron de Sorel.
+  - Les défenses dépendent de la lucidité, et le moral de l'empathie.
+- Le chapitre s'arrête à l'aube, quand tout est prêt. Il n'y a pas encore de bataille (`fin11: "radical"`).
+
+**Route réformatrice.**
+- De janvier à mars, Vahl gouverne et Adel prend les décisions pour le sud. Chaque décision compte dans `drapeaux.ref11` (pétrole, ordre, armée, influence, et `embelli` si le rapport est arrangé). Les décisions portent sur :
+  - le gisement ;
+  - le procès de Hüttner (`huttner`) ;
+  - les voisins (ambassade d'Alexandra, commerce avec Germie, écoles) ;
+  - la garnison ;
+  - les chiffres du rapport.
+- Au printemps, la Direktorin vient : c'est sa seule apparition sur cette route. Elle méprise Vahl ouvertement et promet une cour martiale après la mission, « Vahl en première tête ». Elle juge sur les chiffres. Il faut au moins un peu de pétrole et un score (pétrole × 2 + ordre + armée + influence / 2 − 3 si le rapport est arrangé) d'au moins 5.
+  - Si les résultats sont mauvais, c'est un échec : elle fusille Vahl, les réformateurs et Adel.
+  - S'ils sont bons, elle maintient le gouvernement réformateur. Elle promet une justice sévère, mais clémente si la conquête d'Argoos réussit. Elle repart et laisse les rênes à Vahl (`fin11: "reformateurs"`).
+
+**Inventions de Claude (à valider).**
+- Le caporal Heller, le village de Malbec et le col de la Sarre (chapitre X).
+- Le lieutenant des pionniers, sans nom, et le soldat Brückner.
+- La trahison du baron de Sorel.
+- Le printemps du 9 avril au portail. Le contrôle des registres de la pompe par la Direktorin.

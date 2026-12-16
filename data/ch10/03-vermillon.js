@@ -5,9 +5,9 @@
   const { d, appel, rom, ducMort, vivant } = LC.c10;
 
   LC.scene("c10r_retour", { acte: 44, titre: "Vermillon", lieu: "route", nomLieu: "La route de Vermillon", tenue: "colonie", garde: "faible", presents: [], pointReprise: true }, [
-    N("Ils rentrent par la route du col, dans une voiture d'état-major prêtée par la colonne. Un chauffeur, la duchesse, l'Oberleutnant Stein."), N("Derrière, un camion avec douze soldats de la colonne d'Eva, détachés à Vermillon « pour la durée de la mission »."),
+    N("Ils rentrent par la route du col, dans une voiture d'état-major prêtée par la colonne. Un chauffeur, la duchesse, l'Oberleutnant Stein."), N("Derrière, un camion avec douze soldats de la colonne de la Direktorin, détachés à Vermillon « pour la durée de la mission »."),
     SI(vivant, [
-      N("Licht suit dans le camion. Eva l'a affecté à la garnison du duché, avec son char, qui arrivera par la route la semaine suivante. Elle n'a pas expliqué pourquoi. Elle n'explique pas ses affectations."),
+      N("Licht suit dans le camion. La Direktorin l'a affecté à la garnison du duché, avec son char, qui arrivera par la route la semaine suivante. Elle n'a pas expliqué pourquoi. Elle n'explique pas ses affectations."),
       P("Elle sait qu'il est mon frère, et que la duchesse l'écoute. Elle met près de nous quelqu'un à qui nous parlerons. Elle n'a même pas besoin qu'il lui rapporte quoi que ce soit : elle saura qui il voit.")
     ]),
     ENTRE("alexandra", "neutre"),
@@ -42,14 +42,14 @@
     SI(ducMort, [
       ENTRE("duchesse", "neutre"),
       N("La Duchesse attend dans la cour. Elle embrasse sa fille, longtemps. Puis elle regarde la préceptrice, avec les nouvelles épaulettes."),
-      D("duchesse", "neutre", "On nous a dit que la Colonie avait une nouvelle Gouverneure. On nous a dit qu'elle avait fusillé l'homme qui voulait nous construire des écoles."),
+      D("duchesse", "neutre", "On nous a dit qu'il n'y avait plus de Gouverneur à Trières. Que Berlin commandait directement, par une femme de sa police. Et qu'elle avait fusillé l'homme qui voulait nous construire des écoles."),
       A("neutre", "C'est exact, madame. Les écoles restent ouvertes."),
       D("duchesse", "neutre", "Alors on garde les écoles, et on enterre celui qui les voulait. C'est votre façon de faire, chez vous."),
       SORT("duchesse")
     ], [
       ENTRE("duc", "neutre"),
       N("Le Duc attend dans la cour. Il embrasse sa fille, puis lui tient les épaules à bout de bras, longtemps, comme pour vérifier qu'il ne manque rien."),
-      D("duc", "neutre", "On nous a dit que la Colonie avait une nouvelle Gouverneure. Qu'elle avait fusillé quatre-vingts hommes à la mitrailleuse, le premier jour. Est-ce que mon duché doit s'inquiéter, Oberleutnant ?"),
+      D("duc", "neutre", "On nous a dit qu'il n'y avait plus de Gouverneur à Trières. Que Berlin commandait directement, par une femme de sa police. Qu'elle avait fusillé quatre-vingts hommes à la mitrailleuse, le premier jour. Est-ce que mon duché doit s'inquiéter, Oberleutnant ?"),
       A("neutre", "Votre duché a assisté aux funérailles du Gouverneur, Excellence. En uniforme. C'est ce qui pouvait le protéger le mieux."),
       D("duc", "neutre", "En uniforme. Ma fille."),
       N("Il regarde Alexandra. Elle soutient son regard. Il n'ajoute rien."),
@@ -77,9 +77,9 @@
         A("neutre", "L'ordre ne fait pas de différence entre la signature et la chambrée, Feldwebel. Ce soir. Tous les trois."),
         D("kroger", "neutre", "Je comprends. Je voudrais écrire à ma femme."),
         A("neutre", "Vous avez jusqu'au coucher du soleil."),
-        N("Ils sont fusillés au fond du fossé est, à la nuit tombante, par six soldats de la colonne d'Eva."), N("Kröger a demandé à être le dernier, pour que les deux autres n'aient pas à le voir. Dorn appelle sa mère, au moment où les fusils se lèvent."),
+        N("Ils sont fusillés au fond du fossé est, à la nuit tombante, par six soldats de la colonne de la Direktorin."), N("Kröger a demandé à être le dernier, pour que les deux autres n'aient pas à le voir. Dorn appelle sa mère, au moment où les fusils se lèvent."),
         EFFET("mort"),
-        P("Dorn n'était pas sur la liste de Vahl. Il était sur celle d'Eva. C'est elle qui juge ce qui est insignifiant.")
+        P("Dorn n'était pas sur la liste de Vahl. Il était sur celle de la Direktorin. C'est elle qui juge ce qui est insignifiant.")
       ] },
       { t: "Kröger et Pfeiffer. Épargner Dorn, et l'écrire dans le rapport.", tag: "Épargner Dorn", effets: { alexandra: 1, soupcons: 4, traits: { empathie: 1, lucidite: 0.5 }, drapeaux: { sectionSort: "dorn-ecrit" } }, suite: [
         A("neutre", "Kröger et Pfeiffer, ce soir. Dorn sera muté au bataillon de travail de Trières. Je l'écrirai, avec vos raisons."),
@@ -94,7 +94,7 @@
         A("neutre", "J'écrirai trois noms. Personne ne comptera les tombes."),
         N("Kröger et Pfeiffer sont fusillés au fond du fossé est. Dorn quitte le château à deux heures du matin, par la poterne du verger, avec une miche de pain et une lettre pour un aubergiste de Varenne."),
         EFFET("mort"),
-        P("Eva comptera les tombes. Elle compte tout. Je viens de faire exactement ce qu'elle m'a dit qu'elle verrait.")
+        P("La Direktorin comptera les tombes. Elle compte tout. Je viens de faire exactement ce qu'elle m'a dit qu'elle verrait.")
       ] }
     ]),
     SORT("kroger"),
@@ -125,9 +125,9 @@
       { t: "Brûler la lettre. Accepter l'échange.", tag: "Brûler", effets: { soupcons: -3, traits: { lucidite: 1 }, drapeaux: { lettreVogel: "brulee" } }, suite: [
         N("Elle prend l'enveloppe et la jette dans la gueule du four. Le papier noircit, se tord, flambe en une seconde. Vogel le regarde brûler jusqu'au bout."),
         D("agent", "neutre", "Bien. Maintenant, il n'y a plus que vous et moi qui savons qu'elle a existé. Et dans dix minutes, plus que vous."),
-        P("Eva m'a dit : je sais quand il manque une phrase. Il en manquera une. Je l'ai brûlée moi-même.")
+        P("La Direktorin m'a dit : je sais quand il manque une phrase. Il en manquera une. Je l'ai brûlée moi-même.")
       ] },
-      { t: "Garder la lettre. La remettre à Eva avec le reste.", tag: "La remettre", effets: { soupcons: 6, colonie: 3, traits: { discipline: 1 }, drapeaux: { lettreVogel: "remise" } }, suite: [
+      { t: "Garder la lettre. La remettre à la Direktorin avec le reste.", tag: "La remettre", effets: { soupcons: 6, colonie: 3, traits: { discipline: 1 }, drapeaux: { lettreVogel: "remise" } }, suite: [
         N("Elle prend l'enveloppe et la glisse dans la caisse, avec les autres papiers, sans l'ouvrir."),
         D("agent", "neutre", "Vous allez la lui donner."),
         A("neutre", "Elle m'a demandé tout, Herr Vogel. Ce qu'elle trouvera dedans, elle le sait sans doute déjà. Si elle apprend que je l'ai brûlée, c'est pire que ce qu'il y a dedans."),
@@ -135,7 +135,7 @@
       ] },
       { t: "Ouvrir la lettre et la lire, d'abord.", tag: "La lire", effets: { traits: { lucidite: 1, empathie: 0.5 }, drapeaux: { lettreVogel: "lue" } }, suite: [
         N("Elle ouvre l'enveloppe. Deux pages, d'une écriture fine et serrée. Elle lit debout, à la lumière du four."),
-        N("Il y a des choses qu'elle sait. Il y a des choses qu'elle ne savait pas qu'on avait vues : la façon dont elle regarde la duchesse quand celle-ci parle au conseil ; une nuit d'hiver où elle est restée deux heures devant la tombe du capitaine ; une phrase qu'elle a dite à Licht dans la cour, et dont elle ne se souvient pas."),
+        N("Il y a des choses qu'elle sait. Il y a des choses qu'elle ne savait pas qu'on avait vues : la façon dont elle regarde la duchesse quand celle-ci parle au conseil ; une nuit d'hiver où elle est restée deux heures devant les tombes du siège ; une phrase qu'elle a dite à Licht dans la cour, et dont elle ne se souvient pas."),
         P("Il m'a regardée vivre pendant quatre ans. Il a tout écrit, et il a tout compris. Mieux que moi, peut-être."),
         N("Elle replie les deux pages. Puis, après un moment, elle les jette dans le four."),
         D("agent", "neutre", "Vous l'avez lue avant de la brûler. C'est ce que j'aurais fait.")
@@ -162,7 +162,7 @@
   ]);
 
   LC.scene("c10r_haller", { acte: 45, lieu: "salle-a-manger", nomLieu: "L'école allemande du bourg, le matin", tenue: "colonie", garde: "faible", presents: [] }, [
-    N("La caisse de Vogel contient vingt-deux noms. La plupart sont à Trières, déjà sur la liste d'Eva, déjà morts ou au bataillon de travail."), N("Un marchand de Germie, Anselme, que Vogel appelait « le cartographe ». Et à Vermillon, un seul nom de plus : Fräulein Haller, l'institutrice."),
+    N("La caisse de Vogel contient vingt-deux noms. La plupart sont à Trières, déjà sur la liste de la Direktorin, déjà morts ou au bataillon de travail."), N("Un marchand de Germie, Anselme, que Vogel appelait « le cartographe ». Et à Vermillon, un seul nom de plus : Fräulein Haller, l'institutrice."),
     P("Elle a signé la pétition de Vahl pour les écoles, il y a un an. Avec quarante instituteurs de la Colonie. Elle n'a jamais porté d'arme."),
     N("Le lendemain matin, Adelheid passe devant l'école. La porte est ouverte."), N("Fräulein Haller fait réciter les verbes forts à quinze enfants du bourg, debout devant le tableau noir. Clovis est au premier rang. Il lève la main pour répondre."),
     V("Fräulein Haller", "Schreiben, schrieb, geschrieben. Très bien, Clovis. Et maintenant, une phrase avec le verbe."),
@@ -170,19 +170,19 @@
     V("Fräulein Haller", "Parfait. Vous voyez, il n'y a rien de difficile, quand on a une mère à qui écrire."),
     N("Elle aperçoit l'uniforme dans l'encadrement de la porte. Elle s'interrompt une seconde. Elle sourit, d'un sourire un peu inquiet, et reprend la leçon."),
     CHOIX([
-      { t: "Appliquer l'ordre. Elle a signé ; ça suffit, pour Eva.", tag: "L'ordre", effets: { colonie: 3, alexandra: -4, traits: { discipline: 1, empathie: -1 }, drapeaux: { hallerSort: "tuee" } }, suite: [
+      { t: "Appliquer l'ordre. Elle a signé ; ça suffit, pour la Direktorin.", tag: "L'ordre", effets: { colonie: 3, alexandra: -4, traits: { discipline: 1, empathie: -1 }, drapeaux: { hallerSort: "tuee" } }, suite: [
         N("Adelheid attend la fin de la leçon. Elle demande à Fräulein Haller de la suivre jusqu'à la tour est, pour une formalité."), N("Haller prend son manteau. Elle demande aux enfants de recopier la phrase de Clovis dix fois."),
         N("Elle comprend en voyant les soldats de la colonne dans la cour de la tour. Elle ne dit rien. Elle demande seulement qu'on prévienne quelqu'un pour les enfants, à midi."),
         EFFET("mort"),
-        P("Elle avait signé pour des écoles. Eva garde les écoles. Je viens de tuer l'institutrice.")
+        P("Elle avait signé pour des écoles. La Direktorin garde les écoles. Je viens de tuer l'institutrice.")
       ] },
-      { t: "La signaler à Eva, sans la toucher. Qu'Eva décide.", tag: "Signaler", effets: { soupcons: -2, alexandra: -1, traits: { lucidite: 1 }, drapeaux: { hallerSort: "signalee" } }, suite: [
-        P("Je l'écrirai. Son nom, la pétition, la date, et le fait qu'elle n'a jamais porté d'arme. Eva décidera. Elle aime décider. Et elle a gardé les écoles."),
+      { t: "La signaler à la Direktorin, sans la toucher. Que la Direktorin décide.", tag: "Signaler", effets: { soupcons: -2, alexandra: -1, traits: { lucidite: 1 }, drapeaux: { hallerSort: "signalee" } }, suite: [
+        P("Je l'écrirai. Son nom, la pétition, la date, et le fait qu'elle n'a jamais porté d'arme. La Direktorin décidera. Elle aime décider. Et elle a gardé les écoles."),
         N("Adelheid repart sans entrer. Haller la suit des yeux jusqu'au coin de la rue, puis se retourne vers le tableau.")
       ] },
       { t: "Ne pas l'écrire. Ce nom ne quittera pas la caisse.", tag: "L'omettre", effets: { alexandra: 2, traits: { empathie: 1 }, drapeaux: { hallerSort: "omise" } }, suite: [
         N("Le soir, Adelheid retire la feuille de la pétition de la caisse de Vogel. Elle la brûle dans la cheminée de sa chambre. Quarante noms d'instituteurs. Celui de Haller est le vingt-septième."),
-        P("Eva m'a dit : je sais quand il manque une phrase. Il manque une feuille. Elle verra peut-être le trou dans la numérotation.")
+        P("La Direktorin m'a dit : je sais quand il manque une phrase. Il manque une feuille. Elle verra peut-être le trou dans la numérotation.")
       ] }
     ]),
     ALLER("c10r_rapport")
@@ -190,13 +190,13 @@
 
   LC.scene("c10r_rapport", { acte: 45, lieu: "etude", nomLieu: "La chambre de la préceptrice, la nuit", tenue: "colonie", nuit: true, garde: "faible", presents: [] }, [
     N("Elle écrit le rapport la nuit, dans sa chambre, à la lumière d'une lampe. Six pages. Les noms, les dates, les corps. La caisse de Vogel, inventoriée pièce par pièce."),
-    N("Puis elle s'arrête. Il reste ce qu'Eva a appelé l'insignifiant. Ce qui n'a rien à voir avec la mission."),
+    N("Puis elle s'arrête. Il reste ce que la Direktorin a appelé l'insignifiant. Ce qui n'a rien à voir avec la mission."),
     SI(vivant, [P("Licht et Alexandra, au col, avec une pomme. Le couloir, à Trières, la nuit de l'exécution.")]),
     P("Ce que le Duc a dit dans la cour. « En uniforme. Ma fille. » Ce que la duchesse a dit dans la voiture. Ce que j'ai répondu."),
     CHOIX([
       { t: "Tout écrire. Même ce qui ne concerne qu'Alexandra, Licht et le Duc.", tag: "Tout", effets: { colonie: 3, soupcons: -4, alexandra: -3, traits: { discipline: 1 }, drapeaux: { rapportEva: "tout" } }, suite: [
         N("Elle ajoute deux pages. Le col, la pomme, le couloir. Le Duc dans la cour. La duchesse dans la voiture. Elle écrit sans adjectifs, comme on décrit un terrain."),
-        P("J'ai écrit Alexandra comme j'aurais écrit une rivière. Eva en fera ce qu'elle voudra. Au moins, elle ne le trouvera pas ailleurs.")
+        P("J'ai écrit Alexandra comme j'aurais écrit une rivière. La Direktorin en fera ce qu'elle voudra. Au moins, elle ne le trouvera pas ailleurs.")
       ] },
       { t: "Écrire la mission, complètement. Garder pour soi ce qui ne concerne qu'eux.", tag: "La mission", effets: { alexandra: 2, soupcons: 3, drapeaux: { rapportEva: "mission" } }, suite: [
         N("Elle relit les six pages. Tout ce qui concerne la mission y est. Rien de ce qui concerne Alexandra, Licht ou le Duc."),
@@ -221,6 +221,6 @@
     P("Elle savait avant que j'écrive. Elle voulait voir ce que j'écrirais."),
     N("Par la fenêtre de l'étude, de l'autre côté de la cour, la salle d'étude de la duchesse."), N("La fenêtre de gauche a une vitre neuve. Mathis l'a posée hier matin, en sifflant, sans savoir pour qui il travaillait."),
     EFFETS({ drapeaux: { fin10: "eva" } }),
-    FIN()
+    FIN("c11_debut")
   ]);
 })();

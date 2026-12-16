@@ -78,11 +78,11 @@
         D("gouverneur", "joie", "Je sais. Je voulais vous l'entendre dire sous les étoiles. C'est plus joli qu'au bureau, et ça engage autant."),
         P("Sous les étoiles, avec son cognac. Il a mis en scène ma loyauté comme on met en scène un mariage. Je ne regrette pas de l'avoir dite. Je regrette qu'il ait eu besoin de l'entendre.")
       ] },
-      { t: "« Et Eva Achenhaus, Excellence ? Si le passage ne se ferme pas, et que Berlin vous trouve trop roi ? »", tag: "Eva", effets: { traits: { lucidite: 2 }, rel: { gouverneur: -1 }, drapeaux: { confidence: "eva" } }, suite: [
-        A("neutre", "Et Eva Achenhaus, Excellence ? Si le passage ne se ferme pas, et que Berlin vous trouve trop roi ?"),
+      { t: "« Et la Direktorin Achenhaus, Excellence ? Si le passage ne se ferme pas, et que Berlin vous trouve trop roi ? »", tag: "La Direktorin", effets: { traits: { lucidite: 2 }, rel: { gouverneur: -1 }, drapeaux: { confidence: "eva" } }, suite: [
+        A("neutre", "Et la Direktorin Achenhaus, Excellence ? Si le passage ne se ferme pas, et que Berlin vous trouve trop roi ?"),
         N("Il ne répond pas tout de suite. Il boit. Il regarde la muraille."),
         D("gouverneur", "neutre", "Alors elle viendra. Elle ne criera pas. Elle ne sourira pas. Elle s'assiéra dans mon bureau, sous le portrait de son père, et elle me demandera si j'ai bien dormi. Et je comprendrai que c'est fini."),
-        D("gouverneur", "rire", "Vous êtes cruelle, Stein. J'aime ça. Personne n'ose me parler d'Eva. Même pas moi."),
+        D("gouverneur", "rire", "Vous êtes cruelle, Stein. J'aime ça. Personne n'ose me parler de la Direktorin. Même pas moi."),
         P("Il a peur d'elle. Le seul être vivant dont il ait peur, c'est une femme qui a vingt ans depuis vingt ans et qui collectionne les photos de son père.")
       ] },
       { t: "Ne rien répondre. Rendre la bouteille.", tag: "Silence", effets: { traits: { discipline: 1 }, drapeaux: { confidence: "silence" } }, suite: [

@@ -1,16 +1,16 @@
-/* Chapitre VIII — Acte 34 : la frontière de Romen. La route du sud-est, la délégation, la cuirasse, le retour. */
+/* Chapitre VIII — Acte 34 : la frontière de Romen. La route du nord, la délégation, la cuirasse, le retour. */
 (function () {
   const LC = window.LA_COLONIE;
   const { d, appel, Appel, rom, licht, ducMort, col } = LC.c8;
   const vac = e => !!d(e).vacances;
 
-  LC.scene("c8_route_romen", { acte: 34, titre: "La Frontière de Romen", lieu: "route-sud", nomLieu: "La route du sud-est, dans la voiture du Gouverneur", tenue: "colonie", garde: "aucune", presents: [] }, [
-    N("La route du sud-est monte pendant quatre heures. Une route de la Colonie jusqu'au dernier col, goudronnée, avec des bornes kilométriques en allemand. Après le col, elle s'arrête net. Au-delà, ce n'est plus la Colonie, ni Argoos tel qu'on le connaît à Trières."),
+  LC.scene("c8_route_romen", { acte: 34, titre: "La Frontière de Romen", lieu: "route-sud", nomLieu: "La route du nord, dans la voiture du Gouverneur", tenue: "colonie", garde: "aucune", presents: [] }, [
+    N("La route du nord monte pendant quatre heures. Une route de la Colonie jusqu'au dernier col, goudronnée, avec des bornes kilométriques en allemand. Après le col, elle s'arrête net. Au-delà, ce n'est plus la Colonie, ni Argoos tel qu'on le connaît à Trières."),
     ENTRE("gouverneur", "joie"),
     N(e => "Le Gouverneur conduit lui-même, une Mercedes décapotable, les lunettes de soleil sur le nez. Vahl est assis à côté de lui, un dossier sur les genoux. " + (vac(e) ? "Adelheid, Alexandra et Licht sont à l'arrière, serrés, le vent dans les cheveux." : "Adelheid est seule à l'arrière, droite, en tenue de service.")),
     D("gouverneur", "joie", "Romen, Stein. Vous savez ce que c'est ?"),
-    A("neutre", "Un empire, Excellence. Au-delà des montagnes du sud-est. Les gens d'Argoos en parlent comme d'une légende."),
-    D("gouverneur", "joie", "Une légende qui a des routes pavées depuis huit siècles. Des aqueducs. Des lois écrites. Une armée de métier. Et un empereur qui vit dans une ville blanche dont personne, chez nous, n'a jamais vu que les murs. Les gens d'Argoos en parlent comme d'une légende parce que Romen ne leur a jamais fait l'honneur de les conquérir."),
+    A("neutre", "Un empire, Excellence. Au-delà des montagnes du nord. La première puissance du continent. Les gens d'Argoos en parlent avec respect, et à voix basse."),
+    D("gouverneur", "joie", "Une légende qui a des routes pavées depuis huit siècles. Des aqueducs. Des lois écrites. Une armée de métier. Et un empereur qui vit dans une ville blanche dont personne, chez nous, n'a jamais vu que les murs. Toute la moitié nord du continent lui paie tribut ou lui demande la permission. Ici, au sud, on en parle à voix basse parce que Romen ne leur a jamais fait l'honneur de les conquérir. Pas encore."),
     D("vahl", "neutre", "Ils commercent un peu, par les cols. Du sel, de la soie, de l'acier. Leur acier est meilleur que celui de Germie. Peut-être meilleur que le nôtre, sur certains alliages. C'est ce qui inquiète Berlin."),
     D("gouverneur", "rireMoqueur", "Ce qui inquiète Berlin, c'est tout ce que Berlin ne comprend pas. Ça fait beaucoup de choses."),
     SI(vac, [

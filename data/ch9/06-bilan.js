@@ -23,10 +23,10 @@
       if (d.camp === "reformateurs") {
         l.push({ seul: "Karl est mort seul, à son heure.", adel: "Tu as tué Karl. Bien tiré, comme à l'école.", alexandra: "Alexandra a laissé Karl mourir à son heure. Son cadeau d'adieu." }[d.karlFin] || "Karl est mort au parc des blindés.");
         l.push("Vahl est Gouverneur de Trières. Berlin a dit oui. « Méritez-la. »");
-        l.push("Une enveloppe du Leader t'attend, scellée.");
+        l.push("Une enveloppe de Berlin t'attend, scellée.");
       } else {
         if (d.renduePortail) l.push("Au portail, tu t'es rendue avec Alexandra.");
-        l.push("Le portail s'est ouvert de lui-même, dix-neuf jours trop tôt. Eva Achenhaus en est sortie.");
+        l.push("Le portail s'est ouvert de lui-même, dix-neuf jours trop tôt. La Direktorin Achenhaus en est sortie.");
       }
     }
     const rl = d.romLicht || 0, rg = d.romGermie || 0;

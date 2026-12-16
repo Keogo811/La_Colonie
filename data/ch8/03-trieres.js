@@ -140,7 +140,7 @@
     D("gouverneur", "joie", "Ce vin est de Germie. Votre nouveau voisin, madame. Il fait du très bon vin et de très bonnes guerres. Les deux vieillissent bien."),
     D("gouverneur", "rire", "Le Leader s'est encore déguisé, au printemps. En marquise, cette fois. Perruque poudrée, mouche sur la joue. Les journaux de Berlin ont titré : « Le Reich a la plus jolie marquise d'Europe. » Il a ri. Tout le monde a ri. Je vous montrerai la photo."),
     N("Il parle du passage, comme d'un robinet qu'on ouvre et qu'on ferme. Il parle de l'opéra de Berlin, où il n'est pas allé depuis six ans. Il parle des Finlandais, qu'il a vus à un congrès, « un peuple de silence, ils ne parlent que quand ils ont quelque chose à dire, c'est terrifiant, on devrait les annexer par prudence »."),
-    D("gouverneur", "neutre", "Et Eva. Vous connaissez Eva Achenhaus, Stein ? Non, bien sûr. Personne ne la connaît. Directrice générale de la Gestapo. La pupille du Leader. Elle a vingt ans depuis vingt ans."),
+    D("gouverneur", "neutre", "Et la Direktorin. Vous connaissez la Direktorin Achenhaus, Stein ? Non, bien sûr. Personne ne la connaît. Directrice générale de la Gestapo. La pupille du Leader. Elle a vingt ans depuis vingt ans."),
     D("gouverneur", "neutre", "Je l'ai rencontrée une fois. Elle ne rit pas. Elle ne crie pas. Elle ne transpire pas. Elle a fait disparaître un ministre pendant que je lui parlais du temps qu'il faisait. Je ne l'ai su que le lendemain. Elle avait les yeux comme… comme de la neige qu'on aurait oublié de colorier."),
     D("gouverneur", "joie", "Elle a des photos du Leader partout dans son bureau. Partout. Sur les murs, sur le bureau, dans les tiroirs. Une femme qui fait peur à tout le Reich, et qui garde des photos de son père adoptif comme une collégienne. C'est ce que je préfère chez elle. C'est la seule chose humaine qu'on lui connaisse."),
     D("vahl", "neutre", "C'est aussi la seule chose qu'il ne faudrait jamais toucher."),
@@ -203,7 +203,7 @@
       ] }
     ]),
     SORT("alexandra"),
-    N("Le soir même, un officier d'état-major vient les trouver à l'hôtel. Le Gouverneur part demain à la frontière du sud-est, pour une rencontre avec une délégation de Romen. Il souhaite que la Leutnant Stein l'accompagne. Et ses invités, s'ils le désirent : « Il paraît que ça vaut le voyage. Ils ont des chevaliers rouges. »"),
+    N("Le soir même, un officier d'état-major vient les trouver à l'hôtel. Le Gouverneur part demain à la frontière du nord, pour une rencontre avec une délégation de Romen. Il souhaite que la Leutnant Stein l'accompagne. Et ses invités, s'ils le désirent : « Il paraît que ça vaut le voyage. Ils ont des chevaliers rouges. »"),
     ALLER("c8_route_romen")
   ]);
 

@@ -268,10 +268,10 @@
     A("neutre", "Alors quelqu'un d'autre viendra. Quelqu'un qui ne négociera pas."),
     N("Il revient six heures plus tard, juste avant que le miroir ne s'éteigne. Seul, à pied, son dossier sous le bras. Il a l'air d'un homme qui n'a pas dormi depuis six semaines. Il sourit."),
     D("vahl", "joie", "Berlin a dit oui."),
-    D("vahl", "neutre", "Le Leader a lu le dossier en entier. Le plan de guerre, les signatures, le message à la radio. Il a demandé si le Gouverneur était mort courageusement."), D("vahl", "neutre", "J'ai répondu oui. Il a signé ma nomination. Une seule remarque : « Méritez-la. »"),
+    D("vahl", "neutre", "Ils ont lu le dossier en entier, à la Chancellerie. Le plan de guerre, les signatures, le message à la radio. On m'a demandé si le Gouverneur était mort courageusement."), D("vahl", "neutre", "J'ai répondu oui. Berlin a signé ma nomination. Une seule remarque en marge : « Méritez-la. »"),
     D("vahl", "neutre", "Je suis Gouverneur de Trières. Je n'avais pas demandé ce poste."),
-    N("Il tend à Adelheid une enveloppe scellée. Le cachet d'Io. Pas pour Vahl : pour elle."),
-    P("Une enveloppe du Leader, pour une Leutnant. Je l'ouvrirai seule."),
+    N("Il tend à Adelheid une enveloppe scellée. Le cachet de la Chancellerie du Reich. Pas pour Vahl : pour elle."),
+    P("Une enveloppe de Berlin, pour une Leutnant. Je l'ouvrirai seule."),
     SI(e => d(e).lichtMort, [P("Licht repose dans le cimetière de la plaine. Une croix de bois, son nom, son grade, la date."), P("Alexandra y a posé un parapluie en papier. Je ne lui ai pas demandé pourquoi.")], [
       ENTRE("licht", "joie"),
       N("Licht les attend au bout de la plaine, appuyé contre le Kübelwagen, le calot de travers, un bandage autour de la main gauche. Il fait un grand signe. Il oublie de baisser la main."),

@@ -100,7 +100,7 @@
     D('agent', 'neutre', 'Un projecteur. Et ses bobines. Phase deux, mademoiselle. Le Gouverneur veut que l\'enfant commence à voir le monde comme nous le voyons.'),
     D('agent', 'neutre', 'Et ça. De la part de quelqu\'un de plus haut que lui.'),
     N('Le livre. Elle brise le cachet.'),
-    N('« Méthodes de discipline et pédagogie enfantine. » Eva Achenhaus.'),
+    N('« Méthodes de discipline et pédagogie enfantine. » la Direktorin Achenhaus.'),
     P('Achenhaus. La directrice générale de la Gestapo. Une des orphelins que le Leader a élevés lui-même.'),
     P('Elle m\'envoie un manuel. À moi. Comme on envoie un mode d\'emploi avec une machine.'),
     D('agent', 'neutre', 'Maintenant, parlons de la forêt de l\'est.'),

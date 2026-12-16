@@ -1258,6 +1258,15 @@
     rougeurs(g, [39, 57], 55, '#ecc8c8');
     nez(g, { y: 57, taille: 'petit' }, p);
     bouche(g, { y: 62, l: 2, D: '#a86a78', M: '#c98e9c' }, p);
+    // l'ombre de la visière, comme pour Adelheid en uniforme : le haut du visage dans l'ombre, les yeux blancs restent clairs
+    {
+      const peauV = new Set([p.L, p.M, p.S, p.D]), cernesV = { '#bea8ae': '#8a777b', '#ad959d': '#7d6a70', '#c6b1b5': '#9a878a' };
+      for (let y = 31; y <= 56; y++) for (let x = 28; x <= 68; x++) {
+        const c = g.get(x, y);
+        if (peauV.has(c)) set(x, y, y < 46 ? '#857470' : (y < 54 ? '#ab9890' : p.D));
+        else if (cernesV[c]) set(x, y, cernesV[c]);
+      }
+    }
     // la frange : des mèches pointues de longueurs différentes, qui effleurent les sourcils
     for (let x = 32; x <= 64; x += 3) {
       const bas = 41 + (h(x, 3) % 3) + (Math.abs(x - 48) < 6 ? 1 : 0);
