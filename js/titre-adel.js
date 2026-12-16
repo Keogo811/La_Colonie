@@ -4,13 +4,16 @@
    le corps est dessiné dessous jusqu'aux hanches. Une bande d'ombre couvre tout le visage :
    seuls les yeux violets en sortent. Croix de fer discrète sur la poche gauche ; fusil à l'épaule.
    Le regard se déplace (vers le joueur, vers le menu), elle cligne, elle respire.
-   Grille 120 × 180, cadrée en 100 × 144 et affichée à l'échelle 5. */
+   Grille 120 × 180, cadrée en 84 × 120 et affichée à l'échelle 6. */
 (function () {
   const LC = window.LA_COLONIE;
   const W = 120, H = 180;
   const OX = 22, OY = 6;            // position du portrait (après perspective) dans la grille
   const EXPR = 'colere';
-  const DX = 14, VW = 100, VH = 144;
+  const DX = 26, DY = 4, VW = 84, VH = 120;   // cadrage : plan rapproché, coupé sous la poitrine
+  // bande d'ombre en biais (rayon inversé) : couvre le visage et descend sur l'épaule gauche et le haut du buste
+  const OMBRE = (x, y) => y + 0.5 * (x - 65);
+  const OMBRE_HAUT = 33, OMBRE_BAS = 72;
   const PW = 90;                    // largeur du portrait une fois tourné
   // perspective : à gauche du centre, le visage se resserre ; à droite, il s'élargit un peu
   const SRC = Array.from({ length: PW }, (_, d) => Math.round(d < 40 ? 40 - (40 - d) / 0.76 : 40 + (d - 40) / 1.1));
@@ -19,7 +22,7 @@
   const C = {
     veste: '#1a1922', vesteL: '#2b2935', vesteS: '#100f15', vesteSS: '#0a090d',
     argent: '#a3a9bc', argentD: '#6d7286', argentL: '#e0e4ec',
-    cuir: '#1f1712', cuirL: '#3a2c20',
+    cuir: '#33261b', cuirL: '#54402e',
     acier: '#4a4e5a', acierL: '#8c92a3', acierD: '#2a2c33',
     bois: '#5a3a22', boisL: '#80563a', boisD: '#3a2414',
     gant: '#0d0b0b', gantL: '#2e2622'
@@ -54,7 +57,7 @@
 
     /* fusil porté à l'épaule droite, canon en haut, crosse le long de la hanche : on le voit en entier */
     marque = true;
-    const fx = y => 92 + y * 16 / 165;     // axe du fusil
+    const fx = y => 92 + y * 14 / 165;     // axe du fusil
     for (let y = 0; y <= 165; y++) {
       const x = Math.round(fx(y));
       if (y < 30) { set(x, y, C.acierL); set(x + 1, y, C.acier); }                       // canon
@@ -113,10 +116,9 @@
     poly([[89, 170], [102, 170], [101, 179], [96, 180], [89, 177]], x => x < 92 ? C.gantL : C.gant);
     // ombre du fusil là où il sort de derrière le bras
     for (let y = 118; y < 124; y++) set(Math.round(fx(y)) + 2, y, '#050407');
+    ligne(104, 122, Math.round(fx(138)) - 1, 138, 1, C.cuir); for (let k = 0; k < 3; k++) set(fx(138) - 1 + k, 139, C.argentD);
     // bretelle : de l'épaule à la grenadière basse du fusil, par-dessus le bras
-    ligne(Math.round(fx(32)) - 2, 32, 95, 80, 2, (x, y) => y % 7 === 0 ? C.cuirL : C.cuir);
-    ligne(95, 80, Math.round(fx(140)) - 1, 140, 1, (x, y) => y % 7 === 0 ? C.cuirL : C.cuir);
-    for (let k = 0; k < 3; k++) { set(fx(140) - 1 + k, 141, C.argentD); set(fx(32) - 2 + k, 31, C.argentD); }   // attaches
+    for (let k = 0; k < 3; k++) set(fx(62) - 2 + k, 61, C.argentD);   // attache haute
     return { px, fusil };
   }
 
@@ -126,6 +128,7 @@
   LC.dessinerAdelTitre = function (canvas, e) {
     e = e || {};
     if (canvas.width !== VW) { canvas.width = VW; canvas.height = VH; }
+    const ctx = canvas.getContext('2d');
     if (!base) base = corps();
     LC.dessinerAdelheid(tampon, 'colonie', 'transparent', EXPR, { regard: e.regard || 0, cligne: e.cligne || 0, souffle: e.souffle ? 1 : 0 });
     const tp = tampon.getContext('2d').getImageData(0, 0, 80, 80).data;
@@ -138,12 +141,27 @@
       const i = (y * 80 + x) * 4; if (tp[i + 3] < 128) continue;
       const X = d + OX, Y = y + OY; if (X >= W || Y >= H) continue;
       let r = tp[i], g = tp[i + 1], b = tp[i + 2];
-      const bord = 63 + (d - 40) * 0.12;
       const oeil = y >= 33 && y <= 44 && x >= 25 && x <= 56;
       if (oeil && IRIS.has(r + ',' + g + ',' + b)) { yeux.push([X, Y, r, g, b]); continue; }
-      if (y < bord - 1) { r *= 0.08; g *= 0.075; b *= 0.11; }
-      else if (y < bord + 1) { const f = (d + y) % 2 ? 0.08 : 0.45; r *= f; g *= f; b *= f * 1.1; }
       ecrire(X, Y, r, g, b);
+    }
+    // la bretelle monte de la grenadière haute, passe par-dessus l'épaule et disparaît derrière
+    {
+      const x0 = Math.round(92 + 62 * 14 / 165) - 2, y0 = 62, x1 = 90, y1 = 84, n = y1 - y0;
+      for (let k = 0; k <= n; k++) {
+        const x = Math.round(x0 + (x1 - x0) * k / n), y = y0 + k;
+        for (let e = 0; e < 2; e++) { const [r, g, b] = hex(k % 6 === 0 ? C.cuirL : C.cuir); ecrire(x + e, y, r, g, b); }
+      }
+    }
+    // l'ombre en biais
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (!plein[y * W + x]) continue;
+      const u = OMBRE(x, y), i = (y * W + x) * 4;
+      let f = 1;
+      if (u > OMBRE_HAUT + 1 && u < OMBRE_BAS - 1) f = 0.09;
+      else if (u >= OMBRE_HAUT - 1 && u <= OMBRE_BAS + 1) f = (x + y) % 2 ? 0.09 : 0.45;
+      if (base.fusil[y * W + x]) f = Math.max(f, 0.6);   // le fusil reste lisible dans l'ombre
+      out[i] *= f; out[i + 1] *= f; out[i + 2] *= f * (f < 1 ? 1.2 : 1);
     }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       if (!plein[y * W + x]) continue;
@@ -155,10 +173,9 @@
       if (arme) f = Math.max(f, 0.8);       // le fusil reste lisible
       out[i] *= f; out[i + 1] *= f; out[i + 2] *= f;
     }
-    const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, VW, VH);
-    ctx.putImageData(new ImageData(out, W, H), -DX, 0);
-    ctx.save(); ctx.translate(-DX, 0);
+    ctx.putImageData(new ImageData(out, W, H), -DX, -DY);
+    ctx.save(); ctx.translate(-DX, -DY);
     if (yeux.length) {
       const milieu = OX + 40;
       [yeux.filter(p => p[0] < milieu), yeux.filter(p => p[0] >= milieu)].forEach(grp => {
