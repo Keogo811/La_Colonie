@@ -19,7 +19,7 @@
   // Les baisses et les soupçons ne sont pas ralentis.
   LC.ECHELLE_GAINS = { colonie: 0.45, famille: 0.6, alexandra: 0.6 };
   // Le chapitre IV est long (quatre ans) : ses gains sont encore ralentis, pour garder de la marge aux chapitres V à VII.
-  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 }, 6: { traits: 0.55, colonie: 0.8, soupcons: 0.5 }, 7: { traits: 0.4, colonie: 0.8, soupcons: 0.5 }, 8: { traits: 0.35, colonie: 0.9, soupcons: 0.5 }, 9: { traits: 0.3, colonie: 0.9, soupcons: 0.4 }, 10: { traits: 0.3, colonie: 0.9, soupcons: 0.5 }, 11: { traits: 0.3, colonie: 0.9, soupcons: 0.5 } };   // au chapitre VI, tout le monde sait qu'elle est de la Colonie
+  LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 }, 6: { traits: 0.55, colonie: 0.8, soupcons: 0.5 }, 7: { traits: 0.4, colonie: 0.8, soupcons: 0.5 }, 8: { traits: 0.35, colonie: 0.9, soupcons: 0.5 }, 9: { traits: 0.3, colonie: 0.9, soupcons: 0.4 }, 10: { traits: 0.3, colonie: 0.9, soupcons: 0.5 }, 11: { traits: 0.3, colonie: 0.9, soupcons: 0.5 }, 12: { traits: 0.3 } };   // au chapitre VI, tout le monde sait qu'elle est de la Colonie
   const echelleChap = (cle) => { const c = LC.ECHELLE_CHAPITRE[LC.etat.chapitre]; return c && c[cle] != null ? c[cle] : 1; };
 
   /* Paliers de la jauge Colonie (validés par Keogo) :
@@ -57,8 +57,13 @@
     const e = LC.etat, variations = {};
     if (!fx) return variations;
     if (typeof fx === 'function') fx = fx(e) || {};
+    // route radicale, à partir du chapitre XII : la Colonie est à 100 pour de bon et les soupçons n'existent plus.
+    // On garde l'annonce « Colonie ▲/▼ » à gauche, mais elle ne change plus la jauge.
+    const fige = e.drapeaux.colonieFigee;
     JAUGES.forEach(j => {
       if (typeof fx[j] === 'number' && fx[j]) {
+        if (fige && j === 'colonie') { variations.colonie = fx[j]; return; }
+        if (fige && j === 'soupcons') return;
         let d = fx[j];
         if (d > 0 && (LC.ECHELLE_GAINS[j] || echelleChap(j) !== 1)) d = Math.max(1, Math.round(d * (LC.ECHELLE_GAINS[j] || 1) * echelleChap(j)));
         const av = e.jauges[j]; e.jauges[j] = borne(av + d, 0, 100); if (e.jauges[j] !== av) variations[j] = e.jauges[j] - av; }
@@ -67,11 +72,12 @@
     if (fx.rel) Object.keys(fx.rel).forEach(p => { e.rel[p] = borne((e.rel[p] || 0) + fx.rel[p], -5, 5); });
     if (fx.drapeaux) Object.assign(e.drapeaux, fx.drapeaux);
     if (fx.fn) fx.fn(e);
+    if (e.drapeaux.colonieFigee) { e.jauges.colonie = 100; e.jauges.soupcons = 0; }
     return variations;
   };
   LC.jaugesTouchees = function (fx) {
     if (typeof fx === 'function') { try { fx = fx(copie(LC.etat)); } catch (er) { return []; } }
-    return fx ? JAUGES.filter(j => typeof fx[j] === 'number' && fx[j]) : [];
+    return fx ? JAUGES.filter(j => typeof fx[j] === 'number' && fx[j] && !(j === 'soupcons' && LC.etat.drapeaux.colonieFigee)) : [];
   };
 
   /* ---------- échecs ---------- */

@@ -115,6 +115,13 @@
     courtier:   { perso: 'paysan', variante: 1, nom: 'Le courtier' },
     traitre:    { perso: 'chevalier', variante: 0, nom: 'Un traître' },
     traitre2:   { perso: 'noble-homme', variante: 3, nom: 'Un conseiller' },
-    recrue:     { perso: 'paysan', variante: 0, nom: 'Le garçon de quinze ans' }
+    recrue:     { perso: 'paysan', variante: 0, nom: 'Le garçon de quinze ans' },
+
+    // chapitre XII (figurants : pas de nouveau personnage important)
+    bourgmestre:{ perso: 'noble-homme', variante: 3, nom: 'Le bourgmestre de Varenne' },
+    cure:       { perso: 'paysan', variante: 1, nom: 'Le curé de Saint-Lié' },
+    arbaletrier:{ perso: 'paysan', variante: 3, nom: 'L\'arbalétrier' },
+    meunier:    { perso: 'paysan', variante: 2, nom: 'Thibaut Gros, meunier' },
+    chevalierGermie: { perso: 'chevalier', variante: 1, nom: 'Un chevalier de Germie' }
   };
 })();

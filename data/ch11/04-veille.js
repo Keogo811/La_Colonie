@@ -100,6 +100,6 @@
     N("Sur la crête de l'est, quelqu'un allume une pipe. De loin, la petite lueur ressemble à un début de feu. Sur les remparts, tout le monde s'est tourné vers elle, puis la lueur s'éteint et chacun reprend ce qu'il faisait."),
     N("Les bûchers ne sont pas encore allumés."),
     EFFETS({ drapeaux: { fin11: "radical" } }),
-    FIN()
+    FIN("c12_debut")
   ]);
 })();

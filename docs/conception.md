@@ -531,3 +531,40 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
   - bouton « Son » (touche M) ;
   - menu : son activé/coupé et volume de la musique ;
   - réglage gardé dans le navigateur.
+
+## Chapitre XII (actes 51 à 57) : Sueur et sang (route radicale)
+
+La route réformatrice s'arrête au chapitre XI pour l'instant.
+
+**Les jauges.** Pendant tout le chapitre, Colonie reste à 100 et Soupçons disparaît (`drapeaux.colonieFigee`). La bulle de gauche continue d'afficher les variations de Colonie, sans qu'elles changent la jauge.
+
+**La bataille.** Elle se joue sur `drapeaux.b12` :
+- `s` : le score. Il part des préparatifs du chapitre XI et des traits d'Alexandra (`LC.c12.scoreInitial`), puis chaque décision le modifie.
+- `mun` : les munitions, de 3 à 0. À 1 ou moins au troisième jour, Karl crie « Baïonnette au canon ! ».
+- Issue :
+  - moins de 8 au dernier assaut : échec, le gisement tombe ;
+  - moins de 21 : Germie repart en ordre ;
+  - de 21 à 29 : déroute ;
+  - 30 et plus : l'armée de Germie est détruite.
+- Si Adel ne fait pas sortir les troupes au moment décisif, Ferrand repart en ordre quoi qu'il arrive.
+- `ambition` : ce qu'Adel a annoncé à la Direktorin (`tenir`, `battre`, `conquerir`). La Direktorin le lui rappelle au soir de la bataille.
+
+**Déroulé.**
+1. Les feux sur les crêtes.
+2. Les prétextes du héraut : « libérer le duché de ses occupants », le raid de Varenne, les morts des mines, Sorel.
+3. Radio Trières : chants patriotiques, la Direktorin calme sous les canons, « la dernière guerre a été pire ».
+4. Le discours d'Adel aux 107 hommes : « sueur et sang », le métier, ou la patrie.
+5. Jour 1 : la discipline de tir, les prisonniers, et la route de Hautbois si Sorel l'a ouverte. Le Duc peut mourir.
+6. Jour 2 : les pavois et les tonneaux de pétrole (« visez les tonneaux en priorité »), l'escalade du château (traits d'Alexandra), le haut-parleur, les lettres de Ferrand aux barons.
+7. Jour 3 :
+   - la fumée, puis les chevaliers à pied ;
+   - la poterne : le capitaine peut mourir ;
+   - la baïonnette : Ludovic ou Kröger peuvent mourir ;
+   - le char : Licht peut mourir (`lichtMort12`) ;
+   - le moment de sortir.
+8. Après la bataille :
+   - si Germie est en déroute ou écrasée, la poursuite, qui galvanise la Colonie, le duché ou les deux ;
+   - si Adel passe la frontière, l'est de Germie :
+     - Saint-Lié : l'arbalétrier, le meunier collaborateur, la guérilla ;
+     - Varenne : le bourgmestre, Anselme prévôt, la résistance.
+9. La paix avec Ferrand. S'il cède Reyon pour récupérer Varenne (armée écrasée, Varenne prise, conquête ≥ 4), Adel peut proposer le royaume de Vermhen : Vermillon germanisé plus Reyon, Alexandra reine, Adel première conseillère, reconnu par Berlin. Sinon, ou par choix, le duché est renforcé.
