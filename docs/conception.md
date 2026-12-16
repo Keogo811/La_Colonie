@@ -534,7 +534,6 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
 
 ## Chapitre XII (actes 51 à 57) : Sueur et sang (route radicale)
 
-La route réformatrice s'arrête au chapitre XI pour l'instant.
 
 **Les jauges.** Pendant tout le chapitre, Colonie reste à 100 et Soupçons disparaît (`drapeaux.colonieFigee`). La bulle de gauche continue d'afficher les variations de Colonie, sans qu'elles changent la jauge.
 
@@ -568,3 +567,37 @@ La route réformatrice s'arrête au chapitre XI pour l'instant.
      - Saint-Lié : l'arbalétrier, le meunier collaborateur, la guérilla ;
      - Varenne : le bourgmestre, Anselme prévôt, la résistance.
 9. La paix avec Ferrand. S'il cède Reyon pour récupérer Varenne (armée écrasée, Varenne prise, conquête ≥ 4), Adel peut proposer le royaume de Vermhen : Vermillon germanisé plus Reyon, Alexandra reine, Adel première conseillère, reconnu par Berlin. Sinon, ou par choix, le duché est renforcé.
+
+## Chapitre XII (actes 51 à 57) : Le Contrat (route réformatrice)
+
+Consignes de Keogo : la route suit son propre fil, avec des liens logiques vers la route radicale. Les choix sont des intentions, pas des cases à cocher. Certaines réponses sont des pièges, et les réussites doivent être méritées. Les soupçons sont ceux de la Direction : la variable est volontairement beaucoup plus dure, et on ne peut gagner qu'au-dessus de 70.
+
+**Le principe.** Berlin veut la « conquête d'Argoos » pour le 1er septembre : trois provinces, des barils, des routes sûres. Vahl la fait par des traités. Un des quatre commissaires de la Direktorin reste à Trières et note tout. Il n'y a pas de coalition comme sur la route radicale : sans la terreur des radicaux, les royaumes médiévaux se divisent au lieu de s'unir.
+
+**L'état** (`drapeaux.ref12`) :
+- `ligue` : ce que valent les promesses de la Colonie ;
+- `force` : ce qui se bat vraiment pour elle ;
+- `petrole` : ce qui part par le portail ;
+- `prix` : les concessions ;
+- `sang` : les morts.
+
+Au début du chapitre, les soupçons sont ramenés entre 40 et 55. À 100, le commissaire fait arrêter Adel : c'est un échec.
+
+**Déroulé.**
+1. La directive de Berlin : le mot choisi pour la Ligue, puis le chiffre de pétrole promis.
+2. Reyon se soulève contre la double taxe de guerre de Ferrand. Adel peut :
+   - donner 200 fusils comptés chaque soir, avec des instructeurs ;
+   - donner 500 fusils sans contrôle. C'est un piège : Ferrand en rachète plus de cent et en renvoie un à Vahl avec son numéro de série.
+   - envoyer Alexandra négocier. Ça ne marche que si Adel a la lucidité de menacer Ferrand avec l'huile et si le commerce avec Germie a été ouvert au chapitre XI (`voisins11`). Sinon, Ferrand s'éclaire à l'huile de baleine de Romen.
+   - refuser.
+3. Le Légat Severan, de Romen : la parole d'Adel (la Sarre contre les clous de Ferrand), le renvoi vers Trières, ou le bluff des dix mille hommes. Le bluff est un piège : Romen a compté la colonne de la Direktorin.
+4. La Diète de Vermillon et le coup de Sorel. Retirer la garde comme il le demande est un piège. Le piège tendu par Licht demande de la lucidité. Les promesses possibles :
+   - le marché, qui n'est tenu que s'il y a du pétrole ;
+   - la protection, qui n'est tenue que s'il y a de la force ;
+   - la Ligue d'Alexandra, avec sa propre levée.
+5. Juin, devant Reyon : intervenir sous la bannière de la Ligue (il faut de la force, sinon Licht meurt), ne pas bouger, ou demander à Berlin, qui répond trop tard.
+6. Le rapport au commissaire : tout dire (moins de soupçons, mais Berlin défait ce qui a été construit), mentir, lui donner ce qu'il sait déjà (la lucidité dit ce qu'il a vraiment), ou donner Vahl.
+7. Le 1er septembre, trois issues :
+   - **Victoire** : Ligue ≥ 7, force ≥ 2, pétrole ≥ 2, pas de coup de Sorel. Les soupçons sont forcés à 72 au moins, et Adel est convoquée seule au portail en octobre.
+   - **Résultat partiel** : la cour martiale se réunira en avril.
+   - **Effondrement** : échec, Vahl et Adel sont fusillés.

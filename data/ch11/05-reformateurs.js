@@ -80,17 +80,17 @@
     SI(e => !ducMort(e), [ENTRE("duc", "neutre"), D("duc", "neutre", "En clair, ils veulent savoir s'ils doivent aller voir Ferrand pendant qu'il est encore temps.")]),
     D("alexandra", "neutre", e => "Je pourrais aller les voir, " + appel(e) + ". Moi, pas un officier de la Colonie. Ils me connaissent, ils savent ce qu'était Vermillon avant vous. Ils me croiront plus volontiers."),
     CHOIX([
-      { t: "Envoyer Alexandra en ambassade aux duchés de l'est.", tag: "L'ambassade", effets: { alexandra: 3, fn: ajoute("influence", 2) }, suite: [
+      { t: "Envoyer Alexandra en ambassade aux duchés de l'est.", tag: "L'ambassade", effets: { drapeaux: { voisins11: "ambassade" }, alexandra: 3, fn: ajoute("influence", 2) }, suite: [
         A("neutre", "Vas-y. Trois duchés, trois semaines. Dis-leur que la Colonie tient et qu'elle a changé de méthode. Ne promets rien que Vahl ne pourra pas signer."),
         SI(vivant, [N("Elle part avec six cavaliers et Licht en uniforme, pour qu'on voie qu'elle ne vient pas seule."), EFFETS({ fn: rom("romLicht", 0.5) })], [N("Elle part avec six cavaliers et un sous-officier allemand en uniforme, pour qu'on voie qu'elle ne vient pas seule.")]),
         N("Elle revient le 3 mars. Deux duchés sur trois ont renouvelé leur traité. Le troisième demande à attendre l'été.")
       ] },
-      { t: "Ouvrir le commerce avec Germie : le pétrole de lampe contre du grain. Calmer la frontière.", tag: "Germie", effets: { colonie: -1, fn: plus(ajoute("influence", 1), ajoute("ordre", 1)) }, suite: [
+      { t: "Ouvrir le commerce avec Germie : le pétrole de lampe contre du grain. Calmer la frontière.", tag: "Germie", effets: { drapeaux: { voisins11: "germie" }, colonie: -1, fn: plus(ajoute("influence", 1), ajoute("ordre", 1)) }, suite: [
         A("neutre", "On vend à Ferrand de l'huile de lampe, raffinée à Trières, contre du grain. Tant qu'il nous achète de l'huile, il a intérêt à ce que le gisement tourne."),
         D("alexandra", "neutre", "Les duchés de l'est vont voir que Germie a choisi de commercer avec nous. Ils suivront."),
         P("Et quelqu'un, à Berlin, va lire que la Colonie vend du pétrole à un roi médiéval. Vahl appellera ça du commerce.")
       ] },
-      { t: "Ouvrir trois écoles allemandes dans les bourgs de l'est. L'influence par les enfants.", tag: "Les écoles", effets: { fn: ajoute("influence", 1) }, suite: [
+      { t: "Ouvrir trois écoles allemandes dans les bourgs de l'est. L'influence par les enfants.", tag: "Les écoles", effets: { drapeaux: { voisins11: "ecoles" }, fn: ajoute("influence", 1) }, suite: [
         A("neutre", "Trois écoles dans les bourgs de l'est. Les institutrices de Trières formeront des maîtresses d'ici. Dans dix ans, leurs enfants parleront allemand."),
         D("alexandra", "neutre", e => "Dans dix ans. Eux, ils attendent une réponse ce mois-ci, " + appel(e) + ".")
       ] }
@@ -175,7 +175,7 @@
       SORT("eva"),
       P("Elle aurait pu nous faire fusiller tous les deux ce soir, et Berlin n'aurait pas protesté. Elle nous laisse jusqu'à Argoos. Après, elle relira tout."),
       EFFETS({ drapeaux: { fin11: "reformateurs" } }),
-      FIN()
+      FIN("c12f_debut")
     ], [
       D("eva", "neutre", e => { const r = d(e).ref11 || {}; return (r.petrole || 0) < 1 ? "Le gisement de Vermillon produit un tiers de ce qu'il produisait avant la guerre. Berlin attend ce pétrole depuis quatre ans. Vous, vous avez construit un dispensaire." : "Le pétrole, les routes, la garnison. Rien ne s'est effondré, mais rien n'avance non plus. Ce n'est pas suffisant."; }),
       D("eva", "froide", "Berlin a nommé Vahl pour vérifier qu'on pouvait faire aussi bien avec moins de sang. Vous avez fait moins bien. L'expérience s'arrête ce soir."),

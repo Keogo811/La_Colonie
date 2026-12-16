@@ -51,7 +51,7 @@ Ce qu'Adelheid lui apprend, Alexandra le refera plus tard, à sa façon, avec le
 | IX | 36 à 40 | La Fracture | ✅ |
 | X | 41 à 45 | Les Comptes | ✅ |
 | XI | 46 à 50 | Tenir | ✅ |
-| XII | 51 à 57 | Sueur et sang | ✅ route radicale (la route réformatrice s'arrête au chapitre XI : « À suivre ») |
+| XII | 51 à 57 | Sueur et sang (radicale) · Le Contrat (réformatrice) | ✅ |
 | | | Chapitres suivants, routes médiévales, portraits définitifs | à venir |
 
 Une route complète fait environ 40 minutes par chapitre.
