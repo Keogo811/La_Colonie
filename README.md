@@ -86,7 +86,7 @@ Tout est dessiné en code, sans aucun fichier image :
 - **portraits** : en 96 × 96, avec plusieurs tenues, expressions et animations (clignements, regards, souffle) ;
 - **décors** : 256 × 80, animés (flammes, neige, bannières, fumées).
 
-Sur l'écran titre, Adelheid attend en uniforme, fusil dans le dos, et son regard se déplace dans l'ombre.
+Sur l'écran titre, Adelheid, de trois quarts, en uniforme, fusil dans le dos, fixe le joueur sous sa visière ; son regard se déplace dans l'ombre.
 
 ## Le son
 
@@ -133,7 +133,7 @@ Le jeu est en HTML, CSS et JavaScript, sans dépendance ni étape de compilation
 | `js/sauvegarde.js` | Export et import des sauvegardes, partie sur mesure |
 | `js/son.js` | Musique, ambiances et bruitages synthétisés |
 | `js/portraits-*.js` | Portraits animés en pixel art |
-| `js/titre-adel.js` | Adelheid en pied sur l'écran titre |
+| `js/titre-adel.js` | Adelheid en plan rapproché sur l'écran titre |
 | `js/decors.js` | Décors larges animés. `LC.EMBLEME_VISIBLE` montre ou cache l'emblème de la Colonie. |
 | `css/style.css` | Styles |
 | `tests-de-style/` | Essais graphiques (personnages, tenues, expressions). `04-adelheid-reference.html` est la référence validée. |
