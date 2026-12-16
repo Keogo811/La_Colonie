@@ -95,11 +95,33 @@
     ligne(50, 101, 55, 99, 1, C.vesteL);
     // pinces
     ligne(56, 120, 57, 146, 1, C.vesteS); ligne(78, 120, 76, 146, 1, C.vesteSS);
-    // poches de poitrine (en perspective)
-    ligne(49, 98, 58, 97, 1, C.vesteS); set(53, 99, C.argentD);
-    ligne(68, 97, 82, 98, 1, C.vesteSS); set(75, 99, C.argentD);
-    // boutonnage, décalé vers la gauche (le torse est tourné)
-    [92, 104, 116, 126, 148, 162].forEach(y => { set(62, y, C.argentD); set(62, y - 1, C.argent); });
+    // patte de boutonnage : le bord du rabat, à droite des boutons
+    ligne(65, 86, 65, 180, 1, '#0c0b10'); ligne(66, 86, 66, 180, 1, '#1e1d26');
+    // boutons d'argent grenés, à gros grain (quatre visibles)
+    [92, 104, 116, 128, 148, 162].forEach(y => { set(62, y, C.argentL); set(63, y, C.argent); set(62, y + 1, C.argentD); set(63, y + 1, C.argentDD || '#43464f'); set(61, y + 1, '#08070b'); });
+    // poches plaquées à soufflet, rabats à trois pointes boutonnés
+    const rabat = (x0, x1, y0, sombre) => {
+      const n = x1 - x0, mid = Math.round((x0 + x1) / 2);
+      for (let x = x0; x <= x1; x++) {
+        const t = (x - x0) / n, pointe = Math.abs(t - 0.5) < 0.08 || t < 0.06 || t > 0.94;
+        const bas = y0 + 3 + (pointe ? 1 : 0) + (Math.abs(t - 0.25) < 0.1 || Math.abs(t - 0.75) < 0.1 ? -1 : 0);
+        set(x, y0, sombre ? '#08070b' : C.vesteS);
+        for (let y = y0 + 1; y < bas; y++) set(x, y, sombre ? C.vesteSS : '#1f1d27');
+        set(x, bas, '#08070b');
+      }
+      set(mid, y0 + 2, C.argent); set(mid + 1, y0 + 2, C.argentD); set(mid, y0 + 3, C.argentD);
+      // couture de la poche et pli central
+      ligne(x0, y0 + 5, x0, y0 + 22, 1, sombre ? '#0d0c11' : '#15141b'); ligne(x1, y0 + 5, x1, y0 + 22, 1, sombre ? '#0b0a0f' : '#15141b');
+    };
+    rabat(48, 58, 96, false);
+    rabat(68, 82, 96, true);
+    ligne(53, 103, 53, 116, 1, '#18171e');              // pli central de la poche gauche
+    // barrette de rubans au-dessus de la poche proche
+    const RUBANS = [['#7a2a2a', '#d0d0d0', '#1a1a1a'], ['#2f5a3a', '#a08030', '#2f5a3a'], ['#d0d0d0', '#1a1a1a', '#7a2a2a'], ['#4a3a6a', '#d0d0d0', '#4a3a6a']];
+    RUBANS.forEach((r, k) => { for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) set(69 + k * 3 + i, 92 + j, j ? r[i] === '#d0d0d0' ? '#9a9a9a' : r[i] : r[i]); });
+    ligne(69, 94, 80, 94, 1, '#06050a');
+    // ruban de la croix à la deuxième boutonnière
+    set(63, 101, '#1a1a1a'); set(64, 101, '#d0d0d0'); set(64, 102, '#7a2a2a'); set(63, 102, '#d0d0d0'); set(64, 103, '#1a1a1a');
     // ceinturon en biais, boucle
     poly([[50, 133], [88, 135], [88, 139], [50, 137]], x => x > 82 ? '#050407' : '#0b0a0e');
     for (let y = 134; y <= 138; y++) for (let x = 58; x <= 63; x++) set(x, y, (y === 134 || y === 138 || x === 58 || x === 63) ? C.argentD : '#0b0a0e');
@@ -107,7 +129,7 @@
     ligne(62, 139, 63, 180, 1, C.vesteSS);
     // croix de fer, discrète, sur la poche gauche
     const CROIX = ['..SSSSS..', '..SKKKS..', 'S..SKS..S', 'SSSSKSSSS', 'SKKKKKKKS', 'SSSSKSSSS', 'S..SKS..S', '..SKKKS..', '..SSSSS..'];
-    CROIX.forEach((l, j) => [...l].forEach((c, i) => { if (c !== '.') set(71 + i, 101 + j, c === 'S' ? C.argentD : '#050407'); }));
+    CROIX.forEach((l, j) => [...l].forEach((c, i) => { if (c !== '.') set(71 + i, 102 + j, c === 'S' ? C.argentD : '#050407'); }));
 
     /* bras proche, devant le torse */
     poly([[91, 80], [100, 84], [104, 98], [104, 126], [103, 150], [102, 170], [89, 170], [89, 150], [88, 126], [89, 102]],
@@ -144,6 +166,37 @@
       const oeil = y >= 33 && y <= 44 && x >= 25 && x <= 56;
       if (oeil && IRIS.has(r + ',' + g + ',' + b)) { yeux.push([X, Y, r, g, b]); continue; }
       ecrire(X, Y, r, g, b);
+    }
+    // ---- détails par-dessus le portrait : casquette d'officier, pattes d'épaule ----
+    {
+      const P = (x, y, h) => { if (x >= 0 && y >= 0 && x < W && y < H) { const [r, g, b] = hex(h); ecrire(x, y, r, g, b); } };
+      const CX = 65;
+      const demi = y => 25 * Math.sqrt(Math.max(0, 1 - ((y - 20) / 9) ** 2));
+      // passepoil clair sur le bord du plateau
+      for (let x = CX - 24; x <= CX + 24; x++) {
+        const y = Math.round(20 - 9 * Math.sqrt(Math.max(0, 1 - ((x - CX) / 25) ** 2)));
+        P(x, y, (x - CX) > 14 ? '#4b4e5c' : '#8a8fa0');
+      }
+      // bandeau de velours noir entre deux passepoils
+      for (let y = 21; y <= 24; y++) for (let x = Math.ceil(CX - demi(y)); x <= Math.floor(CX + demi(y)); x++)
+        P(x, y, (y === 21 || y === 24) ? ((x - CX) > 14 ? '#3a3c47' : '#7d8293') : ((x + y) % 3 ? '#0c0b10' : '#14131a'));
+      // cocarde ronde au centre du bandeau
+      [[0, -1], [1, -1], [-1, 0], [2, 0], [-1, 1], [2, 1], [0, 2], [1, 2]].forEach(([dx, dy]) => P(CX + dx, 22 + dy, C.argent));
+      P(CX, 22, '#2a2833'); P(CX + 1, 22, '#2a2833'); P(CX, 23, '#5d3aa8'); P(CX + 1, 23, '#2a2833');
+      // cordon tressé, fixé par deux petits boutons aux extrémités
+      for (let x = CX - 22; x <= CX + 22; x++) {
+        P(x, 25, (x % 3 === 0) ? C.argentL : (x % 3 === 1 ? C.argent : '#4b4e5c'));
+        P(x, 26, (x % 3 === 1) ? C.argent : (x % 3 === 2 ? C.argentD : '#2a2c33'));
+        P(x, 27, '#08070b');
+      }
+      [CX - 23, CX + 22].forEach(x => { P(x, 25, C.argentL); P(x + 1, 25, C.argent); P(x, 26, C.argentD); P(x + 1, 26, '#2a2c33'); });
+      // visière vernie : reflet en arc
+      for (let x = CX - 12; x <= CX + 6; x++) P(x, 29 + (Math.abs(x - CX + 3) > 7 ? 1 : 0), x % 2 ? '#5a5b6c' : '#3a3a48');
+      // pattes d'épaule : bouton à l'extrémité, liseré
+      const sy = e.souffle ? -1 : 0;
+      P(85, 81 + sy, C.argentL); P(86, 81 + sy, C.argent); P(85, 82 + sy, C.argentD);
+      for (let x = 83; x <= 95; x++) P(x, 79 + sy, '#4b4e5c');
+      P(43, 81 + sy, C.argentD); P(44, 81 + sy, '#4b4e5c');
     }
     // la bretelle monte de la grenadière haute, passe par-dessus l'épaule et disparaît derrière
     {
