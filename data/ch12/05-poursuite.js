@@ -22,7 +22,7 @@
     SI(e => mort(e, "Licht"), [
       LIEU("village-brule"),
       N("Le char finit de brûler vers neuf heures du soir. On attend encore une heure qu'il refroidisse. C'est Karl qui monte sur la caisse et ouvre la trappe. Il regarde dedans longtemps, puis redescend, et dit seulement qu'il ne faut pas que la sœur regarde."),
-      N("Elle regarde quand même. Ce qu'il y a dedans n'a plus de forme. Les plaques d'identité ont fondu. Il y a la chaîne de la montre de leur père, qu'il avait toujours sur lui, collée à quelque chose."),
+      N("Elle regarde quand même. Ce qu'il y a dedans n'a plus de forme. Les plaques d'identité ont fondu. Il y a la chaîne de la montre que leur père lui avait donnée au départ de Hambourg, collée à quelque chose."),
       SI(e => d(e).romLicht >= 1, [
         ENTRE("alexandra", "neutre"),
         N("Alexandra est venue à pied du château, sans gardes. Elle reste à dix mètres du char. Elle tient dans la main le papier plié en quatre de la nuit précédente. Elle ne l'ouvre pas devant Adelheid."),
@@ -30,7 +30,7 @@
         N("Elle ne pleure pas. Elle attend qu'Adelheid dise quelque chose. Adelheid ne dit rien. Au bout d'un moment, Alexandra repart vers le château."),
         SORT("alexandra")
       ]),
-      P("Il n'y aura pas de lettre à écrire à la famille. La famille, c'est moi."),
+      P("Il faudra écrire à notre père. La Colonie enverra sa lettre à elle, avec un tampon. Je veux que la mienne arrive avant."),
       LIEU("colline-bataille")
     ]),
     SI(e => mort(e, "le Duc"), [
@@ -40,8 +40,8 @@
     SI(e => mort(e, "le capitaine"), [
       N("Le capitaine est enterré le soir même, dans le cimetière du bourg, contre le mur, dans la terre que le curé lui avait réservée il y a quinze ans « pour quand tu seras sage ». On lui laisse son épée. Personne ne sait qui la porterait.")
     ]),
-    SI(e => mort(e, "Ludovic") || mort(e, "le Feldwebel Kröger"), [
-      N(e => "On enterre les nôtres derrière le réservoir numéro deux, en ligne, chacun avec une planche et un nom écrit au crayon gras. " + (mort(e, "Ludovic") ? "Karl taille lui-même celle de Ludovic, au couteau, pour que le nom ne s'efface pas à la première pluie. " : "") + (mort(e, "le Feldwebel Kröger") ? "Celle de Kröger porte son grade, son nom, et « Lüneburg ». Personne ne savait qu'il venait de Lüneburg avant de lire sa plaque." : ""))
+    SI(e => mort(e, "Ludovic") || mort(e, "le Feldwebel Haas"), [
+      N(e => "On enterre les nôtres derrière le réservoir numéro deux, en ligne, chacun avec une planche et un nom écrit au crayon gras. " + (mort(e, "Ludovic") ? "Karl taille lui-même celle de Ludovic, au couteau, pour que le nom ne s'efface pas à la première pluie. " : "") + (mort(e, "le Feldwebel Haas") ? "Celle de Haas porte son grade, son nom, et « Lüneburg ». Personne ne savait qu'il venait de Lüneburg avant de lire sa plaque." : ""))
     ]),
     EFFET("radio"),
     V("La Direktorin Achenhaus", e => "Stein. J'ai le rapport du château. " + ({ tenu: "Vous avez tenu. C'est ce que vous m'aviez dit.", deroute: "Il fuit. C'est plus que ce que je pensais.", ecrase: "Trois mille prisonniers. Je l'ai fait répéter deux fois à l'opérateur." }[issue(e)])),
@@ -94,7 +94,7 @@
       ] }
     ]),
     SORT("alexandra"), SORT("karl"),
-    N("Le 11 au soir, on est à la frontière. Une borne de pierre au bord de la route, avec un lion d'un côté et le chêne de Germie de l'autre, à moitié mangés par la mousse. Au-delà, la route descend vers la vallée de la Sorne, le village de Saint-Lié, et, à quinze kilomètres, les toits de Varenne."),
+    N("Le 11 au soir, on est à la frontière. Une borne de pierre au bord de la route, avec un lion d'un côté et le cerf de Germie de l'autre, à moitié mangés par la mousse. Au-delà, la route descend vers la vallée de la Sorne, le village de Saint-Lié, et, à quinze kilomètres, les toits de Varenne."),
     SI(e => issue(e) === "deroute", [
       N("Les éclaireurs reviennent de l'autre côté de la borne. Ferrand a réuni à Varenne environ quatre mille hommes. Ce n'est plus une armée de campagne. C'est assez pour tenir des murs.")
     ], [

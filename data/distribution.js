@@ -122,6 +122,8 @@
     cure:       { perso: 'paysan', variante: 1, nom: 'Le curé de Saint-Lié' },
     arbaletrier:{ perso: 'paysan', variante: 3, nom: 'L\'arbalétrier' },
     meunier:    { perso: 'paysan', variante: 2, nom: 'Thibaut Gros, meunier' },
+    haas:       { perso: 'soldat-colonie', variante: 4, nom: 'Feldwebel Haas' },
+    doyen:      { perso: 'noble-homme', variante: 2, nom: 'Le doyen des ducs de l\'est' },
     chevalierGermie: { perso: 'chevalier', variante: 1, nom: 'Un chevalier de Germie' }
   };
 })();

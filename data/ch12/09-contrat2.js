@@ -53,7 +53,7 @@
     CHOIX([
       { t: "Accepter. Pas un Allemand en armes à la Diète. C'est la Ligue d'Alexandra, pas la nôtre.", tag: "Retirer la garde", effets: { alexandra: 2, fn: e => { d(e).sorelGarde = "reduite"; aj("ligue", 1)(e); } } },
       { t: "Refuser poliment. La garnison reste aux portes et dans la cour, sans entrer dans la salle.", tag: "La garde aux portes", effets: { fn: e => { d(e).sorelGarde = "portes"; } } },
-      { t: "Accepter devant lui. En secret, mettre Licht et six hommes dans la chapelle, à côté de la salle.", tag: "Le piège", si: e => e.traits.lucidite >= 12, effets: { soupcons: 2, fn: e => { d(e).sorelGarde = "piege"; } } }
+      { t: "Accepter devant lui. En secret, mettre six hommes de la garnison dans la chapelle, à côté de la salle.", tag: "Le piège", si: e => e.traits.lucidite >= 12, effets: { soupcons: 2, fn: e => { d(e).sorelGarde = "piege"; } } }
     ]),
     N("Le 28, la grande salle est pleine. Il y a des bannières que Vermillon n'avait pas vues depuis la mort de la vieille duchesse. Alexandra est assise au bout de la table, en tenue de duchesse, sans couronne. Le Duc est sur le côté, comme en février."),
     D("alexandra", "neutre", "Vous êtes venus savoir ce que la Colonie promet. Mademoiselle Stein va vous le dire, et vous déciderez. Moi, je signerai la première ou je ne signerai pas."),
@@ -62,9 +62,9 @@
       { t: "Le marché de Trières, l'huile au prix du duché, le sel. Pas de garnison chez eux. Ils restent maîtres chez eux.", tag: "Le marché", effets: { soupcons: 3, fn: e => { R(e).promesse = "marche"; R(e).ligue += R(e).petrole >= 2 ? 3 : 1; if (R(e).petrole < 2) R(e).promesseVide = true; } }, suite: [
         A("neutre", "Le marché de Trières ouvert à vos draps et à votre grain. L'huile de lampe au prix de Vermillon. Pas un soldat allemand chez vous. Vous restez maîtres chez vous, et vous commercez avec nous."),
         SI(e => R(e).petrole >= 2, [
-          N("Les ducs se regardent. L'huile, ils l'ont déjà, elle arrive à Vermillon tous les jours, en charrettes. Ils savent que ce n'est pas une promesse en l'air. Le duc de Malvern signe le premier, après Alexandra.")
+          N("Les ducs se regardent. L'huile, ils l'ont déjà, elle arrive à Vermillon tous les jours, en charrettes. Ils savent que ce n'est pas une promesse en l'air. Le doyen des ducs de l'est signe le premier, après Alexandra.")
         ], [
-          N("Les ducs se regardent. Le duc de Malvern demande combien de barils le gisement envoie à l'est chaque semaine. Adelheid donne le chiffre. Il hoche la tête. Il signe quand même, mais il signe le dernier."),
+          N("Les ducs se regardent. Le doyen des ducs de l'est demande combien de barils le gisement envoie à l'est chaque semaine. Adelheid donne le chiffre. Il hoche la tête. Il signe quand même, mais il signe le dernier."),
           P("Je leur ai promis une huile que je n'ai pas. Si Berlin réclame ses barils en juillet, c'est eux qui n'en auront plus.")
         ])
       ] },
@@ -75,9 +75,9 @@
       ] },
       { t: "Que la Ligue soit à eux, présidée par Alexandra, avec sa propre levée. La Colonie la garantit, de l'extérieur.", tag: "La Ligue d'Alexandra", effets: { soupcons: 8, alexandra: 4, fn: et(aj("ligue", 2), aj("force", 1), aj("prix", 2), e => { R(e).promesse = "alexandra"; }) }, suite: [
         A("neutre", "La Ligue est à vous, pas à nous. La duchesse de Vermillon la préside. Chaque membre lève cent hommes, entraînés à Vermillon. La Colonie garantit vos traités et vend des armes à la Ligue, pas à chacun de vous."),
-        N("Le silence dure assez longtemps pour qu'on entende la pluie sur les vitraux. Puis le duc de Malvern se tourne vers Alexandra, pas vers Adelheid."),
-        ENTRE("malvern", "neutre"),
-        D("malvern", "neutre", "Et si la Colonie change d'avis, la Ligue a quand même sa levée."),
+        N("Le silence dure assez longtemps pour qu'on entende la pluie sur les vitraux. Puis le doyen des ducs de l'est se tourne vers Alexandra, pas vers Adelheid."),
+        ENTRE("doyen", "neutre"),
+        D("doyen", "neutre", "Et si la Colonie change d'avis, la Ligue a quand même sa levée."),
         D("alexandra", "neutre", "Oui. C'est pour ça qu'elle est utile."),
         N("Ils signent. Le commissaire aura le texte le lendemain. Une armée médiévale, avec des fusils de la Colonie, sous les ordres d'une fille de seize ans qui a choisi son propre camp une fois déjà.")
       ] }
@@ -86,7 +86,7 @@
     N("Le troisième soir de la Diète, pendant le banquet, les hommes de Sorel ferment les portes de la grande salle de l'extérieur."),
     EFFET("alarme"),
     SI(e => d(e).sorelGarde === "piege", [
-      N("Licht sort de la chapelle par la petite porte avec six hommes, au moment où les premiers hommes de Sorel entrent par le fond de la salle, l'épée à la main. Il tire une fois au plafond. Dans une salle en pierre, le bruit fait reculer tout le monde."),
+      N("Six hommes de la garnison sortent de la chapelle par la petite porte, au moment où les premiers hommes de Sorel entrent par le fond de la salle, l'épée à la main. Le sergent tire une fois au plafond. Dans une salle en pierre, le bruit fait reculer tout le monde."),
       EFFET("tir"),
       N("Sorel est pris dans le couloir, avec la lettre de Ferrand dans son pourpoint : la main d'Alexandra pour son neveu, le duché pour Sorel en régence. Les ducs l'ont tous vu passer, encadré par deux Allemands, les mains attachées."),
       EFFETS({ fn: et(aj("ligue", 2), e => { R(e).sorel = "pris"; }) })
@@ -110,7 +110,7 @@
       N("Sorel s'enfuit en Germie. La garnison arrive au château une heure trop tard. Le lendemain, trois ducs repartent sans signer. Ils ont vu une duchesse qu'on prenait par les bras à sa propre table, et aucune Colonie pour l'en empêcher."),
       EFFETS({ alexandra: -3, fn: et(aj("ligue", -3), aj("sang", 2), e => { R(e).sorel = "coup"; d(e).capitaineMort12 = true; }) })
     ]),
-    SORT("conseiller2"), SORT("malvern"), SORT("alexandra"),
+    SORT("conseiller2"), SORT("doyen"), SORT("alexandra"),
     ...CARNET("Le commissaire arrive de Trières le lendemain du banquet. Il fait le tour de la grande salle, regarde les dalles qu'on a lavées, et demande le texte du traité.",
       e => ({ marche: "Notre huile au prix des indigènes, et notre marché ouvert à leurs draps pleins de puces. ", protection: "Des soldats allemands qui iront mourir pour des ducs qui se lavent une fois l'an. ", alexandra: "Vous leur avez fait une armée, avec nos fusils, et vous en avez donné le commandement à une enfant qui a déjà changé de camp une fois. " }[R(e).promesse] || "") + ({ pris: "Et le traître, au moins, est sous clé. Chez eux, la trahison est une politesse.", fui: "Et leur traître court en Germie. Ils trahissent comme ils respirent.", coup: "Et vous avez laissé la garde à leurs hommes. Voilà le résultat : un capitaine mort dans un escalier, et la moitié de vos ducs rentrés chez eux." }[R(e).sorel] || ""),
       e => "28-31 mai. Diète de Vermillon. Promesse faite par Stein au nom de la Colonie : " + ({ marche: "le marché de Trières et l'huile", protection: "la protection militaire de la Colonie", alexandra: "une Ligue présidée par la duchesse, avec sa propre levée armée par nous" }[R(e).promesse] || "?") + ". Garde : " + ({ reduite: "retirée à la demande du baron de Sorel", portes: "aux portes", piege: "cachée dans la chapelle" }[d(e).sorelGarde] || "?") + ". Résultat : " + ({ pris: "Sorel arrêté, traité signé", fui: "Sorel en fuite, un mort, traité signé", coup: "tentative d'enlèvement de la duchesse, capitaine tué, trois ducs repartis sans signer" }[R(e).sorel] || "?") + "."),
@@ -144,7 +144,7 @@
     SORT("vahl"),
     CHOIX([
       { t: "Envoyer les auxiliaires et le char, sous la bannière de la Ligue. Pas un drapeau allemand.", tag: "Sous la Ligue", effets: { soupcons: 9, fn: e => { R(e).intervention = "ligue"; } }, suite: [
-        A("neutre", "Les auxiliaires partent ce soir. Le char aussi. Pas de croix noire, pas de drapeau : la bannière de la Ligue, le chêne coupé de Vermillon, et ceux qui veulent mettre un brassard blanc le mettent."),
+        A("neutre", "Les auxiliaires partent ce soir. Le char aussi. Pas de croix noire, pas de drapeau : la bannière de la Ligue, le lion de Vermillon, et ceux qui veulent mettre un brassard blanc le mettent."),
         SI(vivant, [
           ENTRE("licht", "neutre"),
           D("licht", "neutre", "Le char sans croix. Les Reyonnais vont croire que c'est la Ligue qui a des chars."),
@@ -187,7 +187,7 @@
         EFFETS({ fn: et(aj("ligue", 1), e => { R(e).reyonSauvee = "seule"; }) })
       ], [
         N(e => "Reyon ouvre ses portes le " + (R(e).intervention === "berlin" ? "12 juillet. La réponse de Berlin arrive le 2 août : une intervention limitée est autorisée, « sans engagement de troupes allemandes »." : "12 juillet.") + " Ferrand fait pendre les douze bourgeois qui avaient chassé son bailli, aux créneaux, face à la route de l'est."),
-        N(e => R(e).promesse === "protection" ? "Les ducs de la Ligue ont tous lu la promesse de la Diète. « La protection de la Colonie. » Le duc de Malvern renvoie son exemplaire du traité à Vermillon, sans lettre." : "Les ducs de la Ligue ont vu les douze pendus de Reyon. Ils ont aussi vu que personne n'était venu."),
+        N(e => R(e).promesse === "protection" ? "Les ducs de la Ligue ont tous lu la promesse de la Diète. « La protection de la Colonie. » Le doyen des ducs renvoie son exemplaire du traité à Vermillon, sans lettre." : "Les ducs de la Ligue ont vu les douze pendus de Reyon. Ils ont aussi vu que personne n'était venu."),
         EFFETS({ alexandra: -2, fn: et(aj("ligue", -2), e => { if (R(e).promesse === "protection") R(e).ligue -= 2; R(e).reyonSauvee = false; }) })
       ])
     ]),
@@ -196,7 +196,7 @@
       "27 juin. Intervention à Reyon sans ordre, sous bannière de la Ligue : 200 auxiliaires, le Panzer de la garnison. Résultat : siège levé, Germie perd environ 2000 hommes. Engagement de matériel allemand non autorisé.")),
     SI(e => R(e).intervention === "ligue" && R(e).reyonSauvee === false, CARNET(null,
       e => "Un char du Reich brûlé par des paysans avec de la poix et des fagots. " + (d(e).lichtMort12 ? "Votre frère, je crois. J'écris le nom en entier." : "L'équipage s'est rendu à des barbares. J'écris les noms."),
-      e => "27 juin. Intervention à Reyon sans ordre, sous bannière de la Ligue. Résultat : auxiliaires en déroute, Panzer perdu" + (d(e).lichtMort12 ? ", Gefreiter Licht Stein tué" : ", équipage prisonnier") + ". Reyon tombée le 19 juillet.")),
+      e => "27 juin. Intervention à Reyon sans ordre, sous bannière de la Ligue. Résultat : auxiliaires en déroute, Panzer perdu" + (d(e).lichtMort12 ? ", Licht Stein tué" : ", équipage prisonnier") + ". Reyon tombée le 19 juillet.")),
     SI(e => R(e).intervention !== "ligue" && R(e).reyon !== "charte", CARNET(null,
       e => R(e).reyonSauvee === "seule" ? "Ils ont tenu seuls avec vos fusils. Ça ne prouve rien, sinon que Ferrand est encore plus bête qu'eux." : "Douze pendus aux créneaux. Ferrand a au moins compris comment on tient ces gens-là.",
       e => (R(e).intervention === "berlin" ? "20 juin. Demande d'intervention transmise à Berlin par mes soins. Réponse le 2 août. " : "Juin. Pas d'intervention à Reyon, conforme. ") + "Résultat : " + (R(e).reyonSauvee === "seule" ? "Reyon tient seule, charte obtenue le 4 août." : "Reyon tombée le 12 juillet." + (R(e).promesse === "protection" ? " La promesse de protection de la Diète n'a pas été tenue." : "")))),
@@ -268,7 +268,7 @@
       N("En octobre, il y aura une nouvelle ouverture du portail. Le gisement tourne. À Reyon, on a rebâti la porte nord avec les pierres des tours de siège de Ferrand.")
     ]),
     SI(e => !victoire(e) && partiel(e), [
-      D("vahl", "neutre", e => "Le sud : " + (R(e).petrole >= 2 ? "trente barils par jour" : "vingt-deux barils par jour") + ". Une Ligue de " + (R(e).ligue >= 5 ? "quatre duchés" : "deux duchés et demi, Malvern hésite") + ". Reyon " + (R(e).reyonSauvee ? "tient" : "est retombée à Ferrand") + "."),
+      D("vahl", "neutre", e => "Le sud : " + (R(e).petrole >= 2 ? "trente barils par jour" : "vingt-deux barils par jour") + ". Une Ligue de " + (R(e).ligue >= 5 ? "quatre duchés" : "deux duchés et demi, le doyen hésite") + ". Reyon " + (R(e).reyonSauvee ? "tient" : "est retombée à Ferrand") + "."),
       D("vahl", "triste", "Berlin voulait six duchés liés au Reich et la route du col sûre. Je leur donne la moitié. Le commissaire est parti hier. Il m'a dit au revoir très poliment."),
       EFFETS({ fn: e => { e.drapeaux.fin12f = "partiel"; } }),
       N("Le 9 septembre, le télégramme de la Direktorin arrive par le portail. Il fait trois lignes."),
@@ -279,7 +279,7 @@
       ])
     ]),
     SI(e => !victoire(e) && !partiel(e), [
-      D("vahl", "neutre", "Le sud : la Ligue n'existe plus. Malvern a signé avec Ferrand en août. Sorel est revenu à Hautbois, avec trois cents hommes de Germie. Le gisement tourne au tiers."),
+      D("vahl", "neutre", "Le sud : la Ligue n'existe plus. Le doyen des ducs de l'est a signé avec Ferrand en août. Sorel est revenu à Hautbois, avec trois cents hommes de Germie. Le gisement tourne au tiers."),
       D("vahl", "triste", "Je viens de recevoir l'ordre de rester à Trières et d'attendre. Il n'y a pas d'autre phrase dans le télégramme. Elle arrive par l'ouverture de septembre, Stein. Elle n'a pas attendu octobre."),
       SORT("vahl"),
       ECHEC("La Ligue s'est effondrée", ["Elle arrive le 14 septembre, avec quatre cents hommes cette fois, et deux chars.", "Vahl est fusillé le lendemain, contre le mur du manège. L'Oberleutnant Stein, le même jour, à midi. Le commissaire a lu leurs deux dossiers avant, à voix haute.", "La Direktorin Achenhaus prend Trières en main. Elle passe la Sarre au printemps suivant. Personne ne lui a demandé sa parole."])

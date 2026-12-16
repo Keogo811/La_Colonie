@@ -127,8 +127,8 @@
       ] },
       { t: "Le faire saisir. Un héraut qui appelle à la désertion n'est plus un héraut.", tag: "Le saisir", effets: { colonie: 3, alexandra: -3, traits: { empathie: -0.5 }, fn: e => { d(e).b12.reponseHeraut = "saisi"; } }, suite: [
         A("neutre", "Feldwebel. Cet homme et son escorte."),
-        ENTRE("kroger", "neutre"),
-        N("Kröger et quatre hommes de la colonne sortent du fossé où ils attendaient. Deux lances de l'escorte font demi-tour au galop. Les quatre autres lèvent les mains. Le héraut serre sa bannière contre lui comme si c'était elle qu'on voulait lui prendre."),
+        ENTRE("haas", "neutre"),
+        N("Haas et quatre hommes de la colonne sortent du fossé où ils attendaient. Deux lances de l'escorte font demi-tour au galop. Les quatre autres lèvent les mains. Le héraut serre sa bannière contre lui comme si c'était elle qu'on voulait lui prendre."),
         D("heraut", "neutre", "Je suis sous la bannière blanche ! C'est la coutume depuis trois cents ans, même Reyon la respectait !"),
         A("neutre", "Vous êtes venu dire à ces hommes de déserter. La coutume ne couvre pas ça."),
         D("alexandra", "froide", "Relâchez-le."),
@@ -141,12 +141,12 @@
           ] },
           { t: "Le garder. Les lettres de Ferrand ne passeront plus par lui.", tag: "Le garder", effets: { colonie: 2, alexandra: -4, fn: e => { d(e).b12.reponseHeraut = "garde"; } }, suite: [
             A("neutre", "Il reste. Ses lances aussi. Ferrand enverra quelqu'un d'autre s'il a encore quelque chose à dire."),
-            N("Kröger emmène les prisonniers vers la tour est. Alexandra fait tourner son cheval et remonte au château sans un mot pour personne."),
+            N("Haas emmène les prisonniers vers la tour est. Alexandra fait tourner son cheval et remonte au château sans un mot pour personne."),
             P("Elle me le fera payer. Ce soir, ou plus tard. Mais il n'y aura pas de deuxième proclamation dans ce pré."),
             EFFETS({ fn: et(sc(0), mo(1)) })
           ] }
         ]),
-        SORT("kroger")
+        SORT("haas")
       ] }
     ]),
     SORT("heraut"), SORT("alexandra"),
@@ -206,7 +206,7 @@
         A("neutre", "Aujourd'hui, ils descendent pour venir prendre ce que vous avez fait. Ils sont quinze mille. Nous sommes cent sept. Je ne vous mentirai pas sur les chiffres."),
         A("colere", "Mais retenez ceci. Chacun de vous vaut plus que des centaines d'entre eux. Chaque vie allemande dans cette vallée compte plus que tous les chevaliers de Ferrand mis bout à bout. Vous avez un nom, une famille, une ville. Eux ont un seigneur, et une fourche."),
         A("colere", "Ne gaspillez rien, ni une cartouche, ni un homme. Que chaque goutte de sueur versée sur ce béton leur coûte du sang. Faites-leur payer notre sueur par leur sang."),
-        N("Un moment, personne ne bouge. Puis Kröger crie « Heil ! » au premier rang, et les autres le reprennent, d'abord les soldats de la colonne, puis les pionniers, plus fort que les soldats."),
+        N("Un moment, personne ne bouge. Puis Haas crie « Heil ! » au premier rang, et les autres le reprennent, d'abord les soldats de la colonne, puis les pionniers, plus fort que les soldats."),
         D("karl", "neutre", "Bon. Ils sont réveillés.")
       ] },
       { t: "« Je ne vous demande pas de les haïr. Je vous demande de les tuer proprement, sans vous faire tuer. »", tag: "Le métier", effets: { colonie: 1, traits: { discipline: 0.5 }, fn: et(mo(1), sc(1), e => { B(e).discours = "metier"; }) }, suite: [

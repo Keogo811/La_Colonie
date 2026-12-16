@@ -46,7 +46,7 @@
         EFFET("mort-balle:malvern"),
         N("Le comte de Malvern a déjà une lame à la main, à trois pas de l'héritière. La balle le prend sous l'œil. Il tombe en travers de la table, sur la carte du duché."),
         SORT("malvern"),
-        N("Sorel. Deux autres. Un troisième qui levait sa dague vers le capitaine. Elle tire, elle tire, elle change de cible avant que le corps ne touche le sol."),
+        N("Sorel s'est jeté sous la table ; quand elle le cherche des yeux, il n'y est plus. Deux autres. Un troisième qui levait sa dague vers le capitaine. Elle tire, elle tire, elle change de cible avant que le corps ne touche le sol."),
         ENTRE("traitre2", "peur"),
         EFFET("mort-balle:traitre2"),
         SORT("traitre2"),

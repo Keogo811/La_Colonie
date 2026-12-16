@@ -12,8 +12,8 @@
     N("Les mitrailleuses tirent. Les balles traversent le chêne, pas toujours. Sur chaque pavois, il y a des trous, puis des cris derrière, puis il continue d'avancer, plus lentement, parce que d'autres ont pris la place de ceux qui poussaient."),
     P("Ferrand a perdu deux mille hommes hier et il a trouvé une parade en une nuit. Avec des granges."),
     N("À quatre cents mètres, les pavois s'arrêtent. Pendant un moment, il ne se passe rien. Puis, entre deux pavois, quatre hommes sortent en courant. Ils portent un tonneau sur un brancard."),
-    ENTRE("kroger", "neutre"),
-    D("kroger", "neutre", "Mon lieutenant, ce qu'ils portent, là, à quatre ! Ça goutte noir sur l'herbe. C'est notre huile !"),
+    ENTRE("haas", "neutre"),
+    D("haas", "neutre", "Mon lieutenant, ce qu'ils portent, là, à quatre ! Ça goutte noir sur l'herbe. C'est notre huile !"),
     N("Il y a plusieurs mois, Germie a récupéré du pétrole brut dans les suintements au-dessus de Varenne. Personne ne sait comment ils ont appris pour le reste : la poudre dans un tonneau, la mèche, le feu. Peut-être Anselme, peut-être un pionnier trop bavard dans une auberge. Ils ont fait ce qu'ils ont pu avec ce qu'ils avaient."),
     N("Il y a six porteurs de tonneaux. Puis dix. Ils courent vers le barbelé et les casemates de flanc, là où le fossé est le moins profond."),
     D("karl", "colereFroide", "S'ils arrivent à la casemate nord avec ça, elle flambe avec les huit hommes dedans."),
@@ -40,13 +40,13 @@
         N("La casemate nord brûle jusqu'au soir. On ne peut pas sauver la mitrailleuse."),
         EFFETS({ fn: et(sc(-1), mo(-1), mu(-0.5)) })
       ] },
-      { t: "« Grenades sur les pavois. Kröger, prenez six hommes et allez les chercher dans le fossé. »", tag: "Sortie", effets: { colonie: 2, fn: et(sc(1), e => { B(e).tonneaux = "sortie"; }) }, suite: [
-        A("neutre", "Kröger. Six hommes, des grenades, par la sape du fossé. Vous les prenez sur le flanc, à vingt mètres. Les tonneaux d'abord."),
-        D("kroger", "neutre", "Zu Befehl."),
-        N("Kröger sort avec six hommes par la sape. Ils arrivent sur le flanc des porteurs à vingt mètres, comme prévu, et lancent leurs grenades avant que les autres les voient."),
+      { t: "« Grenades sur les pavois. Haas, prenez six hommes et allez les chercher dans le fossé. »", tag: "Sortie", effets: { colonie: 2, fn: et(sc(1), e => { B(e).tonneaux = "sortie"; }) }, suite: [
+        A("neutre", "Haas. Six hommes, des grenades, par la sape du fossé. Vous les prenez sur le flanc, à vingt mètres. Les tonneaux d'abord."),
+        D("haas", "neutre", "Zu Befehl."),
+        N("Haas sort avec six hommes par la sape. Ils arrivent sur le flanc des porteurs à vingt mètres, comme prévu, et lancent leurs grenades avant que les autres les voient."),
         EFFET("explosion"), EFFET("explosion"), EFFET("feuPrise"),
-        N("Trois tonneaux sautent ensemble. Le souffle couche Kröger et deux de ses hommes. Le pétrole en feu retombe sur un quatrième, Lenz, qui avait voulu s'approcher trop près pour bien lancer."),
-        N("Lenz brûle debout. Kröger le plaque au sol et l'enroule dans sa propre capote, en se brûlant les mains. Lenz ne crie pas. Quand on le ramène à la tranchée, il ne respire déjà plus."),
+        N("Trois tonneaux sautent ensemble. Le souffle couche Haas et deux de ses hommes. Le pétrole en feu retombe sur un quatrième, Ziegler, qui avait voulu s'approcher trop près pour bien lancer."),
+        N("Ziegler brûle debout. Haas le plaque au sol et l'enroule dans sa propre capote, en se brûlant les mains. Ziegler ne crie pas. Quand on le ramène à la tranchée, il ne respire déjà plus."),
         EFFET("mort"),
         N("Les pavois les plus proches reculent. Ceux qui poussaient ont vu leurs tonneaux sauter, ils n'en veulent plus."),
         EFFETS({ fn: mo(1) })
@@ -54,7 +54,7 @@
     ]),
     N("Vers onze heures, Ferrand fait rentrer ses pavois. Il en reste dix-neuf. On les voit remonter le pré, lentement, et il y a des hommes accrochés derrière qui ne peuvent plus marcher."),
     D("karl", "neutre", e => B(e).tonneaux === "vises" ? "Bonne journée. Il est malin, votre roi. Il va réfléchir encore cette nuit, et c'est ce qui m'inquiète." : "Il est malin, votre roi. Il a des tonneaux et des granges, et demain il aura autre chose. Ce soir, je fais réparer ce qui est réparable."),
-    SORT("kroger"), SORT("karl"),
+    SORT("haas"), SORT("karl"),
     ALLER("c12r_chateau1")
   ]);
 
@@ -85,8 +85,8 @@
     SI(e => d(e).prepArmes === "quarante" || d(e).prepArmes === "garde", [
       N(e => d(e).prepArmes === "quarante" ? "Les quarante fusils donnés à la levée ont tiré au bon moment. Les hommes de la levée ne savent pas viser, mais à vingt mètres, ça n'a presque pas d'importance." : "Les fusils de la garde ont tiré depuis la tour d'angle, de flanc, pendant toute l'escalade. Les échelles qu'ils voyaient en enfilade, personne n'est arrivé en haut.")
     ]),
-    SI(e => d(e).prepChar === "chateau" && vivant(e) && !B(e).charEst, [
-      N("Le char sort par la porte principale à la fin de l'assaut et longe le pied du mur. Les gens de Germie qui sont encore dans les fosses n'ont nulle part où aller. Licht n'arrête pas la mitrailleuse de caisse avant d'avoir fait tout le tour."),
+    SI(e => d(e).prepChar === "chateau" && !B(e).charEst, [
+      N("Le char sort par la porte principale à la fin de l'assaut et longe le pied du mur. Les gens de Germie qui sont encore dans les fosses n'ont nulle part où aller. Le char n'arrête pas la mitrailleuse de caisse avant d'avoir fait tout le tour."),
       EFFET("moteur"), EFFET("rafale"),
       EFFETS({ fn: sc(1) })
     ]),
@@ -124,7 +124,7 @@
   ]);
 
   LC.scene("c12r_lettres", { acte: 53, lieu: "grande-salle", nomLieu: "Le château, la nuit du 8 au 9", tenue: "colonie", nuit: true, garde: "forte", presents: [] }, [
-    N("À deux heures du matin, Adelheid monte au château par le chemin creux, avec Kröger et deux hommes. Alexandra l'a fait demander."),
+    N("À deux heures du matin, Adelheid monte au château par le chemin creux, avec Haas et deux hommes. Alexandra l'a fait demander."),
     ENTRE("alexandra", "froide"),
     N("Alexandra est dans la grande salle, seule, à la table du conseil. Elle porte encore la cotte de mailles de l'après-midi. Il y a du sang séché sur le bas de sa manche et elle ne s'en est pas aperçue. Devant elle, quatre lettres, avec des sceaux brisés."),
     D("alexandra", "neutre", "Elles sont arrivées ce soir, par un garçon de cuisine qui s'est fait payer en route. Ferrand écrit à quatre de mes barons. Ce sont les mêmes lettres, avec le même nombre de fautes."),

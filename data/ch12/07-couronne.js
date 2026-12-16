@@ -9,7 +9,7 @@
   LC.scene("c12r_paix", { acte: 57, titre: "Ferrand", lieu: "tente-duc", nomLieu: "La borne de la frontière, le 21 avril", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
     N(e => issue(e) === "tenu" ? "Ferrand demande une trêve le 12. On se retrouve à la borne de la frontière le 14, sous une tente, sans tables : il n'a pas voulu qu'on s'assoie." : "Ferrand demande à négocier le 19. On monte une tente à la borne de la frontière, avec une table, deux bancs, et une cruche d'eau qu'on ne boit pas."),
     ENTRE("roi-germie", "mefiance"),
-    N(e => "Ferrand II de Germie a cinquante ans, une barbe grise taillée court, et une cicatrice à la lèvre qui lui donne l'air de sourire quand il ne sourit pas. " + (issue(e) === "ecrase" ? "Il est venu avec douze cavaliers. Il n'en a plus beaucoup d'autres." : "Il est venu avec cent cavaliers et il les a laissés à cinq cents pas, pour qu'on les voie.")),
+    N(e => "Ferrand II de Germie a la cinquantaine, une barbe auburn où le gris gagne depuis l'automne, et cette façon de regarder les choses comme un marchand regarde une marchandise. " + (issue(e) === "ecrase" ? "Il est venu avec douze cavaliers. Il n'en a plus beaucoup d'autres." : "Il est venu avec cent cavaliers et il les a laissés à cinq cents pas, pour qu'on les voie.")),
     SI(e => !ducMort(e), [ENTRE("duc", "neutre")]),
     ENTRE("alexandra", "neutre"),
     D("roi-germie", "neutre", e => "La duchesse de Vermillon et la demoiselle des étrangers. Je ne savais pas laquelle des deux saluer en premier. J'ai demandé à mon héraut. Il ne savait pas non plus." + (B(e).reponseHeraut === "garde" ? " Il est vrai que vous l'avez gardé une semaine dans une tour. Il n'a pas eu le temps d'y réfléchir." : "")),

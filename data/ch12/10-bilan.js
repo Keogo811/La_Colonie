@@ -26,7 +26,7 @@
     l.push({ tenir: "Tu avais promis à la Direktorin de tenir.", battre: "Tu avais promis à la Direktorin de battre Ferrand.", conquerir: "Tu avais promis à la Direktorin Varenne et l'est de Germie." }[b.ambition]);
     l.push({ tenu: "Germie est repartie en ordre par le col.", deroute: "L'armée de Germie s'est débandée.", ecrase: "L'armée de Germie a été détruite : plus de trois mille prisonniers." }[issue]);
     if (b.baionnette) l.push("Les munitions ont manqué le troisième jour. La colonne s'est battue à la baïonnette.");
-    l.push({ vises: "Les tonneaux de pétrole de Germie ont sauté chez eux.", attendus: "Un tonneau a atteint la casemate nord.", sortie: "Kröger est allé chercher les tonneaux dans le fossé." }[b.tonneaux] || "");
+    l.push({ vises: "Les tonneaux de pétrole de Germie ont sauté chez eux.", attendus: "Un tonneau a atteint la casemate nord.", sortie: "Haas est allé chercher les tonneaux dans le fossé." }[b.tonneaux] || "");
     if (b.galva) l.push({ colonie: "La colonne a mené la poursuite, sous le drapeau de la Colonie.", duche: "Alexandra a mené la poursuite.", deux: "Les deux drapeaux ont mené la poursuite côte à côte." }[b.galva]);
     if (b.envahir) l.push(b.varennePrise ? "Saint-Lié et Varenne ont été prises." : "Saint-Lié a été prise. Varenne a tenu.");
     if (b.collabo === "maire") l.push("Le meunier de Saint-Lié porte le brassard de la Colonie.");

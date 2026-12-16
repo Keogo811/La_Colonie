@@ -58,34 +58,34 @@
   LC.scene("c12r_prisonniers", { acte: 52, lieu: "petrole", nomLieu: "Le gisement, le 7 avril, midi", tenue: "colonie", garde: "faible", presents: [] }, [
     N("À midi, un groupe de pionniers ramène quarante-trois prisonniers. Ce sont presque tous des gens de Reyon, des piquiers, quelques archers. Ils se sont couchés dans un fossé pendant le repli et ont attendu qu'on vienne les chercher."),
     N("On les fait asseoir dans la boue derrière le réservoir numéro deux. Ils ont les mains sur la tête depuis une heure, ils n'osent plus les baisser. Un garçon pleure sans faire de bruit, il doit avoir quatorze ans."),
-    ENTRE("kroger", "neutre"),
-    D("kroger", "neutre", "Mon lieutenant. On a aussi onze blessés de chez nous à l'infirmerie, et vingt à trente de chez eux dans le pré, qui crient. Le médecin demande s'il doit aller les chercher."),
-    D("kroger", "neutre", "Et pour ceux-là, on n'a personne pour les garder. Chaque homme qui les garde, c'est un fusil de moins dans la tranchée."),
+    ENTRE("haas", "neutre"),
+    D("haas", "neutre", "Mon lieutenant. On a aussi onze blessés de chez nous à l'infirmerie, et vingt à trente de chez eux dans le pré, qui crient. Le médecin demande s'il doit aller les chercher."),
+    D("haas", "neutre", "Et pour ceux-là, on n'a personne pour les garder. Chaque homme qui les garde, c'est un fusil de moins dans la tranchée."),
     N("Autour, les hommes de la colonne se sont arrêtés pour entendre la réponse. Il y a ceux qui ont tiré toute la matinée, les yeux rouges, et deux pionniers qui ont un camarade à l'infirmerie."),
     CHOIX([
       { t: "« Notre médecin soigne les nôtres. Les leurs, Ferrand n'avait qu'à ne pas les envoyer. Ceux-là, au château, ils porteront des sacs. »", tag: "Les nôtres d'abord", effets: { colonie: 2, traits: { empathie: -0.5 }, fn: et(mo(2), e => { B(e).prisonniers = "sacs"; }) }, suite: [
         A("neutre", "Le médecin s'occupe des nôtres. Pas une bande, pas une goutte de morphine pour ceux du pré tant qu'un seul des nôtres en a besoin."),
         A("mepris", "Ceux-là, au château. Ils porteront les sacs de sable sur les murs. S'ils ne veulent pas porter, ils ne mangent pas. Ils savent porter, ils font ça toute l'année pour leurs seigneurs."),
-        D("kroger", "neutre", "Jawohl."),
+        D("haas", "neutre", "Jawohl."),
         N("Dans le pré, les cris durent jusqu'au soir, puis il y en a moins. Les hommes de la colonne les entendent en mangeant. Au bout d'un moment, plus personne ne relève la tête.")
       ] },
       { t: "« Le médecin va dans le pré quand nos onze sont pansés. Les prisonniers, on les rend à Ferrand contre ses morts. »", tag: "Échanger", effets: { traits: { lucidite: 0.5, empathie: 0.5 }, fn: et(sc(1), e => { B(e).prisonniers = "echange"; }) }, suite: [
         A("neutre", "Le médecin passe d'abord sur nos onze. Après, le pré. Les prisonniers, on les rend à Ferrand ce soir, avec un drapeau blanc. Je veux qu'il ait à les nourrir, lui."),
-        D("kroger", "neutre", "Et s'il les remet en ligne demain ?"),
+        D("haas", "neutre", "Et s'il les remet en ligne demain ?"),
         A("neutre", "Il les remettra en ligne. Et ils raconteront ce qu'ils ont vu derrière le barbelé à tous ceux qui seront à côté d'eux."),
         N("Le soir, les quarante-trois remontent le pré vers les lignes de Germie. Le garçon de quatorze ans se retourne trois fois. On voit les sergents de Ferrand les attendre à la lisière, et les séparer tout de suite des autres.")
       ] },
       { t: "« On n'a pas les hommes pour les garder. » Faire un exemple, devant la colonne.", tag: "Un exemple", effets: { colonie: 3, traits: { empathie: -1.5, discipline: 0.5 }, fn: et(mo(1), sc(1), e => { B(e).prisonniers = "fusilles"; }) }, suite: [
         A("neutre", "On n'a pas les hommes pour les garder, et on ne les rendra pas pour qu'ils reviennent demain. Feldwebel."),
-        D("kroger", "neutre", "Tous, mon lieutenant ?"),
+        D("haas", "neutre", "Tous, mon lieutenant ?"),
         A("neutre", "Les archers. Les piquiers, au château pour les sacs."),
-        N("Il y en a neuf. Kröger les fait se mettre contre le talus du réservoir. L'un d'eux enlève son bonnet et le tient devant lui avec les deux mains, comme s'il entrait dans une église. Personne ne lui dit de le lâcher."),
+        N("Il y en a neuf. Haas les fait se mettre contre le talus du réservoir. L'un d'eux enlève son bonnet et le tient devant lui avec les deux mains, comme s'il entrait dans une église. Personne ne lui dit de le lâcher."),
         EFFET("rafale"), EFFET("mort-balle"),
         N("Le garçon de quatorze ans n'était pas archer. Il a tout vu depuis le rang des piquiers. Il ne pleure plus."),
         P("Des archers. On les vise en premier en face aussi. Les gars le savent. Ils ont regardé jusqu'au bout et personne ne s'est détourné.")
       ] }
     ]),
-    SORT("kroger"),
+    SORT("haas"),
     SI(estOuvert, [ALLER("c12r_est")], [ALLER("c12r_soir1")])
   ]);
 
@@ -107,10 +107,10 @@
           A("neutre", "Non. À vous arrêter."),
           N("Il rit, le premier rire qu'on entend au château depuis trois jours, et monte en selle avec l'aide de deux écuyers.")
         ] },
-        { t: "Lui donner Licht et le char. Un char sur la route de Hautbois vaut ses trois cents lances.", tag: "Le char", si: e => vivant(e) && d(e).prepChar !== "col", effets: { colonie: 1, fn: et(sc(1), e => { B(e).est = "char"; B(e).charEst = true; }) }, suite: [
-          A("neutre", "Le char part avec vous. Mon frère le commande. Vous chargerez derrière lui, pas devant."),
+        { t: "Lui donner le char. Un char sur la route de Hautbois vaut ses trois cents lances.", tag: "Le char", si: e => d(e).prepChar !== "col", effets: { colonie: 1, fn: et(sc(1), e => { B(e).est = "char"; B(e).charEst = true; }) }, suite: [
+          A("neutre", e => "Le char part avec vous. " + (vivant(e) ? "Mon frère le commande." : "Un Unteroffizier silésien le commande, il connaît son métier.") + " Vous chargerez derrière lui, pas devant."),
           D("duc", "neutre", "Derrière une charrette de fer. Mon père se retournerait dans sa tombe. Bien. Il était un imbécile, mon père."),
-          N(e => "Licht sort le char de " + ({ chateau: "la cour", reserve: "la forêt", gisement: "son trou au gisement" }[d(e).prepChar] || "sa position") + ". Les chevaux des chevaliers ne veulent pas le suivre, il faut leur mettre des sacs sur la tête pendant le premier kilomètre.")
+          N(e => (vivant(e) ? "Licht" : "Le chef de char") + " sort le char de " + ({ chateau: "la cour", reserve: "la forêt", gisement: "son trou au gisement" }[d(e).prepChar] || "sa position") + ". Les chevaux des chevaliers ne veulent pas le suivre, il faut leur mettre des sacs sur la tête pendant le premier kilomètre.")
         ] },
         { t: "Lui interdire d'y aller. Qu'Alexandra envoie le capitaine à sa place.", tag: "L'en empêcher", effets: { alexandra: 2, traits: { empathie: 0.5 }, fn: e => { B(e).est = "capitaine"; } }, suite: [
           A("neutre", "Monsieur le Duc, vous restez ici. Si vous tombez à Hautbois, la moitié de vos chevaliers rentrent chez eux ce soir. Le capitaine ira."),

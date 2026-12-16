@@ -16,9 +16,9 @@
     EFFET("tir"), EFFET("mort"),
     N("Un carreau d'arbalète arrive du clocher et frappe un soldat de la colonne, Gefreiter Hahn, à la base du cou, au-dessus du col de sa vareuse. Il s'assoit sur la margelle du puits, porte la main au carreau, et tombe en arrière dans le puits avant que quelqu'un l'attrape."),
     N("On l'entend heurter la paroi deux fois, puis l'eau."),
-    SI(e => !d(e).krogerMort, [
-      ENTRE("kroger", "neutre"),
-      D("kroger", "neutre", "Le clocher ! Un seul, mon lieutenant, il recharge !")
+    SI(e => !d(e).haasMort, [
+      ENTRE("haas", "neutre"),
+      D("haas", "neutre", "Le clocher ! Un seul, mon lieutenant, il recharge !")
     ], [
       V("Un soldat", "Le clocher ! Il n'y en a qu'un, il recharge !")
     ]),
@@ -56,7 +56,7 @@
         ])
       ] }
     ]),
-    SORT("cure"), SORT("kroger"),
+    SORT("cure"), SORT("haas"),
     // le collaborateur
     LIEU("auberge"),
     N("Le soir, un homme demande à parler à « celle qui commande ». C'est le meunier de Saint-Lié, Thibaut Gros, cinquante ans, gras, les mains pleines de farine. Il entre dans l'auberge son bonnet à la main et ne s'assoit pas."),
@@ -169,7 +169,7 @@
         N("Anselme attend dans l'antichambre de la halle, rasé de près, avec un habit neuf. Il a passé l'hiver à dire à Ferrand ce qu'Adelheid voulait qu'il entende. Ferrand ne l'a jamais su, ou trop tard."),
         D("marchandGermie", "neutre", e => d(e).anselmeDose === "carte" ? "On m'a soupçonné, après la carte. Ils m'ont mis aux fers quinze jours. Je suis sorti quand la ville a ouvert ses portes. Vous me devez quinze jours, Madame." : "Vous m'aviez promis que je ne le regretterais pas. Je viens voir si c'est vrai.")
       ], [
-        N("Anselme, le cartographe de Varenne, attend dans l'antichambre de la halle avec un rouleau de cartes sous le bras. Il a dessiné toutes les routes de l'est de Germie. Il les a vendues au roi pendant vingt ans. Il vient les proposer à quelqu'un d'autre.")
+        N("Anselme, le cartographe de Ferrand, qui tenait boutique à Vermillon avant la guerre, attend dans l'antichambre de la halle avec un rouleau de cartes sous le bras. Il a dessiné toutes les routes de l'est de Germie. Il les a vendues au roi pendant vingt ans. Il vient les proposer à quelqu'un d'autre.")
       ]),
       D("marchandGermie", "neutre", "Varenne a cent familles qui ont de l'argent et pas de seigneur. Elles détestent Ferrand depuis qu'il a pris les droits de la foire pour payer Reyon. Il leur faut quelqu'un à qui parler. Quelqu'un qui parle votre langue et la leur."),
       D("marchandGermie", "neutre", "Je peux être cet homme-là. Vous aurez un conseil de la ville qui vous obéira, et des noms, avant que les noms ne fassent de mal."),

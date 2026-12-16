@@ -66,7 +66,7 @@
     D("kroger", "neutre", "Frau Oberleutnant. Je sais pourquoi je suis ici. Je voudrais vous faire gagner du temps, et peut-être en gagner un peu pour deux de mes hommes."),
     A("neutre", "Je vous écoute, Feldwebel."),
     D("kroger", "neutre", "J'ai suivi le Hauptmann Fiedler parce qu'il avait raison sur la route et sur l'école. Pas sur le reste."), D("kroger", "neutre", "Je n'ai pas tiré sur un seul homme de l'état-major. Nous étions ici, à Vermillon. On ne nous a jamais demandé de tirer."),
-    D("kroger", "neutre", "Quand on a appris la mort du Gouverneur, puis l'arrivée de la Directrice, j'ai demandé la réintégration pour la section."), D("kroger", "neutre", "Je l'ai fait parce que c'était la seule chose raisonnable à faire. Je le referais."),
+    D("kroger", "neutre", "Quand on a appris la mort du Gouverneur, puis l'arrivée de la Direktorin, j'ai demandé la réintégration pour la section."), D("kroger", "neutre", "Je l'ai fait parce que c'était la seule chose raisonnable à faire. Je le referais."),
     A("neutre", "C'est précisément ce qu'on vous reproche, Feldwebel. Changer de camp parce que c'est raisonnable."),
     N("Kröger met un moment à répondre."),
     D("kroger", "neutre", "Alors il n'y a rien à dire. Sauf ceci. Pfeiffer a signé avec moi. Dorn n'a rien signé du tout : il a dix-neuf ans, il a suivi parce que je le lui ai dit."), D("kroger", "neutre", "Il n'est même pas sur la liste de Vahl. Il est sur la vôtre parce qu'il dort dans ma chambrée."),
@@ -115,11 +115,11 @@
     D("agent", "neutre", "J'étais l'agent de la Colonie. Le Gouverneur était une manière de la diriger. Vahl en était une autre."), D("agent", "neutre", "J'ai observé les deux pendant quatre ans, depuis ce bourg, en posant des vitres. J'ai choisi celle qui avait l'air de comprendre où elle était."),
     N("Il pose ses lunettes sur l'établi, à côté d'une caisse de bois. Dans la caisse, des papiers, classés, attachés par des ficelles."),
     D("agent", "neutre", "Je vais vous proposer un échange. Vous n'êtes pas obligée d'accepter. Vous allez me tuer de toute façon ; je voudrais seulement choisir ce que je laisse derrière moi."),
-    D("agent", "neutre", "Dans cette caisse, il y a tout : mes correspondants, à Vermillon et au-delà. Une institutrice qui a signé la pétition de Vahl pour les écoles."), D("agent", "neutre", "Un marchand de Germie qui m'achetait des informations sur vos garnisons et me vendait celles de Ferrand. Tout ce que la Directrice veut. Je vous le donne."),
+    D("agent", "neutre", "Dans cette caisse, il y a tout : mes correspondants, à Vermillon et au-delà. Une institutrice qui a signé la pétition de Vahl pour les écoles."), D("agent", "neutre", "Un marchand de Germie qui m'achetait des informations sur vos garnisons et me vendait celles de Ferrand. Tout ce que la Direktorin veut. Je vous le donne."),
     D("agent", "neutre", "En échange, deux choses. Mon apprenti, Mathis, quatorze ans, un garçon d'ici. Il ne sait rien. Il ne doit pas être inquiété. Et une lettre."),
     N("Il sort de la caisse une enveloppe, une seule, sans adresse. Il la pose sur le marbre, entre eux."),
     D("agent", "neutre", "Mon évaluation de vous, Oberleutnant. Envoyée à Vahl, il y a un an. J'y écris que vous êtes devenue plus d'ici que de là-bas."), D("agent", "neutre", "Que vous protégez la duchesse au-delà de vos ordres. Que vous seriez, le jour venu, une réformatrice qui ne le sait pas encore."),
-    D("agent", "neutre", "Vahl ne s'en est jamais servi. La Directrice s'en servirait. Je vous propose de la brûler ici, dans le four, devant vous."), D("agent", "neutre", "Elle n'existe nulle part ailleurs. Je n'ai jamais fait de copie de ce que j'écrivais sur les gens que j'estimais."),
+    D("agent", "neutre", "Vahl ne s'en est jamais servi. La Direktorin s'en servirait. Je vous propose de la brûler ici, dans le four, devant vous."), D("agent", "neutre", "Elle n'existe nulle part ailleurs. Je n'ai jamais fait de copie de ce que j'écrivais sur les gens que j'estimais."),
     P("Il a tout calculé. Il n'a plus rien à négocier pour lui. Il négocie pour l'apprenti et pour moi, et il sait que je ne peux pas refuser la deuxième partie sans danger."),
     CHOIX([
       { t: "Brûler la lettre. Accepter l'échange.", tag: "Brûler", effets: { soupcons: -3, traits: { lucidite: 1 }, drapeaux: { lettreVogel: "brulee" } }, suite: [

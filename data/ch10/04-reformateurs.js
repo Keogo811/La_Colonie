@@ -156,9 +156,9 @@
         A("neutre", "Sergent Hüttner ! Oberleutnant Stein. Le moulin est encerclé. Vous aurez un procès public à Trières, avec un défenseur. Vous direz votre version au tribunal. Comme Marquardt."),
         N("Un long silence. Puis une voix, à l'intérieur."),
         V("Le sergent Hüttner", "Marquardt a pris la mort, Stein. C'est ça, votre procès ?"),
-        A("neutre", "Trois sur six. Les trois autres sont vivants. C'est mieux que ce que votre Directrice aurait fait, si elle était sortie du miroir."),
+        A("neutre", "Trois sur six. Les trois autres sont vivants. C'est mieux que ce que votre Direktorin aurait fait, si elle était sortie du miroir."),
         N("Encore un silence. Puis la lumière s'éteint. La porte s'ouvre. Hüttner sort le premier, les mains sur la tête, suivi de ses hommes."),
-        V("Le sergent Hüttner", "Je viens parce que vous avez dit « Directrice ». Vous savez qu'elle existe. Ça veut dire que vous savez qu'elle peut encore venir. Gardez ça en tête, Oberleutnant.")
+        V("Le sergent Hüttner", "Je viens parce que vous avez dit « Direktorin ». Vous savez qu'elle existe. Ça veut dire que vous savez qu'elle peut encore venir. Gardez ça en tête, Oberleutnant.")
       ] },
       { t: "Donner l'assaut par la roue, en silence, avant qu'ils ne sortent la mitrailleuse.", tag: "Assaut", effets: { colonie: 1, traits: { discipline: 1 }, drapeaux: { moulin: "assaut" } }, suite: [
         N("Par la roue du moulin, dans l'eau jusqu'à la taille, les quatre meilleurs soldats et elle. La trappe de la meule. Le plancher."),
@@ -184,7 +184,7 @@
   LC.scene("c10f_lettre", { acte: 45, lieu: "etude", nomLieu: "L'étude, une semaine plus tard", tenue: "colonie", garde: "faible", presents: [] }, [
     N("Une semaine plus tard, une lettre de Vahl. Écrite à la main, deux pages, avec des ratures. Il remercie pour le moulin. Hüttner et ses hommes seront jugés au printemps."),
     N("Au bas de la deuxième page, un paragraphe ajouté d'une autre encre, plus serré, comme écrit tard le soir."),
-    N("« Berlin a répondu à mon rapport sur les procès. Berlin approuve. Mais Berlin fait savoir que la Directrice générale Achenhaus inspectera la Colonie à la prochaine ouverture du portail, au printemps, " + "“pour s'assurer que la clémence n'a pas été confondue avec la faiblesse”. »"),
+    N("« Berlin a répondu à mon rapport sur les procès. Berlin approuve. Mais Berlin fait savoir que la Direktorin Achenhaus inspectera la Colonie à la prochaine ouverture du portail, au printemps, " + "“pour s'assurer que la clémence n'a pas été confondue avec la faiblesse”. »"),
     N("« Je vous demande de préparer Vermillon à cette visite. Je ne sais pas encore ce que cela veut dire. Vous le saurez peut-être mieux que moi. — M. V. »"),
     P("Au printemps. Elle vient voir si Vahl tient. Elle viendra aussi voir qui l'a aidé à tenir."),
     EFFETS({ drapeaux: { fin10: "vahl" } }),

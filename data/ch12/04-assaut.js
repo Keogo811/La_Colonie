@@ -93,7 +93,7 @@
     N("Un chevalier tient une masse d'armes à deux mains. Il défonce le casque d'un pionnier et le pionnier tombe sans plier les genoux, comme une planche. Le chevalier lève la masse une deuxième fois. Une baïonnette lui entre sous l'aisselle, là où le plastron s'arrête, et ressort de l'autre côté du cou. Il lâche la masse sur lui-même."),
     N("Un homme d'armes et un soldat de la colonne roulent dans la boue en se tenant à la gorge. Le soldat a perdu son fusil, il a seulement les mains. Il enfonce ses pouces dans les yeux de l'homme d'armes. Quand ils se relèvent, il n'y en a qu'un qui se relève."),
     SI(e => B(e).baionnette === "devant", [
-      N("Adelheid tire sa dernière balle à bout portant dans la visière d'un écuyer. Le suivant arrive sur elle avec une épée courte. Elle pare avec le fusil en travers, la lame glisse sur le canon et lui ouvre l'avant-bras jusqu'au coude. Elle le frappe à la gorge avec la crosse. Elle frappe encore quand il est par terre. Kröger lui prend le bras pour l'arrêter."),
+      N("Adelheid tire sa dernière balle à bout portant dans la visière d'un écuyer. Le suivant arrive sur elle avec une épée courte. Elle pare avec le fusil en travers, la lame glisse sur le canon et lui ouvre l'avant-bras jusqu'au coude. Elle le frappe à la gorge avec la crosse. Elle frappe encore quand il est par terre. Haas lui prend le bras pour l'arrêter."),
       EFFET("coup"), EFFET("sang")
     ]),
     // les morts du corps à corps
@@ -103,12 +103,12 @@
       N("Karl tue le chevalier d'un coup de baïonnette dans la cuisse puis un autre au visage quand l'homme tombe. Il se met à genoux à côté de Ludovic. Ludovic a vingt-deux ans. Il est mort avant que Karl ait fini de lui dire quelque chose."),
       EFFETS({ fn: mourir("ludovicMort", "Ludovic") })
     ], [
-      N("Kröger se bat comme un homme qui a appris à le faire à vingt ans et qui n'a jamais rien appris d'autre depuis : sans un mot, au plus près, avec le couteau plus souvent qu'avec la baïonnette. Il reçoit un coup de masse sur l'épaule, se relève, et continue."),
+      N("Haas se bat comme un homme qui a appris à le faire à vingt ans et qui n'a jamais rien appris d'autre depuis : sans un mot, au plus près, avec le couteau plus souvent qu'avec la baïonnette. Il reçoit un coup de masse sur l'épaule, se relève, et continue."),
       SI(e => B(e).tonneaux === "sortie", [
         N("Il a encore les mains brûlées de la veille, bandées. Il ne peut pas serrer le fusil correctement. Un homme d'armes lui enfonce une dague dans le ventre, sous le ceinturon, en le tenant par l'épaule, et le regarde dans les yeux pendant qu'il le fait."),
         EFFET("decoupe"), EFFET("mort"),
-        N("Kröger s'appuie sur lui pour ne pas tomber, comme sur un ami. Puis il tombe quand même."),
-        EFFETS({ fn: mourir("krogerMort", "le Feldwebel Kröger") })
+        N("Haas s'appuie sur lui pour ne pas tomber, comme sur un ami. Puis il tombe quand même."),
+        EFFETS({ fn: mourir("haasMort", "le Feldwebel Haas") })
       ])
     ]),
     N("Au bout de vingt minutes, les chevaliers reculent vers la fumée. Ils ne courent pas. Ils reculent à pas lents, ensemble, en se retournant, et personne ne les poursuit. Dans la tranchée et devant, il reste plus de trois cents corps. Il y en a vingt-six de la Colonie."),
@@ -122,31 +122,36 @@
   LC.scene("c12r_char", { acte: 54, titre: "Le Char", lieu: "colline-bataille", nomLieu: "Le 9 avril, midi", tenue: "colonie", garde: "forte", presents: [] }, [
     N("À midi, la fumée se lève d'un coup. Le vent a tourné. On voit tout le pré, jusqu'à la lisière du bois de Malbec."),
     N("Ferrand a encore sa réserve. Quatre cents chevaliers à cheval, en ligne, sur la crête du bois. Il ne les a pas engagés depuis trois jours. Il les garde pour le moment où quelque chose cédera."),
-    SI(e => vivant(e), [
       EFFET("radio"),
-      V("Licht", e => B(e).charEst ? "Ici le char. On est revenus de Hautbois, on est derrière la crête du château, à un kilomètre de ta tranchée. Moteur chaud. J'attends." : ({ reserve: "Ici le char, dans la forêt de Malbec. Je vois leurs chevaliers, à huit cents mètres. Ils ne me voient pas. J'attends.", chateau: "Ici le char, devant la porte du château. Je peux être au pré dans dix minutes. J'attends.", gisement: "Ici le char, au gisement, dans mon trou. Je peux sortir quand tu veux. J'attends.", col: "Ici le char. Je redescends du col par la route, je suis à trois kilomètres. J'attends." }[d(e).prepChar] || "Ici le char. J'attends.")),
+      SI(vivant, [V("Licht", e => B(e).charEst ? "Ici le char. On est revenus de Hautbois, on est derrière la crête du château, à un kilomètre de ta tranchée. Moteur chaud. J'attends." : ({ reserve: "Ici le char, dans la forêt de Malbec. Je vois leurs chevaliers, à huit cents mètres. Ils ne me voient pas. J'attends.", chateau: "Ici le char, devant la porte du château. Je peux être au pré dans dix minutes. J'attends.", gisement: "Ici le char, au gisement, dans mon trou. Je peux sortir quand tu veux. J'attends.", col: "Ici le char. Je redescends du col par la route, je suis à trois kilomètres. J'attends." }[d(e).prepChar] || "Ici le char. J'attends."))],
+    [V("Le chef de char", e => B(e).charEst ? "Ici le char. Revenus de Hautbois, derrière la crête du château. Moteur chaud. J'attends vos ordres, Frau Oberleutnant." : ({ reserve: "Ici le char, forêt de Malbec. Je vois leurs chevaliers à huit cents mètres. Ils ne me voient pas. J'attends vos ordres.", chateau: "Ici le char, devant la porte du château. Dix minutes jusqu'au pré. J'attends vos ordres.", gisement: "Ici le char, dans le trou du gisement. Prêt à sortir. J'attends vos ordres.", col: "Ici le char. Je redescends du col, à trois kilomètres. J'attends vos ordres." }[d(e).prepChar] || "Ici le char. J'attends vos ordres."))]),
       CHOIX([
         { t: "« Sors maintenant. Prends-les dans la fumée, avant qu'ils puissent se regrouper. »", tag: "Maintenant", effets: { fn: e => { B(e).charMoment = "tot"; } }, suite: [
-          A("neutre", "Sors maintenant, Licht. Fonce sur leur infanterie au pied du barbelé. Je veux qu'ils cassent avant que leurs chevaliers bougent."),
-          V("Licht", "Compris."),
+          A("neutre", e => vivant(e) ? "Sors maintenant, Licht. Fonce sur leur infanterie au pied du barbelé. Je veux qu'ils cassent avant que leurs chevaliers bougent." : "Sortez maintenant. Sur leur infanterie, au pied du barbelé. Je veux qu'ils cassent avant que leurs chevaliers bougent."),
+          SI(vivant, [V("Licht", "Compris.")], [V("Le chef de char", "Zu Befehl.")]),
           EFFET("moteur"), EFFET("rafale"),
           N("Le char traverse le pré. Les hommes de Ferrand qui reprenaient leur souffle au pied du barbelé le voient arriver sur eux. Ils se dispersent dans tous les sens."),
           SI(e => B(e).tonneaux !== "vises", [
             N("Il restait des tonneaux. Quatre hommes de Reyon en sortent un de derrière un pavois brûlé et le font rouler sous la chenille gauche."),
             EFFET("explosion"), EFFET("feuPrise"),
-            N("Le pétrole enflammé s'étale sur le capot, entre par les fentes du moteur. Le char continue sur vingt mètres, puis s'arrête. La trappe s'ouvre. Le chargeur sort en flammes. Puis le conducteur. Licht ne sort pas."),
+            N("Le pétrole enflammé s'étale sur le capot, entre par les fentes du moteur. Le char continue sur vingt mètres, puis s'arrête. La trappe s'ouvre. Le chargeur sort en flammes. Puis le conducteur." + ""),
+            SI(vivant, [N("Licht ne sort pas.")], [N("Le chef de char ne sort pas.")]),
             N("Le char brûle tout l'après-midi au milieu du pré. Les munitions de bord éclatent par séries de dix ou douze, pendant des heures. Personne ne peut s'approcher."),
             EFFET("mort"),
-            P("Il avait dit « compris ». C'est le dernier mot. Je lui avais dit « maintenant »."),
-            EFFETS({ fn: et(mourir("lichtMort12", "Licht"), e => { d(e).lichtMort = true; }, sc(1), mo(-2)) })
+            SI(vivant, [
+              P("Il avait dit « compris ». C'est le dernier mot. Je lui avais dit « maintenant »."),
+              EFFETS({ fn: et(mourir("lichtMort12", "Licht"), e => { d(e).lichtMort = true; }, sc(1), mo(-2)) })
+            ], [
+              EFFETS({ fn: et(mourir("chefCharMort", "le chef de char"), sc(1), mo(-2)) })
+            ])
           ], [
             N("Le char ne rencontre plus de tonneaux : les derniers ont sauté la veille, dans le pré, devant les mitrailleuses. L'infanterie de Ferrand se débande devant lui. Les chevaliers de la crête restent là, et regardent."),
             EFFETS({ fn: sc(2) })
           ])
         ] },
         { t: "« Attends. Leurs chevaliers vont charger quand ils verront qu'on n'a plus de munitions. C'est eux qu'il faut prendre. »", tag: "Attendre", effets: { traits: { lucidite: 0.5 }, fn: e => { B(e).charMoment = "tard"; } }, suite: [
-          A("neutre", "Attends. Ferrand croit que ses chevaliers vont finir le travail. Quand ils descendront, ils seront à découvert dans le pré. Sors à ce moment-là, sur leur flanc."),
-          V("Licht", "Ça peut être long."),
+          A("neutre", e => vivant(e) ? "Attends. Ferrand croit que ses chevaliers vont finir le travail. Quand ils descendront, ils seront à découvert dans le pré. Sors à ce moment-là, sur leur flanc." : "Attendez. Ferrand croit que ses chevaliers vont finir le travail. Quand ils descendront, ils seront à découvert dans le pré. Sortez à ce moment-là, sur leur flanc."),
+          SI(vivant, [V("Licht", "Ça peut être long.")], [V("Le chef de char", "Ça peut être long, Frau Oberleutnant.")]),
           A("neutre", "Alors ce sera long."),
           N("À une heure, les chevaliers de la crête descendent. Ils ont vu les mitrailleuses s'arrêter le matin, ils pensent qu'il n'y a plus rien. Quatre cents cavaliers en ligne, au trot puis au galop, sur le pré piétiné."),
           EFFET("chevaux"),
@@ -155,13 +160,7 @@
           N("Les chevaux tombent les premiers. Puis il y a des chevaliers à pied dans le pré, qui ne savent pas de quel côté se tourner. Puis il n'y a plus que des chevaux sans cavaliers qui courent dans tous les sens."),
           EFFETS({ fn: e => { B(e).s += d(e).prepChar === "reserve" ? 4 : 3; } })
         ] }
-      ])
-    ], [
-      N("Il n'y a pas de char. Licht est mort à Trières et personne n'a su le conduire depuis. Les chevaliers de Ferrand descendent de la crête à une heure, au trot puis au galop, sur le pré piétiné."),
-      EFFET("chevaux"), EFFET("rafale"),
-      N("Les caisses du château sont arrivées à temps. Les mitrailleuses arrêtent la charge à cent mètres. Elle a coûté des munitions qu'on n'a plus."),
-      EFFETS({ fn: et(sc(1), mu(-1)) })
-    ]),
+      ]),
     ALLER("c12r_tournant")
   ]);
 
