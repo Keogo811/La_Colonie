@@ -1,6 +1,6 @@
 /* La Colonie — Adelheid sur l'écran titre, en plan rapproché, de trois quarts.
    La tête et le buste viennent du portrait du jeu (LC.dessinerAdelheid, uniforme, colère froide),
-   tournés vers la gauche par une perspective (côté éloigné resserré, côté proche élargi) ;
+   le visage reste de face, seul le buste est tourné vers la gauche par une perspective ;
    le corps est dessiné dessous jusqu'aux hanches. Une bande d'ombre couvre tout le visage :
    seuls les yeux violets en sortent. Croix de fer discrète sur la poche gauche ; fusil à l'épaule.
    Le regard se déplace (vers le joueur, vers le menu), elle cligne, elle respire.
@@ -19,7 +19,7 @@
   const C = {
     veste: '#1a1922', vesteL: '#2b2935', vesteS: '#100f15', vesteSS: '#0a090d',
     argent: '#a3a9bc', argentD: '#6d7286', argentL: '#e0e4ec',
-    cuir: '#3a2a1c', cuirL: '#5a4330',
+    cuir: '#1f1712', cuirL: '#3a2c20',
     acier: '#4a4e5a', acierL: '#8c92a3', acierD: '#2a2c33',
     bois: '#5a3a22', boisL: '#80563a', boisD: '#3a2414',
     gant: '#0d0b0b', gantL: '#2e2622'
@@ -54,7 +54,7 @@
 
     /* fusil porté à l'épaule droite, canon en haut, crosse le long de la hanche : on le voit en entier */
     marque = true;
-    const fx = y => 100 + y * 8 / 165;     // axe du fusil
+    const fx = y => 92 + y * 16 / 165;     // axe du fusil
     for (let y = 0; y <= 165; y++) {
       const x = Math.round(fx(y));
       if (y < 30) { set(x, y, C.acierL); set(x + 1, y, C.acier); }                       // canon
@@ -79,7 +79,9 @@
     poly([[42, 80], [96, 80], [95, 100], [92, 114], [87, 128], [86, 138], [90, 158], [92, 180],
           [48, 180], [46, 166], [48, 152], [52, 138], [53, 128], [48, 118], [45, 110], [44, 102], [43, 92]],
       (x, y) => {
-        if (x < 49 + (y > 116 ? 3 : 0)) return C.vesteL;
+        const flanc = 51 + (y > 116 ? 3 : 0);
+        if (x < flanc) return '#121118';             // flanc éloigné, qui fuit
+        if (x < flanc + 10) return '#22202a';        // face, éclairée de face-gauche
         if (x > 84) return C.vesteSS;
         if (x > 76) return C.vesteS;
         return C.veste;
@@ -105,12 +107,16 @@
     CROIX.forEach((l, j) => [...l].forEach((c, i) => { if (c !== '.') set(71 + i, 101 + j, c === 'S' ? C.argentD : '#050407'); }));
 
     /* bras proche, devant le torse */
-    poly([[92, 80], [99, 86], [102, 102], [102, 126], [101, 150], [100, 170], [89, 170], [89, 150], [88, 126], [89, 104]],
-      x => x > 99 ? C.vesteSS : x < 91 ? C.vesteSS : C.vesteS);
-    poly([[89, 170], [100, 170], [99, 179], [94, 180], [89, 177]], C.gant);
+    poly([[91, 80], [100, 84], [104, 98], [104, 126], [103, 150], [102, 170], [89, 170], [89, 150], [88, 126], [89, 102]],
+      x => x < 93 ? '#33313e' : x > 101 ? '#1b1a22' : '#25232d');
+    ligne(88, 104, 88, 170, 1, '#050407');   // ombre portée du bras sur le torse
+    poly([[89, 170], [102, 170], [101, 179], [96, 180], [89, 177]], x => x < 92 ? C.gantL : C.gant);
+    // ombre du fusil là où il sort de derrière le bras
+    for (let y = 118; y < 124; y++) set(Math.round(fx(y)) + 2, y, '#050407');
     // bretelle : de l'épaule à la grenadière basse du fusil, par-dessus le bras
-    ligne(93, 81, 106, 140, 2, (x, y) => y % 7 === 0 ? C.cuirL : C.cuir);
-    ligne(99, 31, 95, 81, 2, (x, y) => y % 7 === 0 ? C.cuirL : C.cuir);
+    ligne(Math.round(fx(32)) - 2, 32, 95, 80, 2, (x, y) => y % 7 === 0 ? C.cuirL : C.cuir);
+    ligne(95, 80, Math.round(fx(140)) - 1, 140, 1, (x, y) => y % 7 === 0 ? C.cuirL : C.cuir);
+    for (let k = 0; k < 3; k++) { set(fx(140) - 1 + k, 141, C.argentD); set(fx(32) - 2 + k, 31, C.argentD); }   // attaches
     return { px, fusil };
   }
 
@@ -128,7 +134,7 @@
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = base.px[y * W + x]; if (c) { const [r, g, b] = hex(c); ecrire(x, y, r, g, b); } }
     const yeux = [];
     for (let y = 0; y < 80; y++) for (let d = 0; d < PW; d++) {
-      const x = SRC[d]; if (x < 0 || x >= 80) continue;
+      const x = y >= 62 ? SRC[d] : d - 3; if (x < 0 || x >= 80) continue;   // visage de face, buste tourné
       const i = (y * 80 + x) * 4; if (tp[i + 3] < 128) continue;
       const X = d + OX, Y = y + OY; if (X >= W || Y >= H) continue;
       let r = tp[i], g = tp[i + 1], b = tp[i + 2];
@@ -143,7 +149,9 @@
       if (!plein[y * W + x]) continue;
       const i = (y * W + x) * 4, arme = base.fusil[y * W + x] && out[i + 3];
       if ((x === 0 || !plein[y * W + x - 1]) && y > 70 && y < 150) { out[i] = out[i] * 0.5 + 40; out[i + 1] = out[i + 1] * 0.5 + 38; out[i + 2] = out[i + 2] * 0.5 + 52; }
-      let f = (y < 100 ? 1 : Math.max(0.2, 1 - (y - 100) / 95)) * (x < 64 ? 1 : Math.max(0.5, 1 - (x - 64) / 90));
+      // contre-jour froid sur le bord droit : détache le bras proche du fond
+      else if (!arme && (x === W - 1 || !plein[y * W + x + 1]) && y > 78 && y < 172) { out[i] = out[i] * 0.4 + 34; out[i + 1] = out[i + 1] * 0.4 + 33; out[i + 2] = out[i + 2] * 0.4 + 50; }
+      let f = (y < 100 ? 1 : Math.max(0.25, 1 - (y - 100) / 100)) * (x < 80 ? 1 : Math.max(0.72, 1 - (x - 80) / 90));
       if (arme) f = Math.max(f, 0.8);       // le fusil reste lisible
       out[i] *= f; out[i + 1] *= f; out[i + 2] *= f;
     }
