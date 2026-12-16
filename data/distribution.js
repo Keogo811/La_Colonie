@@ -7,7 +7,7 @@
   LC.VARIANTE_AGENT = 0;
   LC.DISTRIBUTION = {
     // Alexandra grandit au chapitre IV : le portrait d'adolescente à partir de treize ans
-    alexandra:  { perso: e => e.drapeaux.alexAdulte ? 'alexandra-adulte' : (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', variante: e => ({ colonie: 1, duchesse: 2 })[e.drapeaux.alexTenue] || 0, nom: 'Alexandra' },
+    alexandra:  { perso: e => e.drapeaux.alexAdulte ? 'alexandra-adulte' : (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', variante: e => ({ colonie: 1, duchesse: 2, reine: 3 })[e.drapeaux.alexTenue] || 0, nom: 'Alexandra' },
     duc:        { perso: 'duc', variante: 0, nom: 'Le Duc' },
     duchesse:   { perso: 'duchesse', nom: 'La Duchesse' },
     clovis:     { perso: 'clovis', variante: e => (e.chapitre || 1) >= 8 ? 1 : 0, nom: 'Clovis' },
@@ -124,6 +124,15 @@
     meunier:    { perso: 'paysan', variante: 2, nom: 'Thibaut Gros, meunier' },
     haas:       { perso: 'soldat-colonie', variante: 4, nom: 'Feldwebel Haas' },
     doyen:      { perso: 'noble-homme', variante: 2, nom: 'Le doyen des ducs de l\'est' },
-    chevalierGermie: { perso: 'chevalier', variante: 1, nom: 'Un chevalier de Germie' }
+    chevalierGermie: { perso: 'chevalier', variante: 1, nom: 'Un chevalier de Germie' },
+
+    // chapitre XIII (figurants)
+    commandant: { perso: 'officier-colonie', variante: 4, nom: 'Le commandant du camp' },
+    observatrice: { perso: 'soldat-colonie', variante: 1, nom: 'L\'observatrice du ballon' },
+    berthe:     { perso: 'paysan', variante: 2, nom: 'Berthe, de Calden' },
+    roiCalden:  { perso: 'noble-homme', variante: 2, nom: 'Le roi de Calden' },
+    brecy:      { perso: 'noble-homme', variante: 1, nom: 'Le sire de Brécy' },
+    refugie:    { perso: 'paysan', variante: 1, nom: 'Un homme d\'Ostrelle' },
+    contremaitre: { perso: 'soldat-colonie', variante: 0, nom: 'Le contremaître' }
   };
 })();

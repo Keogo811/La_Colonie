@@ -344,19 +344,19 @@
   /* ---------- le choix d'après le lieu ---------- */
   const LIEUX = {
     medieval: 'salle-conseil chambre etude grande-salle bureau couloir appartements salle-a-manger cour cour-hiver jardin jardin-automne halle cuisine tente-duc examen pre-levee',
-    folk: 'village village-sud fete bourg-reyon champs-secs montagne-ski auberge',
-    colonie: 'portail parc-blindes station-radio bureau-gouverneur salon-gouverneur trieres-ville gouvernement-hall poste-trieres route-controle baraque-garnison armurerie cour-defile cour-recrues entrepot petrole chantier-petrole cour-auto atelier-verrier',
+    folk: 'village village-sud fete bourg-reyon champs-secs montagne-ski auberge chantier-route',
+    colonie: 'portail parc-blindes station-radio bureau-gouverneur salon-gouverneur trieres-ville gouvernement-hall poste-trieres route-controle baraque-garnison armurerie cour-defile cour-recrues entrepot petrole chantier-petrole cour-auto atelier-verrier trieres-defile ballon',
     guerre: 'trieres-guerre camp-germie remparts-hiver muraille-nuit colline-bataille armee toits colonne-nuit frontiere-romen',
-    oppression: 'geole bureau-eva cave-abri egouts film-prison film-noir',
+    oppression: 'geole bureau-eva cave-abri egouts film-prison film-noir camp-travail',
     nuit: 'greniers-varenne clairiere-nuit camp-nuit jardin-nuit riviere-nuit clairiere-pluie foret route route-sud rue-hiver film-foret film-fuite film-lune film-plaine',
     deuil: 'camp-refugies village-brule'
   };
   const FONDS_LIEUX = {
-    vent: 'remparts-hiver muraille-nuit cour-hiver route route-sud route-controle montagne-ski rue-hiver frontiere-romen colline-bataille champs-secs portail film-plaine',
+    vent: 'ballon camp-travail remparts-hiver muraille-nuit cour-hiver route route-sud route-controle montagne-ski rue-hiver frontiere-romen colline-bataille champs-secs portail film-plaine',
     feu: 'auberge camp-germie camp-nuit camp-refugies village-brule trieres-guerre armee colonne-nuit cuisine grande-salle tente-duc atelier-verrier',
-    foule: 'pre-levee village fete halle bourg-reyon cour-defile trieres-ville village-sud',
+    foule: 'trieres-defile pre-levee village fete halle bourg-reyon cour-defile trieres-ville village-sud',
     radio: 'station-radio',
-    machine: 'petrole chantier-petrole parc-blindes',
+    machine: 'petrole chantier-petrole parc-blindes chantier-route',
     pluie: 'clairiere-pluie',
     eau: 'greniers-varenne riviere-nuit egouts',
     nuit: 'clairiere-nuit jardin-nuit foret film-foret film-lune'

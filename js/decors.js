@@ -1467,6 +1467,93 @@
   };
   ANIM.auberge = (a, t, an) => (an.feux || []).forEach(([x, y], i) => { for (let k = 0; k < 7; k++) { const h = 2 + hash(k + t, i) % 5; for (let j = 0; j < h; j++) a.set(x - 3 + k, y - 1 - j, j > 2 ? '#e06a30' : j > 0 ? '#ffb040' : '#ffe8a0'); } });
 
+  /* ---------- chapitre XIII ---------- */
+  DECORS['trieres-defile'] = function (g) {
+    // le défilé du 21 juin : la grande rue de Trières pavoisée, les gens aux fenêtres, la foule, les prisonniers enchaînés, un Panzer
+    ciel(g, '#9cb4cc', '#bccad6', 18);
+    const fac = [['#b8a890', 40], ['#9a8a7a', 46], ['#c8c0b0', 38], ['#8a6a5a', 44], ['#b0a898', 40], ['#c0b4a0', 46], ['#7a6a5e', 40]];
+    let x0 = -6;
+    fac.forEach(([c, h], i) => {
+      const w = 38; g.rect(x0, 56 - h, w, h, c); g.rect(x0, 53 - h, w, 3, '#4a3a34');
+      for (let r = 0; r < Math.floor((h - 12) / 9); r++) for (let k = 0; k < 3; k++) {
+        const wx = x0 + 3 + k * 12, wy = 60 - h + r * 9; g.rect(wx, wy, 6, 5, '#3a4a5a');
+        if ((i + r + k) % 3 === 0) { g.rect(wx + 1, wy + 1, 2, 2, '#d2b8a0'); g.rect(wx + 1, wy + 3, 2, 2, '#5a4a3c'); }   // des gens aux fenêtres
+      }
+      g.anims.drapeaux.push({ x0: x0 + 15, y0: 56 - h, w: 9, h: Math.min(24, h - 10), fixe: true });
+      x0 += w;
+    });
+    for (let y = 56; y < 62; y++) for (let x = 0; x < W; x++) g.set(x, y, y === 56 ? '#c8c4bc' : '#a8a49c');
+    foule(g, 0, 256, 62, 96, ['#3a3e46', '#5a4a3c', '#2a2a30', '#6a5a48', '#4a4e3a', '#7a2a24', '#3a4030']);
+    for (let y = 62; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, ((x + (y % 2) * 3) % 6 === 0 || y % 3 === 0) ? '#4a4a4e' : '#5e5e62');
+    for (let i = 0; i < 70; i++) g.set(hash(i, 11) % W, 63 + hash(i, 13) % 17, i % 3 ? '#c8202a' : '#e8e2d6');      // fleurs et papiers sur les pavés
+    // les prisonniers de la Coalition, une chaîne d'un cou à l'autre, entre deux gardes
+    for (let k = 0; k < 14; k++) { const x = 20 + k * 7, y = 77 + (k % 2); g.rect(x, y - 9, 3, 9, k % 3 ? '#6a6050' : '#7a7468'); g.rect(x, y - 11, 3, 2, '#b89a84'); if (k % 4 === 0) g.rect(x - 1, y - 9, 5, 2, '#8a8478'); }
+    for (let x = 20; x < 118; x++) g.set(x, 67 + (x % 7 === 0 ? 1 : 0), '#2a2622');
+    [13, 120].forEach(x => { g.rect(x, 67, 3, 10, '#3a4030'); g.rect(x - 1, 65, 5, 2, '#2a3024'); g.rect(x + 3, 60, 1, 9, '#2a2a2a'); });
+    panzer4(g, 140, 79);
+  };
+  DECORS['camp-travail'] = function (g) {
+    // le camp de la carrière de Hohlstein : les gradins de calcaire, les baraques, les barbelés, le mirador, la boue
+    ciel(g, '#8e9298', '#9ea2a4', 40);
+    for (let x = 96; x < W; x++) { const top = 6 + Math.round(Math.abs(Math.sin(x / 31)) * 6); for (let y = top; y < 44; y++) { const gr = Math.floor((y - top) / 6), bord = (y - top) % 6 === 0; g.set(x, y, bord ? '#8a8a84' : (hash(x, y) % 7 ? (gr % 2 ? '#c8c4b8' : '#d4d0c4') : '#b0aca0')); } }
+    for (let i = 0; i < 28; i++) { const x = 100 + hash(i, 4) % 150, y = 13 + (hash(i, 6) % 5) * 6; g.rect(x, y - 3, 1, 3, '#3a3634'); g.set(x, y - 4, '#7a6a5a'); }
+    for (let x = 0; x < 96; x++) { const h = 30 + Math.round(Math.sin(x / 17) * 2); for (let y = h; y < 44; y++) g.set(x, y, hash(x, y) % 5 ? '#6a6a5e' : '#626256'); }
+    for (let y = 44; y < H; y++) for (let x = 0; x < W; x++) { const flaque = Math.sin(x / 13 + y / 4) + Math.sin(x / 5 - y / 3) * 0.5 > 1.1; g.set(x, y, flaque ? '#5e646a' : (hash(x, y) % 5 ? '#5a4a3a' : '#4e4032')); }
+    [[4, 34, 56], [66, 36, 50], [124, 38, 44]].forEach(([x0, top, w]) => {
+      g.rect(x0, top, w, 48 - top, '#3a3028'); for (let x = x0; x < x0 + w; x += 4) g.rect(x, top, 1, 48 - top, '#2e261f');
+      for (let x = x0 - 1; x < x0 + w + 1; x++) { g.set(x, top - 1, '#1e1c1c'); g.set(x, top - 2, '#2a2828'); }
+      for (let k = 4; k < w - 4; k += 10) g.rect(x0 + k, top + 4, 4, 3, '#1a1614');
+      g.rect(x0 + w - 6, top - 7, 2, 5, '#2a2828');
+    });
+    for (let x = 0; x < W; x += 14) { g.rect(x, 51, 1, 15, '#4a3a2a'); g.set(x + 1, 51, '#4a3a2a'); }
+    for (let r = 0; r < 4; r++) for (let x = 0; x < W; x++) if ((x + r) % 3) g.set(x, 53 + r * 3 + Math.round(Math.sin(x / 7) * 0.6), '#7a7a76');
+    g.rect(222, 26, 1, 40, '#3a2e22'); g.rect(238, 26, 1, 40, '#3a2e22'); for (let y = 30; y < 64; y += 8) for (let k = 0; k < 16; k++) g.set(222 + k, y + Math.round(k / 4), '#3a2e22');
+    g.rect(218, 18, 24, 8, '#4a3a2a'); g.rect(216, 15, 28, 3, '#2a2420'); g.rect(224, 20, 6, 3, '#d8d4b8');
+    foule(g, 40, 200, 77, 22, ['#4a4440', '#5a5248', '#3e3a36', '#6a5e50']);
+    [30, 206].forEach(x => { g.rect(x, 65, 2, 12, '#2e3428'); g.rect(x - 1, 63, 4, 2, '#22281e'); g.rect(x + 2, 60, 1, 9, '#1e1e1e'); });
+  };
+  DECORS['ballon'] = function (g) {
+    // la plaine au nord de Trières : le ballon captif, son câble, le camion-treuil ; à l'horizon, la ligne des puits
+    ciel(g, '#8ab0d4', '#a8c4dc', 48);
+    for (let i = 0; i < 4; i++) { const cx = 30 + i * 62, cy = 8 + (i % 2) * 6; for (let x = cx - 14; x < cx + 14; x++) for (let y = cy - 3; y < cy + 3; y++) if (Math.hypot((x - cx) / 14, (y - cy) / 3) < 1 && hash(x, y) % 4) g.set(x, y, '#e8eef4'); }
+    for (let x = 0; x < W; x++) { const h = 48 + Math.round(Math.sin(x / 29) * 1.5); for (let y = h; y < 54; y++) g.set(x, y, '#7a8a6a'); }
+    [20, 58, 160, 196, 238].forEach(x => { for (let y = 40; y < 49; y++) { const w = Math.round((y - 40) * 0.3); g.set(x - w, y, '#3a3a3c'); g.set(x + w, y, '#3a3a3c'); } g.set(x, 39, '#3a3a3c'); });
+    for (let y = 54; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 6 ? '#8a8a5a' : '#7a7a4e');
+    for (let x = 0; x < W; x++) { g.set(x, 62 + Math.round(Math.sin(x / 20) * 2), '#6a6040'); g.set(x, 66 + Math.round(Math.sin(x / 20) * 2), '#6a6040'); }
+    for (let y = 55; y < 60; y++) for (let x = 112; x < 146; x++) if (hash(x, y) % 3) g.set(x, y, '#2a2622');     // ce qui reste d'un village
+    const bx = 96, by = 18;
+    for (let x = bx - 30; x <= bx + 30; x++) for (let y = by - 9; y <= by + 9; y++) if (Math.pow((x - bx) / 30, 2) + Math.pow((y - by) / 9, 2) <= 1)
+      g.set(x, y, (x - bx) % 8 === 0 ? '#8a8c84' : (y < by - 4 ? '#c8cac0' : (y > by + 5 ? '#7a7c74' : '#a8aaa0')));
+    ell2(g, bx - 30, by + 6, 6, 4, '#9a9c92'); ell2(g, bx - 31, by - 6, 5, 3, '#b0b2a8'); ell2(g, bx - 27, by + 10, 3, 3, '#8a8c84');
+    for (let y = by + 9; y < by + 22; y++) { g.set(bx - 8 + Math.round((y - by - 9) * 0.6), y, '#4a4a4a'); g.set(bx + 8 - Math.round((y - by - 9) * 0.6), y, '#4a4a4a'); }
+    g.rect(bx - 3, by + 22, 7, 4, '#6a5034'); g.rect(bx - 3, by + 22, 7, 1, '#8a6a44'); g.rect(bx - 1, by + 20, 1, 2, '#d2b8a0'); g.rect(bx + 2, by + 20, 1, 2, '#d2b8a0');
+    for (let k = 0; k < 80; k++) { const t = k / 80; g.set(Math.round(bx + 2 + t * (184 - bx)), Math.round(by + 26 + t * (62 - by - 26) + Math.sin(t * Math.PI) * 3), '#2a2a2a'); }
+    vehicule(g, 170, 76, false);
+    foule(g, 120, 168, 77, 6, ['#3a4030', '#2e3428', '#4a4e3a']);
+  };
+  DECORS['chantier-route'] = function (g) {
+    // Vermhen, l'été : la route empierrée qui descend vers la Sorne, le pont neuf sur ses cintres, le château au loin
+    ciel(g, '#a8c0d8', '#c4d2dc', 26);
+    for (let x = 0; x < W; x++) { const h = 22 + Math.round(Math.sin(x / 26) * 4 + Math.sin(x / 9)); for (let y = h; y < 44; y++) g.set(x, y, y < h + 2 ? '#6e8256' : (hash(x, y) % 5 ? '#5e7048' : '#566842')); }
+    g.rect(18, 10, 30, 14, '#7a7068'); g.rect(14, 4, 8, 20, '#6e645c'); g.rect(44, 6, 7, 18, '#6e645c');
+    for (let x = 14; x < 51; x += 3) g.set(x, x < 22 ? 3 : (x > 43 ? 5 : 9), '#6e645c');
+    g.rect(16, 0, 1, 4, '#3a3836'); g.anims.drapeaux.push({ x0: 17, y0: 0, w: 6, h: 6 });
+    for (let y = 44; y < 56; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 4 ? '#7a8a50' : '#8a9a5a');
+    for (let y = 56; y < 66; y++) for (let x = 0; x < W; x++) g.set(x, y, (x + y * 3) % 11 === 0 ? '#9ab8c8' : (y < 58 ? '#4a6a7a' : '#5a7a8a'));
+    for (let y = 66; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 4 ? '#6a7a46' : '#76864e');
+    for (let y = 44; y < H; y++) { if (y >= 56 && y < 66) continue; const c = 160 + (y - 44) * 0.5, w = 5 + (y - 44) * 0.8; for (let x = Math.round(c - w); x <= c + w; x++) g.set(x, y, hash(x, y) % 3 ? '#b0a898' : '#9a9282'); g.set(Math.round(c - w) - 2, y, y % 4 ? '#7a8a50' : '#c8202a'); }
+    g.rect(112, 50, 96, 6, '#a09888'); for (let x = 112; x < 208; x += 5) g.set(x, 50, '#7a7266');
+    [[136, 14], [184, 14]].forEach(([cx, r]) => {
+      for (let x = cx - r; x <= cx + r; x++) { const y = 56 + Math.round(Math.sqrt(Math.max(0, r * r - (x - cx) * (x - cx))) * 0.5); for (let yy = Math.min(y, 66); yy < 66; yy++) g.set(x, yy, '#2a3a44'); }
+      for (let k = -r; k <= r; k += 4) g.rect(cx + k, 58, 1, 8, '#8a6a44'); g.rect(cx - r, 61, 2 * r, 1, '#8a6a44');
+    });
+    g.rect(157, 50, 6, 16, '#a09888');
+    for (let y = 30; y < 50; y += 5) g.rect(204, y, 14, 1, '#6a5434'); g.rect(204, 30, 1, 20, '#6a5434'); g.rect(217, 30, 1, 20, '#6a5434');
+    g.rect(226, 14, 2, 42, '#5a4a34'); for (let k = 0; k < 26; k++) g.set(228 + k, 16 + Math.round(k * 0.15), '#5a4a34'); g.rect(244, 18, 1, 14, '#2a2a2a'); g.rect(242, 32, 5, 3, '#a09888');
+    foule(g, 120, 210, 75, 18, ['#5a4a3c', '#6a5a48', '#4a4038', '#3e4a3a']);
+    g.rect(60, 70, 18, 6, '#6a4a2a'); ell2(g, 64, 77, 3, 3, '#3a2a1a'); ell2(g, 74, 77, 3, 3, '#3a2a1a'); g.rect(48, 70, 10, 4, '#7a5a3a');
+  };
+
   LC.LIEUX_DECORS = Object.keys(DECORS);
   const boucles = new WeakMap();
   const enRGB = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];

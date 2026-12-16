@@ -149,6 +149,6 @@
     V("La Direktorin Achenhaus", e => "Stein. Je n'ai que deux minutes. Ils ont attaqué six fois cette semaine. On en a encore pour un mois, au moins. " + (d(e).vermhen ? "Berlin parle de Vermhen dans ses discours. Ils ont trouvé une carte, ils mettent votre royaume en couleur sur les journaux. Ça m'amuse, je n'ai pas souvent l'occasion." : "Berlin a mis votre duché dans le communiqué. Trois lignes. C'est beaucoup.")),
     V("La Direktorin Achenhaus", "Vos morts, vous me les enverrez par écrit. Tous, les nôtres et les leurs, ceux de votre duchesse aussi. Je veux les compter moi-même. Fin."),
     N("Adelheid repose le casque. Elle prend une feuille, une plume, et commence la liste par le nom du pionnier Hauser, qui n'est pas mort. Elle le raye. Elle recommence."),
-    FIN()
+    FIN("c13_debut")
   ]);
 })();

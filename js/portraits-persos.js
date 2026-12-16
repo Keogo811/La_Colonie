@@ -443,8 +443,8 @@
   /* ================= ALEXANDRA ================= */
   const CHEV_ALEX = { D: '#3e2a1d', M: '#6d4a31', S: '#55392a', H: '#a8784f', L: '#c8976a' };
   function alexandra(canvas, lieu, phase, tenue) {
-    // tenue : 0 robe, 1 uniforme de la Colonie, 2 tenue de guerre de la duchesse
-    const uniforme = tenue === 1 || tenue === true, guerre = tenue === 2, attaches = uniforme || guerre;
+    // tenue : 0 robe, 1 uniforme de la Colonie, 2 tenue de guerre de la duchesse, 3 la même avec la couronne de Vermhen
+    const uniforme = tenue === 1 || tenue === true, guerre = tenue === 2 || tenue === 3, couronne = tenue === 3, attaches = uniforme || guerre;
     const g = preparer(canvas, lieu), { set, ell } = g, H = CHEV_ALEX;
     const P = {
       enfant: { peau: PEAU.enfant, top: 30, chin: 70, cheekY: 55, largeur: 18.5, forme: 'rond', menton: 6, yeuxY: 52, taille: 'enfant', nezY: 61, boucheY: 66, l: 2, epaules: 24, finCheveux: 88, robe: ['#e7b3bf', '#c98f9e', '#f2c8d1'] },
@@ -553,6 +553,18 @@
       // fin diadème d'argent, une pierre verte
       for (let x = 32; x <= 62; x++) set(x, P.top + 1 + Math.round(Math.pow((x - 48) / 17, 2) * 7), (x % 3) ? '#cfd4dc' : '#9aa0ac');
       set(48, P.top + 1, '#7fae7a'); set(48, P.top, '#b8dca6'); set(47, P.top + 1, '#e6ebf0'); set(49, P.top + 1, '#e6ebf0');
+    }
+    if (couronne) {
+      // la couronne de Vermhen : fondue en quatre jours avec l'or de la chapelle et la vaisselle de Ferrand.
+      // Un bandeau un peu trop large, cinq pointes inégales, une seule pierre rouge au milieu.
+      const y0 = P.top - 1, bord = x => y0 + Math.round(Math.pow((x - 48) / 15, 2) * 4);
+      for (let x = 33; x <= 63; x++) { const y = bord(x); set(x, y, '#f0d88a'); set(x, y + 1, (x + y) % 3 ? '#c9a040' : '#d8b450'); set(x, y + 2, '#8a6a2c'); }
+      [[36, 3], [42, 4], [48, 6], [54, 4], [60, 3]].forEach(([x, h]) => {
+        const b = bord(x);
+        for (let k = 1; k <= h; k++) { const w = k <= h - 2 ? 1 : 0; for (let dx = -w; dx <= w; dx++) set(x + dx, b - k, dx < 0 ? '#e8c860' : (dx > 0 ? '#a8822e' : '#d4af5a')); }
+        set(x, b - h - 1, '#fff2c0');
+      });
+      set(48, bord(48) + 1, '#a8302a'); set(47, bord(47) + 1, '#7a1f1a'); set(49, bord(49) + 1, '#7a1f1a'); set(48, bord(48), '#ff8a7a');
     }
     finir(g, canvas, '#140e10');
   }
@@ -1762,7 +1774,7 @@
   LC.EXPRESSIONS_PERSOS = Object.fromEntries(Object.entries(EXPRESSIONS).map(([k, v]) => [k, v.nom]));
   LC.PERSONNAGES = {
     'alexandra-enfant': { nom: 'Alexandra, 9 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baille'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'enfant')) },
-    'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie', 'Duchesse en guerre'], expressions: ALEX, dessiner: avec((c, l, v) => alexandra(c, l, 'ado', v || 0)) },
+    'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie', 'Duchesse en guerre', 'Reine de Vermhen'], expressions: ALEX, dessiner: avec((c, l, v) => alexandra(c, l, 'ado', v || 0)) },
     licht:      { nom: 'Licht Stein', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: ['Tête nue', 'Calot de cadet', 'Dans le char (écouteurs, laryngophone)'], expressions: ['neutre', 'joie', 'rire', 'triste', 'larmes', 'surprise', 'inquiet', 'determination', 'peur', 'moue', 'froide'], dessiner: avec(licht) },
     'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie', 'Duchesse en guerre'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l, v) => alexandra(c, l, 'adulte', v || 0)) },
     general:   { nom: 'Le général de Reyon', groupe: 'Personnages', speciales: ['regard', 'plisse', 'sourire'], expressions: ['neutre', 'mepris', 'colereFroide', 'sourireCruel', 'surprise', 'mefiance'], dessiner: avec(general) },

@@ -603,3 +603,84 @@ Au début du chapitre, les soupçons sont ramenés entre 40 et 55. À 100, le co
    - **Victoire** : Ligue ≥ 7, force ≥ 2, pétrole ≥ 2, pas de coup de Sorel. Les soupçons sont forcés à 72 au moins, et Adel est convoquée seule au portail en octobre.
    - **Résultat partiel** : la cour martiale se réunira en avril.
    - **Effondrement** : échec, Vahl et Adel sont fusillés.
+
+## Chapitre XIII (actes 58 à 65) : Le Triomphe (route radicale)
+
+Demande de Keogo : un chapitre en deux grandes phases. D'abord les célébrations et la nouvelle Colonie, avec une Direktorin très dure. Ensuite la modernisation du royaume d'Alexandra. Alexandra porte une couronne si elle est reine (tenue `reine`, variante 3 du portrait), sinon sa tenue de guerre de duchesse.
+
+**Les jauges.** Colonie reste figée à 100, comme au chapitre XII. L'opinion de la Direktorin est comptée à part, dans `drapeaux.c13.eva`. La deuxième phase se joue sur quatre compteurs de `drapeaux.c13` :
+- `attrait` : ce que le royaume donne envie aux voisins ;
+- `ordre` : la tenue du pays et de ses barons ;
+- `prod` : la route, le pont, le toluène, le salpêtre ;
+- `fuite` : ce que Romen apprend.
+
+Le cas du duché (sans Vermhen) est traité partout : « le royaume » ou « le duché », « Majesté » ou « Votre Grâce ».
+
+**Phase 1 : le Triomphe.**
+1. Le 14 juin, la radio annonce la fin de la poche de Trières. La Direktorin veut voir Alexandra. Adel la prépare :
+   - à dire la vérité ;
+   - à réciter des chiffres, ce qui est un piège ;
+   - ou pas du tout.
+2. La route de Trières. Marcy est rasée, et une colonne de déportés passe, femmes et enfants compris. Jeanne Aubry appelle Alexandra par son nom.
+3. Trières en fête : discours radicaux, chant « Ach-en-haus ». Kessler raconte la bataille :
+   - la brèche du puits sept, les 4 000 mines, les 26 000 hommes enfermés dans la ville basse ;
+   - les tireurs sur le château d'eau, les lance-flammes, douze secondes par soupirail ;
+   - les seize chars sur le camp de Plaine-Haute, puis Calden, Ostrelle et Valdris ;
+   - cinq semaines de poche et 8 700 redditions.
+
+   La cave du puits sept est optionnelle.
+4. Le défilé du 21 juin. Les trophées :
+   - le roi de Calden part pour Berlin ;
+   - le prince de Valdris part pour Ferrand ;
+   - douze chevaliers partent pour l'empereur de Romen.
+
+   38 collaborateurs sont récompensés. La Direktorin parle quatre phrases et regarde sa montre.
+5. **L'examen.** Dans son bureau, la Direktorin félicite Adel, puis glisse un détail. Elle pose une question par trait. Chaque trait donne des points selon sa tranche : 15 et plus = 2, 10 à 14 = 1, 6 à 9 = 0, moins de 6 = −1.
+   - Adel peut répondre à la place d'Alexandra (discipline, empathie). Ça ne rapporte rien et déplaît à la Direktorin.
+   - La préparation peut ajouter ou retirer un point.
+   - En dessous de 2 points, la Direktorin abat Alexandra, puis Adel si elle réplique : c'est un échec.
+   - Avec 5 points ou plus, la famille reçoit une lettre.
+6. La carrière de Hohlstein (6 410 détenus, 14 morts par jour), « dur exprès ». La récompense de Berthe, de Calden. L'évasion de trois garçons d'Ostrelle :
+   - le règlement ;
+   - 600 prisonniers donnés au royaume ;
+   - ou la décision d'Alexandra, selon ses traits.
+
+   Dans la voiture, « J'ai fait pire, au Reich ».
+7. La poudrerie : 11 millions de cartouches tirées, plus de stock. Elle peut aller à Trières, à Vermillon (refusée si la Direktorin n'est pas convaincue) ou être partagée. Le ballon d'observation :
+   - monter avec Alexandra : la vue sur la terre brûlée, puis « Elle aurait tiré ? » ;
+   - ou rester avec la Direktorin : la lettre du père, l'école d'officiers pour Licht, le renseignement sur Brécy, la montre à la photo de cheveux blancs.
+8. Les ordres sur le capot :
+   - « Je prépare la prochaine guerre. Lisez un livre d'histoire. » ;
+   - faire de Vermhen une vitrine contre la future coalition de Romen ;
+   - « J'aimerais en finir vite avec ce continent ».
+
+**Phase 2 : le royaume.**
+1. Le conseil de juillet :
+   - l'argent du trésor dépend de la paix du chapitre XII ;
+   - les 2 300 réfugiés d'Ostrelle : livrés à Hohlstein, installés, ou mis sur la route ;
+   - les seigneurs fidèles : baillis payés, terres et titres, ou rien, ce qui est un piège.
+2. Le pont du moulin. La main-d'œuvre et l'événement qui suit :
+   - les prisonniers, puis le typhus ;
+   - les ouvriers payés, puis 300 terrassiers de Germie et la protestation de Ferrand ;
+   - la corvée, puis la révolte des Fosses (Alexandra seule ne réussit qu'avec de l'empathie).
+3. L'atelier de toluène, dont la garde par des prisonniers est un piège (explosion, 9 morts), ou le quota de salpêtre. L'école du château : pages, envoi à Trières, ou concours ouvert aux filles.
+4. Le Légat Severan, le 4 septembre. Adel peut :
+   - tout lui montrer ;
+   - le faire surveiller (Brécy est pris si on le savait déjà, ou si la lucidité est de 15 ou plus) ;
+   - le renvoyer ;
+   - lui vendre de l'huile.
+5. La foire de la Saint-Michel :
+   - Brécy est arrêté ou s'enfuit. S'il est pris : livré à Trières, jugé à la foire, ou retourné. Le retourner est un piège si le sac a été repris à l'ambassade.
+   - L'affluence dépend de l'attrait.
+   - Si l'ordre est à 0 ou moins, un homme tente de tuer Alexandra.
+6. Le verdict à la radio, sur T = attrait + ordre + prod + eva − fuite :
+   - 12 et plus : **vitrine** ;
+   - 6 à 11 : **correct** ;
+   - moins de 6 : **fragile** (`drapeaux.fin13`).
+
+   L'empereur de Romen reçoit à dîner l'héritier de Calden, les princes de Valdris et l'envoyé de Ferrand.
+
+**Inventions (à valider par Keogo).** Ce chapitre ajoute :
+- des lieux : Calden, Ostrelle, Valdris (royaumes de la coalition), Marcy, la carrière de Hohlstein, le camp de Plaine-Haute, Les Fosses ;
+- des personnages : Berthe, le sire de Brécy, Jeanne Aubry, le commandant du camp, l'observatrice du ballon, le contremaître ;
+- des faits : les chiffres de Kessler, le toluène tiré du pétrole de Vermillon, les 38 collaborateurs.
