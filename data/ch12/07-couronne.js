@@ -95,7 +95,7 @@
     N("Le 26, la Direktorin Achenhaus appelle pour la première fois de jour."),
     EFFET("radio"),
     V("La Direktorin Achenhaus", "Stein. Berlin a lu votre rapport. Berlin a lu aussi le traité de la borne, deux fois. On me demande ce que je compte faire d'un duché qui a doublé de taille en trois semaines et qui obéit à une enfant de seize ans."),
-    V("La Direktorin Achenhaus", "Je n'ai pas encore répondu. Je vous demande votre avis. Ensuite, Berlin décidera. Comme toujours."),
+    V("La Direktorin Achenhaus", "Je n'ai pas encore répondu. Je vous demande votre avis. Ensuite, je déciderai, et Berlin signera. Comme toujours."),
     P("Un duché, Vermillon et Reyon. Ou autre chose, qui ne soit ni à Ferrand, ni au Conseil de la Coalition, ni à personne d'ici."),
     CHOIX([
       { t: "« Un royaume. Vermhen. Alexandra reine, sous la protection de la Colonie, et moi à côté d'elle. »", tag: "Vermhen", effets: { colonie: 6, alexandra: 4, fn: e => { d(e).vermhen = true; } }, suite: [
@@ -107,7 +107,7 @@
       ] },
       { t: "« Un duché. Vermillon et Reyon, avec Alexandra duchesse. Un royaume, c'est un trône que Ferrand voudra reprendre. »", tag: "Le duché", effets: { colonie: 2, alexandra: 2, traits: { lucidite: 0.5 }, fn: e => { d(e).vermhen = false; } }, suite: [
         A("neutre", "Un duché, Frau Direktorin. Plus grand. Une couronne, ça attire les rois. Ferrand, la Coalition, Romen peut-être. Un duché qui a doublé, ça attire seulement des barons."),
-        V("La Direktorin Achenhaus", "Prudent. Encore. Berlin aurait aimé un roi. Je lui dirai que vous ne vouliez pas de couronne. Ça fera bon effet dans les journaux. Fin.")
+        V("La Direktorin Achenhaus", "Prudent. Encore. J'aurais aimé un roi. Je dirai à Berlin que vous ne vouliez pas de couronne. Ça fera bon effet dans les journaux. Fin.")
       ] }
     ]),
     SI(e => d(e).vermhen, [

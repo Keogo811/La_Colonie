@@ -696,3 +696,11 @@ Keogo a signalé des incohérences majeures dans les trois derniers chapitres. D
 - **Le pont du moulin** n'a sauté que si les pionniers ont miné le gué. Sinon, la route neuve remplace un vieux pont de bois.
 - **Le Légat Severan.** Adel l'a vu une fois, au col de la frontière, au chapitre VIII. Sa visite du printemps au sud n'existe que sur la route réformatrice.
 - **Radio Trières**, sur la route radicale, lit un message de la Chancellerie du Reich. Il n'y a plus de Reichskommissar.
+
+## La Direktorin et Berlin (v13.2)
+
+La Direktorin Achenhaus n'obéit pas à Berlin : elle en fait partie. Ce qu'elle veut, Berlin le veut. Elle ne demande pas d'autorisation, elle n'attend pas de réponse, elle ne se plaint pas d'un refus. Quand elle parle de Berlin, c'est de l'appareil qu'elle dirige (« je déciderai, et Berlin signera »). Les autres personnages, eux, peuvent attendre Berlin ou le craindre.
+
+## Pertes de la colonne au chapitre XII radical (v13.2)
+
+La colonne part à 107 hommes. Les pertes (morts, blessés) sont comptées dans `b12.pertes` et `b12.blesses` à chaque combat : jour 1 (2 à 3 morts, 9 à 11 blessés), tonneaux, matinée ou mêlée du jour 3 (4 à 19 morts), char, sortie finale, Saint-Lié, l'embuscade, Varenne (6 ou 11 morts). Le soir du 9 avril, les fusils de Karl devant Varenne et le bilan affichent les chiffres calculés. Sur les parties simulées : de 6 à 29 morts au soir du 9, une quarantaine au pire après un assaut raté sur Varenne.

@@ -143,7 +143,7 @@
     ENTRE("eva", "neutre"), ENTRE("vahl", "neutre"),
     N("Elle s'arrête devant Vahl. Elle ne répond pas à son salut."),
     D("vahl", "neutre", "Frau Direktorin. Les rapports de chaque district sont dans le premier camion. Je suis à votre disposition."),
-    D("eva", "mepris", "C'est Berlin qui vous a nommé, Gouverneur. Moi, je ne l'aurais pas fait. Je le dis devant vos hommes, comme ça ils n'auront pas à se poser la question."),
+    D("eva", "mepris", "On vous a nommé parce que je l'ai laissé faire, Gouverneur. Pour voir. Je ne vous aurais pas choisi. Je le dis devant vos hommes, comme ça ils n'auront pas à se poser la question."),
     D("eva", "neutre", "Vous avez fait tirer des soldats du Reich sur un Gouverneur du Reich. Que vos méthodes donnent des résultats n'y change rien. Quand la mission sera accomplie, il y aura une cour martiale. Vous comparaîtrez en premier."),
     D("eva", "neutre", "Aujourd'hui, je regarde les registres."),
     N("Vahl ne répond pas. Dans les rangs, personne n'a bougé."),
@@ -166,8 +166,8 @@
       D("eva", "neutre", "Et vous m'avez envoyé les hommes du moulin sans les juger. Ils seront jugés à la cour martiale, avec les autres. Ne refaites pas ça. Quand on vous confie un district, on vous confie aussi ce genre de décision.")
     ]),
     SI(reussite, [
-      D("eva", "neutre", e => "Vos chiffres sont " + ((d(e).ref11 || {}).embelli ? "moins bons que ce que vous avez écrit, mais ils suffisent" : "exacts, et ils suffisent") + ". Le pétrole part par le portail, les routes sont sûres, la garnison tiendrait si on l'attaquait. Je n'aurais pas procédé comme vous. Mais c'est ce que Berlin demande."),
-      D("eva", "neutre", "Le gouvernement reste en place. Vahl garde Trières, et c'est lui qui conduira la conquête d'Argoos, avec ses méthodes, puisque Berlin y tient. Je repars ce soir."),
+      D("eva", "neutre", e => "Vos chiffres sont " + ((d(e).ref11 || {}).embelli ? "moins bons que ce que vous avez écrit, mais ils suffisent" : "exacts, et ils suffisent") + ". Le pétrole part par le portail, les routes sont sûres, la garnison tiendrait si on l'attaquait. Je n'aurais pas procédé comme vous. Mais c'est ce que je voulais voir."),
+      D("eva", "neutre", "Le gouvernement reste en place. Vahl garde Trières, et c'est lui qui conduira la conquête d'Argoos, avec ses méthodes. Je veux savoir si elles tiennent aussi sur une conquête. Je repars ce soir."),
       D("eva", "froide", "Une fois Argoos prise, il y aura la cour martiale. Pour ceux qui ont tiré sur le Gouverneur et pour ceux qui ont laissé faire. Elle sera sévère. Si les résultats d'Argoos sont bons, elle sera clémente. Je lirai les rapports moi-même. Vahl passera le premier. Dites-le-lui de ma part."),
       A("neutre", "Et moi, Frau Direktorin ?"),
       D("eva", "neutre", "Vous, je ne vous fais pas confiance. Vous avez changé de camp une fois. Pour l'instant, je n'ai pas besoin de vous faire confiance : j'ai vos registres."),
@@ -177,8 +177,8 @@
       EFFETS({ drapeaux: { fin11: "reformateurs" } }),
       FIN("c12f_debut")
     ], [
-      D("eva", "neutre", e => { const r = d(e).ref11 || {}; return (r.petrole || 0) < 1 ? "Le gisement de Vermillon produit un tiers de ce qu'il produisait avant la guerre. Berlin attend ce pétrole depuis quatre ans. Vous, vous avez construit un dispensaire." : "Le pétrole, les routes, la garnison. Rien ne s'est effondré, mais rien n'avance non plus. Ce n'est pas suffisant."; }),
-      D("eva", "froide", "Berlin a nommé Vahl pour vérifier qu'on pouvait faire aussi bien avec moins de sang. Vous avez fait moins bien. L'expérience s'arrête ce soir."),
+      D("eva", "neutre", e => { const r = d(e).ref11 || {}; return (r.petrole || 0) < 1 ? "Le gisement de Vermillon produit un tiers de ce qu'il produisait avant la guerre. J'attends ce pétrole depuis quatre ans. Vous, vous avez construit un dispensaire." : "Le pétrole, les routes, la garnison. Rien ne s'est effondré, mais rien n'avance non plus. Ce n'est pas suffisant."; }),
+      D("eva", "froide", "J'ai laissé nommer Vahl pour vérifier qu'on pouvait faire aussi bien avec moins de sang. Vous avez fait moins bien. L'expérience s'arrête ce soir."),
       ECHEC("La plaine de Trières, au matin", ["Vahl est fusillé à l'aube, contre le mur du manège. Il a demandé à ne pas avoir de bandeau. Elle a accepté, et elle a regardé.", "Ensuite les officiers réformateurs, un par un, toute la matinée. L'Oberleutnant Stein à midi.", "Le soir même, la Direktorin Achenhaus a pris Trières en main. Elle a gardé les écoles et le dispensaire. Elle garde tout ce qui sert.", "Les chiffres de Vermillon n'ont pas suffi. Vahl avait prévenu de ce qu'elle regarderait."])
     ])
   ]);

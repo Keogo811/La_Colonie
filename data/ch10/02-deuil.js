@@ -18,7 +18,7 @@
     N("Karl est au premier rang, le bras gauche en écharpe, une plaie recousue sur la tempe, sous son bandeau. Il ne parle à personne. Quand il voit Alexandra en uniforme, il hausse le sourcil, une fois."),
     ENTRE("eva", "neutre"),
     N("La Direktorin arrive à pied, seule. Elle porte une couronne de lauriers, petite, avec un ruban noir et une carte. Elle la dépose elle-même sur le cercueil."),
-    D("eva", "neutre", "Berlin m'a confié cette couronne pour son Gouverneur. La carte vient de la Chancellerie. Je ne la lirai pas. Elle ne m'est pas adressée."),
+    D("eva", "neutre", "Cette couronne vient de la Chancellerie, pour son Gouverneur. La carte, je ne la lirai pas. Elle ne m'est pas adressée."),
     D("eva", "neutre", "Le Gouverneur de Trières a gouverné quatre ans une terre que personne n'avait jamais vue. Il l'a fait avec trente mille hommes, une radio, et beaucoup d'esprit."),
     D("eva", "neutre", "Il a commis une erreur : il a cru qu'on ne trahit pas un homme qui vous fait rire. On trahit tout le monde. Il le savait pour les autres. Il ne l'a pas cru pour lui."),
     D("eva", "neutre", "Il est mort à son poste, en parlant à ses soldats. Je n'ai rien à ajouter à ce qu'il a dit ce jour-là. Je vais seulement faire en sorte que ce soit exécuté."),
@@ -178,7 +178,7 @@
   LC.scene("c10r_promotion", { acte: 43, titre: "Le Bureau", lieu: "bureau-gouverneur", nomLieu: "L'ancien bureau du Gouverneur", tenue: "colonie", garde: "forte", presents: [] }, [
     N("Le quatrième jour, la Direktorin convoque Karl et Adelheid ensemble dans l'ancien bureau du Gouverneur, à l'aile ouest, la seule épargnée."), N("Les meubles sont les mêmes. Le cognac a disparu. La carte du continent est toujours au mur."),
     ENTRE("eva", "neutre"), ENTRE("karl", "neutre"),
-    D("eva", "neutre", "Une précision d'abord, pour que les choses soient claires. Il n'y aura pas de nouveau Gouverneur. Trières reçoit désormais ses ordres de Berlin, directement. Ils sont signés de mon nom. Vous me rendez compte ; je rends compte à Berlin."),
+    D("eva", "neutre", "Une précision d'abord, pour que les choses soient claires. Il n'y aura pas de nouveau Gouverneur. Trières reçoit désormais ses ordres de Berlin, directement. Ils sont signés de mon nom. Vous me rendez compte. Entre Berlin et vous, il n'y a plus personne."),
     D("karl", "neutre", "Un bureau de moins entre le Reich et nous, Frau Direktorin."),
     D("eva", "neutre", "Un bureau de moins pour se tromper."),
     D("eva", "neutre", "Oberleutnant Strategger. Vous avez tenu le parc des blindés quatre jours avec des munitions pour deux. Vous êtes confirmé dans votre grade et dans votre commandement de Vermillon et du sud."),

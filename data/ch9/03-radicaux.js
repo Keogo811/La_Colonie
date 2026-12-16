@@ -228,7 +228,7 @@
     P("La Direktorin Achenhaus. Directrice générale de la Gestapo. La pupille du Leader. Le Gouverneur la craignait."),
     N("Elle s'arrête au milieu de la plaine, entre les bunkers des réformateurs et les fossés des radicaux. Elle ne lève pas la voix. Elle n'en a pas besoin : le silence est total. Même le vent s'est arrêté."),
     D("eva", "neutre", "Je viens pour les traîtres."),
-    D("eva", "neutre", "Berlin a été informé de la mort de son Gouverneur. Berlin a demandé des noms."),
+    D("eva", "neutre", "J'ai informé Berlin de la mort de son Gouverneur. Je veux des noms."),
     D("eva", "froide", "Les soldats qui portent un brassard blanc vont le retirer, poser leurs armes, et s'allonger face contre terre."), D("eva", "froide", "Ceux qui ne l'auront pas fait dans une minute seront traités comme combattants ennemis."),
     N("Elle tourne la tête. Lentement. Ses yeux vides passent sur les fossés, sur les corps, sur la boue. Ils s'arrêtent sur le trou d'obus."), N("Sur la Leutnant en uniforme noir. Sur la jeune femme en robe bleu nuit, couverte de boue, à côté d'elle."),
     SI(vivant, [N("Sur le Fähnrich au casque d'écoute de travers, derrière elles, qui a cessé de respirer depuis qu'elle est sortie du miroir.")]),

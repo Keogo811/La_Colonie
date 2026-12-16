@@ -8,7 +8,7 @@
     N("Le 23, à sept heures, la Direktorin les reçoit de nouveau dans son bureau. Il y a cette fois un homme de plus, debout devant un plan punaisé sur les portraits du Leader : l'ingénieur en chef, un des hommes de Vahl qu'elle a gardés en novembre. Il a l'air de ne pas avoir dormi depuis."),
     ENTRE("eva", "neutre"), ENTRE("ingenieur", "neutre"), ENTRE("alexandra", "neutre"),
     D("eva", "neutre", "Onze millions de cartouches en quatre-vingt-dix jours, Stein. Quarante mille obus. Le portail en a fait passer deux millions et demi depuis Noël. Le reste, c'était le stock de quatre ans. Il n'y a plus de stock."),
-    D("eva", "neutre", "Berlin m'enverra ce qu'il pourra. Berlin a d'autres soucis que nous. Et le jour où le portail se fermera six mois, ça arrive, demandez à l'ingénieur, je ne veux pas défendre la plaine à la baïonnette."),
+    D("eva", "neutre", "Je n'enverrai pas plus d'hommes ici. J'en ai besoin à l'est, et je ne les prendrai pas là-bas pour une vallée. Et le jour où le portail se fermera six mois, ça arrive, demandez à l'ingénieur, je ne veux pas défendre la plaine à la baïonnette."),
     SI(e => d(e).b12 && d(e).b12.baionnette, [
       D("eva", "neutre", "Vous savez de quoi je parle. Vous l'avez fait, au troisième jour.")
     ]),

@@ -96,7 +96,7 @@
     ]),
     SI(e => C(e).ostrelle === "livres", [V("La Direktorin Achenhaus", "Les deux mille trois cents d'Ostrelle sont arrivés à Hohlstein. Merci. Ce n'était pas ce que je vous avais demandé de faire pour vous, mais c'était ce que je vous avais demandé de faire pour moi.")]),
     SI(e => C(e).ecole === "trieres", [V("La Direktorin Achenhaus", "Onze garçons sont arrivés à l'école. Il en manque trois. J'ai les noms des familles. Vous aussi, j'imagine.")]),
-    SI(e => C(e).ecole === "concours", [V("La Direktorin Achenhaus", "Un concours. Avec des filles de meunier. Berlin va trouver ça très moderne, ou très dangereux. Je n'ai pas encore décidé ce que je lui dirai.")]),
+    SI(e => C(e).ecole === "concours", [V("La Direktorin Achenhaus", "Un concours. Avec des filles de meunier. C'est très moderne, ou très dangereux. Je n'ai pas encore décidé lequel. Quand j'aurai décidé, Berlin le pensera aussi.")]),
     SI(e => C(e).legat === "montrer", [V("La Direktorin Achenhaus", "Le Légat Severan a fait à l'empereur un rapport de quarante pages sur votre route et votre gisement. J'en ai une copie. Il est excellent. C'est bien le problème.")]),
     SI(e => C(e).brecySort === "juge", [V("La Direktorin Achenhaus", "Vous avez fait couper la tête de Brécy devant une foire. Je l'aurais fait parler un mois. Mais trois mille personnes ont vu ce qui arrive à ceux qui écrivent à Romen. C'est un autre genre d'interrogatoire.")]),
     SI(e => C(e).brecyFui, [V("La Direktorin Achenhaus", "Brécy a passé la frontière du nord avant-hier. Il sera à Romen dans une semaine. Je vous avais laissé tout l'été pour le trouver.")]),
@@ -113,7 +113,7 @@
       V("La Direktorin Achenhaus", e => "Vous avez fait " + (roy(e) ? "un royaume" : "un duché") + " de plus, Stein. J'avais demandé une vitrine. Le jour où Romen viendra, vos voisins ne vous envieront pas : ils lui ouvriront les portes, et peut-être vos barons avec eux."),
       EFFETS({ colonie: -4 })
     ]),
-    V("La Direktorin Achenhaus", "J'ai demandé à Berlin un congé pour le printemps. Trois semaines. On me le refusera, comme les deux dernières fois. Je le redemanderai. Fin."),
+    V("La Direktorin Achenhaus", "J'avais mis trois semaines de congé au printemps sur mon agenda. Je les ai rayées, comme les deux dernières fois. Personne ne me les refuse. Il n'y a personne à qui les demander. Fin."),
     N("Le casque se tait. L'opérateur coupe. Dehors, on entend encore la foire, qui continue sans elle : un violon, des cris, un âne."),
     N("Le lendemain, un marchand de sel de Varenne raconte au marché de Vermillon ce qu'on dit chez lui : le 20 septembre, à Romen, l'empereur a reçu à sa cour le fils du roi de Calden, deux princes de Valdris, et un envoyé de Ferrand de Germie. Ils ont dîné ensemble. Ils sont restés tard."),
     P(e => e.traits.lucidite >= 10 ? "Deux ans, a dit Alexandra. Peut-être moins." : "Un an ou deux, a dit la Direktorin. Peut-être moins."),
