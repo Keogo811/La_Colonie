@@ -126,8 +126,10 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .echec h2 { color: #e27d7d; }
 #echec-texte p, #fin-texte p { margin: 0 0 12px; }
 
-#titre canvas { position: absolute; left: 0; top: 0; width: 100%; height: 400px; object-fit: cover; opacity: .55; }
+#titre #titre-decor { position: absolute; left: 0; top: 0; width: 100%; height: 400px; object-fit: cover; opacity: .55; }
 #titre::after { content: ''; position: absolute; left: 0; right: 0; top: 200px; height: 200px; background: linear-gradient(180deg, transparent, #050407); pointer-events: none; }
+#titre-adel { position: absolute; right: 30px; bottom: 0; width: 180px; height: 600px; z-index: 1; pointer-events: none; filter: drop-shadow(0 0 18px #000); }
+#titre::before { content: ''; position: absolute; right: -60px; bottom: -40px; width: 360px; height: 560px; background: radial-gradient(ellipse at 45% 30%, rgba(60,52,80,.18), transparent 60%); pointer-events: none; }
 .titre-contenu { position: relative; z-index: 1; text-align: center; width: 900px; margin-top: 80px; }
 .titre-contenu .menu { width: 520px; margin: 0 auto; }
 #titre h1 { font-family: var(--texte); font-weight: normal; font-size: 72px; letter-spacing: .28em; margin: 0 0 10px; text-shadow: 0 2px 12px #000; }

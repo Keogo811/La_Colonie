@@ -7,7 +7,7 @@
   const LC = window.LA_COLONIE, R = LC.vn;
   const CLE = 'la-colonie-arbre-v1';
   const copie = o => JSON.parse(JSON.stringify(o));
-  const chapitreDe = id => +((/^c(\d+)_/.exec(id) || [])[1] || 0);
+  const chapitreDe = id => +((/^c(\d+)[a-z]*_/.exec(id) || [])[1] || 0);
 
   /* ---------- index des choix : un identifiant stable par CHOIX écrit ---------- */
   const ordreScenes = [], choixParScene = {};
@@ -92,8 +92,8 @@
   /* ---------- l'écran de l'arbre ---------- */
   const $ = id => document.getElementById(id);
   const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const TITRES = { 1: 'La préceptrice étrangère', 2: 'Feu sur Vermillon', 3: 'Les fruits de l\'éducation', 4: 'L\'automne du Duc', 5: 'Les trois piliers', 6: 'La guerre d\'indépendance', 7: 'Le Trophée', 8: 'La Tutelle', 9: 'La Fracture', 10: 'Les Comptes' };
-  const ROMAINS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+  const TITRES = { 1: 'La préceptrice étrangère', 2: 'Feu sur Vermillon', 3: 'Les fruits de l\'éducation', 4: 'L\'automne du Duc', 5: 'Les trois piliers', 6: 'La guerre d\'indépendance', 7: 'Le Trophée', 8: 'La Tutelle', 9: 'La Fracture', 10: 'Les Comptes', 11: 'Tenir' };
+  const ROMAINS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
   function texteOption(o) {
     let t; try { t = typeof o.t === 'function' ? o.t(LC.etat) : o.t; } catch (e) { t = '…'; }
     t = String(t).replace(/^«\s*|\s*»$/g, '');
@@ -103,7 +103,7 @@
 
   let selection = null;
   LC.arbre.ouvrir = function () {
-    const chapitres = Array.from(new Set(ordreScenes.map(chapitreDe))).filter(Boolean).sort();
+    const chapitres = Array.from(new Set(ordreScenes.map(chapitreDe))).filter(Boolean).sort((a, b) => a - b);
     let html = '';
     chapitres.forEach(ch => {
       const fini = A.finis.includes(ch) || !!A.debloque, libre = !!A.debloque;

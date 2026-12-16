@@ -556,6 +556,7 @@
     $('b-continuer').hidden = !LC.lireSauvegarde();
     LC.dessinerDecor($('titre-decor'), 'route');
     $('titre').hidden = false;
+    if (LC.animerAdelTitre) LC.animerAdelTitre($('titre-adel'));
     if (LC.son) LC.son.titre();
   }
 
