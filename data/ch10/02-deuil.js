@@ -119,13 +119,13 @@
 
   // Un réformateur du bataillon de travail a tenté de passer chez les médiévaux. Rattrapé au col. La Direktorin l'interroge, puis l'exécute.
   LC.scene("c10r_fuyard", { acte: 42, lieu: "geole", nomLieu: "La cave de la caserne Nord, la nuit", tenue: "colonie", nuit: true, garde: "forte", presents: [] }, [
-    N("La troisième nuit, un planton vient chercher Adelheid dans sa chambre. La Direktorin la demande à la caserne Nord. Il ne sait pas pourquoi. Il a couru."),
+    N("La troisième nuit, un planton vient chercher Adelheid dans sa chambre : la Direktorin la demande à la caserne Nord. Il ne sait pas pourquoi. Il est essoufflé, il a couru."),
     N("Un homme du bataillon de travail s'est enfui pendant la corvée de la voie ferrée, à la tombée du jour. Il a marché vers le sud, vers les cols, vers la frontière de Germie."), N("La Feldgendarmerie l'a rattrapé à quatre kilomètres du premier village médiéval, dans un fossé, les pieds en sang. Il avait jeté son brassard. Il avait gardé ses papiers."),
     N("La cave sent l'eau croupie et le charbon. Une ampoule nue, une table, une chaise vissée au sol. L'homme est sur la chaise. On lui a retiré ses bottes."),
     ENTRE("prisonnier-ref", "peur"), ENTRE("eva", "neutre"),
-    N("Il a vingt-cinq ans, peut-être. Un caporal de l'infanterie, à en juger par ce qui reste de ses pattes d'épaule. Il regarde la porte quand Adelheid entre, comme si n'importe qui valait mieux que la personne qui est déjà là."),
+    N("Il a vingt-cinq ans, peut-être. Caporal d'infanterie, à en juger par ce qui reste de ses pattes d'épaule. Quand Adelheid entre, il se tourne vers elle, plein d'espoir, puis il voit l'uniforme et baisse la tête."),
     D("eva", "neutre", "Oberleutnant. Merci d'être venue. Vous connaissez les cols mieux que mes hommes. Il allait vers Vermillon, ou vers Varenne. Il ne veut pas me dire lequel."),
-    P("Elle n'a pas besoin de moi pour les cols. Elle a des cartes. Elle veut que je voie."),
+    P("Elle a des cartes, et des gendarmes qui connaissent les cols aussi bien que moi. Si elle m'a fait venir, c'est pour que j'assiste à ce qui va suivre."),
     D("eva", "neutre", "Caporal Heller. Vous n'êtes pas sur la liste du mur. Vous étiez au bataillon de travail. Vous auriez reconstruit la voie, et dans deux ans, vous seriez rentré chez vous. Pourquoi êtes-vous parti ?"),
     D("prisonnier-ref", "peur", "On disait… on disait que vous alliez reprendre les listes. Que le bataillon, c'était seulement pour attendre."),
     D("eva", "neutre", "Qui disait ça ?"),
@@ -136,13 +136,13 @@
     D("eva", "neutre", "Je vais vous poser trois questions. Qui vous a parlé des listes. Par quel village vous deviez passer. Qui vous y attendait. À chaque réponse fausse, un ongle. Vous en avez dix. J'ai le temps."),
     CHOIX([
       { t: "Rester contre le mur. Regarder.", tag: "Regarder", effets: { traits: { discipline: 0.5 } }, suite: [
-        P("Elle veut que je regarde. Si je détourne les yeux, elle le notera. Je regarde.")
+        N("Adelheid reste contre le mur, les mains dans le dos.")
       ] },
       { t: "« Le col de Sarre. Il n'y a qu'un village à quatre kilomètres de la route : Malbec. Demandez-lui qui l'attendait à Malbec. »", tag: "Aider", effets: { colonie: 2, traits: { lucidite: 1 }, drapeaux: { fuyardMalbec: true } }, suite: [
         A("neutre", "Le col de Sarre, Frau Direktorin. À quatre kilomètres de l'endroit où on l'a pris, il n'y a qu'un village : Malbec. Il ne marchait pas au hasard."),
-        N("Le caporal tourne la tête vers elle. Il a l'air de quelqu'un à qui on vient de prendre la dernière chose qu'il avait."),
-        D("eva", "neutre", "Merci, Oberleutnant. Ça m'épargne une question. Il en reste deux. Ça lui épargne deux ongles, si vous voulez le voir ainsi."),
-        P("Je l'ai aidé, d'une certaine façon. C'est ce que je me dirai.")
+        N("Le caporal tourne la tête vers elle. Il ouvre la bouche et ne dit rien."),
+        D("eva", "neutre", "Merci, Oberleutnant. Une question de moins. Il en reste deux."),
+        P("Un ongle de moins pour lui. C'est la seule chose que j'aie faite pour lui, et je l'ai faite en le livrant.")
       ] },
       { t: "« Il ne sait rien, Frau Direktorin. Il a eu peur. C'est tout. »", tag: "Plaider", effets: { soupcons: 4, alexandra: 1, traits: { empathie: 1 } }, suite: [
         A("neutre", "Il ne sait rien, Frau Direktorin. Il a entendu une rumeur dans un dortoir, et il a eu peur. Ce n'est pas un réseau. C'est un homme qui a eu peur."),
@@ -151,27 +151,27 @@
       ] }
     ]),
     N("Elle pose la première question. Il donne un nom de dortoir, un sobriquet. Elle serre la pince."),
-    N("Il crie. Elle attend qu'il ait fini de crier. Elle ne parle pas pendant ce temps-là. Elle ne parle jamais pendant que les gens crient : elle attend, comme on attend qu'un train passe."),
+    N("Il crie. Elle attend, sans rien dire, qu'il ait fini, puis elle répète la question avec les mêmes mots."),
     N("Au troisième ongle, il donne un vrai nom. Un sergent de la compagnie du dépôt, qui l'a nourri trois jours de rumeurs et qui comptait partir avec lui. Au quatrième, le nom d'un meunier de Malbec qui prend de l'argent pour cacher les gens dans son grenier."),
     D("eva", "neutre", "Merci. Vous voyez. Ce n'était pas si long."),
-    N("Elle lâche la main. Elle s'essuie les doigts avec un mouchoir, un à un, puis remet son gant. Le caporal regarde sa main sans comprendre qu'elle est à lui."),
+    N("Elle lâche la main, s'essuie les doigts dans un mouchoir et remet son gant. Le caporal garde la main en l'air au-dessus de l'accoudoir, sans oser la poser."),
     D("prisonnier-ref", "larmes", "Je retourne au bataillon ? J'ai tout dit. J'ai tout dit, Frau Direktorin."),
     D("eva", "neutre", "Vous avez tout dit parce que je vous ai fait mal. Avant-hier, vous aviez un uniforme, une gamelle et une date de retour. Vous avez préféré aller vous cacher chez des gens qui vous auraient vendu pour un sac de sel."),
     D("eva", "neutre", "Vous saviez ce qu'ils ont fait à nos patrouilles, au sud. Vous saviez ce que vous leur apportiez : votre visage, votre grade, ce que vous avez vu de nos dépôts. Vous y alliez quand même."),
-    N("Elle sort le Walther de son étui. Elle ne vérifie pas le chargeur. Elle sait."),
+    N("Elle sort le Walther de son étui et fait monter une balle dans la chambre."),
     D("eva", "froide", "Honte. Traître. Pourriture."),
-    N("Elle le dit sans élever la voix, trois mots séparés, comme on lit les trois lignes d'un procès-verbal. Puis elle tire, une fois, à bout portant, derrière l'oreille."),
+    N("Elle le dit à voix basse, presque pour elle. Puis elle tire, une fois, à bout portant, derrière l'oreille."),
     EFFET("mort-balle:prisonnier-ref"),
     SORT("prisonnier-ref"),
-    N("Le bruit dans la cave est énorme. L'ampoule se balance. La Direktorin range son arme. Elle ne regarde pas le corps."),
+    N("Dans la cave, la détonation laisse les oreilles sifflantes. L'ampoule se balance au bout de son fil. La Direktorin range son arme sans regarder le corps."),
     D("eva", "neutre", "Le sergent du dépôt sera arrêté cette nuit. Le meunier de Malbec, demain. Je vais faire savoir au bataillon de travail ce qui est arrivé au caporal Heller. Pas pour qu'ils aient peur. Pour qu'ils sachent que les rumeurs sont fausses : je ne reprends pas les listes."),
     D("eva", "neutre", "Je ne reprends que ceux qui s'en vont."),
     SI(e => d(e).fuyardMalbec, [
       D("eva", "neutre", "Vous avez trouvé Malbec en dix secondes. Je retiens ça. Les cols du sud vont compter, bientôt.")
     ]),
     SORT("eva"),
-    N("Dans l'escalier, Adelheid s'arrête une marche avant le haut. Elle reste là le temps qu'il faut pour que ses mains cessent d'être les siennes."),
-    P("Elle n'a pas été cruelle, pas une seconde. Elle a été exacte. Le caporal aurait préféré qu'elle soit cruelle : on peut supplier quelqu'un de cruel."),
+    N("Dans l'escalier, Adelheid s'arrête avant la dernière marche. Ses mains tremblent. Elle attend que ça passe, appuyée au mur, puis elle remonte dans la cour."),
+    P("Un sergent du dépôt cette nuit, un meunier demain. Et Malbec, maintenant, est sur une liste."),
     ALLER("c10r_promotion")
   ]);
 

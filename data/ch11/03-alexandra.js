@@ -8,64 +8,64 @@
 
   LC.scene("c11r_soiree", { acte: 49, titre: "La Duchesse", lieu: "cour-hiver", nomLieu: "La cour, au crépuscule", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
     EFFETS({ fn: e => { e.drapeaux.prepAlex = prepAlex(e); } }),
-    N("Le soir du 6 mars, en traversant la cour, Adelheid voit de la lumière à toutes les fenêtres de l'aile du conseil. Des chevaux qu'elle ne connaît pas sont attachés aux anneaux du mur. Des selles de barons."),
-    P(e => "Je ne lui ai rien dit de ce que je fais. Elle ne m'a rien dit de ce qu'elle fait. " + (ducMort(e) ? "Elle est duchesse." : "Le Duc lui a donné la levée, devant moi, en disant : « Tu comptes mieux que moi. »") + " Je lui ai appris à compter. On va voir ce qu'elle compte."),
+    N("Le 6 mars au soir, toutes les fenêtres de l'aile du conseil sont éclairées. Dans la cour, une dizaine de chevaux qu'Adelheid ne connaît pas sont attachés aux anneaux du mur, avec des selles à blason."),
+    P(e => "Depuis la radio, on ne s'est presque pas parlé, elle et moi. " + (ducMort(e) ? "C'est elle qui lève les hommes du duché." : "Le Duc lui a laissé la levée.") + " Je ne sais pas encore ce qu'elle a demandé aux barons."),
     SI(vivant, [
       ENTRE("licht", "neutre"),
-      N("Licht est assis sur le marchepied du char, sa gamelle sur les genoux. Il ne mange pas. Il regarde les fenêtres éclairées, lui aussi."),
-      D("licht", "neutre", "Elle m'a demandé combien de temps il faut pour apprendre à un paysan à tenir une pique contre un cheval. J'ai dit que je ne savais pas, que je suis tankiste. Elle a dit : « Alors trouve-moi quelqu'un qui sait. » J'ai trouvé le capitaine."),
-      D("licht", "neutre", "Elle est différente depuis Trières, Adel. Pas plus dure. Plus… rapide. Elle ne demande plus la permission. Elle demande l'information."),
+      N("Licht est assis sur le marchepied du char, sa gamelle sur les genoux. Elle refroidit. Il regarde les fenêtres du conseil."),
+      D("licht", "neutre", "Elle m'a demandé combien de temps il faut pour apprendre à un paysan à tenir une pique face à un cheval. Je lui ai dit que je conduisais un char, que je n'en savais rien. Elle m'a dit de trouver quelqu'un qui savait. Je lui ai envoyé le capitaine."),
+      D("licht", "neutre", "Elle ne demande plus si elle peut faire les choses. Elle demande comment on les fait, et qui sait les faire. Depuis Trières."),
       CHOIX([
         { t: "« C'est ce que je lui ai appris. »", tag: "Fierté", effets: { traits: { discipline: 0 } }, suite: [
-          A("neutre", "C'est ce que je lui ai appris, Lili. Demander ce qui sert."),
-          D("licht", "neutre", "Je sais. Elle parle comme toi, quelquefois. Ça me fait drôle. Comme si j'avais deux sœurs, dont une qui ne me ressemble pas.")
+          A("neutre", "C'est ce que je lui ai appris, Lili. À aller chercher l'information au lieu d'attendre qu'on la lui donne."),
+          D("licht", "neutre", "Oui, je l'ai remarqué. Elle a même ta façon de tapoter la table avec un crayon quand quelqu'un parle trop longtemps.")
         ] },
         { t: "« Tu la regardes beaucoup, ces temps-ci. »", tag: "Taquiner", effets: { fn: rom("romLicht", 0.4) }, suite: [
           A("joie", "Tu la regardes beaucoup, ces temps-ci."),
-          N("Licht rougit jusqu'aux oreilles, ce qui, au froid, se voit beaucoup."),
-          D("licht", "moue", "Je regarde la fenêtre. Il y a de la lumière. C'est rare, la lumière, ici, en mars."),
-          A("neutre", "Bien sûr.")
+          N("Licht devient rouge jusqu'aux oreilles. Avec le froid, ça se voit tout de suite."),
+          D("licht", "moue", "Je regarde s'il y a encore de la lumière. Pour savoir quand je pourrai aller dormir."),
+          A("neutre", "Ah.")
         ] },
         { t: "« Ne t'attache pas, Lili. Pas maintenant. »", tag: "Prévenir", effets: { fn: rom("romLicht", -0.4), traits: { discipline: 0 } }, suite: [
-          A("neutre", "Ne t'attache pas. Pas cette année. Dans six semaines, l'un de vous deux sera peut-être obligé de choisir entre l'autre et autre chose."),
-          D("licht", "triste", "Tu dis ça pour elle, ou pour moi ?"),
-          A("neutre", "Pour les deux. Surtout pour moi."),
-          N("Il hoche la tête. Il reprend sa gamelle. Il ne mange toujours pas.")
+          A("neutre", "Fais attention, Lili. Dans six semaines, tu seras dans un char et elle sur un mur. Si tu dois choisir entre ton poste et elle, il faudra choisir ton poste."),
+          D("licht", "triste", "Tu crois que je ne le sais pas ?"),
+          A("neutre", "Je crois que tu le sais. Je voulais l'entendre de toi."),
+          N("Il repose la cuillère dans la gamelle et ne répond pas.")
         ] }
       ]),
       SORT("licht")
     ]),
     SI(e => !ducMort(e), [
       ENTRE("duc", "fatigue"),
-      N("Le Duc sort de l'aile du conseil, seul, pour respirer. Il a vieilli depuis le siège. Il porte encore son manteau bleu brodé d'or, mais il le boutonne mal."),
-      D("duc", "neutre", "Elle a fait venir les neuf barons, Oberleutnant. Neuf. Moi, je n'en ai jamais réuni plus de six dans la même salle sans qu'il y ait un duel avant le dessert."),
-      D("duc", "neutre", "Je lui ai laissé ma place au bout de la table. Je me suis assis sur le côté. Ils l'ont regardée, puis moi. J'ai fait semblant de m'intéresser au vin. Ils ont compris."),
-      A("neutre", "C'était généreux, Excellence."),
-      D("duc", "neutre", "Non. C'était lucide. Je compte mal, je dors mal, et je ne sais pas ce qu'est un char. Elle, si. Vous lui avez appris ça. Je ne sais pas encore si je dois vous en remercier."),
+      N("Le Duc sort de l'aile du conseil pour prendre l'air. Depuis le siège, il a maigri. Son manteau bleu flotte sur lui, et il a raté une boutonnière."),
+      D("duc", "neutre", "Elle a convoqué les neuf barons, Oberleutnant. Les neuf. Je n'ai jamais réussi à en avoir plus de six dans une salle sans qu'il y en ait deux qui sortent l'épée."),
+      D("duc", "neutre", "Je lui ai laissé le bout de la table. Je me suis assis sur le côté. Ils m'ont regardé pour savoir si c'était sérieux. Je me suis servi du vin."),
+      A("neutre", "C'était bien de le faire devant eux, Excellence."),
+      D("duc", "neutre", "C'était surtout raisonnable. Elle sait ce que vos machines peuvent faire et ce qu'elles ne peuvent pas. Moi, je ne le saurai jamais. Ils s'en sont rendu compte avant moi."),
       SORT("duc")
     ], [
       ENTRE("duchesse", "inquiet"),
-      N("La Duchesse sort de l'aile du conseil, son voile relevé. Elle n'assiste plus aux conseils depuis que sa fille les préside. Elle attend dans le couloir, comme une mère attend à la porte d'une salle d'examen."),
-      D("duchesse", "neutre", "Neuf barons. Mon mari n'en a jamais réuni plus de six. Elle les a fait asseoir selon l'ancienneté de leur fief, pas selon leur fortune. Ils n'ont pas su s'ils devaient se vexer."),
-      D("duchesse", "neutre", "Je vous déteste depuis le premier jour, mademoiselle Stein. Je vous détesterai sans doute jusqu'au dernier. Mais ce soir, je suis contente qu'elle sache faire ça."),
-      A("neutre", "Elle le savait peut-être avant moi, madame."),
-      D("duchesse", "mepris", "Ne soyez pas modeste. Vous n'en avez pas l'habitude, et ça ne vous va pas."),
+      N("La Duchesse attend dans le couloir de l'aile du conseil, le voile relevé. Elle n'entre plus aux séances depuis que sa fille les préside, mais elle ne s'en éloigne pas."),
+      D("duchesse", "neutre", "Les neuf barons. Elle les a placés selon l'ancienneté de leur fief, pas selon leur fortune. Le baron de Lusse est arrivé le dernier, il s'est retrouvé en bout de table. Il ne savait pas s'il devait être vexé."),
+      D("duchesse", "neutre", "Je ne vous ai jamais aimée, mademoiselle Stein, vous le savez. Ce soir, je suis contente qu'elle sache faire ça. Je ne sais pas d'où elle le tient."),
+      A("neutre", "Pas seulement de moi, madame."),
+      D("duchesse", "mepris", "Je n'ai pas dit que c'était de vous."),
       SORT("duchesse")
     ]),
     ENTRE("clovis", "neutre"),
-    N("Clovis traverse la cour en courant, une épée d'entraînement à la main, trop grande pour lui. Il a quatorze ans, maintenant. Il s'arrête net devant l'uniforme."),
-    D("clovis", "neutre", "Ma sœur ne veut pas que je me batte. Elle dit que je suis l'héritier si elle meurt. C'est idiot. Si elle meurt, il n'y aura plus rien à hériter."),
+    N("Clovis traverse la cour avec une épée d'entraînement trop longue pour lui. Il a quatorze ans et a pris une demi-tête depuis l'automne. Il s'arrête devant Adelheid."),
+    D("clovis", "neutre", "Ma sœur ne veut pas que je me batte. Elle dit que si elle meurt, il faut un héritier. Mais si elle meurt, Germie aura pris le château, et il n'y aura plus rien dont hériter."),
     CHOIX([
       { t: "« Elle a raison. Un duché sans héritier, c'est un duché à prendre. »", tag: "Raisonner", effets: { traits: { lucidite: 0 } }, suite: [
-        A("neutre", "Elle a raison, Clovis. Ferrand ne veut pas seulement le pétrole. Il veut un duché sans héritier, pour y mettre un des siens. Tu es ce qui l'en empêche. Ça ne se voit pas, mais c'est un poste de combat."),
-        D("clovis", "moue", "Un poste de combat où on ne se bat pas."),
-        A("neutre", "Les meilleurs.")
+        A("neutre", "Ce n'est pas si simple, Clovis. Si Ferrand prend le château et que vous êtes morts tous les deux, il met qui il veut à la place. Si tu es vivant, même prisonnier, il doit compter avec toi. Les barons aussi."),
+        D("clovis", "moue", "Donc je sers à quelque chose en restant enfermé."),
+        A("neutre", "Oui. Ce n'est pas glorieux, mais c'est vrai.")
       ] },
       { t: "Lui corriger sa garde. Lui montrer comment tenir cette épée.", tag: "La garde", effets: { traits: { empathie: 0 } }, suite: [
-        N("Adelheid lui prend le poignet et le remonte de trois doigts. Elle lui écarte le pied gauche d'une demi-semelle. L'épée cesse de pencher."),
-        A("neutre", "Comme ça. Tu ne te battras pas cette année. Mais si un jour tu dois le faire, tu ne la tiendras plus comme un balai."),
+        N("Adelheid lui prend le poignet et le remonte de trois doigts, puis lui fait reculer le pied gauche. La pointe cesse de pendre vers le sol."),
+        A("neutre", "Comme ça. Tu ne te battras pas cette année. Mais au moins, si tu dois le faire un jour, tu ne la tiendras plus comme un balai."),
         D("clovis", "surprise", "…Merci, mademoiselle Stein."),
-        P("Il m'a appelée mademoiselle. Pas Oberleutnant. Il ne sait pas encore lire les galons.")
+        N("Il refait le geste trois fois, pour lui-même, avant de repartir.")
       ] }
     ]),
     SORT("clovis"),
@@ -73,148 +73,150 @@
   ]);
 
   LC.scene("c11r_conseil", { acte: 49, lieu: "salle-conseil", nomLieu: "L'aile du conseil, les neuf barons", tenue: "colonie", garde: "forte", presents: [] }, [
-    N("Le lendemain, Alexandra fait demander l'Oberleutnant Stein au conseil. Pas pour parler : pour écouter. On lui a gardé une chaise contre le mur, derrière les barons, à l'endroit où l'on met d'habitude le greffier."),
+    N("Le lendemain, Alexandra fait demander l'Oberleutnant Stein au conseil, en précisant qu'elle n'aura pas à prendre la parole. On lui a mis une chaise contre le mur, derrière les barons, à la place habituelle du greffier."),
     ENTRE("alexandra", "neutre"), ENTRE("conseiller2", "neutre"), ENTRE("baron", "neutre"),
-    P("Elle m'a mise derrière eux. Ils ne me voient pas. Elle, si. Elle peut me regarder sans qu'ils le sachent. Elle a pensé à ça."),
-    N("Alexandra est debout au bout de la table. Elle a une feuille devant elle, qu'elle ne lit pas. Elle parle sans élever la voix, comme quelqu'un qu'elle a beaucoup observé."),
-    D("alexandra", "neutre", "Messires. Germie rassemble à Varenne. Il ne vient pas pour la plaine de Trières. Il vient pour nous. Je ne vous demande pas votre avis sur cette nouvelle. Je vous demande des hommes, du grain et des chevaux, par fief, avant le premier avril."),
+    N("Alexandra est debout au bout de la table, une feuille devant elle qu'elle ne regarde pas. Elle parle sans élever la voix. Il faut que les barons se taisent pour l'entendre, et ils se taisent."),
+    D("alexandra", "neutre", "Messires. Ferrand rassemble ses troupes à Varenne. Ce n'est pas pour aller dans la plaine de Trières : il ne s'est jamais mêlé des affaires du nord. Il viendra ici. J'ai besoin, avant le premier avril, de vos hommes, de votre grain et de vos chevaux. Le capitaine a les chiffres pour chaque fief."),
     SI(e => A_(e).E === 2, [
-      N("Elle fait le tour de la table. À chacun, elle dit quelque chose qui ne concerne que lui : le pont que son père a fait bâtir, le fils qui est mort au siège, la récolte de l'an dernier qu'il a partagée avec le village voisin."),
-      N("Elle ne flatte personne. Elle se souvient. Les barons se tiennent plus droits à mesure qu'elle avance."),
-      P("Je ne lui ai jamais appris ça. Je lui ai appris à observer les gens. Elle a décidé toute seule de leur montrer qu'elle les avait vus.")
+      N("Elle fait le tour de la table et s'arrête près de chacun. Au baron de Lusse, elle parle du pont que son père a fait construire sur la Sorne ; au vieux Thibault, de son fils mort au siège, qu'elle nomme par son prénom ; à un troisième, du grain qu'il a partagé l'an dernier avec un village qui n'était pas le sien."),
+      N("Elle ne fait de compliment à personne. Elle montre seulement qu'elle sait. Au bout de la table, les barons se sont redressés."),
+      P("Je lui ai appris à observer les gens et à retenir ce qu'elle voit. L'idée de le leur montrer de cette façon, en conseil, je ne la lui ai jamais donnée.")
     ]),
     SI(e => A_(e).E === 1, [
-      N("Elle fait le tour de la table et rappelle à chacun ce qu'il doit au duché. Elle a raison sur tout. Certains baissent les yeux ; d'autres serrent les mâchoires."),
-      P("Elle a raison, et elle le leur fait sentir. Ils obéiront. Ils ne l'aimeront pas pour ça.")
+      N("Elle fait le tour de la table en rappelant à chacun ce que son fief doit au duché, en hommes et en grain, avec les arriérés. Ses chiffres sont justes. Certains baissent les yeux ; deux ou trois serrent les mâchoires."),
+      P("Ils obéiront. Mais elle les a mis dans leur tort devant les autres, et ils s'en souviendront.")
     ]),
     SI(e => A_(e).E === 0, [
-      N("Elle lit les chiffres de chaque fief, à voix haute, sans un mot de plus. Le baron de Sorel s'agite sur sa chaise. Un autre regarde la fenêtre."),
-      P("Elle traite des hommes comme des colonnes de chiffres. C'est moi qui lui ai appris ça aussi. Je ne lui ai pas appris que les colonnes se vexent.")
+      N("Elle lit les chiffres de chaque fief à voix haute, l'un après l'autre, sans rien ajouter. Le baron de Sorel change de position sur sa chaise. Un autre regarde par la fenêtre."),
+      P("Pour elle, ce sont des lignes dans un registre. Je lui ai appris à compter. Je ne lui ai pas dit que ceux qu'on compte se vexent.")
     ]),
-    D("conseiller2", "neutre", "Votre Grâce. Avec tout le respect que je vous dois… Germie a toujours été l'ami de Vermillon. C'est la Colonie qu'il vient chercher, pas nous. Si la Colonie partait…"),
+    D("conseiller2", "neutre", "Votre Grâce, sauf votre respect… Germie a toujours été un ami de Vermillon. Ce que veut Ferrand, c'est le pétrole de la Colonie. Si la Colonie quittait le duché, il n'aurait plus de raison de venir."),
     SI(e => A_(e).L === 2, [
-      D("alexandra", "froide", "Si la Colonie partait, messire de Sorel, Ferrand vous rendrait sans doute les deux moulins de Hautbois que vous lui avez promis par lettre, le 12 février. Il les a déjà. C'est le cadeau qu'il vous fait pour la porte de l'est."),
-      N("Le silence tombe sur la table comme une couverture. Sorel ouvre la bouche. Il la referme."),
-      D("alexandra", "neutre", "Votre courrier passe par le gué. Mes gens comptent les cavaliers qui passent le gué. Je n'ai pas eu besoin de la Colonie pour ça. Capitaine."),
+      D("alexandra", "froide", "Et il vous laisserait les deux moulins de Hautbois que vous lui avez demandés par lettre le 12 février, messire de Sorel ? Il vous les a promis contre la route de l'est, je crois."),
+      N("Sorel ouvre la bouche, puis la referme. Personne autour de la table ne le regarde."),
+      D("alexandra", "neutre", "Vos lettres partent par le gué. Depuis janvier, je fais noter tous les cavaliers qui le passent, à quelle heure et dans quel sens. Capitaine."),
       ENTRE("capitaine", "neutre"),
-      N("Le capitaine entre avec deux gardes. Sorel ne résiste pas. Il demande seulement qu'on ne prévienne pas sa femme avant le soir."),
+      N("Le capitaine entre avec deux gardes. Sorel se lève de lui-même. Il demande seulement qu'on ne prévienne pas sa femme avant le soir."),
       SORT("capitaine"), SORT("conseiller2"),
-      P("Je n'ai rien su du courrier de Sorel. Elle a fait compter les cavaliers du gué sans me le dire. Elle me l'a montré aujourd'hui, devant moi, en me mettant derrière eux.")
+      P("Depuis janvier. Elle ne m'en a pas parlé. Je ne savais rien des lettres de Sorel.")
     ]),
     SI(e => A_(e).L === 1, [
-      D("alexandra", "neutre", "C'est possible, messire de Sorel. Et c'est pour cela que vous resterez au château jusqu'à la fin de la guerre, avec votre famille, comme mon invité. Vos hommes partiront avec le capitaine."),
-      N("Sorel s'incline. Il a compris qu'on le soupçonne, pas qu'on sait. Il passera la nuit à se demander combien elle sait. Ses deux fils, eux, partiront à Varenne la semaine suivante, à cheval, avec quarante lances de son fief."),
+      D("alexandra", "neutre", "C'est possible, messire de Sorel. Pour en avoir le cœur net, vous resterez au château jusqu'à la fin de la guerre, avec votre famille, comme mon invité. Vos hommes partiront avec le capitaine."),
+      N("Sorel s'incline. Il a compris qu'elle se méfie, pas qu'elle sait. La semaine suivante, ses deux fils quittent son fief de nuit avec quarante lances et prennent la route de Varenne."),
       SORT("conseiller2"),
-      P("Elle l'a soupçonné. Elle n'a pas su. Elle a gardé le baron et perdu ses fils. C'est un bon coup à moitié.")
+      P("Elle tient le père. Les fils lui ont échappé. C'est mieux que rien, mais quarante lances, ce n'est pas rien non plus.")
     ]),
     SI(e => A_(e).L === 0, [
-      D("alexandra", "neutre", "La Colonie ne partira pas, messire. Nous ferons avec. Vos hommes, je vous prie."),
+      D("alexandra", "neutre", "La Colonie ne partira pas, messire. Il faudra faire avec elle. Vos hommes, s'il vous plaît."),
       D("conseiller2", "neutre", "Naturellement, Votre Grâce."),
-      N("Trois jours plus tard, Sorel quitte son fief de nuit avec toute sa maison et ses cent vingt lances. Il ouvre aux gens de Ferrand la route de l'est, par Hautbois."),
+      N("Trois jours plus tard, Sorel quitte son fief de nuit avec toute sa maison et cent vingt lances. Il ouvre aux gens de Ferrand la route de l'est, par Hautbois."),
       SORT("conseiller2"),
-      P("Elle ne l'a pas vu venir. Moi non plus, je ne l'ai pas cherché. On a regardé Ferrand ; on n'a pas regardé la table.")
+      P("Elle surveillait Ferrand. Moi aussi. Ni l'une ni l'autre n'avons pensé à surveiller les barons.")
     ]),
     SI(e => A_(e).barons > 0 && A_(e).E < 2, [
-      N(e => A_(e).barons > 1 ? "Avant la fin du mois, " + (A_(e).barons) + " barons auront envoyé des excuses au lieu d'hommes. Leurs fiefs sont à l'est, du côté de Germie. On les reverra peut-être sous une autre bannière." : "Avant la fin du mois, un baron de l'est enverra des excuses au lieu d'hommes. On le reverra peut-être sous une autre bannière.")
+      N(e => A_(e).barons > 1 ? "Avant la fin du mois, " + A_(e).barons + " barons de l'est envoient des lettres d'excuses à la place de leurs hommes. Leurs terres touchent Germie." : "Avant la fin du mois, un baron de l'est envoie une lettre d'excuses à la place de ses hommes. Ses terres touchent Germie.")
     ]),
     SORT("baron"), SORT("alexandra"),
     ALLER("c11r_levee")
   ]);
 
-  LC.scene("c11r_levee", { acte: 49, titre: "La Levée", lieu: "cour-recrues", nomLieu: "Le pré sous le château, la levée", tenue: "colonie", garde: "forte", presents: [] }, [
-    N(e => "Le 20 mars, la levée se rassemble dans le pré sous le château. " + A_(e).levee + " hommes sont appelés. Ils viennent des fermes, des moulins, des forges, des quatre villages du col et de tous les autres."),
+  LC.scene("c11r_levee", { acte: 49, titre: "La Levée", lieu: "pre-levee", nomLieu: "Le pré sous le château, la levée", tenue: "colonie", garde: "forte", presents: [] }, [
+    N(e => "Le 20 mars, la levée se rassemble dans le pré sous le château. " + A_(e).levee + " hommes ont été appelés : des fermes, des moulins, des forges, des quatre villages du col et du reste du duché."),
     ENTRE("capitaine", "neutre"), ENTRE("alexandra", "neutre"),
     SI(e => A_(e).D === 2, [
-      N("Ils sont rangés par fief, puis par cent, puis par dix, avec un chef de dix qui sait lire au moins son propre nom. Ils ont des numéros cousus sur la manche. Il n'y a pas de bousculade à la distribution des piques."),
-      N("Chaque matin depuis une semaine, ils font la même chose : se ranger, avancer de vingt pas, s'arrêter, baisser les piques, relever les piques. Ils trouvent ça idiot. Ils le font de mieux en mieux."),
-      D("capitaine", "neutre", "C'est elle qui a voulu les dizaines. J'ai dit que ça ne s'était jamais fait. Elle a dit que ça s'était fait ailleurs, et que ça avait gagné. Je n'ai pas demandé où."),
-      P("Dans les manuels de la Colonie. Dans le manuel de la Direktorin que je lui faisais lire, à onze ans, en lui disant que c'était un livre d'histoire.")
+      N("Ils sont rangés par fief, puis par centaines, puis par groupes de dix avec un chef de dizaine qui sait au moins écrire son nom. Chacun a un numéro cousu sur la manche. La distribution des piques se fait sans bousculade."),
+      N("Depuis une semaine, chaque matin, ils font les mêmes exercices : se mettre en ligne, avancer de vingt pas, s'arrêter, baisser les piques, les relever. Ils trouvent ça ridicule. Ils le font de mieux en mieux."),
+      D("capitaine", "neutre", "Les dizaines, c'est elle qui les a voulues. Je lui ai dit que ça ne s'était jamais fait ici. Elle m'a répondu que ça se faisait ailleurs, et que ça marchait."),
+      P("Ailleurs, c'est dans les manuels de la Colonie. Je lui en faisais lire des passages quand elle avait onze ans, pour qu'elle apprenne l'allemand.")
     ]),
     SI(e => A_(e).D === 1, [
-      N("Ils sont rangés par fief, à peu près. Il y a des disputes pour savoir qui marche derrière qui. Le capitaine crie, et ça se calme pour une heure."),
-      D("capitaine", "colereCri", "En ligne ! En ligne, j'ai dit ! Une pique, ça se tient droit, ce n'est pas une fourche à foin !"),
-      N("Alexandra passe les rangs à cheval. Partout où elle passe, ils se redressent. Partout où elle est passée, ils se relâchent.")
+      N("Ils sont rangés par fief, à peu près. On se dispute pour savoir quel village marche devant. Le capitaine crie, ça se calme une heure, puis ça recommence."),
+      D("capitaine", "colereCri", "En ligne ! Je veux une ligne ! Une pique, on la tient droite, ce n'est pas une fourche !"),
+      N("Alexandra passe à cheval le long des rangs. Ceux qu'elle longe se redressent, et se relâchent dès qu'elle est passée.")
     ]),
     SI(e => A_(e).D === 0, [
-      N("C'est une foule. Une foule armée, bruyante, qui a apporté ses propres outils, ses propres chiens et ses propres querelles de voisinage. Les gardes du château essaient de les compter et recommencent trois fois."),
-      D("capitaine", "fatigue", "On aura des hommes, Votre Grâce. Je ne sais pas encore si on aura une armée."),
-      N("Alexandra hoche la tête. Elle sait ce qu'il veut dire. Elle ne sait pas comment le réparer.")
+      N("C'est une foule. Ils sont venus avec leurs propres outils, leurs chiens, et leurs disputes de voisinage. Les gardes du château essaient de les compter et doivent s'y reprendre trois fois."),
+      D("capitaine", "fatigue", "Des hommes, on en aura, Votre Grâce. Une armée, je ne suis pas sûr."),
+      N("Alexandra hoche la tête. Elle regarde le pré pendant un long moment sans rien ordonner.")
     ]),
-    N(e => A_(e).desertes > 0 ? "Avant la fin de la semaine, " + A_(e).desertes + " hommes seront repartis chez eux, la nuit, par les haies. Il en restera " + A_(e).tenus + "." : "Personne ne repart. Le dernier soir, il en reste " + A_(e).tenus + ", et une dizaine de garçons trop jeunes qu'on a renvoyés trois fois et qui sont revenus trois fois."),
+    N(e => A_(e).desertes > 0 ? "Dans la semaine, " + A_(e).desertes + " hommes rentrent chez eux pendant la nuit, en passant par les haies. Il en reste " + A_(e).tenus + "." : "Personne ne part. Le dernier soir, ils sont " + A_(e).tenus + ", plus une dizaine de garçons trop jeunes, renvoyés trois fois, revenus trois fois."),
     SI(e => d(e).prepArmes === "quarante", [
-      N("Dans un coin du pré, à l'écart, quarante hommes apprennent à se coucher dans l'herbe et à tirer au fusil. Licht et le Feldwebel de la colonne passent entre eux. Les coups claquent sur toute la vallée. Les autres les regardent avec envie.")
+      N("À l'écart, au bout du pré, quarante hommes apprennent à se coucher dans l'herbe et à tirer au fusil. Licht et le Feldwebel de la colonne passent derrière eux. Les détonations s'entendent dans toute la vallée, et les autres s'arrêtent pour regarder.")
     ]),
     SI(e => d(e).prepCivils === "requisition", [
-      N("Les hommes des quatre villages du col se tiennent un peu à part. On leur a pris leurs chevaux, il y a dix jours, contre des bons de la Colonie. Ils sont venus quand même. Ils ne regardent pas l'uniforme quand il passe.")
+      N("Les hommes des villages du col se tiennent un peu à part. On leur a pris leurs chevaux il y a dix jours contre des bons de la Colonie. Ils sont venus quand même, et ne lèvent pas les yeux quand un uniforme passe.")
     ]),
     SI(e => d(e).prepCivils === "evacues", [
-      N("Les hommes des quatre villages du col sont les premiers rangés. Leurs familles dorment dans les granges du château, leur grain est dans les caves. Ils savent pour qui ils se battent, et ils savent qui les a fait descendre.")
+      N("Les hommes des villages du col sont rangés les premiers. Leurs familles dorment dans les granges du château et leur grain est dans les caves.")
     ]),
     SORT("capitaine"),
     ALLER("c11r_defenses")
   ]);
 
   LC.scene("c11r_defenses", { acte: 49, lieu: "remparts-hiver", nomLieu: "Les remparts, puis le gué de la Sorne", tenue: "colonie", garde: "forte", presents: [] }, [
-    N("Alexandra fait le tour des défenses à cheval, le 25, avec le capitaine. Elle demande à Adelheid de venir. Elle ne lui demande pas son avis. Elle lui montre."),
+    N("Le 25, Alexandra fait à cheval le tour des défenses avec le capitaine, et demande à Adelheid de les accompagner. Elle ne lui demande pas son avis en chemin."),
     ENTRE("alexandra", "neutre"),
     SI(e => A_(e).L === 2, [
-      N("Au gué, des pieux plantés en biais sous l'eau, qu'on ne voit pas quand le courant est fort. Sur les trois crêtes autour de la vallée, des bûchers prêts, avec un homme et un briquet à côté de chacun. Un feu : Germie passe le col. Deux : il passe par l'est. Trois : il est dans la vallée."),
-      N("Le grain n'est pas au château : il est dans quatre caves de fermes différentes, dont une seule est connue des barons. Les puits du bourg sont gardés jour et nuit. Personne ne les empoisonnera."),
-      SI(e => d(e).prepGenie === "gue", [N("Au gué, justement, les pionniers de la Colonie ont posé leurs mines la semaine dernière. Alexandra a fait déplacer ses pieux de dix mètres, pour ne pas gêner. Elle a demandé le plan des mines au lieutenant. Il le lui a donné. Il ne l'a pas dit à Karl.")]),
-      D("alexandra", "neutre", e => "Et si les murs tombent, " + appel(e) + ", il y a une route de repli par la forêt, jusqu'au gisement. Je l'ai fait débroussailler. La Colonie tiendra les puits. Nous irons là où la Colonie tient."),
-      P("Elle a prévu la défaite. Personne ne prévoit la défaite, au conseil. Elle l'a prévue sans l'annoncer, comme on range une valise sous un lit.")
+      N("Au gué, des pieux plantés en biais sous l'eau, invisibles quand le courant est fort. Sur les trois crêtes autour de la vallée, des bûchers prêts, et un homme avec un briquet à côté de chacun. Un feu : Germie passe le col. Deux : il passe par l'est. Trois : il est dans la vallée."),
+      N("Le grain n'est pas tout au château. Il est réparti dans quatre caves de fermes, dont une seule est connue des barons. Les puits du bourg sont gardés jour et nuit."),
+      SI(e => d(e).prepGenie === "gue", [N("Au gué, les pionniers ont posé leurs mines la semaine précédente. Alexandra a fait déplacer ses pieux de dix mètres pour ne pas les gêner, après avoir demandé le plan des mines au lieutenant. Il le lui a donné sans en parler à Karl.")]),
+      D("alexandra", "neutre", e => "Si les murs tombent, " + appel(e) + ", on se replie par la forêt jusqu'au gisement. J'ai fait dégager le chemin. Vous tiendrez les puits jusqu'au bout, c'est votre ordre. Nous irons là où vous tenez."),
+      P("Un plan de repli. Au conseil, personne n'en a parlé. Elle l'a préparé sans en parler à personne, pour que les barons ne se disent pas qu'elle s'attend à perdre.")
     ]),
     SI(e => A_(e).L === 1, [
-      N("Au gué, un fossé fraîchement creusé et des chariots renversés en travers du chemin. Le grain est dans les caves du château. Il y en a pour deux mois, si on rationne."),
-      D("alexandra", "neutre", e => "Ce n'est pas assez, " + appel(e) + ". Je le sais. Je ne sais pas encore ce qui manque. Je le saurai quand il sera là, et ce sera trop tard pour le creuser."),
-      P("Elle sait ce qu'elle ne sait pas. C'est déjà la moitié du travail.")
+      N("Au gué, un fossé fraîchement creusé et des charrettes renversées en travers du chemin. Le grain est dans les caves du château : deux mois en rationnant."),
+      D("alexandra", "neutre", e => "Ce n'est pas assez, " + appel(e) + ". Il manque quelque chose, je le sens, mais je ne vois pas quoi. Si tu as une idée, c'est le moment."),
+      A("neutre", "Tes réserves sont toutes au même endroit. S'il y a un incendie dans les caves, tu n'as plus rien."),
+      D("alexandra", "neutre", "…D'accord. On en déplacera une partie demain.")
     ]),
     SI(e => A_(e).L === 0, [
-      N("Au gué, rien. Elle compte sur les murs. Les murs ont tenu contre Reyon ; elle a la même confiance en eux que son père."),
-      D("alexandra", "neutre", "Les murs ont tenu trois siècles. Le capitaine dit que Germie n'a pas de quoi les ouvrir."),
-      P("Germie a des ingénieurs qui savent faire des sièges. Le capitaine le sait. Il ne l'a pas dit, parce qu'elle a l'air si sûre d'elle. Moi non plus, je ne l'ai pas dit. J'ai voulu voir ce qu'elle verrait seule.")
+      N("Au gué, rien. Elle compte sur les murs, qui ont tenu contre Reyon. Elle leur fait confiance, comme son père."),
+      D("alexandra", "neutre", "Les murs ont trois siècles. Le capitaine dit que Germie n'a pas de quoi les ouvrir."),
+      N("Le capitaine regarde ses mains sur les rênes. Il sait que Ferrand a des ingénieurs de siège."),
+      P("Il ne le lui dira pas. Elle a l'air trop sûre d'elle, et il ne veut pas la contredire devant moi. Je pourrais le lui dire. Je voulais voir si elle le trouverait seule.")
     ]),
-    SI(e => d(e).prepChar === "chateau", [N("Derrière la porte principale, le char, sous une bâche, le canon pointé vers la voûte. Les gardes du château se sont habitués à passer à côté. Ils le touchent pour la chance.")]),
+    SI(e => d(e).prepChar === "chateau", [N("Derrière la porte principale, le char est sous une bâche, le canon dans l'axe de la voûte. Les gardes en passant posent la main sur le blindage, pour la chance.")]),
     SORT("alexandra"),
     ALLER("c11r_feux")
   ]);
 
   LC.scene("c11r_feux", { acte: 49, lieu: "muraille-nuit", nomLieu: "Le chemin de ronde, la dernière nuit de mars", tenue: "colonie", nuit: true, garde: "forte", presents: [] }, [
-    N("La dernière nuit de mars, il y a des feux partout dans le pré sous le château. La levée campe. On entend les chansons depuis le chemin de ronde."),
+    N("La dernière nuit de mars, le pré sous le château est couvert de feux de camp. La levée dort dehors. On entend des chansons jusque sur le chemin de ronde."),
     ENTRE("alexandra", "neutre"),
-    N("Alexandra est montée sans escorte. Elle s'accoude au parapet, à côté de sa préceptrice. Elles regardent les feux en bas."),
+    N("Alexandra monte seule, sans garde. Elle s'accoude au parapet à côté d'Adelheid. Pendant un moment, elles regardent les feux sans parler."),
     SI(e => A_(e).E === 2, [
-      N("On chante « Rouge est la pierre de Vermillon », la chanson des soldats du gué, celle d'il y a sept ans. Puis une autre, que personne ne connaît, qui parle d'une duchesse aux yeux verts qui a compté les barons. Quelqu'un l'a inventée cette semaine."),
-      D("alexandra", "neutre", e => "Ils ne se battront pas pour la Colonie, " + appel(e) + ". Ils le savent. Ils se battront pour les gens qui sont autour du même feu. C'est plus solide. Je les ai regardés une semaine. Je le sais."),
-      P("Elle a raison. Ils tiendront tant qu'elle sera là. Et si elle tombe, ils tiendront pour elle. C'est la seule chose que la Colonie ne sait pas fabriquer.")
+      N("En bas, on chante « Rouge est la pierre de Vermillon », la chanson du gué d'il y a sept ans. Puis une autre, que personne ne connaissait la semaine dernière, sur une duchesse aux yeux verts qui sait le nom de chaque baron."),
+      D("alexandra", "neutre", e => "Tu as entendu la deuxième ? C'est le fils du forgeron de Sainte-Aube qui l'a faite. Elle est mauvaise. Ils la chantent quand même, " + appel(e) + "."),
+      D("alexandra", "neutre", "Ils ne vont pas se battre pour la Colonie. Ils vont se battre pour les gens qui sont autour du même feu. Je préfère ça. On ne déserte pas devant ses voisins.")
     ]),
     SI(e => A_(e).E === 1, [
-      N("On chante, mais pas longtemps. Vers minuit, les feux baissent. On parle plus bas. On parle de Varenne, des chevaliers de Ferrand, de ceux de Reyon qui sont morts au siège."),
-      D("alexandra", "neutre", e => "Ils ont peur, " + appel(e) + ". Moi aussi. Je ne sais pas quoi leur dire pour que ça passe. Je ne sais pas si ça passe."),
-      A("neutre", "Ça ne passe pas. On apprend à marcher avec."),
-      D("alexandra", "neutre", "C'est ce que tu fais, toi ?"),
-      A("neutre", "Tous les jours, depuis Hambourg.")
+      N("On chante un peu, puis plus du tout. Vers minuit, les feux baissent et on parle bas : de Varenne, des chevaliers de Ferrand, de ceux qui sont morts au siège."),
+      D("alexandra", "neutre", e => "Ils ont peur, " + appel(e) + ". Moi aussi. Je ne sais pas quoi leur dire."),
+      A("neutre", "Il n'y a rien à dire qui fasse passer la peur. Ce qui aide, c'est d'avoir quelque chose à faire avec ses mains. Donne-leur des tâches le matin."),
+      D("alexandra", "neutre", "Et toi, tu as peur ?"),
+      A("neutre", "Oui.")
     ]),
     SI(e => A_(e).E === 0, [
-      N("On ne chante pas. Les feux sont petits, chacun autour du sien, par village. Une bagarre éclate vers onze heures entre ceux de la vallée et ceux de l'est. Les gardes la séparent à coups de manche de pique."),
-      D("alexandra", "froide", "Ils ne s'aiment pas entre eux. Ils ne m'aiment pas beaucoup non plus. Ça n'a pas d'importance. Ils ont peur de Ferrand plus que de moi. Ça suffira pour une bataille."),
-      P(e => "Elle a pris mon ton. Elle a mis mes mots, presque. Je l'entends dire ce que j'aurais dit, et ça me glace, ce soir, plus que les feux de Varenne.")
+      N("On ne chante pas. Chaque village a son propre feu, à distance des autres. Vers onze heures, une bagarre éclate entre ceux de la vallée et ceux de l'est ; les gardes les séparent avec le manche de leurs piques."),
+      D("alexandra", "froide", "Ils ne s'aiment pas entre eux, et ils ne m'aiment pas beaucoup non plus. Ça ne fait rien. Ils ont plus peur de Ferrand que de moi, et pour une bataille, ça suffira."),
+      P("J'aurais pu le dire moi-même. Mot pour mot, il y a deux ans. Je ne sais pas si je dois en être fière.")
     ]),
-    D("alexandra", "neutre", e => "Je sais ce que tu as fait de ton côté. Les casemates, le char, les mines. On me l'a dit. Tu ne me l'as pas dit."),
-    D("alexandra", "neutre", "Je ne t'ai pas dit ce que je faisais non plus. On a préparé la même guerre, chacune dans son coin. Ça me fait peur, et en même temps, c'est la première fois que je me sens ton égale."),
+    D("alexandra", "neutre", "Je sais ce que tu as fait de ton côté. Les casemates, le char, les mines. Le lieutenant me l'a dit. Toi, tu ne m'as rien dit."),
+    D("alexandra", "neutre", "Moi non plus, je ne t'ai rien dit. On a préparé la même guerre chacune de notre côté, sans se parler. Je ne sais pas si c'est une bonne chose."),
     CHOIX([
       { t: "« Tu l'es. Depuis Trières, au moins. »", tag: "Égale", effets: { alexandra: 3 }, suite: [
-        A("neutre", "Tu l'es. Depuis Trières, au moins. Peut-être avant. Je ne l'ai pas vu tout de suite."),
-        D("alexandra", "neutre", "Tu ne l'as pas vu, ou tu ne voulais pas le voir ?"),
-        A("neutre", "Les deux.")
+        A("neutre", "Je ne t'ai rien dit parce que tu n'avais pas besoin de moi pour ça. Depuis Trières, au moins. Je m'en suis rendu compte tard."),
+        D("alexandra", "neutre", "Tard comment ?"),
+        A("neutre", "Au conseil, quand tu as fait appeler le capitaine.")
       ] },
       { t: "« Pas encore. Mais tu as fait ce que j'aurais fait. »", tag: "Pas encore", effets: { traits: { discipline: 0 }, alexandra: -1 }, suite: [
-        A("neutre", "Pas encore. Mais tu as fait ce que j'aurais fait. Sans moi. C'était le but."),
-        D("alexandra", "neutre", "Le but de qui ? De la Colonie, ou le tien ?"),
-        P("Je n'ai pas répondu. Elle n'attendait pas de réponse. Elle voulait que je sache qu'elle avait posé la question.")
+        A("neutre", "Je voulais voir ce que tu ferais sans moi. Tu as fait à peu près ce que j'aurais fait."),
+        D("alexandra", "neutre", "À peu près ?"),
+        A("neutre", "On en reparlera quand ce sera fini."),
+        N("Alexandra hoche la tête. Elle ne pose pas d'autre question.")
       ] },
       { t: "Ne rien dire. Lui poser la main sur l'épaule.", tag: "Silence", effets: { alexandra: 2, traits: { empathie: 0 } }, suite: [
-        N("Adelheid pose la main sur son épaule. Alexandra ne bouge pas. Puis elle penche la tête, à peine, jusqu'à toucher les doigts gantés avec sa joue. Elles restent comme ça jusqu'à ce que les feux d'en bas commencent à s'éteindre.")
+        N("Adelheid pose la main sur son épaule. Alexandra ne bouge pas, puis incline la tête jusqu'à toucher le gant avec sa joue. Elles restent comme ça jusqu'à ce que les feux d'en bas commencent à s'éteindre.")
       ] }
     ]),
     SORT("alexandra"),

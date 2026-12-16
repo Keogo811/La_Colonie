@@ -1,7 +1,7 @@
 /* Chapitre XI — bilan, âge d'Alexandra (16 ans) pour toutes les scènes du chapitre. */
 (function () {
   const LC = window.LA_COLONIE;
-  Object.keys(LC.scenes).filter(id => /^c11/.test(id)).forEach(id => { LC.scenes[id].age = 16; });
+  Object.keys(LC.scenes).filter(id => /^c11/.test(id)).forEach(id => { LC.scenes[id].age = 16; if (LC.scenes[id].tenueAlex == null) LC.scenes[id].tenueAlex = 'duchesse'; });   // sa tenue de guerre, à partir de ce chapitre
 
   LC.bilans[11] = function (e) {
     const l = [], d = e.drapeaux;

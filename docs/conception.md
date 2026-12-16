@@ -487,3 +487,43 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
 - Le lieutenant des pionniers, sans nom, et le soldat Brückner.
 - La trahison du baron de Sorel.
 - Le printemps du 9 avril au portail. Le contrôle des registres de la pompe par la Direktorin.
+
+## Consignes de Keogo (16 décembre 2026, suite) : écriture, visuels, son
+
+**Écriture.**
+- Pas de dialogues clichés ni de tournures « propres », typiques d'une IA.
+- Pas de pensées en aphorismes répétées et sûres d'elles : « Ce n'est pas X. C'est Y. », « Elle a raison. », « Elle sait toujours. », chute en formule à la fin de chaque échange.
+- Les personnages réfléchissent. Ils parlent de choses concrètes (chiffres, terrain, délais) et ne concluent pas chaque réplique par un bon mot.
+- Une scène peut finir à plat.
+- Le chapitre XI et la scène de Heller (chapitre X) ont été réécrits dans ce sens.
+
+**Visuels.**
+- Clovis prend son visuel adolescent à partir du chapitre VIII.
+- Alexandra ne sourit plus au repos, passé l'enfance : son expression neutre a la bouche droite, et l'animation de sourire est retirée.
+- Nouvelle tenue d'Alexandra à partir du chapitre XI, sa tenue de guerre de duchesse (`alexTenue: 'duchesse'`, variante 2). C'est un gambison matelassé gris-noir coupé comme une vareuse de la Colonie, avec :
+  - un col montant à pattes vermillon liserées d'or ;
+  - un hausse-col d'acier ;
+  - une écharpe vermillon en travers ;
+  - des rivets de brigandine ;
+  - une demi-cape sur l'épaule gauche.
+  Voir `tests-de-style/16-duchesse-clovis.html`.
+- Nouveaux décors : `pre-levee` (la levée sous le château), `greniers-varenne` (de nuit, au bord de la rivière), `auberge` (l'auberge du bourg).
+
+**Son (`js/son.js`).** Tout est synthétisé dans le navigateur (Web Audio), sans fichier audio ni licence.
+- **Musique générée selon le lieu :**
+  - médiévale : vielle sur bourdon de quinte, tambour sur cadre ;
+  - folk : luth en arpèges, flûte, tambourin ;
+  - oppressante : bourdon grave en seconde mineure, battement de cœur ;
+  - guerre : tambours en ostinato ;
+  - Colonie : nappes de cordes graves, caisse claire ;
+  - deuil : glas ;
+  - nuit : harpe ;
+  - écran titre.
+  Quand la Direktorin entre, la musique passe à l'oppressante.
+- **Fonds d'ambiance :** vent, feu, foule, radio, machines, pluie, eau, nuit.
+- **Bruitages :** tous les `EFFET()` (tir, mort, mort-balle, découpe, secousse, éclair, flash, coup, sang, alarme, lettre…). S'y ajoute une liste prudente de mots de la narration : coups de feu, porte, cloche, glas, chevaux, moteur, radio, verre, lames, chiens, pas, etc.
+- **Choix d'une scène :** une scène peut imposer `musique: 'deuil'` ou `ambiance: 'vent'` (ou `null`).
+- **Réglages :**
+  - bouton « Son » (touche M) ;
+  - menu : son activé/coupé et volume de la musique ;
+  - réglage gardé dans le navigateur.

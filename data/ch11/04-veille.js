@@ -6,54 +6,54 @@
   const A_ = e => d(e).prepAlex || prepAlex(e);
 
   LC.scene("c11r_veille", { acte: 50, titre: "La Veille", lieu: "station-radio", nomLieu: "La tour est, début avril", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
-    N("Le 2 avril, le béton a séché. Les pionniers ont rangé leurs bétonnières et dorment douze heures d'affilée, pour la première fois depuis cinq semaines."),
-    N("La radio de Trières n'émet plus que des indicatifs. Une fois, le 30 mars, une phrase passe en clair, à trois heures du matin, d'une voix d'homme épuisé : « Plaine nord tenue. Plaine nord tenue. » Puis plus rien pendant deux jours."),
-    P("Plaine nord tenue. Ça ne dit pas pour combien de temps. Ça ne dit pas à quel prix. Elle ne m'enverra rien d'autre avant d'avoir fini, et elle n'a pas fini."),
+    N("Le 2 avril, le béton a pris. Les pionniers ont nettoyé leurs bétonnières et dorment douze heures d'affilée, pour la première fois en cinq semaines."),
+    N("La radio de Trières ne passe plus que des indicatifs. Une seule fois, le 30 mars, à trois heures du matin, une phrase en clair, d'une voix d'homme enrouée : « Plaine nord tenue. Plaine nord tenue. » Ensuite, deux jours de silence."),
+    P("Tenue au 30 mars. On est le 2. Personne ne nous dira rien de plus avant que ce soit fini, d'une façon ou d'une autre."),
     SI(e => d(e).prepAction === "raid", [
-      N(e => "De Varenne, les éclaireurs du capitaine rapportent que Ferrand a fait venir du fourrage de tout le nord de Germie, par chariots. " + (d(e).raidResultat === "complet" ? "Les quatre greniers brûlés lui ont coûté trois semaines. Son armée n'a pas encore bougé." : "Trois greniers brûlés lui ont coûté deux semaines. Son armée n'a pas encore bougé.")),
-      N("Il a aussi fait pendre deux sentinelles, devant le bourg, pour avoir laissé passer le camion. Et il a fait poser des chevaux de frise sur la route du moulin."),
-      P("Il a perdu du temps, et il est en colère. La colère, ça se paie en temps, chez un roi prudent. Ou en imprudence.")
+      N(e => "Les éclaireurs du capitaine reviennent de Varenne. Ferrand fait venir du fourrage du nord de Germie par convois de chariots. " + (d(e).raidResultat === "complet" ? "Les quatre greniers brûlés lui ont coûté au moins trois semaines. Son armée n'a pas bougé." : "Les trois greniers brûlés lui ont coûté environ deux semaines. Son armée n'a pas bougé.")),
+      N("Il a fait pendre devant le bourg les deux sentinelles qui étaient de garde cette nuit-là, et poser des chevaux de frise sur la route du moulin."),
+      P("Du temps de gagné. Et un roi qui pend ses sentinelles devant tout le monde est un roi en colère. Il viendra moins prudent, ou plus nombreux.")
     ]),
     SI(e => d(e).prepAction === "anselme", [
       SI(e => d(e).anselmeDose === "carte", [
-        N("De Varenne, les éclaireurs rapportent que Ferrand a envoyé une compagnie de cavaliers vers le nord, en direction de la plaine de Trières, « pour voir les chars ». Le reste de son armée n'a pas bougé."),
-        N("Mais une semaine plus tard, Anselme repasse le pont du moulin. Il s'arrête devant le poste de la Feldgendarmerie. Il demande à parler à l'Oberleutnant Stein, poliment, en ôtant son chapeau."),
+        N("D'après les éclaireurs, Ferrand a envoyé une compagnie de cavaliers vers le nord, vers la plaine de Trières. Le reste n'a pas bougé."),
+        N("Une semaine plus tard, Anselme repasse le pont du moulin. Il s'arrête au poste de la Feldgendarmerie, enlève son chapeau, et demande poliment à voir l'Oberleutnant Stein."),
         ENTRE("marchandGermie", "neutre"),
-        D("marchandGermie", "neutre", "Le roi vous remercie pour la carte, Frau Oberleutnant. Elle était très belle. Il l'a fait encadrer. Il vous fait dire que ses officiers ont compté les wagons : il n'y a pas de voie ferrée jusqu'au portail de ce côté-ci."),
-        D("marchandGermie", "neutre", "Il n'est pas fâché. Il dit que c'était un bon essai. Il dit aussi qu'il ne faut plus lui envoyer de cartes."),
+        D("marchandGermie", "neutre", "Le roi vous remercie pour la carte, Frau Oberleutnant. Il la trouve très bien dessinée, il l'a gardée. Ses officiers ont seulement remarqué qu'il n'y a pas de voie ferrée qui mène au portail de ce côté."),
+        D("marchandGermie", "neutre", "Il m'a demandé de vous dire qu'il n'en voulait à personne. Et qu'à l'avenir, je ne lui rapporterai plus de cartes de Vermillon. Ce qui m'ennuie un peu, c'était une partie de mon commerce."),
         SORT("marchandGermie"),
-        P("J'en ai trop donné. Il a tout vérifié. Il a gagné du temps à son tour, celui que j'ai mis à préparer le mensonge.")
+        P("La carte était de trop. Une semaine de gagnée, pas plus, et maintenant il sait que je cherche à gagner du temps.")
       ], [
-        N("De Varenne, les éclaireurs rapportent que Ferrand a envoyé trois compagnies de cavaliers vers le nord, vers la plaine de Trières, et qu'il n'a pas encore bougé le reste. Il attend leur retour. Il veut savoir combien de chars il y a vraiment."),
-        P("Deux semaines, au moins, pour aller voir. Deux semaines pour revenir. Une phrase dans une auberge, et un roi prudent attend un mois. Le Gouverneur aurait ri. La Direktorin le notera.")
+        N("D'après les éclaireurs, Ferrand a envoyé trois compagnies de cavaliers vers la plaine de Trières, et garde le reste de son armée à Varenne. Il attend leur retour pour savoir combien de chars il y a vraiment."),
+        P("Deux semaines aller, deux semaines retour. Un mois de gagné pour une conversation d'ivrognes dans une auberge.")
       ])
     ]),
     SI(e => d(e).prepAction === "lettre", [
-      N("Le 3 avril, un héraut de Germie se présente au pont du moulin, avec une escorte de six lances et un drapeau blanc. Il porte une lettre scellée de vert, pour l'Oberleutnant Stein et la duchesse ensemble."),
-      N(e => "« Je me souviens de l'hiver. Je me souviens du roi de Reyon. " + (d(e).lettreSceau ? "Je me souviens aussi d'une jeune fille qui l'a regardé passer sans baisser les yeux. " : "") + "Je viendrai quand même, parce que le monde change et que je ne veux pas qu'il change sans moi. Mais je ne brûlerai pas Vermillon. Je ne veux pas de ruines : je veux un duché. — F. »"),
-      P("Il vient. Il le dit d'avance, ce qu'aucun roi ne fait. Il veut que la vallée sache qu'il épargnera ceux qui ne se battront pas. C'est une lettre pour nous. C'est surtout une lettre pour les barons.")
+      N("Le 3 avril, un héraut de Germie se présente au pont du moulin, escorté de six lances, avec un drapeau blanc. Il apporte une lettre au sceau vert, adressée à l'Oberleutnant Stein et à la duchesse ensemble."),
+      N(e => "« Je n'ai oublié ni l'hiver ni le roi de Reyon. " + (d(e).lettreSceau ? "Ni la jeune fille qui l'a regardé partir sans baisser les yeux. " : "") + "Je viendrai pourtant, parce que les choses changent dans la plaine et que je ne veux pas rester à l'écart. Je n'ai pas l'intention de brûler Vermillon. C'est un duché que je veux, pas des ruines. — F. »"),
+      P("Il prévient de sa venue. Et il veut que tout le duché sache qu'il épargnera ceux qui ne se battent pas. Cette lettre-là va circuler chez les barons avant la fin de la semaine.")
     ]),
     SI(e => d(e).prepAction === "rien", [
-      N("De Varenne, les éclaireurs rapportent que Ferrand a fini de rassembler son armée. Douze mille hommes, peut-être treize. Des chariots d'échelles et de béliers. Il attend que les routes sèchent. Elles sèchent."),
-      P("Je n'ai rien tenté. Je n'ai rien perdu. Il arrivera à l'heure qu'il a choisie, avec tout ce qu'il a. C'est ce qu'on appelle tenir.")
+      N("D'après les éclaireurs, Ferrand a fini de rassembler son armée. Douze mille hommes, peut-être treize. Des chariots d'échelles et deux béliers. Il attend que les routes soient sèches, et elles sèchent."),
+      P("Il viendra au moment qu'il aura choisi, avec tout ce qu'il a. Moi aussi, j'ai encore tout ce que j'avais.")
     ]),
     ENTRE("karl", "neutre"),
-    N("Karl entre dans la salle radio, un papier à la main : son propre rapport, prêt, plié en trois. Il le pose à côté de celui d'Adelheid, sans le lui montrer."),
-    D("karl", "neutre", e => "J'ai fait le tour du gisement ce matin. " + ({ gisement: "Les casemates sont bonnes. Un chevalier ne passera pas. Mais si Ferrand vient avec des sapeurs et de la poudre, il faudra tenir les réservoirs, pas les casemates.", gue: "Le gisement est nu, mais il n'y a plus qu'une route pour y arriver, et elle passe sous nos fusils. Votre gué miné, c'est le meilleur investissement de la vallée. Pour cette année. Les enfants qui iront se baigner dans dix ans le paieront.", col: "Le gisement est nu. Le col est bon. Si la ligne tient, il ne verra pas le pétrole. Si elle cède, il le verra tout de suite." }[d(e).prepGenie] || "")),
-    D("karl", "neutre", e => ({ troupes: "Vous m'avez laissé commander. Je l'ai écrit. Vous m'avez contredit deux fois. Je l'ai écrit aussi. Vous aviez raison une fois sur deux.", "etat-major": "Vous avez lu toutes mes notes. Je l'ai écrit. Je n'aurais pas cru.", gisement: "Vous m'avez mis aux puits. J'y suis resté. Je l'ai écrit. Ce que j'ai vu depuis les puits, je l'ai écrit aussi." }[d(e).karlRole] || "")),
-    D("karl", "neutre", "Et je vais vous dire une chose que je n'ai pas écrite. La duchesse a fait du bon travail. Je ne l'ai pas compté, puisque je ne le commande pas. Mais je l'ai regardé."),
+    N("Karl monte à la salle radio avec son propre rapport, plié en trois. Il le pose sur la table, à côté de celui d'Adelheid, sans le lui montrer."),
+    D("karl", "neutre", e => "J'ai fait le tour du gisement ce matin. " + ({ gisement: "Les casemates sont bonnes, aucun cavalier n'y entrera. Mais s'il vient avec des sapeurs et de la poudre, ce sont les réservoirs qu'il faudra tenir, pas les casemates.", gue: "Il n'y a pas de défense au gisement, mais on ne peut plus y arriver que par une route, et elle est sous nos fusils. Pour cette année, votre gué miné est ce qu'on a fait de plus utile. Dans dix ans, on en reparlera.", col: "Il n'y a personne au gisement, tout est au col. Si la ligne tient, il ne verra jamais les puits. Si elle cède, il y sera en une demi-journée." }[d(e).prepGenie] || "")),
+    D("karl", "neutre", e => ({ troupes: "Vous m'avez laissé les troupes. Vous m'avez contredit deux fois. Une fois, vous aviez raison. C'est dans mon rapport.", "etat-major": "Vous avez lu toutes mes notes, et vous en avez suivi à peu près la moitié. C'est dans mon rapport.", gisement: "J'ai passé cinq semaines aux puits. J'y ai vu passer beaucoup de choses. C'est dans mon rapport." }[d(e).karlRole] || "")),
+    D("karl", "neutre", "Une chose qui n'y est pas : la duchesse a fait du bon travail. Je ne le commande pas, je ne l'ai pas compté. Mais je suis allé voir le pré."),
     CHOIX([
       { t: "« C'est elle qui l'a fait. Pas moi. »", tag: "Elle", effets: { rel: { karl: 1 } }, suite: [
-        A("neutre", "C'est elle, Oberleutnant. Je ne lui ai rien dit."),
-        D("karl", "rireMoqueur", "Vous lui avez tout dit pendant sept ans. Cette année, vous vous êtes tue. C'est la dernière leçon, et la meilleure. Je l'écrirai, ça aussi : la Direktorin aime savoir qui a fabriqué quoi.")
+        A("neutre", "Je ne m'en suis pas mêlée. Tout ce que vous avez vu, c'est elle."),
+        D("karl", "rireMoqueur", "Vous ne vous en êtes pas mêlée cette année. Les sept années d'avant, si. La Direktorin voudra savoir d'où ça vient, croyez-moi.")
       ] },
       { t: "« Notez-le. La Direktorin voudra le savoir. »", tag: "Le noter", effets: { colonie: 1 }, suite: [
-        A("neutre", "Écrivez-le, Oberleutnant. Elle voudra savoir ce que vaut le duché, pas seulement ce que vaut la garnison."),
-        D("karl", "neutre", "Elle le sait déjà. Mais elle voudra savoir que nous l'avons vu.")
+        A("neutre", "Ajoutez-le. Elle voudra savoir ce que vaut l'armée du duché, pas seulement la nôtre."),
+        D("karl", "neutre", "Elle a sûrement déjà ses informations. Mais d'accord, je l'ajoute.")
       ] },
       { t: "« Vous craignez qu'elle soit trop bonne. »", tag: "Le piquer", effets: { traits: { lucidite: 0.5 }, rel: { karl: -1 } }, suite: [
-        A("neutre", "Vous craignez qu'elle soit trop bonne. Une duchesse qui sait lever une armée, un jour, saura contre qui la lever."),
-        D("karl", "neutre", "Je ne crains rien, Stein. Je constate. Le jour où elle la lèvera contre nous, j'aimerais que ce soit vous qui deviez l'en empêcher. Ce sera plus intéressant à lire.")
+        A("neutre", "Ça vous inquiète. Une duchesse capable de lever une armée pourra en lever une contre nous."),
+        D("karl", "neutre", "Oui. Pas cette année. Le jour où ça arrivera, j'espère que je serai à la retraite, et que ce sera vous qui devrez vous en occuper.")
       ] }
     ]),
     SORT("karl"),
@@ -61,43 +61,43 @@
   ]);
 
   LC.scene("c11r_rapport", { acte: 50, lieu: "etude", nomLieu: "L'étude, le rapport préparé", tenue: "colonie", nuit: true, garde: "faible", presents: [] }, [
-    N("Elle écrit le rapport d'avance, la nuit du 4. Il partira quand la Direktorin le demandera, si elle le demande. Elle l'écrit comme si elle allait le lire ce soir."),
-    N(e => "« Moyens de la Colonie au sud : trente-deux hommes, soixante-huit pionniers, un Panzer IV, deux MG42, un lance-flammes. " + ({ gisement: "Le gisement est bétonné : quatre casemates, les réservoirs enterrés.", gue: "Le gué de la Sorne est miné, le pont du moulin détruit : Germie ne peut plus passer que par le col.", col: "Le col de Sarre est fermé par une ligne de fossés et de barbelés." }[d(e).prepGenie] || "") + " »"),
-    N(e => "« Le char est " + ({ gisement: "enterré au gisement", chateau: "derrière la porte du château", reserve: "caché dans la forêt de Malvau, en réserve", col: "au col, derrière la ligne" }[d(e).prepChar] || "en place") + ". Les hommes : " + ({ gisement: "tous au gisement", partage: "moitié au gisement, moitié au château", mobile: "vingt au gisement, douze en section mobile" }[d(e).prepSoldats] || "") + ". »"),
-    N(e => "« Action préalable : " + ({ raid: "raid sur les greniers de Varenne. Retard estimé de l'ennemi : " + (d(e).raidResultat === "complet" ? "trois semaines. Une perte." : "deux semaines. Aucune perte."), anselme: "désinformation par le cartographe Anselme. " + (d(e).anselmeDose === "carte" ? "Découverte. Gain nul." : "Retard estimé : un mois."), lettre: "lettre au roi Ferrand. Réponse reçue : il viendra, il dit qu'il épargnera la vallée.", rien: "aucune. Toutes les forces conservées." }[d(e).prepAction] || "") + " »"),
-    N(e => { const a = A_(e); return "« Forces du duché, levées par la duchesse sans intervention de ma part : " + a.tenus + " fantassins, environ " + a.chevaliers + " chevaliers. Entraînement " + a.entrainement + ". Moral " + a.moral + ". Défenses : " + a.defenses + ". »"; }),
-    N(e => { const a = A_(e); return a.baronPris ? "« Le baron de Sorel, qui négociait avec Germie, a été démasqué par la duchesse et arrêté avant d'agir. »" : a.L === 1 ? "« Le baron de Sorel est retenu au château. Ses fils sont passés à Germie avec quarante lances. »" : "« Le baron de Sorel est passé à Germie avec cent vingt lances. Il a ouvert la route de l'est. »"; }),
-    SI(e => d(e).prepArmes === "quarante", [N("« Quarante médiévaux armés de fusils de la Colonie, sous le commandement du capitaine. Liste nominative en annexe. »")]),
+    N("La nuit du 4, elle écrit son rapport à l'avance. Il partira quand la Direktorin le demandera. Elle le rédige comme s'il devait être lu le soir même."),
+    N(e => "« Moyens de la Colonie au sud : trente-deux hommes, soixante-huit pionniers, un Panzer IV, deux MG42, un lance-flammes. " + ({ gisement: "Le gisement est bétonné : quatre casemates, réservoirs enterrés.", gue: "Le gué de la Sorne est miné, le pont du moulin détruit ; l'ennemi ne peut passer que par le col.", col: "Le col de la Sarre est fermé par une ligne de fossés et de barbelés." }[d(e).prepGenie] || "") + " »"),
+    N(e => "« Le char est " + ({ gisement: "enterré au gisement", chateau: "derrière la porte du château", reserve: "caché en réserve dans la forêt de Malvau", col: "au col, derrière la ligne" }[d(e).prepChar] || "en place") + ". Infanterie : " + ({ gisement: "tous les hommes au gisement", partage: "moitié au gisement, moitié au château", mobile: "vingt hommes au gisement, douze en section mobile" }[d(e).prepSoldats] || "") + ". »"),
+    N(e => "« Action préalable : " + ({ raid: "raid sur les greniers de Varenne. Retard estimé de l'ennemi : " + (d(e).raidResultat === "complet" ? "trois semaines. Un tué (Gefreiter Brückner)." : "deux semaines. Aucune perte."), anselme: "désinformation par l'intermédiaire du cartographe Anselme. " + (d(e).anselmeDose === "carte" ? "Découverte par l'ennemi. Retard obtenu : une semaine environ." : "Retard estimé : un mois."), lettre: "lettre au roi Ferrand. Réponse : il viendra, et dit vouloir épargner la vallée.", rien: "aucune. Toutes les forces sont conservées pour la défense." }[d(e).prepAction] || "") + " »"),
+    N(e => { const a = A_(e); return "« Forces du duché, levées par la duchesse sans intervention de ma part : " + a.tenus + " fantassins, environ " + a.chevaliers + " chevaliers. Entraînement : " + a.entrainement + ". Moral : " + a.moral + ". Défenses : " + a.defenses + ". »"; }),
+    N(e => { const a = A_(e); return a.baronPris ? "« Le baron de Sorel, en correspondance avec Germie, a été découvert par la duchesse et arrêté avant d'avoir agi. »" : a.L === 1 ? "« Le baron de Sorel est retenu au château. Ses fils sont passés à Germie avec quarante lances. »" : "« Le baron de Sorel est passé à Germie avec cent vingt lances. La route de l'est est ouverte. »"; }),
+    SI(e => d(e).prepArmes === "quarante", [N("« Quarante hommes du duché ont reçu des fusils de la Colonie, sous les ordres du capitaine. Liste nominative et numéros des armes en annexe. »")]),
     SI(e => d(e).prepArmes === "garde", [N("« La garde de la duchesse, douze hommes, a reçu des fusils de la Colonie. Liste nominative en annexe. »")]),
-    N("Elle s'arrête au bas de la page. Il reste ce que la Direktorin appelle l'insignifiant."),
+    N("Elle arrive au bas de la page. Il reste ce que la Direktorin appelle « l'insignifiant », et qu'elle exige quand même."),
     CHOIX([
       { t: "Écrire aussi la nuit sur le chemin de ronde. Ce qu'Alexandra a dit. Ce qu'elle-même a fait.", tag: "Tout", effets: { colonie: 2, alexandra: -1, drapeaux: { rapport11: "tout" } }, suite: [
-        N("Elle l'écrit. « La duchesse s'estime désormais mon égale. Elle a raison sur le plan militaire. Je lui ai répondu… » Elle écrit aussi ce qu'elle a répondu. Ça prend trois lignes. Elle les relit quatre fois."),
-        P("La Direktorin le saura de toute façon. Elle sait toujours. Je préfère qu'elle le lise de ma main.")
+        N("Elle ajoute un paragraphe : la conversation sur le chemin de ronde, ce que la duchesse a dit, ce qu'elle-même a répondu. Elle le réécrit deux fois pour enlever les adjectifs."),
+        P("Si je ne l'écris pas et qu'elle l'apprend autrement, elle se demandera pourquoi je l'ai omis. Je préfère qu'elle n'ait pas à se le demander.")
       ] },
       { t: "S'arrêter là. Le reste ne regarde personne.", tag: "S'arrêter", effets: { alexandra: 1, soupcons: 2, drapeaux: { rapport11: "mission" } }, suite: [
-        P("Elle me dira que je ne lui ai pas tout dit. Je le sais. Il y a des nuits qui n'entrent pas dans un rapport, même avec une bonne écriture.")
+        N("Elle signe au bas de la page, plie la feuille et la range dans le tiroir."),
+        P("Elle me reprochera ce qui manque. Une conversation sur un rempart, ce n'est pas un renseignement militaire.")
       ] }
     ]),
     ALLER("c11r_aube")
   ]);
 
   LC.scene("c11r_aube", { acte: 50, lieu: "remparts-hiver", nomLieu: "Le chemin de ronde, l'aube du 5 avril", tenue: "colonie", garde: "forte", presents: [] }, [
-    N("L'aube du 5 avril. Les routes ont séché la veille. Les bûchers des trois crêtes sont prêts. Les hommes qui les gardent ont froid et ne dorment pas."),
-    N(e => "Au gisement, " + ({ gisement: "les casemates fument doucement : les hommes y font du café sur des réchauds.", gue: "les puits tournent toujours. On a donné l'ordre de ne pas les arrêter tant que personne n'est en vue.", col: "il n'y a presque personne. Tout est au col." }[d(e).prepGenie] || "") + " Les réservoirs sont pleins."),
+    N("L'aube du 5 avril. Les routes ont fini de sécher la veille. Sur les trois crêtes, les bûchers sont prêts ; ceux qui les gardent n'ont pas dormi."),
+    N(e => "Au gisement, " + ({ gisement: "il sort un peu de fumée des casemates : les hommes se font du café sur des réchauds.", gue: "les pompes tournent toujours. Ordre de ne pas les arrêter tant que l'ennemi n'est pas en vue.", col: "il ne reste presque personne. Tout le monde est au col." }[d(e).prepGenie] || "") + " Les réservoirs sont pleins."),
     SI(vivant, [
       ENTRE("licht", "neutre"),
       EFFETS({ drapeaux: { lichtCasque: true, lichtCalot: false } }),
-      N(e => "Licht monte sur le chemin de ronde avant de rejoindre " + ({ gisement: "son char, enterré au gisement", chateau: "son char, derrière la porte", reserve: "son char, dans la forêt", col: "son char, au col" }[d(e).prepChar] || "son char") + ". Il a déjà son casque d'écoute autour du cou, le laryngophone sur la gorge. Il dit bonjour à sa sœur. Puis il regarde vers l'aile du logis."),
-      D("licht", "neutre", "Tu lui diras que je suis passé. Elle dort, je crois. C'est bien qu'elle dorme."),
-      A("neutre", "Elle ne dort pas. Elle est à sa fenêtre, depuis une heure. Elle te regarde en ce moment."),
-      N("Licht se retourne. Il lève la main vers la fenêtre éclairée. Il ne voit rien dans la vitre. Il garde la main levée quand même un moment."),
+      N(e => "Licht monte sur le chemin de ronde avant de rejoindre " + ({ gisement: "son char, enterré au gisement", chateau: "son char, derrière la porte", reserve: "son char, dans la forêt", col: "son char, au col" }[d(e).prepChar] || "son char") + ". Il a déjà le casque d'écoute autour du cou. Il dit bonjour à sa sœur, puis jette un coup d'œil vers l'aile du logis."),
+      D("licht", "neutre", "Tu lui diras que je suis passé ? Elle dort sûrement."),
+      A("neutre", "Elle ne dort pas. Il y a de la lumière à sa fenêtre depuis quatre heures."),
+      N("Licht se retourne et lève la main vers la fenêtre. Avec le reflet sur la vitre, il ne voit pas si quelqu'un répond. Il attend un peu, puis redescend."),
       EFFETS({ fn: rom("romLicht", 0.3) }),
       SORT("licht")
     ]),
-    P(e => "Tout est en place. Le béton, les mines, les hommes, le grain, " + (A_(e).tenus) + " piques dans le pré. Tout ce que la Colonie m'a laissé, et tout ce que je lui ai appris. Il n'y a plus rien à préparer."),
-    P("Je ne sais pas si ça suffira. Je sais que je ne pouvais pas faire autrement, ni elle. C'est peut-être ça, être prête."),
-    N("Sur la crête de l'est, quelqu'un allume une pipe. Ce n'est pas un signal. De loin, ça y ressemble. Toute la vallée retient son souffle pendant trois secondes, puis recommence à respirer."),
+    P(e => "Le béton, les mines, les hommes, le grain, " + A_(e).tenus + " piques dans le pré. Il n'y a plus rien à préparer. Si quelque chose manque, c'est trop tard pour le faire."),
+    N("Sur la crête de l'est, quelqu'un allume une pipe. De loin, la petite lueur ressemble à un début de feu. Sur les remparts, tout le monde s'est tourné vers elle, puis la lueur s'éteint et chacun reprend ce qu'il faisait."),
     N("Les bûchers ne sont pas encore allumés."),
     EFFETS({ drapeaux: { fin11: "radical" } }),
     FIN()

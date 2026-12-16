@@ -28,89 +28,81 @@
   ]);
 
   LC.scene("c11r_radio", { acte: 46, lieu: "station-radio", nomLieu: "La tour est, la salle radio, fin février", tenue: "colonie", garde: "forte", presents: [], pointReprise: true }, [
-    N("Fin février. La neige tient encore sur les crêtes, mais elle a quitté les chemins du fond de la vallée. Les ornières gèlent la nuit et dégèlent à midi."),
-    N("Depuis trois semaines, la radio de Trières ne transmet presque plus rien. Des indicatifs, des accusés de réception, des heures. Pas une phrase complète."),
-    P("Quand une administration se tait, ce n'est pas qu'elle n'a rien à dire. C'est qu'elle n'a plus le temps de le dire."),
-    N("Le 27, à six heures du soir, l'opérateur se lève d'un coup de sa chaise. Un appel prioritaire, chiffré, pour l'Oberleutnant Stein. En personne. Pas de copie."),
+    N("Fin février. Il reste de la neige sur les crêtes ; au fond de la vallée, les chemins ont dégelé et les charrettes s'enfoncent jusqu'au moyeu."),
+    N("Depuis trois semaines, Trières n'envoie presque plus rien par radio. Des indicatifs, des accusés de réception, l'heure. L'opérateur a cessé de tout recopier dans le cahier."),
+    N("Le 27, vers six heures du soir, il appelle Adelheid dans l'escalier. Un message prioritaire, chiffré, avec la mention « en personne »."),
     ENTRE("karl", "neutre"),
-    N("Karl est déjà là. Il a enlevé son écharpe il y a dix jours ; il garde le bras gauche contre lui quand il ne pense pas à le bouger. Il ne demande pas pourquoi l'appel n'est pas pour lui."),
-    N("L'opérateur tend le casque à Adelheid. Il y a du souffle, un sifflement, puis une voix, très proche, comme si elle parlait dans la pièce."),
-    V("La Direktorin Achenhaus", "Oberleutnant Stein. Écoutez sans m'interrompre. Je n'ai que quatre minutes de fenêtre."),
-    V("La Direktorin Achenhaus", "Les royaumes, les duchés et les comtés qui bordent la Colonie ont appris ce qui s'est passé à Trières. Ils ont vu nos chars brûler. Ils ont compté nos morts mieux que nous."),
-    V("La Direktorin Achenhaus", "Ils ont peur de ce que nous serons dans un an. Ils ont compris que nous ne l'étions plus aujourd'hui. Ils ont formé une coalition. D'après mes renseignements, quatre-vingt-dix mille hommes se mettent en marche vers la plaine de Trières, par trois routes."),
-    N("L'opérateur a cessé d'écrire. Karl regarde le sol."),
-    V("La Direktorin Achenhaus", "Je défendrai Trières. Je n'aurai personne à vous envoyer, et je ne vous demanderai personne."),
-    V("La Direktorin Achenhaus", "Autre chose. Germie n'est pas dans la coalition. Ferrand rassemble ses propres troupes à Varenne. Il ne vient pas m'aider à tenir la plaine : il attend de voir si je la tiens. S'il juge que non, il prendra le sud. Il commencera par Vermillon, parce que Vermillon a le pétrole."),
-    V("La Direktorin Achenhaus", "Mes ordres. Défendre le pétrole et les intérêts de la Colonie dans la région. La méthode m'est indifférente. Vous avez l'autonomie complète, et le commandement de toutes les troupes de la Colonie au sud. Toutes."),
-    N("Elle laisse une seconde de silence sur ce dernier mot. Karl relève les yeux."),
-    V("La Direktorin Achenhaus", "Ne décevez ni moi, ni le Reich, ni le Leader. Tenez, ou conquérez. J'attends votre rapport quand j'en aurai fini de mon côté. Fin."),
-    N("Le sifflement revient. Puis plus rien. L'opérateur coupe la fréquence sans qu'on le lui demande."),
-    P("Quatre-vingt-dix mille. Trières a eu mille quatre cents morts et sept mille blessés il y a trois mois. Elle ne me dit pas qu'elle a peur. Elle me dit qu'elle ne m'enverra personne. C'est la même phrase."),
+    N("Karl est déjà dans la salle, à lire les relevés de la semaine. Il ne porte plus l'écharpe depuis dix jours, mais il évite encore de lever le bras gauche. Il pose les feuilles et ne sort pas."),
+    N("L'opérateur tend le casque. Du souffle, un sifflement qui monte et descend, puis une voix assez nette pour qu'on l'entende un peu dans la pièce."),
+    V("La Direktorin Achenhaus", "Oberleutnant Stein. J'ai quatre minutes de fenêtre, ne m'interrompez pas."),
+    V("La Direktorin Achenhaus", "Les royaumes, les duchés et les comtés autour de la Colonie ont su ce qui s'est passé à Trières cet hiver. Ils se sont entendus. D'après mes renseignements, environ quatre-vingt-dix mille hommes se mettent en route vers la plaine, par trois routes au moins."),
+    V("La Direktorin Achenhaus", "Je défends la plaine avec ce que j'ai. Je ne peux rien vous envoyer, ni hommes ni munitions, et je ne pourrai pas avant d'en avoir fini."),
+    V("La Direktorin Achenhaus", "Germie ne fait pas partie de la coalition. Ferrand rassemble des troupes à Varenne pour son propre compte. S'il pense que la plaine va tomber, il prendra le duché de Vermillon, et le gisement avec."),
+    V("La Direktorin Achenhaus", "Vos ordres : défendre le pétrole et les intérêts de la Colonie dans la région, par la méthode que vous jugerez bonne. Vous avez l'autonomie, et le commandement de toutes les troupes de la Colonie présentes dans la région."),
+    V("La Direktorin Achenhaus", "Ne décevez ni moi, ni le Reich, ni le Leader. Tenez ou conquérez. J'attends le rapport quand j'aurai fini de mon côté. Fin."),
+    N("Le sifflement reprend. L'opérateur attend encore une minute, la main sur le bouton, puis il coupe."),
+    N("Karl a entendu « toutes les troupes ». Il reprend ses feuilles, les remet en ordre, et ne dit rien tant que l'opérateur est dans la pièce."),
+    P("Quatre-vingt-dix mille. Trières a perdu quatorze chars sur trente-deux cet hiver. Si elle a pris le temps de m'appeler moi, c'est qu'il n'y a plus personne d'autre au sud à qui donner l'ordre."),
     ALLER("c11r_karl")
   ]);
 
   LC.scene("c11r_karl", { acte: 46, lieu: "station-radio", nomLieu: "La tour est, après la radio", tenue: "colonie", garde: "forte", presents: [] }, [
     ENTRE("karl", "neutre"),
-    N("L'opérateur sort fumer. Il a compris qu'il n'avait rien à faire dans la pièce pour les minutes qui viennent."),
-    D("karl", "neutre", "Toutes les troupes du sud. Elle a dit toutes. Elle savait que j'étais là. Elle sait toujours qui est dans la pièce."),
-    A("neutre", "Vous êtes confirmé dans votre grade, Oberleutnant. Elle ne vous a rien retiré."),
-    D("karl", "rireMoqueur", "Elle m'a retiré la seule chose qui compte cette année. Le commandement. Avec beaucoup d'élégance : sans le dire, devant un opérateur radio."),
-    D("karl", "neutre", "Je ne vais pas me plaindre, Stein. Je comprends le calcul. Vous connaissez le duché, la duchesse, les barons. Je connais les chars et les fossés. Elle a besoin des deux. Elle a choisi de mettre au-dessus celui qu'elle peut le moins remplacer."),
-    D("karl", "neutre", "Et elle a mis au-dessous celui qui la surveillera. Ça aussi, c'est un calcul."),
-    P("Il a raison sur les deux points. Il n'a pas besoin que je le lui confirme."),
-    D("karl", "neutre", "Alors. Qu'est-ce que vous faites de moi ?"),
+    N("L'opérateur prend son paquet de cigarettes et descend. Karl attend que la porte du bas ait claqué."),
+    D("karl", "neutre", "Je commandais la garnison du sud depuis quatre ans. Depuis six heures, c'est vous. Elle aurait pu m'appeler, je suis dans la même tour."),
+    A("neutre", "Elle ne vous a pas retiré votre grade."),
+    D("karl", "neutre", "Non. Elle a fait ça proprement, je le reconnais. Vous parlez aux barons, vous connaissez la duchesse, vous avez la confiance de Berlin depuis l'automne. Moi, j'ai été blessé, et je suis l'homme qui voulait garder la fille du Duc en otage. Ce n'est pas un mauvais choix, de son point de vue."),
+    D("karl", "neutre", "Bon. Je ne vais pas faire la tête pendant six semaines, on n'a pas le temps. Qu'est-ce que vous voulez faire de moi ?"),
     CHOIX([
       { t: "« Vous gardez les troupes. Je décide où elles vont, vous décidez comment elles y vont. »", tag: "Partager", effets: { rel: { karl: 2 }, colonie: 1, drapeaux: { karlRole: "troupes" } }, suite: [
-        A("neutre", "Vous gardez le commandement des troupes, Oberleutnant. Je fixe les objectifs. Vous fixez la manière. Si nous ne sommes pas d'accord, c'est moi qui tranche, et je l'écris."),
-        D("karl", "neutre", "C'est raisonnable. C'est même ce que j'aurais proposé, à votre place, pour me tenir tranquille."),
-        D("karl", "neutre", "Je vous préviens quand même : quand vous trancherez contre moi, je l'écrirai aussi. Séparément."),
-        A("neutre", "Je n'en attendais pas moins.")
+        A("neutre", "Vous gardez le commandement des troupes. Je fixe les objectifs, vous décidez comment on les atteint. Quand on n'est pas d'accord, je tranche, et je mets la décision par écrit."),
+        D("karl", "neutre", "Ça me va. Si vous tranchez contre moi, je mettrai aussi mon avis par écrit, à côté du vôtre. Qu'elle puisse comparer après."),
+        A("neutre", "Faites.")
       ] },
       { t: "« Vous serez mon chef d'état-major. Vous proposez, je décide. Tout passe par moi. »", tag: "Garder la main", effets: { rel: { karl: -1 }, traits: { discipline: 0.5 }, drapeaux: { karlRole: "etat-major" } }, suite: [
-        A("neutre", "Chef d'état-major. Vous préparez, vous proposez, vous me présentez deux options quand il y en a deux. Je décide. Les ordres partent sous ma signature."),
-        D("karl", "mepris", "Vous allez me faire écrire des notes."),
-        A("neutre", "De bonnes notes. Vous les écrivez mieux que moi."),
-        D("karl", "neutre", "…C'est vrai. Très bien. Vous aurez vos notes, Oberleutnant. Et le jour où vous ne les lirez pas, vous l'aurez aussi par écrit.")
+        A("neutre", "Vous serez mon chef d'état-major. Vous préparez, vous me présentez les options, je décide. Les ordres partent sous ma signature."),
+        D("karl", "mepris", "Donc j'écris des notes."),
+        A("neutre", "Vous connaissez les MG et les fossés mieux que moi. J'ai besoin de vos notes. Je n'ai pas besoin de deux chefs."),
+        D("karl", "neutre", "…D'accord. Vous les aurez demain matin. Lisez-les en entier, je ne les écris pas pour les archives.")
       ] },
       { t: "« Si vous préférez rester à part, je ne vous en voudrai pas. Le gisement a besoin d'un chef. »", tag: "L'éloigner", effets: { rel: { karl: -2 }, soupcons: 2, traits: { lucidite: 0.5 }, drapeaux: { karlRole: "gisement" } }, suite: [
-        A("neutre", "Le gisement a besoin de quelqu'un qui ne quitte pas les puits des yeux. Je vous le confie. Le reste, je le prends."),
-        D("karl", "neutre", "Vous m'envoyez garder des tuyaux. À huit kilomètres de toute décision."),
-        A("neutre", "Je vous envoie garder la seule chose que la Direktorin a nommée. Le pétrole. Si nous perdons tout le reste et que vous tenez les puits, elle dira que nous avons réussi."),
-        N("Karl la regarde longtemps. Il cherche le mépris dans la phrase. Il ne le trouve pas tout à fait, et ça l'agace davantage."),
-        D("karl", "neutre", "Bien joué. Vous m'éloignez en me donnant l'objectif principal. Je ne peux même pas refuser sans avoir l'air de mépriser les ordres de Berlin.")
+        A("neutre", "Prenez le gisement. Les puits, les réservoirs, les pionniers qui y travaillent. C'est la seule chose qu'elle a nommée. Le reste, je m'en occupe."),
+        D("karl", "neutre", "Huit kilomètres du château. Je ne verrai rien de ce que vous décidez."),
+        A("neutre", "Vous verrez ce qui compte pour Berlin. Si on perd tout sauf les puits, elle considérera qu'on a tenu."),
+        D("karl", "neutre", "C'est vrai, et c'est bien pour ça que je ne peux pas refuser. Très bien. Je prends le gisement. Je viendrai au château quand vous m'appellerez, pas avant.")
       ] }
     ]),
-    D("karl", "neutre", "Maintenant, comptons. Personne n'a envie de le faire, alors faisons-le tout de suite."),
+    D("karl", "neutre", "On fait l'inventaire demain matin, à sept heures. Je veux savoir combien on a de cartouches avant de parler de quoi que ce soit."),
     SORT("karl"),
     ALLER("c11r_inventaire")
   ]);
 
   LC.scene("c11r_inventaire", { acte: 46, titre: "L'Inventaire", lieu: "cour-hiver", nomLieu: "La cour du château, le lendemain matin", tenue: "colonie", garde: "forte", presents: [] }, [
-    N("Le lendemain, à sept heures, Adelheid fait le tour de ce que la Colonie possède encore au sud. Il fait froid. Karl marche à côté d'elle avec un carnet. Il lit à voix haute ; elle compte avec lui."),
+    N("Le lendemain, à sept heures, ils font le tour de ce qui reste à la Colonie dans le sud. Karl lit à voix haute dans son carnet ; Adelheid vérifie sur place, caisse par caisse."),
     ENTRE("karl", "neutre"),
-    D("karl", "neutre", "Infanterie. Les douze hommes de la colonne de la Direktorin, et vingt de l'ancienne garnison. Trente-deux. Trois sous-officiers. Deux mitrailleuses MG42, quatre mille cartouches pour elles."),
-    D("karl", "neutre", "Le génie. Une compagnie de pionniers, arrivée en novembre pour le chantier du gisement et restée faute d'ordre contraire. Soixante-huit hommes. Ils savent creuser, couler du béton, poser des mines et faire sauter un pont. Ils tirent mal."),
-    D("karl", "neutre", "Soixante mines antichars dans leur dépôt. Douze tonnes de ciment. Du fil de fer barbelé pour deux kilomètres, si on le pose serré."),
-    D("karl", "neutre", "Un lance-flammes, avec trois charges. Celui qu'on a ramené de Trières. Il marche."),
+    D("karl", "neutre", "Infanterie : les douze hommes venus avec la colonne de la Direktorin, et vingt de l'ancienne garnison. Trente-deux, dont trois sous-officiers. Deux MG42, quatre mille cartouches pour elles, un peu moins de deux cents par fusil."),
+    D("karl", "neutre", "Une compagnie de pionniers. Ils sont arrivés en novembre pour le chantier du gisement, et personne ne les a rappelés. Soixante-huit hommes. Ils savent creuser, couler du béton, poser des mines, faire sauter un pont. Au tir, ils sont mauvais."),
+    D("karl", "neutre", "Dans leur dépôt : soixante mines antichars, douze tonnes de ciment, du barbelé pour deux kilomètres environ."),
+    D("karl", "neutre", "Le lance-flammes ramené de Trières, avec trois charges. Il a été révisé en janvier."),
     SI(vivant, [
-      D("karl", "neutre", "Un char. Le Panzer IV de votre frère, avec son équipage. Le plein, et quatre-vingts obus. Quand ils seront tirés, il n'y en aura pas d'autres."),
+      D("karl", "neutre", "Le Panzer IV de votre frère, avec son équipage. Le plein, et quatre-vingts obus. On n'en recevra pas d'autres."),
       ENTRE("licht", "neutre"),
-      N("Licht est debout sur la plage arrière du char, garé contre le mur des écuries. Il a les mains noires de graisse. Il salue sa sœur, puis Karl, dans cet ordre. Karl le remarque."),
-      D("licht", "neutre", "Le moteur tiendra, Oberleutnant. Les chenilles aussi. Ce qui ne tiendra pas, c'est le carburant si on le promène trop. Deux cents kilomètres, peut-être, en tout. Après, c'est un blockhaus."),
+      N("Licht est debout sur la plage arrière, le char garé contre le mur des écuries, les mains noires jusqu'aux poignets. Il salue Karl, puis sa sœur."),
+      D("licht", "neutre", "Le moteur et les chenilles, ça ira. Le problème, c'est l'essence. Si on le fait rouler partout, on a deux cents kilomètres, à peu près. Après il ne bouge plus."),
       SORT("licht")
     ], [
-      D("karl", "neutre", "Un char. Le Panzer IV qu'on a envoyé avec la colonne, et un équipage qui n'a jamais vu Vermillon. Le plein, et quatre-vingts obus. Quand ils seront tirés, il n'y en aura pas d'autres."),
-      P("Le char de Licht devait venir avec lui. Il est venu sans lui. On a repeint le numéro de la tourelle.")
+      D("karl", "neutre", "Le Panzer IV envoyé avec la colonne, et un équipage de Trières qui ne connaît pas la vallée. Le plein, et quatre-vingts obus. On n'en recevra pas d'autres."),
+      P("C'est le char qui devait revenir avec Licht. On a repeint le numéro sur la tourelle.")
     ]),
-    D("karl", "neutre", "Un camion. Une voiture. Le fusil à lunette. La radio, qui ne servira plus qu'à écouter."),
-    D("karl", "neutre", "En face, Ferrand aura entre dix et quinze mille hommes, selon ce qu'il ose dégarnir chez lui. Des chevaliers bien montés, de l'infanterie qui a battu Reyon, et des ingénieurs qui savent faire des sièges. Il a eu trois ans pour nous regarder faire."),
+    D("karl", "neutre", "Un camion, une voiture, le fusil à lunette. La radio, qu'on n'utilisera plus que pour écouter Trières."),
+    D("karl", "neutre", "En face, Ferrand. Entre dix et quinze mille hommes, ça dépend de ce qu'il ose retirer de ses frontières. De bons chevaliers, de l'infanterie qui a battu Reyon, et des ingénieurs de siège. Il nous observe depuis trois ans, il sait ce que fait un char."),
     A("neutre", "Et le duché ?"),
-    D("karl", "neutre", "Le duché, c'est l'affaire de la duchesse. Je ne compte pas ce que je ne commande pas."),
-    P(e => "Moi, si. Je compte tout. " + (ducMort(e) ? "Sophie est duchesse depuis l'hiver du siège. Elle lèvera ses hommes elle-même." : "Le Duc lui a laissé la levée. Il dit qu'elle compte mieux que lui.") + " Je ne lui dirai pas comment faire. Je verrai ce qu'elle a retenu."),
-    N("Ils s'arrêtent devant le dépôt du génie. Le lieutenant des pionniers attend dehors, devant les caisses de mines rangées sous une bâche. Un homme de trente ans, maigre, qui a l'air de ne jamais avoir chaud."),
+    D("karl", "neutre", "La levée du duché, c'est l'affaire de la duchesse. Je n'ai pas les chiffres et je ne les commande pas."),
+    P(e => (ducMort(e) ? "Sophie est duchesse depuis le siège. La levée lui revient." : "Le Duc lui a confié la levée cet hiver.") + " Elle ne m'a rien demandé jusqu'ici. Je ne vais pas aller lui dire comment faire."),
+    N("Devant le dépôt du génie, le lieutenant des pionniers les attend à côté des caisses de mines. Il a une trentaine d'années, le visage maigre, le col de sa capote remonté jusqu'aux oreilles."),
     ENTRE("officier", "neutre"),
-    D("officier", "neutre", "Frau Oberleutnant. Mes hommes peuvent faire beaucoup de choses en cinq semaines. Ils ne peuvent pas toutes les faire. Il faut me dire laquelle d'abord."),
-    D("officier", "neutre", "Le béton prend trois semaines pour sécher correctement. Les mines se posent en deux jours, mais on ne les repose pas : là où on les met, on ne passe plus. Et un pont qu'on fait sauter, il faut un an pour le rebâtir."),
+    D("officier", "neutre", "Frau Oberleutnant. En cinq semaines, mes hommes peuvent faire une chose correctement, ou trois à moitié. Je voudrais savoir laquelle avant de commander le sable."),
+    D("officier", "neutre", "Le béton, il lui faut trois semaines pour prendre. Les mines, on les pose en deux jours, mais après on ne passe plus à l'endroit, nous non plus. Et un pont, une fois sauté, c'est un an pour le refaire."),
     SORT("officier"), SORT("karl"),
     ALLER("c11r_genie")
   ]);

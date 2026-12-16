@@ -10,6 +10,7 @@ Ouvrir `index.html` dans un navigateur, de préférence en plein écran et à l'
 
 - Clic, Espace ou Entrée : ligne suivante. Les touches 1 à 9 choisissent une option.
 - Clic sur un personnage : il bouge (animation au hasard).
+- Son : musique, ambiances et bruitages, générés dans le navigateur. Bouton « Son » ou touche M pour couper ; volume de la musique dans le menu.
 - T : arbre des choix (reprendre à n'importe quel choix déjà atteint). Le bouton « Code » (écran titre ou menu) avec `Keogo811` débloque tout l'arbre.
 - H : historique (ou molette vers le haut). F : fiche d'Alexandra. A : lecture automatique. S : avance rapide jusqu'au prochain choix. Échap : menu.
 - La partie est sauvegardée au début de chaque scène. Un échec ramène au début du chapitre.
@@ -42,6 +43,7 @@ Les décors larges sont provisoires : la bande du haut aura plus tard ses propre
 | `docs/conception.md` | Règles du jeu, règles de l'univers, chapitres, embranchements prévus |
 | `data/ch1/` à `data/ch10/` | Les chapitres, scène par scène. Une ligne = un clic. On peut corriger un texte sans toucher au code. `outils/repliques.py` extrait toutes les répliques d'un chapitre et applique des corrections en lot. |
 | `data/distribution.js` | Qui est qui à l'écran : clé utilisée dans les scènes → portrait et nom affiché |
+| `js/son.js` | Le son, synthétisé (Web Audio) : musique générée par ambiance de lieu, fonds sonores, bruitages des `EFFET()` et de quelques mots de la narration |
 | `js/script.js` | Le petit langage des scènes : `N` narration, `P` pensée d'Adelheid, `A` Adelheid parle, `D` un personnage parle, `CHOIX`, `SI`, `ENTRE`, `SORT`… (mode d'emploi en tête du fichier) |
 | `js/arbre.js` | Arbre des choix : mémoire des choix d'une partie à l'autre, reprise à un choix précis |
 | `js/vn.js` | Moteur : lecture ligne par ligne, jauges, traits, drapeaux, échecs, sauvegarde, retour au début du chapitre |

@@ -1391,6 +1391,82 @@
     anims.drapeaux.forEach(({ x0, y0, w, h, fixe }) => drapeauColonie(a.set, x0, y0, w, h, t, !fixe));
   }
 
+  /* ---------- chapitre XI : la levée, Varenne, l'auberge ---------- */
+  // Le pré sous le château : la levée en rangs de piques, les bannières vermillon, le château sur sa butte.
+  DECORS['pre-levee'] = function (g) {
+    ciel(g, '#9aa8b8', '#b8c0c8', 30);
+    for (let x = 0; x < W; x++) { const h = 24 + Math.round(Math.sin(x / 19) * 2 + Math.sin(x / 6)); for (let y = h; y < 32; y++) g.set(x, y, '#6a7464'); }
+    // la butte et le château, à gauche
+    for (let x = 0; x < 110; x++) { const h = 20 + Math.round(Math.pow((x - 50) / 50, 2) * 12); for (let y = h; y < 34; y++) g.set(x, y, hash(x, y) % 4 ? '#5a6450' : '#4e5846'); }
+    g.rect(30, 6, 44, 16, '#6a6670'); g.rect(24, 2, 10, 20, '#5e5a64'); g.rect(70, 4, 10, 18, '#5e5a64');
+    for (let x = 24; x < 80; x += 4) g.rect(x, x < 34 || x >= 70 ? 0 : 4, 2, 2, '#5e5a64');
+    [[40, 10], [52, 10], [62, 12], [28, 8], [74, 9]].forEach(([x, y]) => g.rect(x, y, 2, 3, '#1c1a22'));
+    g.rect(47, 15, 6, 7, '#1c1a22'); g.rect(76, -2, 1, 6, '#3a2a1e'); g.rect(77, -2, 6, 4, '#a8302a');
+    // le pré, l'herbe de mars encore jaune
+    for (let y = 32; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 7 === 0 ? '#7a7448' : (hash(x, y) % 3 ? '#6a7046' : '#62683e'));
+    for (let y = 60; y < H; y++) for (let x = 0; x < W; x++) if (Math.abs(x - 40 - (y - 60) * 1.4) < 6) g.set(x, y, hash(x, y) % 3 ? '#6a5a40' : '#5e4e36');   // le chemin boueux
+    // les rangs : des hommes et des piques, par dizaines
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 26; i++) {
+      const x = 110 + i * 5 + (r % 2) * 2, y = 44 + r * 7, c = ['#5a4a36', '#4a4a50', '#6a5a44', '#3e3a34'][hash(i, r) % 4];
+      g.rect(x, y - 6, 2, 6, c); g.set(x, y - 7, '#c8a890'); g.set(x + 1, y - 7, '#b08e78');
+      g.rect(x + 2, y - 15, 1, 12, '#6a5232'); g.set(x + 2, y - 16, '#a8acb4');
+    }
+    // les bannières des fiefs, et celle de Vermillon devant
+    [[104, 30, '#a8302a', '#e0c060'], [160, 32, '#2e4a6a', '#e8e0d0'], [214, 30, '#5a3a5a', '#e0c060'], [130, 28, '#a8302a', '#e8e0d0']].forEach(([x, y, c1, c2]) => {
+      g.rect(x, y, 1, 18, '#3a2a1e'); g.rect(x + 1, y, 7, 9, c1); g.rect(x + 3, y + 3, 3, 3, c2);
+    });
+    // la table de l'intendance, les ballots
+    g.rect(20, 56, 26, 3, '#5a4430'); g.rect(22, 59, 2, 6, '#3a2a1c'); g.rect(42, 59, 2, 6, '#3a2a1c');
+    [[24, 54], [30, 53], [37, 54]].forEach(([x, y]) => g.rect(x, y, 4, 2, '#d8d0b8'));
+    foule(g, 4, 90, 70, 14, ['#5a4a36', '#6a5a44', '#4a4038']);
+  };
+
+  // Varenne la nuit : les quatre greniers de bois au bord de la rivière, le corps de garde éclairé, la lune.
+  DECORS['greniers-varenne'] = function (g) {
+    for (let y = 0; y < 34; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 97 === 0 ? '#c8c8d8' : (y < 16 ? '#0c0e1a' : '#121628'));
+    ell2(g, 214, 10, 5, 5, '#e8e6d0'); ell2(g, 216, 9, 4, 4, '#d4d2bc');
+    for (let x = 0; x < W; x++) { const h = 26 + Math.round(Math.sin(x / 17) * 3 + Math.sin(x / 5)); for (let y = h; y < 36; y++) g.set(x, y, '#0a0c12'); }   // collines
+    for (let y = 36; y < 58; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 5 ? '#14161c' : '#181a20');
+    // les greniers : longs, bas, toits de bardeaux
+    [[8, 50], [66, 50], [124, 50], [182, 50]].forEach(([x0, base], i) => {
+      for (let x = 0; x < 50; x++) for (let y = base - 14; y < base; y++) g.set(x0 + x, y, x % 6 === 0 ? '#1a1410' : '#2a2018');
+      for (let x = -2; x < 52; x++) { const t = Math.round(Math.abs(x - 25) / 25 * 6); for (let y = base - 22 + t; y < base - 14; y++) g.set(x0 + x, y, (x + y) % 3 ? '#221c18' : '#2c241e'); }
+      g.rect(x0 + 21, base - 9, 8, 9, '#0c0a08'); g.rect(x0 + 24, base - 18, 3, 2, '#0c0a08');
+      if (i === 3) { g.rect(x0 + 52, base - 12, 18, 12, '#2a2420'); g.rect(x0 + 52, base - 15, 18, 3, '#1c1814'); g.rect(x0 + 57, base - 9, 5, 4, '#e8b860'); g.rect(x0 + 64, base - 9, 4, 4, '#c89848'); halo(g, x0 + 60, base - 7, 12, '#2e2618'); }
+    });
+    // la bannière au cerf, au-dessus de la porte principale
+    g.rect(146, 22, 1, 12, '#2a1e14'); g.rect(147, 22, 7, 6, '#1f4a30'); g.set(150, 24, '#c9a860');
+    // la rivière
+    for (let y = 58; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 11 === 0 ? '#2a3448' : (y < 62 ? '#141a26' : '#10141e'));
+    for (let x = 200; x < 230; x++) if (hash(x, 3) % 2) g.set(x, 62 + hash(x, 4) % 6, '#8a8a7a');   // le reflet de la lune
+    // deux sentinelles contre le mur
+    [[4, 50], [60, 50]].forEach(([x, y]) => { g.rect(x, y - 7, 2, 7, '#3a3a30'); g.set(x, y - 8, '#7a6a5a'); g.rect(x + 2, y - 12, 1, 10, '#4a3a2a'); });
+  };
+  ANIM['greniers-varenne'] = (a, t) => {
+    for (let x = 200; x < 232; x++) if ((hash(x, t >> 1) % 3) === 0) a.set(x, 62 + hash(x, t) % 6, '#9a9a88');
+    if ((t >> 3) % 5 === 0) { a.rect(239, 41, 5, 4, '#f0c870'); }
+  };
+
+  // L'auberge du bourg : salle basse, poutres, cheminée, tables de bois, chandelles.
+  DECORS.auberge = function (g) {
+    mur(g, PIERRE.chaud, 56);
+    for (let x = 0; x < W; x++) for (let y = 0; y < 8; y++) g.set(x, y, y === 7 ? '#120c08' : '#2a1c12');
+    [30, 100, 170, 240].forEach(x => g.rect(x, 0, 6, 9, '#3a2618'));
+    // la cheminée, au fond à droite
+    g.rect(176, 18, 52, 38, '#3a2c24'); g.rect(184, 30, 36, 26, '#120c0a'); g.rect(172, 14, 60, 5, '#4a3a2e');
+    g.anims.feux = [[202, 54]]; halo(g, 202, 48, 22, '#3a2a1a');
+    g.rect(196, 52, 14, 2, '#2a1a10');
+    // le comptoir, les tonneaux
+    g.rect(8, 38, 60, 18, '#4a3222'); g.rect(6, 36, 64, 3, '#5a4030');
+    [[16, 26], [30, 26], [44, 26]].forEach(([x, y]) => { ell2(g, x + 5, y + 5, 6, 5, '#5a3a22'); g.rect(x, y + 5, 11, 1, '#2a1a10'); });
+    fenetre(g, 108, 14, 22, 20, true);
+    // le plancher et les tables
+    sol(g, 56, DALLES.bois);
+    [[86, 62], [150, 66]].forEach(([x, y]) => { g.rect(x, y, 40, 3, '#6a4a30'); g.rect(x + 2, y + 3, 3, 10, '#3a2618'); g.rect(x + 35, y + 3, 3, 10, '#3a2618'); bougie(g, x + 20, y - 3); g.rect(x + 8, y - 2, 3, 2, '#a8a090'); g.rect(x + 28, y - 2, 3, 2, '#a8a090'); });
+    [[80, 70], [126, 70], [144, 74], [192, 74]].forEach(([x, y]) => { g.rect(x, y - 6, 8, 2, '#5a3a24'); g.rect(x + 1, y - 4, 2, 6, '#3a2618'); g.rect(x + 5, y - 4, 2, 6, '#3a2618'); });
+  };
+  ANIM.auberge = (a, t, an) => (an.feux || []).forEach(([x, y], i) => { for (let k = 0; k < 7; k++) { const h = 2 + hash(k + t, i) % 5; for (let j = 0; j < h; j++) a.set(x - 3 + k, y - 1 - j, j > 2 ? '#e06a30' : j > 0 ? '#ffb040' : '#ffe8a0'); } });
+
   LC.LIEUX_DECORS = Object.keys(DECORS);
   const boucles = new WeakMap();
   const enRGB = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Alexandra duchesse en guerre, Clovis adolescent</title>
+<style>
+body{background:#0b0a0f;color:#e6e0ec;font-family:Georgia,serif;margin:30px}
+h1{font-weight:normal;letter-spacing:.1em}h2{font-weight:normal;margin-top:34px;color:#b892ff}
+.ligne{display:flex;gap:26px;flex-wrap:wrap}
+figure{margin:0;text-align:center;width:180px}
+canvas{width:180px;height:180px;image-rendering:pixelated;border:1px solid #2f2b3a}
+figcaption{font-size:15px;margin-top:6px}
+</style></head><body>
+<h1>Chapitre XI : Alexandra et Clovis</h1>
+<h2>Alexandra, 16 ans : neutre sans sourire, robe, uniforme, tenue de guerre de la duchesse</h2><div class="ligne" id="alex"></div>
+<h2>La tenue de guerre, expressions</h2><div class="ligne" id="expr"></div>
+<h2>Clovis, adolescent (à partir du chapitre VIII)</h2><div class="ligne" id="clovis"></div>
+<script src="../js/portraits-base.js"></script>
+<script src="../js/portraits-adelheid.js"></script>
+<script src="../js/portraits-persos.js"></script>
+<script>
+const LC=window.LA_COLONIE;
+function fig(zone,cle,v,expr,titre){const f=document.createElement('figure');const c=document.createElement('canvas');f.appendChild(c);const cap=document.createElement('figcaption');cap.textContent=titre;f.appendChild(cap);document.getElementById(zone).appendChild(f);LC.animerPersonnage(c,cle,'default',v,expr);}
+fig('alex','alexandra-ado',0,'neutre','Robe');fig('alex','alexandra-ado',1,'neutre','Uniforme');fig('alex','alexandra-ado',2,'neutre','Duchesse en guerre');fig('alex','alexandra-adulte',2,'neutre','Adulte, en guerre');
+['determination','colere','triste','peur','joie'].forEach(e=>fig('expr','alexandra-ado',2,e,LC.EXPRESSIONS_PERSOS[e]||e));
+['neutre','rire','moue','peur'].forEach(e=>fig('clovis','clovis',1,e,LC.EXPRESSIONS_PERSOS[e]||e));
+</script></body></html>

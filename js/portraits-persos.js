@@ -442,7 +442,9 @@
 
   /* ================= ALEXANDRA ================= */
   const CHEV_ALEX = { D: '#3e2a1d', M: '#6d4a31', S: '#55392a', H: '#a8784f', L: '#c8976a' };
-  function alexandra(canvas, lieu, phase, uniforme) {
+  function alexandra(canvas, lieu, phase, tenue) {
+    // tenue : 0 robe, 1 uniforme de la Colonie, 2 tenue de guerre de la duchesse
+    const uniforme = tenue === 1 || tenue === true, guerre = tenue === 2, attaches = uniforme || guerre;
     const g = preparer(canvas, lieu), { set, ell } = g, H = CHEV_ALEX;
     const P = {
       enfant: { peau: PEAU.enfant, top: 30, chin: 70, cheekY: 55, largeur: 18.5, forme: 'rond', menton: 6, yeuxY: 52, taille: 'enfant', nezY: 61, boucheY: 66, l: 2, epaules: 24, finCheveux: 88, robe: ['#e7b3bf', '#c98f9e', '#f2c8d1'] },
@@ -458,10 +460,11 @@
     }
     // robe
     const [R, RS, RL] = P.robe;
-    const hwB = uniforme ? null : buste(g, { cou: phase === 'enfant' ? 10 : 11, epaules: P.epaules, M: R, S: RS, L: RL, y0: 79 });
+    const hwB = attaches ? null : buste(g, { cou: phase === 'enfant' ? 10 : 11, epaules: P.epaules, M: R, S: RS, L: RL, y0: 79 });
     if (uniforme) uniformeCadette(g, P.epaules + 1);
+    if (guerre) tenueDuchesse(g, P.epaules + 1);
     cou(g, p, 44, 52, P.chin - 3, 80);
-    if (uniforme) {
+    if (attaches) {
       // rien de plus : le col de la chemise suffit
     } else if (phase === 'enfant') {
       // col rond blanc brodé et petit nœud
@@ -485,7 +488,7 @@
     yeux(g, { y: P.yeuxY, ecart: 8, couleur: 'vert', taille: P.taille, reflets: 2, cils: '#2a1b14', cilsDoux: phase === 'enfant', cilsLongs: phase === 'adulte', sourcils: { couleur: '#6b4a33', forme: 'arque' } }, p);
     rougeurs(g, [48 - 9, 48 + 9], P.yeuxY + (phase === 'enfant' ? 8 : 7), '#efb4b2');
     nez(g, { y: P.nezY, taille: 'petit' }, p);
-    bouche(g, { y: P.boucheY, l: P.l, sourire: true, D: '#c27a83', M: '#e0959c' }, p);
+    bouche(g, { y: P.boucheY, l: P.l, sourire: phase === 'enfant', D: '#c27a83', M: '#e0959c' }, p);   // passé l'enfance, elle ne sourit plus au repos
     // cheveux avant : frange légère sur le côté, ondulations
     const frange = x => {
       const base = P.top + 6 + (phase === 'adulte' ? 0 : 2);
@@ -516,7 +519,7 @@
       meche(g, H, 64, P.top + 16, 95, 8, 1, 0, 2.2);
       meche(g, H, 67, P.top + 30, 92, 4, 1, 4, 1.6);
       // ruban rose qui attache la queue de cheval
-      if (uniforme) { g.ell(64, P.top + 13, 2.6, 2, () => '#1c1c22'); set(63, P.top + 12, '#3a3a44'); set(65, P.top + 14, '#101014'); }   // en uniforme : simple lien noir
+      if (attaches) { g.ell(64, P.top + 13, 2.6, 2, () => '#1c1c22'); set(63, P.top + 12, '#3a3a44'); set(65, P.top + 14, '#101014'); }   // en uniforme : simple lien noir
       else { g.ell(64, P.top + 13, 3, 2.2, () => '#d58c9c'); g.ell(68, P.top + 11, 2.4, 1.8, () => '#c27a8a'); set(66, P.top + 12, '#a5606f'); set(65, P.top + 16, '#b7707f'); }
     }
     if (phase !== 'adulte') for (let x = 29; x <= 67; x++) {
@@ -538,7 +541,7 @@
       meche(g, H, 48 - P.largeur + 2, P.top + 10, P.chin + (phase === 'enfant' ? 5 : 9), 3, -1, 1, 1.3);
       meche(g, H, 48 + P.largeur - 2, P.top + 10, P.chin + (phase === 'enfant' ? 5 : 9), 3, 1, 3, 1.3);
     }
-    if (phase === 'ado' && uniforme) {
+    if (phase === 'ado' && attaches) {
       // les cheveux tirés en arrière par un ruban sombre, comme le veut le règlement
       for (let x = 29; x <= 67; x++) { const y = P.top - 2 + Math.round(Math.pow((x - 48) / 19, 2) * 9); if (Math.pow((x - 48) / (P.largeur + 3.5), 2) + Math.pow((y - P.top - 13) / 22, 2) <= 1) { set(x, y, '#2a2834'); set(x, y + 1, '#16151c'); } }
     } else if (phase === 'ado') {
@@ -650,10 +653,10 @@
     motif(g, 'rayures', '#3c5474', '#3c5474', 85, hwB);
     for (let y = 78; y <= 84; y++) for (let x = 40; x <= 56; x++) if (Math.hypot((x - 48) / 8.5, (y - 78) / 5) <= 1) set(x, y, '#f4f0ea');
     cou(g, p, 43, 53, 68, 80);
-    tete(g, { peau: p, top: 31, chin: 71, cheekY: 52, largeur: 17, forme: 'ovale', menton: 6 });
+    tete(g, { peau: p, top: 31, chin: 72, cheekY: 51, largeur: 16.5, forme: 'ovale', menton: 6 });
     yeux(g, { y: 49, ecart: 8, couleur: 'bleu', taille: 'normal', reflets: 1, homme: true, sourcils: { couleur: '#b9964f' } }, p);
     nez(g, { y: 58, taille: 'moyen' }, p);
-    bouche(g, { y: 65, l: 2, sourire: true, D: '#b07075', M: '#cc8c90', levre: false }, p);
+    bouche(g, { y: 65, l: 2, sourire: false, D: '#b07075', M: '#cc8c90', levre: false }, p);
     const boucles = [];
     for (let i = 0; i < 24; i++) { const a = Math.PI * (1.0 + i * 0.042), r = 20 + (i % 3) * 1.3; boucles.push([48 + Math.cos(a) * r, 44 + Math.sin(a) * r * 0.95]); }
     for (let i = 0; i < 8; i++) boucles.push([36 + i * 3.4, 34 + (i % 2) * 2]);
@@ -965,6 +968,30 @@
     const hwB = uniformeColonie(g, epaules, false);
     for (let x = 33; x <= 36; x++) g.set(x, 81, '#4a4d58');
     for (let x = 60; x <= 63; x++) g.set(x, 81, '#4a4d58');
+    return hwB;
+  }
+
+  /* Tenue de guerre de la duchesse (chapitre XI) : gambison matelassé gris-noir, coupé comme une vareuse de la Colonie,
+     col montant à pattes vermillon, hausse-col d'acier, écharpe vermillon en travers, rivets de brigandine, demi-cape sur l'épaule gauche. */
+  function tenueDuchesse(g, epaules) {
+    const { set } = g;
+    const hwB = buste(g, { cou: 13, epaules, M: '#2a2830', S: '#1a1920', L: '#3a3842', y0: 77 });
+    // matelassage vertical et rivets
+    for (let y = 84; y < 96; y++) { const hw = hwB(y); for (let x = Math.ceil(48 - hw) + 2; x <= Math.floor(47.99 + hw) - 2; x++) {
+      if ((x + 400) % 5 === 0) set(x, y, '#1e1d24');
+      else if ((x + 402) % 5 === 0 && y % 4 === 1 && Math.abs(x - 48) > 6) set(x, y, '#8a8f9c');
+    } }
+    // demi-cape vermillon sombre sur l'épaule gauche (à droite de l'image)
+    for (let y = 78; y < 96; y++) { const hw = hwB(y); for (let x = Math.round(48 + hw * 0.45); x <= Math.floor(47.99 + hw); x++) set(x, y, x > 47 + hw - 3 ? '#4a1412' : ((x + y) % 7 === 0 ? '#5e1a17' : '#6e201c')); }
+    // col montant fermé, pattes vermillon à liseré d'or
+    for (let y = 74; y <= 79; y++) { const o = 8 - (y - 74) * 0.2; for (let x = Math.ceil(48 - o); x <= Math.floor(47.99 + o); x++) set(x, y, y === 74 ? '#3a3842' : '#16151b'); }
+    const tab = x0 => { for (let y = 79; y <= 83; y++) for (let x = x0; x <= x0 + 5; x++) set(x, y, (y === 79 || y === 83 || x === x0 || x === x0 + 5) ? '#b8913f' : '#8a1f1a'); };
+    tab(33); tab(58);
+    // hausse-col d'acier, en croissant
+    for (let x = 38; x <= 58; x++) { const yb = 80 + Math.round(Math.pow((x - 48) / 10, 2) * -3) + 3; for (let y = yb; y <= yb + 3; y++) set(x, y, y === yb ? '#e6ecf2' : (y === yb + 3 ? '#4a505a' : (x < 46 ? '#b7bfcb' : '#848c99'))); }
+    set(48, 84, '#8a1f1a'); set(47, 84, '#b8913f'); set(49, 84, '#b8913f');
+    // écharpe vermillon de l'épaule droite (gauche de l'image) vers la hanche
+    for (let y = 85; y < 96; y++) { const x0 = 26 + (y - 85) * 2.4; for (let x = Math.round(x0); x <= Math.round(x0) + 4; x++) if (g.fig[y] && g.fig[y][x]) set(x, y, x === Math.round(x0) ? '#5e1a17' : ((x + y) % 4 === 0 ? '#a8302a' : '#962822')); }
     return hwB;
   }
 
@@ -1735,9 +1762,9 @@
   LC.EXPRESSIONS_PERSOS = Object.fromEntries(Object.entries(EXPRESSIONS).map(([k, v]) => [k, v.nom]));
   LC.PERSONNAGES = {
     'alexandra-enfant': { nom: 'Alexandra, 9 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baille'], expressions: ALEX, dessiner: avec((c, l) => alexandra(c, l, 'enfant')) },
-    'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie'], expressions: ALEX, dessiner: avec((c, l, v) => alexandra(c, l, 'ado', v === 1)) },
+    'alexandra-ado':    { nom: 'Alexandra, 14 ans', groupe: 'Personnages', speciales: ['regard', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie', 'Duchesse en guerre'], expressions: ALEX, dessiner: avec((c, l, v) => alexandra(c, l, 'ado', v || 0)) },
     licht:      { nom: 'Licht Stein', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: ['Tête nue', 'Calot de cadet', 'Dans le char (écouteurs, laryngophone)'], expressions: ['neutre', 'joie', 'rire', 'triste', 'larmes', 'surprise', 'inquiet', 'determination', 'peur', 'moue', 'froide'], dessiner: avec(licht) },
-    'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'sourire', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l, v) => alexandra(c, l, 'adulte', v === 1)) },
+    'alexandra-adulte': { nom: 'Alexandra, adulte', groupe: 'Personnages', speciales: ['regard', 'vent', 'baisse'], variantes: ['Robe', 'Uniforme de la Colonie', 'Duchesse en guerre'], expressions: [...ALEX, 'froide'], dessiner: avec((c, l, v) => alexandra(c, l, 'adulte', v || 0)) },
     general:   { nom: 'Le général de Reyon', groupe: 'Personnages', speciales: ['regard', 'plisse', 'sourire'], expressions: ['neutre', 'mepris', 'colereFroide', 'sourireCruel', 'surprise', 'mefiance'], dessiner: avec(general) },
     lothar:    { nom: 'Lothar', groupe: 'Personnages', speciales: ['regard', 'sourire', 'baisse'], variantes: VAR_LOTHAR.map(v => v.nom), expressions: ['neutre', 'joie', 'peur', 'larmes', 'determination', 'inquiet', 'surprise'], dessiner: avec(lothar) },
     agent:     { nom: 'L\'agent de la Colonie', groupe: 'Personnages', speciales: ['regard', 'plisse', 'reflet'], variantes: VAR_AGENT.map(v => v.nom), expressions: ['neutre', 'froide', 'mefiance', 'sourireCruel', 'severe', 'surprise'], dessiner: avec(agent) },

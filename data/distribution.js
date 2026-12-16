@@ -7,10 +7,10 @@
   LC.VARIANTE_AGENT = 0;
   LC.DISTRIBUTION = {
     // Alexandra grandit au chapitre IV : le portrait d'adolescente à partir de treize ans
-    alexandra:  { perso: e => e.drapeaux.alexAdulte ? 'alexandra-adulte' : (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', variante: e => e.drapeaux.alexTenue === 'colonie' ? 1 : 0, nom: 'Alexandra' },
+    alexandra:  { perso: e => e.drapeaux.alexAdulte ? 'alexandra-adulte' : (e.chapitre || 1) >= 4 && (e.drapeaux.ageAlex || 0) >= 13 ? 'alexandra-ado' : 'alexandra-enfant', variante: e => ({ colonie: 1, duchesse: 2 })[e.drapeaux.alexTenue] || 0, nom: 'Alexandra' },
     duc:        { perso: 'duc', variante: 0, nom: 'Le Duc' },
     duchesse:   { perso: 'duchesse', nom: 'La Duchesse' },
-    clovis:     { perso: 'clovis', variante: 0, nom: 'Clovis' },
+    clovis:     { perso: 'clovis', variante: e => (e.chapitre || 1) >= 8 ? 1 : 0, nom: 'Clovis' },
     senechal:   { perso: 'senechal', nom: 'Le sénéchal' },
     capitaine:  { perso: 'capitaine', nom: 'Le capitaine' },
     nourrice:   { perso: 'nourrice', nom: 'La nourrice' },

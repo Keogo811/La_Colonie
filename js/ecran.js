@@ -193,6 +193,7 @@
     viderChoix();
     etatEcran.histo.push({ c: classe, nom: hnom, t });
     if (etatEcran.histo.length > 400) etatEcran.histo.shift();
+    if (LC.son && L.type === 'n' && !etatEcran.rapide) LC.son.texte(t);
     ecrire(t);
   };
 
@@ -242,6 +243,7 @@
     etatEcran.histo.push({ c: 'choix', nom: '', t: '→ ' + R.texte(o.t) });
     viderChoix();
     milieu.classList.remove('attend-choix');
+    if (LC.son) LC.son.clic();
     R.choisir(o);
   }
   const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -249,6 +251,7 @@
   /* ---------- scènes ---------- */
   ui.scene = function (s) {
     $('titre').hidden = true; $('echec').hidden = true; $('fin').hidden = true;
+    if (LC.son) LC.son.scene(s);
     poserDecor(R.texte(s.lieu) || 'noir', true);
     haut.classList.toggle('nuit', !!R.texte(s.nuit));
     haut.querySelectorAll('.calque').forEach(c => c.remove());
@@ -273,10 +276,10 @@
     etatEcran.histo.push({ c: 'scene', nom: '', t: nomLieu });
     dessinerJauges();
   };
-  ui.entre = (q, e) => ajouterPerso(q, e);
+  ui.entre = (q, e) => { if (LC.son) LC.son.entre(q); ajouterPerso(q, e); };
   ui.sort = q => retirerPerso(q);
   ui.expr = (q, e) => changerExpr(q, e);
-  ui.lieu = l => poserDecor(l, true);
+  ui.lieu = l => { if (LC.son) LC.son.lieu(l); poserDecor(l, true); };
 
   /* ---------- animations spéciales ---------- */
   function calque(classe, duree) {
@@ -408,6 +411,7 @@
 
   ui.effet = function (nom, statique) {
     const [base, victime] = String(nom).split(':');
+    if (LC.son && !(statique || etatEcran.rapide)) LC.son.effet(base);
     if (PERSISTANTS.includes(base)) return mort(base, statique || etatEcran.rapide, victime);
     if (etatEcran.rapide || statique) return;
     switch (nom) {
@@ -448,6 +452,7 @@
     $('echec-texte').innerHTML = (e.texte || []).map(p => `<p>${echapper(p)}</p>`).join('') + `<p class="note">${milieu ? 'La partie reprend au dernier point de reprise : ' + echapper(sr.nomLieu && typeof sr.nomLieu === 'string' ? sr.nomLieu : (sr.titre || 'début de l\'acte ' + sr.acte)) + '.' : 'Le chapitre reprend à son début.'}</p>`;
     $('echec-reprise').textContent = milieu ? 'Reprendre au dernier point' : 'Recommencer le chapitre';
     $('echec').hidden = false;
+    if (LC.son) LC.son.echec();
   };
   ui.finChapitre = function (suite) {
     etatEcran.rapide = false; etatEcran.auto = false; majBoutons(); viderChoix();
@@ -459,6 +464,7 @@
     // la sauvegarde reste : après la dernière scène écrite, « Continuer » y ramène
     if (etatEcran.suiteChapitre) { LC.etat.scene = etatEcran.suiteChapitre; LC.sauver(); }
     $('fin').hidden = false;
+    if (LC.son) LC.son.fin();
   };
 
   /* ---------- fenêtres ---------- */
@@ -499,6 +505,12 @@
   $('b-auto').onclick = e => { e.stopPropagation(); etatEcran.auto = !etatEcran.auto; etatEcran.rapide = false; majBoutons(); if (etatEcran.fini && R.attente === 'ligne') terminerTexte(); };
   $('b-rapide').onclick = e => { e.stopPropagation(); etatEcran.rapide = !etatEcran.rapide; majBoutons(); if (etatEcran.rapide && R.attente === 'ligne') terminerTexte(); };
   $('m-reprendre').onclick = fermer;
+  const majSon = () => { const on = !LC.son || LC.son.actif(); $('b-son').textContent = on ? 'Son' : 'Muet'; $('b-son').classList.toggle('actif', !on); $('m-son').textContent = 'Son : ' + (on ? 'activé' : 'coupé'); $('b-son-titre').textContent = 'Son : ' + (on ? 'activé' : 'coupé'); };
+  const basculerSon = e => { if (e) e.stopPropagation(); if (LC.son) LC.son.basculer(); majSon(); };
+  $('b-son').onclick = basculerSon; $('m-son').onclick = basculerSon; $('b-son-titre').onclick = basculerSon;
+  const majVolume = () => { const r = LC.son ? LC.son.reglage : { musique: 0.5 }; $('m-musique').textContent = 'Musique : ' + ['coupée', 'basse', 'moyenne', 'forte'][[0, 0.25, 0.5, 0.8].indexOf(r.musique)] ; };
+  $('m-musique').onclick = () => { if (!LC.son) return; const n = [0, 0.25, 0.5, 0.8], i = n.indexOf(LC.son.reglage.musique); LC.son.volume('musique', n[(i + 1) % n.length]); majVolume(); };
+  majSon(); majVolume();
   const majVitesse = () => { $('m-vitesse').textContent = 'Vitesse du texte : ' + VITESSES[etatEcran.vitesse][0]; };
   $('m-vitesse').onclick = () => { etatEcran.vitesse = (etatEcran.vitesse + 1) % VITESSES.length; try { localStorage.setItem('la-colonie-vitesse', etatEcran.vitesse); } catch (e) { } majVitesse(); };
   majVitesse();
@@ -540,6 +552,7 @@
     $('b-continuer').hidden = !LC.lireSauvegarde();
     LC.dessinerDecor($('titre-decor'), 'route');
     $('titre').hidden = false;
+    if (LC.son) LC.son.titre();
   }
 
   /* ---------- entrées ---------- */
@@ -555,6 +568,7 @@
     else if (e.key === 't' || e.key === 'T') ouvrirArbre();
     else if (e.key === 'a' || e.key === 'A') $('b-auto').click();
     else if (e.key === 's' || e.key === 'S') $('b-rapide').click();
+    else if (e.key === 'm' || e.key === 'M') basculerSon();
     else if (R.attente === 'choix' && /^[1-9]$/.test(e.key)) { const b = $('choix').children[+e.key - 1]; if (b && !b.disabled) b.click(); }
   });
 
