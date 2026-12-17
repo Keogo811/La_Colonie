@@ -704,3 +704,9 @@ La Direktorin Achenhaus n'obéit pas à Berlin : elle en fait partie. Ce qu'elle
 ## Pertes de la colonne au chapitre XII radical (v13.2)
 
 La colonne part à 107 hommes. Les pertes (morts, blessés) sont comptées dans `b12.pertes` et `b12.blesses` à chaque combat : jour 1 (2 à 3 morts, 9 à 11 blessés), tonneaux, matinée ou mêlée du jour 3 (4 à 19 morts), char, sortie finale, Saint-Lié, l'embuscade, Varenne (6 ou 11 morts). Le soir du 9 avril, les fusils de Karl devant Varenne et le bilan affichent les chiffres calculés. Sur les parties simulées : de 6 à 29 morts au soir du 9, une quarantaine au pire après un assaut raté sur Varenne.
+
+## Points de reprise sans issue (v13.4)
+
+Un point de reprise en milieu de chapitre (`pointReprise`) peut enregistrer un état déjà perdu. Exemple trouvé au chapitre XII réformateur : en juin, avec une Ligue à 1 ou 3 et sans force, aucune suite de choix ne mène à septembre. La reprise ramenait toujours en juin. Deux corrections :
+- l'écran d'échec propose aussi « Recommencer le chapitre » quand la reprise est en milieu de chapitre (`R.recommencerDebutChapitre`, état de début de chapitre gardé par l'arbre) ;
+- en juin, les hausses de soupçons imposées par les événements (fusils revendus, Reyon tombée) ne peuvent pas à elles seules dépasser 97 : ce sont les choix qui démasquent.

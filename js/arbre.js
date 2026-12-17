@@ -84,6 +84,8 @@
       R.rejeu = null;
       R.entrer(id, true);
     },
+    // l'état du début d'un chapitre, pour recommencer le chapitre quand un point de reprise ne mène plus nulle part
+    repriseDuChapitre: ch => A.reprises[ch] ? copie(A.reprises[ch]) : null,
     debloquer() { A.debloque = true; ecrire(); },
     estDebloque: () => !!A.debloque,
     oublier() { A = {}; lire(); try { localStorage.removeItem(CLE); } catch (e) { } }

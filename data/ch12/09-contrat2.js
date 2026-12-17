@@ -117,6 +117,9 @@
     ALLER("c12f_juin")
   ]);
 
+  // hausse imposée par les événements après le point de reprise de juin : elle ne démasque pas Adelheid à elle seule (sinon la reprise boucle sans issue) ; ce sont ses choix qui le font
+  const monte = (n, fn) => e => { const s0 = e.jauges.soupcons; return { soupcons: n, fn: e2 => { if (e2.jauges.soupcons > 97) e2.jauges.soupcons = Math.max(s0, 97); fn(e2); } }; };
+
   S("c12f_juin", { acte: 55, titre: "Juin", lieu: "bourg-reyon", nomLieu: "Devant Reyon, juin", garde: "forte", presents: [], pointReprise: true }, [
     SI(e => R(e).reyon === "charte", [
       N("En juin, Ferrand ne va pas à Reyon. Il a signé, il a une charte à respecter et des lampes à remplir. Son armée reste à Varenne jusqu'à la Saint-Jean, puis il en renvoie la moitié chez elle, pour les foins."),
@@ -129,7 +132,7 @@
       N("Le 22, le héraut de Ferrand plante une pique devant la porte de Reyon. Il y a un fusil de la Colonie attaché dessus. Un des cinq cents. Il en a fait attacher un autre devant chaque porte."),
       N("Ils viennent des trois convois. Sur les cinq cents, Ferrand en a racheté plus de cent aux bourgeois de Reyon eux-mêmes, en mai, au prix de dix écus pièce, à des marchands qui pensaient que la guerre ne viendrait pas."),
       N("Le 25, Ferrand en envoie un à Trières, au Gouverneur, emballé dans du drap rouge, avec son numéro de série et un mot : « Rendu à son propriétaire. »"),
-      EFFETS({ soupcons: 12, fn: et(aj("ligue", -2), aj("force", -1)) }),
+      EFFETS(monte(12, et(aj("ligue", -2), aj("force", -1)))),
       P("Le numéro de série. Le commissaire n'a même pas besoin de chercher le registre, Ferrand le lui a apporté."),
       ...CARNET("Le commissaire pose le fusil sur la table de Vahl, dans son drap rouge, sans le déballer.", "Je vous l'avais dit. Ils les vendent. Ils vendraient leur mère pour dix écus, et vous leur avez donné cinq cents fusils.", "25 juin. Résultat des fusils de Reyon : plus de cent revendus à Germie par les Reyonnais en mai. Un fusil renvoyé au Gouverneur par Ferrand, numéro de série lisible.")
     ]),
@@ -178,7 +181,7 @@
           N("L'équipage sort par la trappe et se rend. Ferrand garde le char, brûlé, devant sa tente, comme un trophée.")
         ]),
         N("Reyon tient encore trois semaines. Elle ouvre ses portes le 19 juillet. Ferrand fait pendre les douze bourgeois qui avaient chassé son bailli, aux créneaux, face à la route de l'est."),
-        EFFETS({ soupcons: 6, fn: et(aj("ligue", -2), aj("force", -2), aj("sang", 3), e => { R(e).reyonSauvee = false; }) })
+        EFFETS(monte(6, et(aj("ligue", -2), aj("force", -2), aj("sang", 3), e => { R(e).reyonSauvee = false; })))
       ])
     ]),
     SI(e => R(e).intervention !== "ligue", [

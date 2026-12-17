@@ -455,6 +455,7 @@
     const r = LC.etat.reprise, sr = r && LC.scenes[r.scene], milieu = sr && !sr.debutChapitre;
     $('echec-texte').innerHTML = (e.texte || []).map(p => `<p>${echapper(p)}</p>`).join('') + `<p class="note">${milieu ? 'La partie reprend au dernier point de reprise : ' + echapper(sr.nomLieu && typeof sr.nomLieu === 'string' ? sr.nomLieu : (sr.titre || 'début de l\'acte ' + sr.acte)) + '.' : 'Le chapitre reprend à son début.'}</p>`;
     $('echec-reprise').textContent = milieu ? 'Reprendre au dernier point' : 'Recommencer le chapitre';
+    $('echec-debut').hidden = !(milieu && LC.arbre && LC.arbre.repriseDuChapitre && LC.arbre.repriseDuChapitre(LC.etat.chapitre));
     $('echec').hidden = false;
     if (LC.son) LC.son.echec();
   };
@@ -521,6 +522,7 @@
   $('m-chapitre').onclick = () => { fermer(); etatEcran.histo = []; R.recommencerChapitre(); };
   $('m-titre').onclick = () => { fermer(); montrerTitre(); };
   $('echec-reprise').onclick = () => { $('echec').hidden = true; etatEcran.histo = []; R.recommencerChapitre(); };
+  $('echec-debut').onclick = () => { $('echec').hidden = true; etatEcran.histo = []; R.recommencerDebutChapitre(); };
   $('fin-retour').onclick = () => montrerTitre();
   $('fin-suite').onclick = () => { $('fin').hidden = true; R.entrer(etatEcran.suiteChapitre); };
   $('b-nouvelle').onclick = () => { etatEcran.histo = []; R.nouvellePartie(); };

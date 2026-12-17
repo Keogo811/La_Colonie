@@ -214,4 +214,16 @@
     if (LC.etat.reprise) LC.etat.reprise.tentatives = n;
     R.entrer(LC.etat.scene, true);
   };
+  // repartir du début du chapitre, même si un point de reprise a été passé depuis
+  // (les choix d'avant le point de reprise peuvent avoir rendu la suite impossible)
+  R.recommencerDebutChapitre = function () {
+    const r = LC.arbre && LC.arbre.repriseDuChapitre ? LC.arbre.repriseDuChapitre(LC.etat.chapitre) : null;
+    if (!r) return R.recommencerChapitre();
+    const n = (LC.etat.tentatives || 1) + 1;
+    LC.etat = copie(r);
+    LC.etat.reprise = copie(r);
+    LC.etat.tentatives = n; LC.etat.reprise.tentatives = n;
+    LC.etat.drapeaux.dernierEchec = R.dernierEchec || null;
+    R.entrer(LC.etat.scene, true);
+  };
 })();
