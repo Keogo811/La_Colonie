@@ -25,6 +25,9 @@
     D("lieutenant", "neutre", "Bienvenue au bout du monde, Oberleutnant. Là-haut, c'est leur tour. Ils l'ont montée en neuf jours, avec du bois coupé de notre côté. On a compté les troncs. Quarante et un."),
     D("lieutenant", "neutre", "Les gens d'ici étaient au prince de Haute-Marche, avant. Quatre ans qu'on les a annexés. Ils paient l'impôt en marks d'occupation, ils envoient leurs fils à l'école de Morwald, et ils vendent du fromage aux chevaliers de Romen par-dessus la borne. Tout le monde est content. Personne n'est d'accord."),
     D("lieutenant", "neutre", "Le vieux prince est mort l'an dernier dans son château, qui est une caserne maintenant. Il avait gardé deux pièces. On l'a enterré avec les honneurs. Le Gouverneur avait envoyé une couronne."),
+    N("Le chien s'est couché contre le poêle. C'est un bâtard de berger, gris et noir, avec une oreille qui ne se relève pas."),
+    A("neutre", "Votre chien, Leutnant. Changez-lui son nom avant qu'on l'entende à Trières. Un chien de montagne qui porte le nom du Chancelier de fer, on y verra un affront. Des hommes sont partis au bataillon de travail pour moins que ça."),
+    D("lieutenant", "neutre", "Le commissaire qui est passé en octobre m'a dit la même chose, en criant plus fort. Il a fait un rapport. Depuis, sur le registre du poste, le chien s'appelle Hund. Les hommes l'appellent toujours Bismarck. Lui, il vient quand on siffle."),
     SORT("lieutenant"),
     ALLER("c14r_severan")
   ]);
