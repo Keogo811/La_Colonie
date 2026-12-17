@@ -289,7 +289,7 @@
     ]],
     ['La Colonie', [
       ['Le Reich', 1, 'Ton pays, de l\'autre côté du portail. Berlin, le Leader, ta famille.'],
-      ['La Colonie', 1, 'Le Reichskommissariat Argen, adossé au centre de l\'Himeron. Trières, ses puits, ses casernes et ses camps.'],
+      ['La Colonie', 1, 'Le Reichskommissariat Argen, adossé au centre de l\'Himeron. Trières, ses puits, ses casernes et ses camps, et les principautés voisines, annexées.'],
       ['Le portail', 1, 'Le passage entre le Reich et Argoos. Il s\'ouvre à date fixe ; le courrier, les hommes et les ordres passent avec lui.'],
       ['Trières', 1, 'La capitale de la Colonie, au pied de l\'Himeron. Le Gouvernement, la raffinerie, le parc des blindés.'],
       ['Le QG', 1, 'Ceux qui t\'ont envoyée, et à qui tu écris. Ils lisent tout, y compris les lettres de ton frère.'],
@@ -309,7 +309,7 @@
       ['Vermillon', 1, 'Le duché d\'Alexandra, vassal de Reyon quand tu arrives.'],
       ['Reyon', 1, 'L\'autre royaume du centre, dont Vermillon était le vassal.'],
       ['Germie', 1, 'Un des deux royaumes du centre. Ferrand II.'],
-      ['Romen', 1, 'L\'empire du nord, des collines jusqu\'à l\'Himeron. Des routes pavées depuis huit siècles, des aqueducs, des cuirasses, un empereur.'],
+      ['Romen', 1, 'L\'empire du nord, des collines jusqu\'à l\'Himeron. Des routes pavées depuis huit siècles, des aqueducs, des cuirasses, un empereur. Les duchés entre l\'Empire et la mer sont ses vassaux.'],
       ['Targaien', 1, 'Le royaume du sud.'],
       ['L\'Himeron', 1, 'La chaîne de montagnes. La Colonie est adossée à son centre.'],
       ['Le sénéchal', 1, 'Le premier officier d\'un duché : les comptes, la justice, la garde.'],

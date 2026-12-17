@@ -717,6 +717,7 @@ Bouton **Carnet** dans la barre du haut (touche C), et sur l'écran de fin de ch
 **Carte** (`js/carte-argoos.js`, `js/carnet.js`). Le continent d'après la carte de Keogo, redessiné en pixel art : grille de 134 × 250 cases (une case = 6 pixels du dessin d'origine), 2 pixels d'écran par case. Les flèches ◀ ▶ montrent la carte à chaque chapitre déjà joué. Le survol donne le nom des régions et des lieux.
 - Chapitres I à V : Vermillon vassal de Reyon (hachures). Le gisement à partir du V.
 - Chapitre VIII et suivants : Reyon, la Sorne et Varenne passent à Germie. Vermillon vassal de Germie (`vassal === 'germie'`), sinon sous la tutelle de la Colonie (sauf route médiévale).
+- Dès le chapitre I (v14.2, demande de Keogo) : la Colonie a annexé les trois principautés qui la touchent (`p1` au nord, avec le col de la frontière de Romen ; `p3` et `p7` à l'ouest). Calden reste à part, puisque c'est un royaume de la Coalition. Romen tient en vassaux les trois duchés du nord-ouest, entre l'Empire et la mer (`p2`, `p4`, `p5`), hachurés de son rouge. Le choix de ces six régions est à valider.
 - Route radicale : la Coalition (Calden, Ostrelle, Valdris) aux chapitres XI et XII ; au XII, Saint-Lié, Varenne et la paix (`b12.paix`) changent les frontières, Vermhen si `drapeaux.vermhen` ; au XIII, Calden, Ostrelle et le nord de Valdris passent à la Colonie, avec Hohlstein, la Plaine-Haute et Marcy.
 - Route réformatrice : Reyon soulevée contre Ferrand au chapitre XII.
 

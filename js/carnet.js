@@ -64,6 +64,7 @@
     himeron: { nom: 'Monts Himeron', c: [112, 82, 44] }
   };
   const REGIONS_DUCHES = C.regions.filter(r => /^(p\d+|calden|ostrelle|valdris|valdrisSud)$/.test(r));
+  const ANNEXES_COLONIE = ['p1', 'p3', 'p7'], VASSAUX_ROMEN = ['p2', 'p4', 'p5'];
   const NOMS_REGIONS = { calden: 'Royaume de Calden', ostrelle: 'Comté d\'Ostrelle', valdris: 'Principauté de Valdris', valdrisSud: 'Principauté de Valdris', sorne: 'La vallée haute de la Sorne', varenne: 'Le pays de Varenne' };
 
   // position des lieux, en cases de la grille (voir docs/conception.md : les placements inventés sont « à valider »)
@@ -78,6 +79,10 @@
     const f = d(e), rt = route(e, ch);
     const proprio = {}, suzerain = {}, marques = [], notes = [], noms = {};
     C.regions.forEach(r => { proprio[r] = r === 'mer' ? null : /^(reyon|sorne|varenne)$/.test(r) ? 'reyon' : REGIONS_DUCHES.includes(r) ? 'duches' : r; });
+    // dès le début du récit : la Colonie a annexé les principautés qui la touchent, Romen tient en vassaux les duchés du nord-ouest
+    ANNEXES_COLONIE.forEach(r => { proprio[r] = 'colonie'; });
+    VASSAUX_ROMEN.forEach(r => { suzerain[r] = 'romen'; });
+    if (ch <= 3) notes.push('La Colonie a annexé les principautés autour de Trières. Au nord-ouest, entre Romen et la mer, les duchés sont vassaux de l\'Empire.');
     const m = (lieu, type, nom) => marques.push({ x: LIEUX[lieu][0], y: LIEUX[lieu][1], type, nom });
     m('romen', 'capitale', 'la ville blanche'); m('germie', 'capitale', ''); m('targaien', 'capitale', '');
     m('trieres', 'portail', 'Trières');
@@ -301,10 +306,9 @@
       if (libre) { noms.push([C.centres[r], libre, 'petit']); return; }
       if (!p || p === 'duches' || vus.has(p)) return;
       vus.add(p);
-      // Vermillon et la Colonie sont trop petits pour un grand nom : leur château et Trières les nomment
+      // Vermillon est trop petit pour un grand nom : son château le nomme
       if (p === 'vermillon') return;
-      if (p === 'colonie' && r === 'colonie') { noms.push([[111, 99.5], 'La Colonie', 'petit']); return; }
-      if (p === 'colonie') return;
+      if (p === 'colonie') { noms.push([[104, 95], 'La Colonie', 'petit']); return; }
       const nom = { romen: 'Romen', germie: 'Germie', reyon: 'Reyon', vermhen: 'Vermhen', targaien: 'Targaien', himeron: 'Himeron' }[p];
       noms.push([p === 'reyon' ? [58, 168] : p === 'vermhen' ? [80, 170] : C.centres[r], nom, p === 'himeron' ? 'vertical' : '']);
     });
@@ -316,7 +320,7 @@
     $('cn-puissances').innerHTML = presentes.filter(p => p !== 'himeron').map(p => ligne(PUISSANCES[p].c, PUISSANCES[p].nom)).join('')
       + (susp.includes('coalition') ? ligne(SUZ.coalition, 'La Coalition') : '')
       + (susp.includes('revolte') ? ligne(SUZ.revolte, 'Reyon soulevée') : '')
-      + (Object.values(et.suzerain).some(s => s === 'colonie' || s === 'germie' || s === 'reyon') ? '<li><i class="raye"></i>Hachures : vassal, tutelle ou protection</li>' : '');
+      + (Object.values(et.suzerain).some(s => s === 'colonie' || s === 'germie' || s === 'reyon' || s === 'romen') ? '<li><i class="raye"></i>Hachures : vassal, tutelle ou protection</li>' : '');
     // survol
     cv.onmousemove = ev => {
       const b = cv.getBoundingClientRect();
@@ -329,9 +333,11 @@
         t = p === 'duches' ? (nomR || 'Une principauté ou un duché') : PUISSANCES[p].nom + (nomR && p !== 'duches' ? ' — ' + nomR.replace(/^Le |^La /, m => m.toLowerCase()) : '');
         if (p === 'duches' && nomR) t = nomR;
         const sz = et.suzerain[r];
+        if (p === 'colonie' && ANNEXES_COLONIE.includes(r)) t += ', une principauté annexée';
         if (sz === 'colonie') t += r === 'vermillon' || p === 'vermhen' ? ', sous la protection de la Colonie' : ', tenu par la Colonie';
         else if (sz === 'germie') t += ', vassal de Germie';
         else if (sz === 'reyon') t += ', vassal de Reyon';
+        else if (sz === 'romen') t += ', vassal de Romen';
         else if (sz === 'coalition') t += ', dans la Coalition';
         else if (sz === 'revolte') t += ', soulevé contre Ferrand';
       }
