@@ -39,7 +39,7 @@
   ]);
 
   LC.scene("c15r_etang", { acte: 79, titre: "Les Faux Gris", lieu: "foret-germie", nomLieu: "La clairière de l'étang, l'aube du 8 août", tenue: "colonie", garde: "faible", presents: [], masque: true }, [
-    N("Adelheid arrive à la clairière de l'étang à cinq heures du matin, avec le char de tête, une section de la colonne et Alexandra. Il y a du brouillard sur l'eau. Il y a des tentes, renversées. Il y a des corps."),
+    N("Adelheid arrive à la clairière de l'étang à cinq heures du matin, avec le char, une section de la colonne et Alexandra. Il y a du brouillard sur l'eau. Il y a des tentes, renversées. Il y a des corps."),
     N("Trois cent quarante Ostrellois. Ils ont déplacé le camp comme on le leur demandait, au crépuscule, en colonne, sans armes, parce que la patrouille de la Colonie leur avait dit de laisser les armes sur les chariots, pour aller plus vite. On les a attaqués dans la clairière, pendant qu'ils montaient les tentes. Des Germiens, des centaines, sortis de la forêt de trois côtés."),
     N("Il y a des survivants. Une trentaine. Un sergent ostrellois, le bras cassé, assis contre une roue de chariot, explique à Alexandra ce qu'il a vu. Il parle lentement, comme quelqu'un qui a déjà raconté la même chose plusieurs fois dans sa tête."),
     ENTRE("alexandra", "neutre"),
@@ -47,7 +47,7 @@
     N("Karl ramasse quelque chose dans l'herbe. Un casque. Il le tourne dans ses mains. Il le tend à Adelheid."),
     N("C'est du cuivre battu, peint en gris, avec de la peinture qui s'écaille déjà. La forme est presque juste. Le rebord est trop large. À l'intérieur, pas de coiffe en cuir : une calotte de feutre cousue. Et, collée sur le côté, l'aigle de la Colonie. Une vraie. En métal. Découpée sur un vrai casque."),
     ENTRE("karl", "neutre"),
-    D("karl", "neutre", "(étouffé par le masque) Le casque est faux. L'aigle est vraie. Les décalcomanies ne s'achètent pas, Hauptmann. On les colle à l'intendance. Et les vrais casques qui nous manquent, ce sont ceux des morts du Loup et de Haut-Targ, qui devaient être rendus au magasin."),
+    D("karl", "neutre", "(étouffé par le masque) Le casque est faux. L'aigle est vraie. Ça ne s'achète pas, Hauptmann : quelqu'un l'a découpée sur un de nos casques. Et les vrais casques qui nous manquent, ce sont ceux des morts du Loup et de Haut-Targ, qui devaient être rendus au magasin."),
     D("karl", "neutre", "Quelqu'un leur a vendu nos morts."),
     N("Il y a un silence. Alexandra regarde le casque. Puis le sergent ostrellois. Puis Adelheid, à travers les verres de son masque."),
     D("alexandra", "neutre", "(étouffé par le masque) Ils ne pouvaient pas tromper vos hommes. Vos hommes se connaissent tous. Ils ont trompé les miens, qui ne vous connaissent pas, qui ne vous regardent jamais en face, qui ont peur de vous. Ils se sont servis de leur peur."),

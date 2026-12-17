@@ -16,7 +16,9 @@
   const k = (cle, n) => e => { K(e)[cle] = (K(e)[cle] || 0) + n; };
   const m = n => k("merite", n), r = n => k("renom", n);
   const col = n => e => { K(e).collabos = Math.max(0, K(e).collabos + n); };
-  const perte = n => k("pertes", n), perteA = n => k("pertesA", n);
+  const perte = n => k("pertes", n);
+  // les morts des troupes d'Argoos manquent aussi à l'armée du nord
+  const perteA = n => e => { k("pertesA", n)(e); col(-n)(e); };
   const nb = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   const T = e => e.traits;
   const dis = e => e.traits.discipline, luc = e => e.traits.lucidite, emp = e => e.traits.empathie;
@@ -27,8 +29,10 @@
   const lichtEva = e => lichtLa(e) && lichtEcole(e);         // Leutnant à la sortie de l'école, avec les chars de la Direktorin
   const SEUIL = 17;
   const chienne = "la chienne de Trières";
+  const targOk = e => ["cavaliers", "copie", "pendu"].includes(K(e).targ);   // les cavaliers targaiens marchent avec l'armée du nord
+  const tgx = (e, t) => targOk(e) ? t : t.replace(/Targaiens/g, "montagnards").replace(/Targaien/g, "montagnard");
   const rd = (e, t) => roy(e) ? t : t.replace(/\breine\b/g, "duchesse").replace(/\bReine\b/g, "Duchesse");
-  LC.c15 = { rd, K, k, m, r, col, perte, perteA, nb, T, dis, luc, emp, mort, vermhenH, clovisVa, lichtSud, lichtEva, SEUIL, chienne };
+  LC.c15 = { rd, K, k, m, r, col, perte, perteA, nb, T, dis, luc, emp, mort, vermhenH, clovisVa, lichtSud, lichtEva, SEUIL, chienne, targOk, tgx };
 
   LC.scene("c15_debut", { debutChapitre: 15, acte: 73, titre: "Le Nouveau Monde", carte: ["Chapitre XV", "Le Nouveau Monde"], lieu: "trieres-ville", nomLieu: "Trières, le 2 avril", tenue: "colonie", garde: "faible", presents: [] }, [
     EFFETS({ fn: e => {
@@ -51,7 +55,7 @@
     N(e => "Il y a vingt-trois voitures devant le Gouvernement, rangées en épi. Des fanions sur les ailes, que des chauffeurs allemands ont fixés avec du fil de fer : Calden, Ostrelle, la Haute-Valdris, les seigneuries de l'est, les deux margraviats du nord. " + Reine(e) + " de " + pays(e) + " arrive la dernière, parce que c'est la plus loin."),
     LIEU("gouvernement-hall"),
     N("Le grand hall a été vidé de ses bancs. On a mis une table en fer à cheval, couverte de drap vert, et vingt-trois chaises. Devant chaque chaise, un carton plié, le nom tapé à la machine. Les cartons sont rangés dans un ordre que personne ne comprend d'abord. Puis quelqu'un comprend : c'est l'ordre des effectifs. Le plus grand nombre d'hommes en armes près du centre."),
-    N(e => "Le carton d'Alexandra est le troisième à droite du centre. " + (roy(e) ? "Dix mille hommes. Calden en a onze mille, sous son gouverneur allemand. Ostrelle, neuf mille." : "Six mille cinq cents hommes. Calden en a onze mille, sous son gouverneur allemand. Ostrelle, neuf mille.")),
+    N(e => "Le carton d'Alexandra est le troisième à droite du centre. " + (roy(e) ? "Dix mille hommes. Calden en a onze mille, sous son gouverneur allemand. Ostrelle, quatre mille cinq cents." : "Six mille cinq cents hommes. Calden en a onze mille, sous son gouverneur allemand. Ostrelle, quatre mille cinq cents.")),
     N("Les vingt-trois s'asseyent. Personne ne parle. Le régent d'Ostrelle, un homme lourd aux cheveux teints, la regarde une fois, longtemps, puis regarde ses mains. Le margrave de la Haute-Valdris dit quelque chose à son voisin, assez bas pour qu'on n'entende qu'un mot. Le mot est « chienne »."),
     P("Ils ont tous signé avec la Colonie. Chacun d'eux a cédé une chose. Elle, ils pensent qu'elle a tout cédé. C'est plus facile à mépriser."),
     N("À dix heures exactement, les deux battants s'ouvrent. La Direktorin entre seule, sans dossier, sans aide de camp. Elle a sa montre à la main. Elle la referme en arrivant à la table et la glisse dans sa poche. Les vingt-trois se lèvent, avec un temps de retard pour certains."),
@@ -68,7 +72,7 @@
     D("eva", "neutre", "Plus il en mourra en face, plus il y aura de place. Pour nos colons. Pour vous. Je préfère que ce soit clair dès aujourd'hui : il n'y aura pas de partage pour les neutres."),
     N("Le régent d'Ostrelle se lève. Il est rouge jusqu'au col. Il parle d'abord à la table, puis à elle."),
     ENTRE("margrave", "neutre"),
-    D("margrave", "neutre", "Frau Direktorin. J'ai neuf cents hommes d'armes. Si je les envoie tous, les brigands de la forêt de Lys seront dans mes villages avant la Saint-Jean. Et mes trois fils sont chevaliers. Vous me demandez de vider mon pays et de vous donner mes fils."),
+    D("margrave", "neutre", "Frau Direktorin. J'ai neuf cents lances. Quatre mille cinq cents hommes, avec les valets d'armes et les archers. Si je les envoie tous, les brigands de la forêt de Lys seront dans mes villages avant la Saint-Jean. Et mes trois fils sont chevaliers. Vous me demandez de vider mon pays et de vous donner mes fils."),
     D("eva", "neutre", "Vos fils sont des professionnels ?"),
     D("margrave", "neutre", "Ils sont chevaliers."),
     D("eva", "neutre", "Alors ils viennent."),
@@ -89,12 +93,12 @@
         D("eva", "neutre", "Et s'il se retourne ?"),
         A("neutre", "Alors c'est moi qui le fusillerai. Pas un Feldgendarme."),
         D("eva", "neutre", "Bien. Régent, vous avez entendu l'Oberleutnant Stein. Asseyez-vous. Vous marcherez derrière cette jeune femme jusqu'à Romen, et vous lui direz merci une fois par semaine."),
-        N("Le régent s'assied. Il ne regarde personne. C'est la première fois que la Direktorin donne à Adelheid son nouveau grade. Elle ne l'a pas annoncé. Elle l'a dit comme on dit une chose connue."),
+        N("Le régent s'assied. Il ne regarde personne."),
         SORT("margrave")
       ] },
       { t: "Regarder Alexandra. C'est à elle de lui parler, de souverain à souverain.", tag: "Alexandra parle", effets: { fn: e => { K(e).margrave = "parle"; } }, suite: [
         N("Adelheid ne dit rien. Elle regarde Alexandra, une seconde de trop. Alexandra comprend. Elle se lève."),
-        D("alexandra", "neutre", e => "Régent. Mes " + (roy(e) ? "dix mille" : "six mille cinq cents") + " partent aussi, le capitaine de ma garde avec eux, et tous les hommes de ma maison qui savent tenir une arme. Vos fils ne seront pas plus seuls que les miens."),
+        D("alexandra", "neutre", e => "Régent. Mes " + (roy(e) ? "dix mille" : "six mille cinq cents") + " partent aussi, " + (capLa(e) ? "le capitaine de ma garde avec eux" : "les sergents de ma garde avec eux") + ", et tous les hommes de ma maison qui savent tenir une arme. Vos fils ne seront pas plus seuls que les miens."),
         SI(e => emp(e) >= 12, [
           N("Le régent la regarde. Il voit une fille de dix-sept ans qui lui parle comme à un égal, devant les Allemands, et qui ne lui fait pas la leçon. Ça lui coûte quelque chose de céder devant elle. Ça lui coûte moins que la cour."),
           D("margrave", "neutre", "Vos hommes à vous, ils ont des fils ?"),
@@ -136,8 +140,8 @@
     SI(lichtEva, [D("eva", "neutre", "Votre frère sort de l'école lundi. Leutnant, six mois avant les autres : la guerre raccourcit les études. Il prendra un peloton de trois chars dans mon groupement. Il sera près de moi. Vous pouvez en penser ce que vous voulez.")]),
     D("eva", "neutre", "Une chose encore. Chaque Allemand qui meurt ici, Stein, c'est un colon de moins l'année prochaine. Un village de moins. Je ne vous demande pas de gagner. Nous gagnerons. Je vous demande de gagner en dépensant ce qui n'est pas à nous."),
     P("Ce qui n'est pas à nous. Les trente mille. Les hommes d'Alexandra."),
-    SI(e => d(e).fin14 === "fissure", [D("eva", "neutre", "Le commissaire que j'ai envoyé à Vermillon en avril restera pendant la campagne. Il tiendra le registre des foyers de votre pays. Ne le prenez pas pour une punition. C'en est une, mais elle est utile.")]),
-    SI(e => d(e).fin14 === "tendu", [D("eva", "neutre", "Mon commissaire de Vermillon tiendra le registre des foyers. Il m'a écrit que votre corde avait tenu tout l'hiver. Je lui ai répondu que les cordes tiennent jusqu'au jour où elles ne tiennent plus.")]),
+    SI(e => d(e).fin14 === "fissure", [D("eva", "neutre", "Le commissaire que j'envoie à Vermillon cette semaine restera pendant la campagne. Il tiendra le registre des foyers de votre pays. Ne le prenez pas pour une punition. C'en est une, mais elle est utile.")]),
+    SI(e => d(e).fin14 === "tendu", [D("eva", "neutre", "Le commissaire que j'envoie à Vermillon tiendra le registre des foyers. Votre corde a tenu tout l'hiver. Les cordes tiennent jusqu'au jour où elles ne tiennent plus. Il sera là pour ce jour-là.")]),
     D("eva", "neutre", "Après la guerre, il faudra quelqu'un ici pour tenir ce que nous aurons pris. Je ne resterai pas. On m'attend ailleurs. Je regarderai, d'ici là, qui sait tenir quoi."),
     N("Elle sort la montre, l'ouvre, la referme. Elle ne regarde pas l'heure. Elle regarde l'intérieur du couvercle, une seconde, puis elle se lève."),
     D("eva", "neutre", "Le 20 avril. Bonne route, Hauptmann."),

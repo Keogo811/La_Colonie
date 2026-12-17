@@ -36,14 +36,14 @@
   ]);
 
   LC.scene("c15r_clovis", { acte: 74, lieu: "cuisine", nomLieu: "La cuisine, le soir du 8 avril", tenue: "colonie", garde: "faible", presents: [] }, [
-    N("Le soir, dans la cuisine, la nourrice a mis des pommes de terre à cuire sous la cendre pour ceux qui reviennent tard. Clovis est assis sur le coffre à bois, les coudes sur les genoux. Il a seize ans depuis février. Il a grandi de dix centimètres en un an et ses manches s'arrêtent au-dessus des poignets."),
+    N("Le soir, dans la cuisine, la nourrice a mis des pommes de terre à cuire sous la cendre pour ceux qui reviennent tard. Clovis est assis sur le coffre à bois, les coudes sur les genoux. Il aura seize ans cet été. Il a grandi de dix centimètres en un an et ses manches s'arrêtent au-dessus des poignets."),
     ENTRE("clovis", "neutre"),
     ENTRE("nourrice", "severe"),
     D("clovis", "neutre", e => "Je ne suis pas un homme de métier. Je sais. Ils ne me prendront pas. Mais elle aura besoin d'estafettes, " + appel(e) + ". Quelqu'un qui monte bien, qui connaît le pays, qui parle l'allemand et la langue d'ici. Il n'y en a pas cinquante. Il y a moi."),
     D("nourrice", "severe", "Il y a toi, et il y a ta mère, qui en mourra si tu pars. Elle a déjà perdu un mari à moitié et une fille tout à fait, à ce qu'elle dit."),
     D("clovis", "neutre", "Ma sœur n'est pas perdue. Elle est reine. Ou duchesse. Elle est quelque chose, en tout cas, et moi je suis son frère qui reste à la cuisine."),
     SI(e => (d(e).c14 || {}).clovis === "avec", [D("clovis", "neutre", "Au col, l'hiver dernier, j'étais utile. Tu l'as dit toi-même. Tu l'as écrit dans ton rapport, j'ai vu le brouillon.")]),
-    P("Une estafette à cheval, entre deux colonnes, dans un pays où les cavaliers targaiens coupent les routes. Un garçon de seize ans qui monte mieux que la moitié des chevaliers d'Alexandra. Il a raison sur tout, et c'est bien le problème."),
+    P("Une estafette à cheval, entre deux colonnes, dans un pays où les cavaliers targaiens coupent les routes. Un garçon de quinze ans qui monte mieux que la moitié des chevaliers d'Alexandra. Il a raison sur tout, et c'est bien le problème."),
     CHOIX([
       { t: "Le prendre comme estafette auprès d'Alexandra. Il restera dans son état-major, pas en première ligne.", tag: "Estafette", effets: { alexandra: 1, fn: e => { K(e).clovis = "estafette"; } }, suite: [
         A("neutre", "Tu seras l'estafette de ta sœur. Tu restes avec son état-major, tu portes ce qu'on te donne, et tu reviens. Tu ne te bats pas. Si je te vois avec une épée à la main, je te renvoie à Vermillon dans un camion, attaché."),
@@ -105,12 +105,12 @@
 
   LC.scene("c15r_armee", { acte: 74, lieu: "cour-defile", nomLieu: "Le champ de manœuvre de Trières, le 20 avril", tenue: "colonie", garde: "faible", presents: [] }, [
     N("Ils arrivent pendant trois jours. Le 18, les Caldenais, onze mille, en bon ordre, sous leurs officiers allemands, avec des fusils, parce que le gouverneur de Calden les a déjà fait passer aux bataillons d'Argoos pour moitié. Le 19, les seigneuries de l'est, en désordre, avec leurs bannières, leurs pages, leurs cuisiniers et une truie que personne n'avoue avoir amenée."),
-    N("Le 20, les Ostrellois. Neuf cents lances de plus que prévu, parce que le régent a fait venir celles de ses cousins."),
+    N("Le 20, les Ostrellois. Neuf cents lances, quatre mille cinq cents hommes avec les valets d'armes et les archers, et deux cents de plus, parce que les cousins du régent ont envoyé les leurs."),
     SI(e => K(e).margrave === "alexandra", [N("Le régent est à leur tête, avec ses trois fils. Il descend de cheval devant Alexandra, met un genou dans la boue, et se relève avant qu'elle ait pu lui dire de se relever. « Une fois par semaine », dit-il. C'est tout.")]),
     SI(e => K(e).margrave === "fusille", [N("Ils sont commandés par le fils aîné du régent, qui a vingt-deux ans et qui ne regarde pas Alexandra. Ses deux frères marchent derrière lui. Ils portent tous les trois un brassard noir.")]),
     N(e => "Le soir du 20, on compte. Trente mille quatre cents hommes. Ceux de " + pays(e) + ", " + nb(vermhenH(e)) + ", attendent déjà sur la route du sud. Onze langues, si on compte les patois des montagnes comme des langues. Quatre mille chevaux. Trois cents bannières. Pas une carte d'état-major qui soit la même que celle du voisin."),
     ENTRE("alexandra", "neutre"),
-    N("Le lendemain, Alexandra passe l'armée en revue, à cheval, avec Adelheid derrière elle et son état-major : le capitaine de sa garde, deux secrétaires, quatre officiers de liaison allemands prêtés par la Colonie, et ses estafettes."),
+    N(e => "Le lendemain, Alexandra passe l'armée en revue, à cheval, avec Adelheid derrière elle et son état-major : " + (capLa(e) ? "le capitaine" : "le sergent") + " de sa garde, deux secrétaires, quatre officiers de liaison allemands prêtés par la Colonie, et ses estafettes."),
     SI(clovisVa, [ENTRE("clovis", "neutre"), N("Clovis monte une jument grise, avec la veste de cuir de sa mère. Il a l'air d'avoir quatorze ans. Il le sait, et il se tient très droit pour compenser.")]),
     N("Les Caldenais présentent les armes à l'allemande. Les seigneuries de l'est lèvent leurs bannières. Les Ostrellois ne font rien du tout. Devant la troisième compagnie de la Haute-Valdris, un chevalier sort du rang, retire son gantelet et crache dans la boue, entre les sabots du cheval d'Alexandra."),
     D("chevalier", "neutre", e => "On ne salue pas " + chienne + "."),
@@ -138,14 +138,14 @@
     ]),
     SI(lichtEva, [
       ENTRE("licht", "joie"),
-      N("Le soir, Licht vient au camp. Il porte ses galons de Leutnant depuis cinq jours et il les touche encore du bout des doigts quand il croit qu'on ne le voit pas. Il a maigri. Il a une cicatrice neuve au menton, un éclat de chenille pendant un exercice."),
+      N("Le soir, Licht vient au camp. Il porte ses galons de Leutnant depuis deux semaines et il les touche encore du bout des doigts quand il croit qu'on ne le voit pas. Il a maigri. Il a une cicatrice neuve au menton, un éclat de chenille pendant un exercice."),
       D("licht", "joie", "J'ai trois chars. Trois ! Les deux autres chefs de char ont trente ans. Ils m'appellent Herr Leutnant et ils rigolent quand je pars. Je les ai entendus."),
       D("licht", "neutre", "Elle m'a fait appeler, la Direktorin. Elle m'a demandé si je savais pourquoi j'étais dans son groupement et pas dans le tien. J'ai dit : pour que tu sois sage. Elle a dit : c'est une raison. Il y en a d'autres. Elle ne m'a pas dit lesquelles."),
       SORT("licht")
     ]),
     SI(lichtSud, [
       ENTRE("licht", "neutre"),
-      N("Licht a repeint le char pendant l'hiver, en gris foncé, à la brosse, parce qu'il n'y avait pas de pistolet à peinture à Vermillon. Sur la tourelle, à la craie, les gars de l'équipage ont écrit le nombre de jours depuis le pré : 371. Ils le corrigent tous les matins."),
+      N("Licht a repeint le char pendant l'hiver, en gris foncé, à la brosse, parce qu'il n'y avait pas de pistolet à peinture à Vermillon. Sur la tourelle, à la craie, les gars de l'équipage ont écrit le nombre de jours depuis le pré : 376. Ils le corrigent tous les matins."),
       D("licht", "neutre", "Les Targaiens n'ont jamais vu de char. Je me demande ce que les chevaux vont faire. La dernière fois, au pré, ils sont devenus fous. Je préférais quand ils devenaient fous."),
       SORT("licht")
     ]),

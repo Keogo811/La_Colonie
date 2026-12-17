@@ -5,6 +5,10 @@
   const { d, appel, Appel, C, roy, pays, reine, Reine, maj, et, lichtLa } = LC.c13;
   const { ducLa, capLa, ludoLa } = LC.c14;
   const { rd, K, k, m, r, col, perte, perteA, nb, dis, luc, emp, mort, clovisVa, lichtSud, lichtEva, chienne } = LC.c15;
+  const { targOk } = LC.c15;
+  const c14 = e => e.drapeaux.c14 || {};
+  const cede = e => !!K(e).alexBlessee;   // la jonction a cédé (poste de la Direktorin, armée du nord trop faible)
+  const epeeAlex = e => K(e).doigts ? "une épée ramassée à Valcourt, dans la main gauche" : K(e).epee === "donnee" ? "l'épée d'Adelheid" : "son épée";
   const centre = e => K(e).bornes === "centre", aile = e => K(e).bornes === "aile", reserve = e => K(e).bornes === "reserve";
 
   LC.scene("c15r_veille_bornes", { acte: 82, titre: "Les Bornes", lieu: "camp-nuit", nomLieu: "Le camp, la nuit du 1er octobre", tenue: "colonie", nuit: true, garde: "faible", presents: [], pointReprise: true }, [
@@ -12,7 +16,7 @@
     SI(lichtLa, [
       ENTRE("licht", "neutre"),
       N(e => lichtSud(e) ? "Licht est assis sur le garde-boue de son char, une craie à la main. Sur le blindage, sous la tourelle, il y a une colonne de bâtons, groupés par cinq. Il en ajoute un. Il compte à voix basse." : "Licht vient de la Kampfgruppe à pied, trois kilomètres dans le noir, sans permission, pour dix minutes. Il a des épaulettes de Leutnant et les ongles noirs de cambouis. Il s'assied à côté d'Adelheid sur une caisse."),
-      D("licht", "neutre", e => lichtSud(e) ? "Cinq cent trente-cinq jours depuis le pré. Demain, je te parie que j'arrête de compter. Ou que je compte autre chose. Les jours depuis la fin de la guerre. Ça fera du bien, de recommencer à zéro." : "Je n'ai pas le droit d'être là. Mon capitaine croit que je suis aux latrines. Je voulais te dire un truc avant demain, et maintenant que je suis là, je ne sais plus quoi."),
+      D("licht", "neutre", e => lichtSud(e) ? "Cinq cent quarante jours depuis le pré. Demain, je te parie que j'arrête de compter. Ou que je compte autre chose. Les jours depuis la fin de la guerre. Ça fera du bien, de recommencer à zéro." : "Je n'ai pas le droit d'être là. Mon capitaine croit que je suis aux latrines. Je voulais te dire un truc avant demain, et maintenant que je suis là, je ne sais plus quoi."),
       D("licht", "neutre", "Papa m'a écrit, pour le soleil sur l'Elbe. Il m'a dit qu'il t'avait écrit à toi aussi. Il a dit qu'il t'avait remerciée en premier. Après les savants. Il a dit que tu lirais la lettre jusqu'au bout, et pas moi. Il a raison, je l'ai lue en diagonale. Je l'ai relue hier. En entier."),
       A("neutre", "Va dormir, Licht."),
       D("licht", "neutre", "Oui, Hauptmann."),
@@ -21,7 +25,7 @@
     ]),
     ENTRE("alexandra", "neutre"),
     N("Alexandra vient vers minuit. Elle a enlevé son masque, parce qu'ici, entre les tentes de la colonne, il n'y a pas d'auxiliaires malades, et parce qu'elle en a assez. Elle s'assied sur la même caisse que Licht. Elle a le registre des Targaiens sous le bras. Elle ne le lâche plus depuis Haut-Targ."),
-    SI(e => K(e).doigts, [N("Sa main gauche est encore dans l'attelle. Elle a appris à tenir les rênes avec trois doigts.")]),
+    SI(e => K(e).doigts, [N("Sa main droite est encore dans l'attelle. Elle signe ses ordres de la main gauche, en lettres d'enfant.")]),
     D("alexandra", "neutre", e => "Je n'arrive pas à me représenter après-demain, " + appel(e) + ". J'ai essayé. Quand j'avais douze ans, je me représentais très bien le jour où les Targaiens ne descendraient plus. Je voyais les blés, les granges pleines, les gens qui ne regardent plus les crêtes. Je n'avais pas prévu qu'il y aurait tout ça entre les deux."),
     D("alexandra", "neutre", "Et je n'arrive pas à me représenter ce que tu feras, toi, après. Tu repartiras, avec elle ?"),
     CHOIX([
@@ -36,8 +40,8 @@
         N("Alexandra hoche la tête. Elle ne dit pas qu'elle la croit. Elle pose sa tête sur l'épaule d'Adelheid, une minute, puis elle se redresse, comme si de rien n'était.")
       ] },
       { t: "« On parlera d'après quand il y aura un après. Dors. »", tag: "Demain", effets: { traits: { discipline: 0.5 } }, suite: [
-        A("neutre", "On parlera d'après quand il y aura un après. Dors. Demain, tu as cinquante mille hommes à tenir debout."),
-        D("alexandra", "neutre", e => "Cinquante mille, non. " + nb(K(e).collabos) + ". Je les compte tous les soirs, moi aussi.")
+        A("neutre", "On parlera d'après quand il y aura un après. Dors. Demain, tu as quarante mille hommes à tenir debout."),
+        D("alexandra", "neutre", e => "Quarante mille, non. " + nb(K(e).collabos) + ". Je les compte tous les soirs, moi aussi.")
       ] }
     ]),
     SI(e => K(e).lettreGardee, [N("Après son départ, Adelheid sort la lettre de son père de sa poche de poitrine. Elle la relit, à la lampe. « Il y en a, n'est-ce pas ? » Elle la remet dans sa poche.")]),
@@ -52,7 +56,7 @@
     V("Le Leutnant Brauer, à la radio", "Un point. Le lit de la rivière sèche, au centre, derrière les coalisés. Il y a des chevaux dedans. Beaucoup. Couchés. Ils les ont fait coucher. Deux mille, peut-être trois. Je ne vois pas les cavaliers, ils sont sous des bâches couleur de terre."),
     N("Au poste de commandement, la Direktorin écoute sans rien dire. Puis elle prend le téléphone de campagne."),
     V("La Direktorin Achenhaus, au téléphone", "Stein. Vous avez entendu Brauer. Marcian a gardé une carte. Une cavalerie couchée dans un lit de rivière, c'est une cavalerie qui veut sortir d'un coup, au moment où on ne l'attend plus. Vous êtes la réserve mobile, avec le groupement Sud. Vous êtes entre le lit de la rivière et moi. Vous décidez où vous allez quand elle sort. Pas avant."),
-    N(e => centre(e) ? "Au centre, face aux coalisés, l'armée du nord est déployée sur trois kilomètres de front, en quatre lignes. Alexandra est au premier rang, à cheval, sous " + (K(e).chienneEtendard ? "la chienne noire." : "la bannière de " + pays(e) + ".") : aile(e) ? "Alexandra et l'armée du nord sont partis à deux heures du matin vers les collines du sud, derrière les chars de la Kampfgruppe, avec les cavaliers targaiens en tête. Au centre, il y a les Caldenais et les Ostrellois, sous des officiers allemands." : "Au centre, il y a les Caldenais et les Ostrellois, sous des officiers allemands. L'armée du nord est en réserve, derrière la colline du poste de commandement. Alexandra est à cheval devant ses régiments, immobile, depuis quatre heures du matin."),
+    N(e => centre(e) ? "Au centre, face aux coalisés, l'armée du nord est déployée sur trois kilomètres de front, en quatre lignes. Alexandra est au premier rang, à cheval, sous " + (K(e).chienneEtendard ? "la chienne noire." : "la bannière de " + pays(e) + ".") : aile(e) ? "Alexandra et l'armée du nord sont partis à deux heures du matin vers les collines du sud, derrière les chars de la Kampfgruppe, avec " + (targOk(e) ? "les cavaliers targaiens" : "les montagnards de la Haute-Valdris") + " en tête. Au centre, il y a les Caldenais et les Ostrellois, sous des officiers allemands." : "Au centre, il y a les Caldenais et les Ostrellois, sous des officiers allemands. L'armée du nord est en réserve, derrière la colline du poste de commandement. Alexandra est à cheval devant ses régiments, immobile, depuis quatre heures du matin."),
     N("À sept heures, les tubes de Romen tirent."),
     EFFET("tirsLoin"),
     N("Une salve, une seule, de plusieurs milliers d'arquebuses à la fois, qui fait un nuage blanc d'un kilomètre de large au-dessus des lignes romaines. À trois cents mètres, presque toutes les balles tombent dans l'herbe. Quelques-unes arrivent. Dans les premiers rangs du centre, des hommes tombent. Pas beaucoup. Assez pour que ceux d'à côté comprennent que Romen a des fusils."),
@@ -65,12 +69,12 @@
     N("À sept heures vingt, les obusiers de la Colonie ouvrent le feu sur les coalisés qui avancent. Vingt-quatre pièces. Les obus tombent dans les rangs serrés comme des pierres dans une mare. Les coalisés continuent d'avancer. Ils marchent sur leurs morts. À trois cents mètres, les MG42 commencent."),
     EFFET("rafale"),
     N("À huit heures, au sud, dans les collines, les neuf chars de la Kampfgruppe débouchent sur le flanc des légions de Marcian, qui regardent toujours vers le nord, vers la route, là où la lettre de Gaspard de Moreuil leur a dit que les chars viendraient."),
-    SI(aile, [N("Derrière les chars, les cavaliers targaiens de l'armée du nord descendent les pentes au galop, avec leurs pots à feu, dans le dos des légions. Pour la première fois, ce sont les Romens qui reçoivent les pots. Derrière eux, l'infanterie de l'armée du nord, avec Alexandra."), EFFETS({ fn: r(2) })]),
+    SI(aile, [N(e => targOk(e) ? "Derrière les chars, les cavaliers targaiens de l'armée du nord descendent les pentes au galop, avec leurs pots à feu, dans le dos des légions. Pour la première fois, ce sont les Romens qui reçoivent les pots. Derrière eux, l'infanterie de l'armée du nord, avec Alexandra." : "Derrière les chars, les lances d'Ostrelle descendent les pentes au galop, dans le dos des légions. Derrière elles, l'infanterie de l'armée du nord, avec Alexandra."), EFFETS({ fn: r(2) })]),
     SI(lichtLa, [
       N(e => "À huit heures quarante, " + (lichtSud(e) ? "le char de Licht, qui a rejoint la Kampfgruppe pour l'attaque des collines," : "le char de tête du peloton du Leutnant Licht") + " roule sur une mine. Pas une mine allemande. Un tonneau de poudre enterré, avec un pot de braise sous un couvercle de bois, que la chenille écrase. Marcian a fait enterrer des centaines de ces tonneaux sur les routes. Celui-là n'était pas sur la route. Il était dans un champ, là où personne n'aurait dû passer, sauf quelqu'un qui contourne."),
       EFFET("explosion"),
       N("La chenille gauche saute. Le char se couche sur le côté dans le champ, et prend feu par l'arrière. On voit la trappe de la tourelle s'ouvrir. Un homme en sort, puis un deuxième, qui tire le troisième par les bras. Le quatrième sort seul, en feu, et se roule dans le chaume."),
-      V("La radio de la Kampfgruppe", e => "Panzer drei-eins getroffen, Besatzung raus, ein Verwundeter, Leutnant Licht… " + (lichtSud(e) ? "der Kommandant" : "der Zugführer") + " ist verwundet, Verbrennungen, lebt."),
+      V("La radio de la Kampfgruppe", e => lichtSud(e) ? "Panzer aus Vermillon getroffen, Besatzung raus… der Kommandant, Stein, ist verwundet, Verbrennungen, lebt." : "Panzer drei-eins getroffen, Besatzung raus… Leutnant Stein, der Zugführer, ist verwundet, Verbrennungen, lebt."),
       P("Il est vivant. Ils l'ont dit. Il est vivant."),
       EFFETS({ fn: e => { K(e).lichtBrule = true; } })
     ]),
@@ -104,16 +108,16 @@
     EFFET("rafale"),
     N("Les MG42 des half-tracks tiennent le portail pendant douze minutes. Les cataphractaires chargent trois fois. À la troisième, ils sont pris dans le tir d'arrêt que la Direktorin a commandé sur leurs arrières. Ils ne reviennent pas."),
     N("Adelheid tient le deuxième téléphone. Pendant quarante minutes, elle répète des ordres que la Direktorin lui dicte d'une voix toujours égale, avec un cataphractaire mort sous la table et un téléphoniste qui saigne dans le coin, sur qui personne n'a encore eu le temps de se pencher."),
-    EFFETS({ fn: perte(23) }),
+    EFFETS({ fn: et(perte(23), e => { K(e).bornesP = 23; }) }),
     N("Et de l'autre côté de la plaine, le point de jonction."),
     SI(e => e.traits.discipline >= 14 || K(e).renom >= 10, [
-      N(e => "Au point de jonction, l'armée du nord tient. Les cataphractaires entrent dans les rangs, et les rangs se referment derrière eux. Alexandra a fait mettre ses piquiers sur quatre rangs, piques en terre, comme on le lui a appris tout l'hiver. Ses hommes meurent sur place. Ils ne reculent pas. Elle est au milieu, à pied, son cheval tué sous elle, " + (K(e).epee === "donnee" ? "l'épée d'Adelheid" : "une épée ramassée") + " à la main."),
+      N(e => "Au point de jonction, l'armée du nord tient. Les cataphractaires entrent dans les rangs, et les rangs se referment derrière eux. Alexandra a fait mettre ses piquiers sur quatre rangs, piques en terre, comme on le lui a appris tout l'hiver. Ses hommes meurent sur place. Ils ne reculent pas. Elle est au milieu, à pied, son cheval tué sous elle, " + epeeAlex(e) + " à la main."),
       N("Ils tiennent seuls. Personne n'est venu les aider. Ils le savent. Ils le diront."),
-      EFFETS({ fn: et(perteA(2600), r(1)) })
+      EFFETS({ fn: et(perteA(2600), r(1), e => { K(e).bornesPA = 2600; }) })
     ], [
       N("Au point de jonction, l'armée du nord cède. Les cataphractaires passent à travers trois lignes. Les régiments de l'est se débandent. Pendant vingt minutes, la gauche de la Colonie est ouverte, et le trou ne se referme que lorsque les obusiers, sur l'ordre de la Direktorin, tirent dans le trou lui-même, sur les cataphractaires et sur ce qui reste des régiments de l'est."),
       N("Alexandra est retrouvée au pied d'une borne de pierre, à moitié inconsciente, avec une épaule démise et une entaille au cuir chevelu, au milieu de ses gardes. Huit sont morts autour d'elle. Ils ont fait un cercle. Elle ne se souvient de rien après le premier choc."),
-      EFFETS({ fn: et(perteA(4800), r(-1), e => { K(e).alexBlessee = true; }), alexandra: -3 })
+      EFFETS({ fn: et(perteA(4800), r(-1), e => { K(e).alexBlessee = true; K(e).bornesPA = 4800; }), alexandra: -3 })
     ]),
     SORT("eva"),
     ALLER("c15r_bornes_fin")
@@ -140,36 +144,38 @@
       ] }
     ], { minuteur: 6 }),
     N("Les MG42 tiennent le flanc. L'armée du nord tient le front. Les cataphractaires sont pris entre les deux. En vingt minutes, il n'en reste plus un seul à cheval."),
-    EFFETS({ fn: et(perteA(1700), perte(8)) }),
+    EFFETS({ fn: et(perteA(1700), perte(8), e => { K(e).bornesPA = 1700; }) }),
     N("De l'autre côté de la plaine, la colline du poste de commandement."),
     N("La Direktorin a tenu. Avec quarante hommes d'état-major, des Feldgendarmen, des téléphonistes, et deux canons antichars qu'elle avait fait mettre en batterie dans la cour de la ferme à six heures du matin, sans le dire à personne. Elle n'a jamais lâché le téléphone. Elle a été blessée au bras gauche, superficiellement, par un éclat de pot à feu. Elle ne l'a mentionné dans aucun rapport."),
-    EFFETS({ fn: et(perte(41), e => { K(e).evaBlessee = true; }) }),
+    N("Dix-neuf d'entre eux sont morts dans la cour."),
+    EFFETS({ fn: et(perte(19), e => { K(e).evaBlessee = true; K(e).bornesP = 27; }) }),
     SORT("alexandra"),
     ALLER("c15r_bornes_fin")
   ]);
 
   LC.scene("c15r_bornes_fin", { acte: 82, lieu: "plaine-bataille", nomLieu: "La plaine des Bornes, l'après-midi du 2 octobre", tenue: "colonie", garde: "faible", presents: [], masque: true }, [
-    N("À midi, les légions du nord sont prises entre les chars et la Kampfgruppe. Elles se rendent par carrés entiers, en plantant leurs enseignes en terre. Les coalisés du centre fuient vers la ville blanche. Ils sont rattrapés par les cavaliers targaiens, et par le 109, qui revient au-dessus d'eux trois fois dans l'après-midi."),
+    N(e => "À midi, les légions du nord sont prises entre les chars et la Kampfgruppe. Elles se rendent par carrés entiers, en plantant leurs enseignes en terre. Les coalisés du centre fuient vers la ville blanche. Ils sont rattrapés par " + (targOk(e) ? "les cavaliers targaiens" : "les lances d'Ostrelle") + ", et par le 109, qui revient au-dessus d'eux trois fois dans l'après-midi."),
     EFFET("avion"),
     SI(e => K(e).aumontVient, [
       N(e => "À une heure, à l'aile droite des coalisés, quatre mille hommes se retournent. Ils plantent leurs lances en terre, la pointe en bas, et ils ôtent leurs casques. Leurs bannières portent trois tours d'argent sur fond bleu. Aumont. Le duc d'Aumont s'avance seul vers les lignes de l'armée du nord, à cheval, sans armes. Il demande " + reine(e) + " de " + pays(e) + "."),
       N("Les coalisés qui étaient à côté d'Aumont voient ça. Ils voient tout leur flanc droit changer de camp au milieu de la bataille. Ils cessent de se battre. Ils ne se rendent pas, ils ne fuient pas : ils cessent, simplement, et ils regardent autour d'eux comme des hommes qui se réveillent."),
       ENTRE("ducAumont", "neutre"),
-      D("ducAumont", "neutre", e => "Votre parole, madame. On me l'a portée à l'auberge de la borne, en février. Je viens la chercher."),
+      D("ducAumont", "neutre", e => c14(e).aumont === "promesse" ? "Votre parole, madame. On me l'a portée à l'auberge de la borne, en février. Je viens la chercher." : "La Direktorin m'a donné sa parole pour mes terres, madame. Je viens la chercher par vous. Mes hommes vous ont vue tenir. Ils ne l'ont pas vue, elle."),
       ENTRE("alexandra", "neutre"),
-      D("alexandra", "neutre", "Vous l'avez. Elle était propre. Je l'ai gardée propre pour vous."),
+      D("alexandra", "neutre", e => c14(e).aumont === "promesse" ? "Vous l'avez. Elle était propre. Je l'ai gardée propre pour vous." : "Elle la tiendra. Moi aussi."),
       SORT("ducAumont"), SORT("alexandra"),
       EFFETS({ fn: et(col(4000), r(2)) })
     ]),
     N("Le soir, on compte. Trente-huit mille morts chez Romen et les coalisés. Soixante-deux mille prisonniers. Les autres ont fui vers la ville blanche ou vers leurs pays. Marcian s'est échappé, avec deux légions intactes. Il est dans la ville blanche."),
-    N(e => "Chez la Colonie, quatre cent douze morts. Dans l'armée du nord, " + (K(e).choixBornes === "eva" && !(e.traits.discipline >= 14 || K(e).renom >= 10) ? "neuf mille six cents." : "six mille huit cents.") + " Les Caldenais et les Ostrellois du centre, deux mille."),
-    EFFETS({ fn: e => { perte(340)(e); perteA((K(e).choixBornes === "eva" && !(e.traits.discipline >= 14 || K(e).renom >= 10)) ? 2000 : 3400)(e); } }),
-    N(e => rd(e, "Dans les jours qui suivent, onze mille prisonniers des contingents coalisés de la côte demandent à servir dans l'armée du nord. Ils ne demandent pas à servir la Colonie. Ils demandent à servir la reine qui a tenu à la jonction. Le nom circule dans le camp des prisonniers, le soir même. Pas la chienne de Trières. Un autre nom. La borne.")),
+    N(e => "Chez la Colonie, quatre cent douze morts. Dans l'armée du nord, " + (cede(e) ? "neuf mille six cents." : "six mille huit cents.") + " Les Caldenais et les Ostrellois du centre, deux mille."),
+    // les sous-scènes ont déjà compté leur part (bornesP, bornesPA) : on complète jusqu'aux totaux annoncés
+    EFFETS({ fn: e => { perte(412 - (K(e).bornesP || 0))(e); perteA((cede(e) ? 9600 : 6800) + 2000 - (K(e).bornesPA || 0))(e); } }),
+    N(e => rd(e, "Dans les jours qui suivent, onze mille prisonniers des contingents coalisés de la côte demandent à servir dans l'armée du nord. Ils ne demandent pas à servir la Colonie. Ils demandent à servir la reine " + (cede(e) ? "qu'on a retrouvée au pied d'une borne, au milieu de ses gardes morts, quand tout le monde fuyait" : "qui a tenu à la jonction") + ". Le nom circule dans le camp des prisonniers, le soir même. Pas la chienne de Trières. Un autre nom. La borne.")),
     EFFETS({ fn: col(11000) }),
     SI(lichtLa, [
       ENTRE("licht", "neutre"),
       N("Licht est à l'hôpital de campagne, sous une tente, avec des brûlures au deuxième degré sur les deux mains et le cou. Brenner l'a fait mettre dans le coin des officiers. Il a les mains emballées dans de la gaze graissée, comme deux gros paquets blancs. Il essaie de se gratter le nez avec un paquet. Il n'y arrive pas."),
-      D("licht", "neutre", "J'ai perdu le compte. Le char a brûlé avec la craie. Cinq cent trente-six jours, et je n'ai plus la preuve. Tu me croiras sur parole, Hauptmann ?"),
+      D("licht", "neutre", e => lichtSud(e) ? "J'ai perdu le compte. Le char a brûlé avec la craie. Cinq cent quarante et un jours, et je n'ai plus la preuve. Tu me croiras sur parole, Hauptmann ?" : "J'ai perdu mon char. Le premier qui était à moi. Six mois. Je l'aimais bien, ce char. Tu me croiras sur parole, Hauptmann ?"),
       A("neutre", "Je te crois sur parole."),
       D("licht", "neutre", e => rd(e, "Alexandra est passée. Elle m'a gratté le nez. C'est la reine de ") + pays(e) + " et elle m'a gratté le nez avec deux doigts. Personne ne me croira, ça non plus."),
       SORT("licht")

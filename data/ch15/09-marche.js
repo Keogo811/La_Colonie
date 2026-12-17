@@ -1,11 +1,12 @@
 /* Chapitre XV — acte 81 : la Marche de Romen. Le conseil de guerre de la Direktorin à la frontière,
-   le raid des télésièges hydrauliques sur le poste du col, la terre brûlée et les villages piégés. */
+   le raid des téléphériques hydrauliques sur le poste du col, la terre brûlée et les villages piégés. */
 (function () {
   const LC = window.LA_COLONIE;
   const { d, appel, Appel, C, roy, pays, reine, Reine, maj, et, lichtLa } = LC.c13;
   const { ducLa, capLa, ludoLa } = LC.c14;
   const { rd, K, k, m, r, col, perte, perteA, nb, dis, luc, emp, mort, clovisVa, lichtSud, lichtEva, chienne } = LC.c15;
   const majV = e => roy(e) ? "Votre Majesté" : "Votre Grâce";
+  const { targOk, tgx } = LC.c15;
 
   LC.scene("c15r_conseil_romen", { acte: 81, titre: "La Marche", lieu: "frontiere-romen", nomLieu: "La frontière de Romen, le 14 septembre", tenue: "colonie", garde: "faible", presents: [], pointReprise: true, masque: true }, [
     N(e => "Le 14 septembre, toutes les forces de la Colonie et de ses alliés sont réunies pour la première fois depuis avril, sur la frontière de Romen, dans une plaine de chaumes coupés à mi-hauteur. La Kampfgruppe, avec ses neuf chars et ses vingt-quatre obusiers, et le convoi du portail arrivé le 3 : mille huit cents hommes de plus, des pièces, des obus, de l'essence. Le groupement Sud. Et l'armée du nord. " + nb(K(e).collabos) + " hommes. Trente mille en avril."),
@@ -19,7 +20,7 @@
     D("eva", "neutre", "La plaine des Bornes. Marcian veut nous y attendre, parce que c'est la dernière plaine avant la ville blanche et la seule où il peut déployer toutes ses légions. Je veux qu'il nous y attende. Il faut seulement qu'il nous attende au mauvais endroit."),
     D("eva", "neutre", "Gaspard de Moreuil écrit à Romen depuis Valcourt. Nous le savons. Je lui ai laissé lire, la semaine dernière, une lettre de moi au Gouverneur de Calden où je me plains de manquer d'essence, et où je dis que j'attaquerai par le nord de la plaine, sur la route, avec les chars, avant que les réservoirs ne soient vides."),
     D("karl", "neutre", "(étouffé par le masque) Et c'est faux."),
-    D("eva", "neutre", "C'est à moitié vrai. C'est pour ça qu'il le croira. Marcian mettra ses meilleures légions et ses pièges au nord, sur la route. J'attaquerai par le sud, par les collines, là où ses éclaireurs ne nous ont jamais vus parce que Brauer abat leurs pigeons depuis un mois."),
+    D("eva", "neutre", "C'est à moitié vrai. C'est pour ça qu'il le croira. Marcian mettra ses meilleures légions et ses pièges au nord, sur la route. J'attaquerai par le sud, par les collines, là où ses éclaireurs ne nous ont jamais vus : depuis un mois, Brauer survole les collines chaque matin, et ils se cachent dès qu'ils l'entendent."),
     N("Brauer sourit sous son masque. On le voit aux yeux, derrière les verres."),
     D("eva", "neutre", e => "Reste une question. Il faut que quelque chose tienne le centre pendant que mes chars font le tour par le sud. Quelque chose que Marcian prendra pour le gros de notre armée. " + majV(e) + ", votre armée est la plus grande que nous ayons."),
     P("Elle va lui demander de servir d'appât. Devant tous les officiers de la Kampfgruppe. Elle va le lui demander pour qu'elle puisse dire oui."),
@@ -30,8 +31,8 @@
         D("eva", "neutre", "Vous aurez douze MG42 et six obusiers. Et Brauer."),
         D("alexandra", "neutre", "Et moi au premier rang. Sinon, ils ne tiendront pas.")
       ] },
-      { t: "« L'armée du nord à gauche, avec les cavaliers targaiens. C'est elle qui fera le tour par les collines, avec vos chars. »", tag: "Avec les chars", si: e => e.traits.lucidite >= 13 || ["cavaliers", "copie", "pendu"].includes(K(e).targ), effets: { fn: et(m(1), r(2), e => { K(e).bornes = "aile"; }), alexandra: 1 }, suite: [
-        A("neutre", "Non. L'armée du nord avec vos chars, dans les collines. Les cavaliers targaiens devant, en éclaireurs : ils connaissent les pentes, et les Romens ne les attendent pas de ce côté. Au centre, mettez les Hilfswillige de Calden et d'Ostrelle, sous des officiers allemands. Moins nombreux, mais Marcian ne fera pas la différence avec des jumelles."),
+      { t: e => "« L'armée du nord à gauche, " + (targOk(e) ? "avec les cavaliers targaiens" : "avec les montagnards de la Haute-Valdris") + ". C'est elle qui fera le tour par les collines, avec vos chars. »", tag: "Avec les chars", si: e => e.traits.lucidite >= 13 || ["cavaliers", "copie", "pendu"].includes(K(e).targ), effets: { fn: et(m(1), r(2), e => { K(e).bornes = "aile"; }), alexandra: 1 }, suite: [
+        A("neutre", e => "Non. L'armée du nord avec vos chars, dans les collines. " + (targOk(e) ? "Les cavaliers targaiens devant" : "Les montagnards de la Haute-Valdris devant") + ", en éclaireurs : ils connaissent les pentes, et les Romens ne les attendent pas de ce côté. Au centre, mettez les Hilfswillige de Calden et d'Ostrelle, sous des officiers allemands. Moins nombreux, mais Marcian ne fera pas la différence avec des jumelles."),
         D("eva", "neutre", e => rd(e, "Les Caldenais et les Ostrellois au centre. Sans leur reine.")),
         A("neutre", "Ils ont tenu les rues de Valcourt pour elle. Ils tiendront une plaine pour une terre."),
         N("La Direktorin la regarde longtemps. Puis elle prend le crayon et déplace deux cubes sur la carte."),
@@ -58,7 +59,7 @@
     ENTRE("karl", "neutre"),
     D("karl", "neutre", "(étouffé par le masque) Venez voir. Là-bas, sur la falaise de l'autre côté de la gorge. Avec les jumelles."),
     N("De l'autre côté de la gorge, à cinq cents mètres, au sommet de la falaise, il y a une construction de pierre et de bronze, adossée à l'aqueduc de Romen. Un câble part de là. Deux câbles. Ils traversent la gorge au-dessus du vide, et ils arrivent de ce côté-ci, à un pylône de bois planté dans les rochers, à deux cents mètres derrière le poste. Sur les câbles, deux cabines de bronze, grandes comme des chariots."),
-    D("karl", "neutre", "Ils prennent l'eau de l'aqueduc, la font tomber dans une roue, et la roue tire le câble. Un télésiège hydraulique. Ils ont fait passer soixante hommes cette nuit, par la gorge, en dix voyages, sans un bruit, au-dessus de nos têtes. Personne ne regardait en l'air. Pourquoi est-ce qu'on aurait regardé en l'air ?"),
+    D("karl", "neutre", "Ils prennent l'eau de l'aqueduc, la font tomber dans une roue, et la roue tire le câble. Un téléphérique hydraulique. Ils ont fait passer soixante hommes cette nuit, par la gorge, en dix voyages, sans un bruit, au-dessus de nos têtes. Personne ne regardait en l'air. Pourquoi est-ce qu'on aurait regardé en l'air ?"),
     D("karl", "neutre", "C'est l'ingénierie de Romen. Les aqueducs, les ponts, les machines. Ils ont deux cents ans de retard sur nous et mille ans d'avance sur tout le reste du continent. Je l'admire. Je vais le faire sauter."),
     N("Au moment où il le dit, la roue, de l'autre côté, se met à tourner. Les deux cabines bougent sur les câbles. Elles arrivent vers eux."),
     EFFET("alarme"),
@@ -123,7 +124,7 @@
     N("L'armée avance dans la cendre. Les camions soulèvent une poussière grise qui colle aux verres des masques. Les chevaux toussent. Le soir, on boit de l'eau de pluie recueillie dans des bâches, parce que tous les puits ont été comblés avec des carcasses."),
     N("Et les villages ne sont pas vides."),
     EFFET("explosion"),
-    N("Le 24, à Castel-Aure, un détachement d'Ostrellois entre dans l'église du village pour y passer la nuit. Sous le dallage du chœur, il y avait douze barils de poudre et une mèche lente reliée à la porte. Quarante et un morts. Le 25, à Vigne-Haute, c'est un puits. Le 26 au matin, une grange, avec des Targaiens dedans."),
+    N(e => tgx(e, "Le 24, à Castel-Aure, un détachement d'Ostrellois entre dans l'église du village pour y passer la nuit. Sous le dallage du chœur, il y avait douze barils de poudre et une mèche lente reliée à la porte. Quarante et un morts. Le 25, à Vigne-Haute, c'est un puits. Le 26 au matin, une grange, avec des Targaiens dedans.")),
     EFFET("radio"),
     V("La Direktorin Achenhaus", "Stein. Marcian piège les villages parce qu'il sait que nous dormons dedans. J'ai donné un ordre. Je ne le répéterai pas. Chaque village est soit fouillé, soit rasé, avant que quiconque y entre. Vous choisissez comment pour votre secteur. Je veux zéro mort de ce type à partir de demain."),
     N("Le village suivant, sur la route du groupement Sud, s'appelle Saint-Rémi-des-Bornes. Quarante maisons, une église romane, une place avec une fontaine sèche. Vide. Trop propre. Les portes sont fermées. Une seule, celle de la boulangerie, est ouverte. Il y a du pain sur le comptoir."),
@@ -157,8 +158,8 @@
         N("Le soir, un officier ostrellois vient voir Adelheid. Il ne dit rien. Il pose sur sa table le casque cabossé d'un de ses hommes. Puis il sort. Le lendemain, la Direktorin dit : « Trente-quatre auxiliaires. C'est dans l'ordre. » Alexandra ne dit rien du tout.")
       ] }
     ]),
-    N("Le 30 septembre, l'armée arrive au bord de la plaine des Bornes. Il ne pleut pas. Il n'a pas plu depuis douze jours. La plaine est jaune, plate, avec des bornes de pierre plantées tous les mille pas, et au fond, à l'horizon, sur une colline, une ligne blanche. La ville blanche. Romen."),
-    N("Entre l'armée et la ville, sur la plaine, il y a des tentes. Des centaines de milliers de tentes. Des fumées de cuisine qui montent droit dans l'air sans vent. Des enseignes qui brillent au soleil. Le bruit d'une armée de trois cent mille hommes arrive jusqu'au camp de la Colonie, à cinq kilomètres. C'est un bruit de ville, un bruit de mer."),
+    N("Le 30 septembre, l'armée arrive au bord de la plaine des Bornes. Il ne pleut pas. Il n'a pas plu depuis quatre jours. La plaine est jaune, plate, avec des bornes de pierre plantées tous les mille pas, et au fond, à l'horizon, sur une colline, une ligne blanche. La ville blanche. Romen."),
+    N("Entre l'armée et la ville, sur la plaine, il y a des tentes. Des dizaines de milliers de tentes. Des fumées de cuisine qui montent droit dans l'air sans vent. Des enseignes qui brillent au soleil. Le bruit d'une armée de trois cent mille hommes arrive jusqu'au camp de la Colonie, à cinq kilomètres. C'est un bruit de ville, un bruit de mer."),
     ENTRE("alexandra", "neutre"),
     D("alexandra", "neutre", e => "(étouffé par le masque) " + Appel(e) + ". Combien de temps, d'ici, jusqu'à ce qu'on soit à la ville blanche ?"),
     A("neutre", "Si tout se passe comme elle l'a prévu, trois jours."),

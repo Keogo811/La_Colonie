@@ -6,6 +6,7 @@
   const { ducLa, capLa, ludoLa, hallerLa } = LC.c14;
   const { rd, K, k, m, r, col, perte, perteA, nb, dis, luc, emp, mort, clovisVa, lichtSud, lichtEva, chienne } = LC.c15;
   const c14 = e => e.drapeaux.c14 || {};
+  const { targOk } = LC.c15;
 
   LC.scene("c15r_ete", { acte: 78, titre: "L'Été", lieu: "cour", nomLieu: "Vermillon, le 6 juillet", tenue: "colonie", garde: "faible", presents: [], pointReprise: true }, [
     N("Le groupement Sud rentre à Vermillon le 6 juillet, à quatre heures de l'après-midi, sous une chaleur d'orage. Dix-neuf camions sur vingt et un. Le char, s'il est là, en dernier, avec un bruit de chaîne qui frotte. Dans la cour du château, quelqu'un a étendu du linge à sécher entre deux fenêtres. Il y a des draps, et des bandes de gaze, des centaines, qui pendent comme des banderoles."),
@@ -23,7 +24,7 @@
     D("duchesse", "neutre", e => K(e).blessure === "joue" ? "On m'a écrit pour la joue. Une lettre de trois lignes, de sa main. « Ce n'est rien, onze points, ça ne se verra presque pas. » À dix-sept ans, une cicatrice qui ne se voit presque pas, ça se voit toute la vie. Je le sais, j'ai été jeune et coquette avant elle." : "On m'a écrit qu'elle n'avait rien. Une lettre de trois lignes. C'est tout ce que j'ai eu en trois mois : trois lignes. Son père, à la guerre, m'en écrivait douze."),
     SI(ducLa, [
       ENTRE("duc", "fatigue"),
-      D("duc", "fatigue", "Haut-Targ. Haut-Targ, en quarante-sept jours. Mon père y a perdu deux fils et n'a jamais vu les murs. J'aurais voulu qu'il voie ça, une fois. Et j'aurais voulu ne jamais voir ce qu'on a dû faire pour ça."),
+      D("duc", "fatigue", "Haut-Targ. Haut-Targ, en moins de deux mois. Mon père y a perdu deux fils et n'a jamais vu les murs. J'aurais voulu qu'il voie ça, une fois. Et j'aurais voulu ne jamais voir ce qu'on a dû faire pour ça."),
       N("Il ne précise pas ce qu'il veut dire. Il a lu les rapports. Il sait ce qu'est un obusier qui tire sur les toits pendant dix-neuf jours."),
       SORT("duc")
     ]),
@@ -48,7 +49,7 @@
     N("C'est une gravure sur bois, mal encrée, de la taille d'une main. Une chienne maigre, avec une couronne sur la tête, tenue en laisse par une main gantée de gris qui sort d'un nuage. La chienne a des mamelles pendantes. Sous ses pattes, des corps. En dessous, en lettres gothiques : « LA CHIENNE DE TRIÈRES ». Et au dos, une chanson, onze couplets."),
     N("Alexandra lit les onze couplets à voix haute, sans s'arrêter, sans changer de ton. Au septième, il est question de ce qu'elle fait la nuit avec les officiers allemands. Au neuvième, de ce qu'elle a fait avec sa préceptrice. Elle lit le neuvième comme les autres."),
     D("alexandra", "neutre", e => "On la chante à Malbec. Le bailli dit qu'on la chantait dans trois tavernes avant qu'il fasse arrêter le colporteur. Maintenant, on la chante dans six. Parce qu'elle est interdite, " + appel(e) + ". C'est le meilleur moyen de faire apprendre une chanson à des gens qui ne savent pas lire."),
-    SI(e => K(e).crachat === "ignore", [D("alexandra", "neutre", "Le margrave de la Haute-Valdris l'a chantée hier soir, à Trières, à un dîner. Il est dans mon carnet noir. Il n'y a que lui sur la page de juillet.")]),
+    SI(e => K(e).crachat === "ignore" && e.traits.lucidite >= 13, [D("alexandra", "neutre", "Le margrave de la Haute-Valdris l'a chantée hier soir, à Trières, à un dîner. Il est dans mon carnet noir. Il n'y a que lui sur la page de juillet.")]),
     CHOIX([
       { t: "Faire pendre le colporteur à Malbec, un jour de foire. Interdire la chanson sous peine du fouet.", tag: "Pendre", effets: { traits: { discipline: 0.5 }, fn: et(m(1), r(-1), e => { K(e).pamphlet = "pendu"; }) }, suite: [
         A("neutre", "On pend le colporteur à Malbec. Un jour de foire. Avec la chanson clouée sur sa poitrine. Ceux qui la chantent après ça, le fouet, dix coups, sur la place."),
@@ -62,7 +63,7 @@
         SI(e => e.traits.lucidite >= 13 || K(e).crachat === "reponse", [
           N("Alexandra garde la feuille. Le lendemain, elle fait venir la brodeuse du château, et elle lui montre la chienne de la gravure."),
           D("alexandra", "neutre", "Celle-là. Sans la couronne, sans la laisse, sans les mamelles. Noire, debout, la gueule ouverte. Sur un fond rouge. Pour mon étendard."),
-          N(e => "La brodeuse fait le signe de croix. Elle brode quand même. En quatre jours, il y a une chienne noire sur l'étendard de " + pays(e) + ". Quand l'armée repart, les Caldenais la regardent passer et rient. Puis ils arrêtent de rire. Fin juillet, les Targaiens de l'armée du nord ont cousu une chienne noire sur leurs selles, sans que personne ne le leur demande."),
+          N(e => "La brodeuse fait le signe de croix. Elle brode quand même. En quatre jours, il y a une chienne noire sur l'étendard de " + pays(e) + ". Quand l'armée repart, les Caldenais la regardent passer et rient. Puis ils arrêtent de rire." + (targOk(e) ? " Fin juillet, les Targaiens de l'armée du nord ont cousu une chienne noire sur leurs selles, sans que personne ne le leur demande." : " Fin juillet, la garde de Malbec en a peint une sur ses boucliers, sans que personne ne le lui demande.")),
           EFFETS({ fn: et(r(3), e => { K(e).chienneEtendard = true; }), alexandra: 2 })
         ], [
           N("Alexandra garde la feuille. Elle ne fait rien. Elle la plie en quatre et la range dans le registre des Targaiens, entre deux pages. Le soir, Adelheid entend chanter dans la cour, sous les fenêtres : deux palefreniers ivres, le septième couplet. Alexandra l'entend aussi. Elle ferme la fenêtre."),
@@ -81,7 +82,7 @@
   ]);
 
   LC.scene("c15r_lettre_pere", { acte: 78, lieu: "chambre", nomLieu: "Chambre de la préceptrice, une lettre de Hambourg", tenue: "colonie", nuit: true, garde: "faible", presents: [] }, [
-    N("Le courrier du portail arrive le 18 juillet, avec trois mois de retard, comme toujours. Il y a une seule lettre pour Adelheid. L'enveloppe est mince. L'écriture de Père, grande, appuyée. Plus tremblée qu'avant."),
+    N("Le courrier du convoi de juin arrive à Vermillon le 18 juillet, après des semaines dans les sacs de Trières, comme toujours. Il y a une seule lettre pour Adelheid. L'enveloppe est mince. L'écriture de Père, grande, appuyée. Plus tremblée qu'avant."),
     EFFET("lettre"),
     N("Ma fille,"),
     N("Ce matin, à huit heures, il y avait du soleil sur l'Elbe. Pas la lumière jaune des dernières années, celle qui passait à travers la poussière et qui laissait tout de la même couleur. Du vrai soleil, blanc, qui fait des ombres. Les gens sont sortis sur le quai pour le regarder. Moi aussi, avec ma jambe. Une femme pleurait à côté de moi. Je ne lui ai rien dit. Je ne savais pas quoi lui dire."),
@@ -103,7 +104,7 @@
         N(e => rd(e, "Elle écrit quatre pages. Elle raconte le plateau, le dragon de fer, la reine qui porte un masque. Elle raconte la peste sans dire le mot. Elle ne raconte pas les toits de Haut-Targ. À la fin, elle écrit : « Il y a du soleil, oui. Dis-le aux Hoffmann. Dis-leur aussi de prendre des chaussures solides. » Elle relit la lettre. Elle la cachette. Elle ne l'enverra qu'en septembre, avec le portail."))
       ] },
       { t: "Lui répondre en trois lignes. Il y a Germie dans dix jours.", tag: "Trois lignes", effets: { traits: { discipline: 0.5 } }, suite: [
-        N("Trois lignes. « Je vais bien. Il y a du soleil. Licht aussi va bien, ou je l'aurais su. » Elle signe. Elle pense à la duchesse mère et à ses trois lignes. Elle ajoute une quatrième : « J'ai lu le post-scriptum deux fois. » Puis elle cachette.")
+        N(e => "Trois lignes. « Je vais bien. Il y a du soleil. " + (lichtLa(e) ? "Licht aussi va bien, ou je l'aurais su. »" : "Je pense à Licht tous les jours. »") + " Elle signe. Elle pense à la duchesse mère et à ses trois lignes. Elle ajoute une quatrième : « J'ai lu le post-scriptum deux fois. » Puis elle cachette.")
       ] },
       { t: "Garder la lettre dans sa poche, et la relire avant chaque bataille.", tag: "La garder", effets: { traits: { lucidite: 0.5 }, fn: e => { K(e).lettreGardee = true; } }, suite: [
         N("Elle ne répond pas tout de suite. Elle plie la lettre en quatre et la met dans la poche de poitrine de sa vareuse, à gauche. Elle la relira à Valcourt, la veille de l'assaut. Et devant Romen. Elle ne le sait pas encore.")
@@ -137,7 +138,7 @@
     SI(e => C(e).brecyFui || C(e).brecySort === "fui", [
       D("eva", "neutre", "Brécy est à Romen. Il conseille l'empereur sur les routes du sud. Il connaît les vôtres. Il connaît vos ponts, vos gués. Si vous voyez une embuscade trop bien placée, pensez à lui.")
     ]),
-    D("eva", "neutre", "Germie, maintenant. Ferrand a trente-cinq mille hommes à Valcourt. Je ne viendrai pas : ma Kampfgruppe va à la frontière de Romen, pour qu'Aurèle reste chez lui. Germie sera pour vous deux. L'armée du nord, le groupement Sud, et quatre obusiers. Pas un de plus."),
+    D("eva", "neutre", "Germie, maintenant. Ferrand a trente-cinq mille hommes à Valcourt. Je ne viendrai pas : ma Kampfgruppe va à la frontière de Romen, pour qu'Aurèle reste chez lui. Germie sera pour vous deux. L'armée du nord, le groupement Sud et ses deux batteries. Pas un obus de plus que ce que vous avez dans vos camions."),
     D("alexandra", "neutre", e => "Sans la Colonie. Seuls."),
     D("eva", "neutre", e => "Avec la Colonie, " + (roy(e) ? "Majesté" : "Votre Grâce") + ". Le Hauptmann Stein est la Colonie. Mais avec les vôtres devant. Ferrand pense qu'il a perdu sa dernière guerre contre la Colonie, pas contre vous. Il pensera que vous êtes la plus faible des deux. C'est une erreur que je veux qu'il fasse."),
     N(e => "En sortant, dans le couloir, Alexandra s'arrête devant la fenêtre. En bas, dans la cour du Gouvernement, des ouvriers repeignent la façade du cinéma. Une nouvelle affiche. On ne voit pas encore ce qu'il y a dessus. Seulement le haut d'un ciel bleu."),

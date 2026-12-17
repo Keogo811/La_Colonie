@@ -40,7 +40,7 @@
       A("neutre", "C'est la question du point d'interrogation."),
       D("alexandra", "neutre", "Il est bien, ce pilote.")
     ]),
-    N("Le lendemain, et les jours suivants, les cavaliers targaiens ne se montrent plus sur les crêtes pendant le jour. Ils ne viennent plus que la nuit. Les vols de chevaux s'arrêtent. Trois déserteurs targaiens se présentent au camp le 22 mai, avec leurs familles, et expliquent par le vieux berger qu'ils ne veulent pas se battre contre un peuple qui a apprivoisé un dragon."),
+    N("Le lendemain, et les jours suivants, les cavaliers targaiens ne se montrent plus sur les crêtes pendant le jour. Ils ne viennent plus que la nuit. Les vols de chevaux s'arrêtent. Trois déserteurs targaiens se présentent au camp le 22 mai, avec leurs familles, et expliquent, par un prisonnier qui parle la langue d'Argoos, qu'ils ne veulent pas se battre contre un peuple qui a apprivoisé un dragon."),
     D("alexandra", "neutre", "Un dragon. Ils ont raison, d'une certaine manière. Mon grand-père en parlait dans ses lettres : les Targaiens ont des histoires de dragons pour tout ce qui vient d'en haut. Les avalanches, la foudre, la grêle."),
     P("Deux tonnes d'aluminium et un moteur de onze cents chevaux. Et toute une armée qui change ses habitudes en une matinée."),
     SORT("alexandra"),
@@ -70,7 +70,7 @@
       { t: "« Les chars par la route. Ils écrasent les murs l'un après l'autre. Les Targaiens n'ont rien contre un blindage. »", tag: "Les chars", effets: { fn: et(m(-1), e => { K(e).loup = "chars"; }) }, suite: [
         A("neutre", "Les chars par la route. Les murs sont en pierre sèche, trois mètres de haut. Un Panzer IV passe à travers. Les Targaiens n'ont rien qui perce un blindage."),
         D("eva", "neutre", "Ils ont des pieux plantés devant le premier mur depuis hier, et la route fait trois mètres de large entre deux pentes d'éboulis. Le premier char qui casse une chenille sur un pieu bouche le défilé pour les huit autres. Et sur l'éperon, ils ont des machines qui lancent des blocs de cinquante kilos."),
-        D("eva", "neutre", "J'ai neuf chars, Hauptmann. Pour tout le continent. Il m'en faudra neuf devant Romen."),
+        D("eva", "neutre", "J'ai neuf chars, Hauptmann, et le vôtre. Pour tout le continent. Il me les faudra tous devant Romen."),
         N("Elle ne hausse pas la voix. Elle passe à la suite comme on tourne une page."),
         D("eva", "neutre", "Alors ce seront les Hilfswillige.")
       ] },
@@ -202,7 +202,7 @@
     SI(e => K(e).alexMonte, [
       N("La charge arrive sur le côté de l'éperon où sont les montagnards d'Argoos. Les montagnards sont des chasseurs de chamois. Ils n'ont jamais tenu une ligne de leur vie. Ils voient huit cents chevaux arriver sur eux et commencent à reculer, un pas, puis deux."),
       SI(e => e.traits.discipline >= 12 || e.traits.empathie >= 14, [
-        N("Alexandra se lève. Elle monte sur le rocher, l'épée d'Adelheid à la main, en pleine vue, et elle appelle les montagnards par leurs villages. Pas par leurs noms : elle ne les connaît pas. Par leurs villages. « Hautecombe ! Saint-Aulde ! Le Roc ! Avec moi ! »"),
+        N(e => "Alexandra se lève. Elle monte sur le rocher, " + (K(e).neveBilan === "dur" ? "l'épée d'Adelheid" : "son épée") + " à la main, en pleine vue, et elle appelle les montagnards par leurs villages. Pas par leurs noms : elle ne les connaît pas. Par leurs villages. « Hautecombe ! Saint-Aulde ! Le Roc ! Avec moi ! »"),
         N("Les montagnards s'arrêtent. Ils reviennent. Ils tirent leurs carreaux d'arbalète dans les chevaux de tête à vingt mètres, et les chevaux de tête tombent, et ceux qui suivent tombent dessus."),
         EFFETS({ fn: r(3), alexandra: 1 }),
         N("Un cavalier passe quand même. Il arrive sur le rocher où est Alexandra, le sabre haut. Adelheid tire. Deux fois. Le cavalier tombe aux pieds d'Alexandra. Son cheval continue sans lui et saute par-dessus le rocher."),
@@ -259,7 +259,7 @@
       N("Au deuxième mur, le cheval d'Alexandra reçoit une flèche dans le poitrail et s'abat. Alexandra roule dans les éboulis et se retrouve à genoux, sans cheval, au pied du mur, avec trois Caldenais morts autour d'elle et des Targaiens au-dessus, sur le mur, qui la voient."),
       N("Ils la reconnaissent. Ils savent qui elle est. L'un d'eux crie quelque chose, et les autres se penchent par-dessus le mur avec leurs pots."),
       CHOIX([
-        { t: "Faire tirer les MG sur le haut du mur, même avec des Caldenais sur les échelles.", tag: "Tirer", effets: { fn: et(perteA(30), e => { K(e).mursTir = true; }) }, suite: [
+        { t: "Faire tirer les MG sur le haut du mur, même avec des Caldenais sur les échelles.", tag: "Tirer", effets: { fn: et(perteA(3), e => { K(e).mursTir = true; }) }, suite: [
           A("neutre", "Der Mauerkamm! Feuer! Tout le haut du mur!"),
           EFFET("rafale"),
           N("Les deux MG34 balaient le haut du mur. Les Targaiens penchés tombent en arrière avec leurs pots, qui explosent derrière le mur. Trois Caldenais qui montaient à une échelle tombent aussi. Adelheid court jusqu'à Alexandra, la relève par le bras, la tire vers un rocher."),
@@ -277,7 +277,7 @@
         ] }
       ], { minuteur: 7 })
     ]),
-    N(e => "À midi, la route du défilé est ouverte. Les Caldenais ont perdu " + (e.traits.discipline >= 13 ? "mille cinq cents" : "deux mille six cents") + " hommes. Les autres régiments, quatre cents. La Kampfgruppe, onze."),
+    N(e => "À midi, la route du défilé est ouverte. Les Caldenais ont perdu " + (e.traits.discipline >= 13 ? "mille cinq cents" : "trois mille") + " hommes. Les autres régiments, quatre cents. La Kampfgruppe, onze."),
     EFFETS({ fn: perte(11) }),
     D("alexandra", "neutre", "Calden en avait onze mille. Le gouverneur allemand de Calden va me demander combien il en reste. Il ne me demandera pas comment."),
     SORT("alexandra"),
@@ -291,8 +291,8 @@
     N("Elle se tourne vers Adelheid."),
     D("eva", "neutre", e => K(e).loup === "neve" ? (K(e).neveBilan === "propre" ? "Trois cents hommes sur un névé, et six morts. C'est le genre de chiffre qu'on cite dans les écoles de guerre. On le citera." : "Ils vous ont vue sur le névé et vous êtes passée quand même. Brauer vous a sauvée. Il me coûte quatre cents litres d'essence par sortie. Je les compte.") : "Les Caldenais ont pris les murs. C'était leur travail. Le gouverneur de Calden m'a demandé si je comptais lui en rendre. Je lui ai dit que je lui rendrai ceux qui auront gagné une terre."),
     D("eva", "neutre", "Haut-Targ, maintenant. Ils ont quarante kilomètres de plateau pour se replier, et ils vont tout brûler sur le chemin. Je veux être devant leurs murs dans dix jours."),
-    P(e => "Le Loup est pris. Il reste Haut-Targ. Puis Germie. Puis Romen. Il y a un mois, il y avait quatre cent quarante-cinq mille hommes contre nous. Ce soir, il en manque peut-être cinq mille. Mais c'est un chiffre qui commence à baisser."),
-    SI(e => K(e).loup === "neve" && K(e).alexMonte, [
+    P(e => "Le Loup est pris. Il reste Haut-Targ. Puis Germie. Puis Romen. Il y a deux mois, il y avait quatre cent quarante-cinq mille hommes contre nous. Ce soir, il en manque peut-être cinq mille. Mais c'est un chiffre qui commence à baisser."),
+    SI(e => K(e).loup === "neve" && K(e).alexMonte && K(e).neveBilan === "dur", [
       N("En sortant, Adelheid croise Alexandra, qui attend sous la bâche des transmissions. Elle a toujours l'épée d'Adelheid à la ceinture. Elle la décroche et la lui tend, par la poignée."),
       ENTRE("alexandra", "neutre"),
       D("alexandra", "neutre", "Je l'ai nettoyée."),

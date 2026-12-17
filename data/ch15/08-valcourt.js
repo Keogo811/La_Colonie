@@ -6,17 +6,18 @@
   const { ducLa, capLa, ludoLa } = LC.c14;
   const { rd, K, k, m, r, col, perte, perteA, nb, dis, luc, emp, mort, clovisVa, lichtSud, lichtEva, chienne } = LC.c15;
   const majV = e => roy(e) ? "Votre Majesté" : "Votre Grâce";
+  const { targOk, tgx } = LC.c15;
 
   LC.scene("c15r_valcourt", { acte: 80, titre: "Valcourt", lieu: "valcourt", nomLieu: "Devant Valcourt, le 16 août", tenue: "colonie", garde: "faible", presents: [], pointReprise: true, masque: true }, [
     N("Valcourt est une ville de vingt mille habitants dans une boucle de rivière. Une enceinte double, du siècle dernier, avec des tours rondes et basses, conçues pour résister aux bombardes. Sur les tours, des bannières vertes avec un cerf d'or. Au centre, sur une butte, le château des rois de Germie, et la cathédrale, et entre les deux, une place pavée où l'on couronne les rois."),
     N("Ferrand n'a pas livré bataille devant la ville. Il a vu la fumée de la forêt, et la veille, il a vu l'avion. Il s'est enfermé avec vingt-deux mille hommes. Les autres, il les a renvoyés dans les campagnes, en bandes, pour couper les routes."),
     ENTRE("karl", "neutre"),
-    D("karl", "neutre", "(étouffé par le masque) Quatre obusiers. Cent vingt obus par pièce. Ça fait quatre cent quatre-vingts obus pour une enceinte double de trois kilomètres de tour. La Direktorin a fait ses comptes : elle sait très bien que ça ne suffit pas pour ouvrir la ville. Elle nous a donné de quoi faire peur, pas de quoi entrer."),
+    D("karl", "neutre", "(étouffé par le masque) Huit obusiers. Quatre-vingts obus par pièce : la Kampfgruppe a gardé le reste pour Romen. Ça fait six cent quarante obus pour une enceinte double de trois kilomètres de tour. La Direktorin a fait ses comptes : elle sait très bien que ça ne suffit pas pour ouvrir la ville. Elle nous a donné de quoi faire peur, pas de quoi entrer."),
     ENTRE("alexandra", "neutre"),
     D("alexandra", "neutre", e => "Elle veut voir ce que je fais quand je n'ai pas assez. " + Appel(e) + ", c'est sa manière d'apprendre aux gens. Elle t'a fait la même chose, je suppose."),
     A("neutre", "Tout le temps."),
     N("Le siège dure quatre jours sans que rien ne se passe. Les obusiers tirent vingt coups par jour sur la porte de la route de Trières, pour que Ferrand croie que l'assaut viendra par là. Les sapeurs creusent des tranchées en zigzag vers la porte. Le 109 passe deux fois par jour au-dessus des toits. Chaque fois, on entend les cloches de la cathédrale sonner, pour rien, pour conjurer."),
-    N("Le cinquième jour, à la nuit, un homme sort de la rivière, à la nage, en aval de la ville, et se fait prendre par une patrouille de Targaiens. Il porte autour du cou, dans une vessie de porc nouée, une lettre."),
+    N(e => "Le cinquième jour, à la nuit, un homme sort de la rivière, à la nage, en aval de la ville, et se fait prendre par une patrouille de " + (targOk(e) ? "Targaiens" : "Caldenais") + ". Il porte autour du cou, dans une vessie de porc nouée, une lettre."),
     SORT("karl"),
     ALLER("c15r_moreuil")
   ]);
@@ -32,8 +33,8 @@
     D("alexandra", "neutre", "Si c'est un piège, ils nous attendent sous l'arche. Une herse qui retombe derrière trois cents hommes, dans l'eau jusqu'à la taille, sous des meurtrières. Il n'y aurait pas de survivants."),
     P("La Direktorin n'est pas là. Personne au-dessus de moi pour dire oui ou non. Je comprends maintenant pourquoi elle ne vient pas."),
     CHOIX([
-      { t: "Accepter. Entrer par la porte d'eau avec un détachement : la colonne, les Targaiens à pied, la garde d'Alexandra. Et y aller soi-même.", tag: "La porte d'eau", effets: { fn: e => { K(e).porteEau = "entrer"; } }, suite: [
-        A("neutre", "On y va. Trois cents de la colonne, cinq cents Targaiens à pied, la garde. Par l'arche. Si la herse est levée, on prend la porte de la route de Trières de l'intérieur et on fait entrer le reste. Si elle ne l'est pas, on rentre au camp mouillés."),
+      { t: e => tgx(e, "Accepter. Entrer par la porte d'eau avec un détachement : la colonne, les Targaiens à pied, la garde d'Alexandra. Et y aller soi-même."), tag: "La porte d'eau", effets: { fn: e => { K(e).porteEau = "entrer"; } }, suite: [
+        A("neutre", e => tgx(e, "On y va. Trois cents de la colonne, cinq cents Targaiens à pied, la garde. Par l'arche. Si la herse est levée, on prend la porte de la route de Trières de l'intérieur et on fait entrer le reste. Si elle ne l'est pas, on rentre au camp mouillés.")),
         D("alexandra", "neutre", "Et si elle retombe derrière nous ?"),
         A("neutre", "Alors Karl fera sauter l'arche avec ses pionniers, et on sortira par le trou. Il aura deux tonnes d'explosif sur la rive, prêtes."),
         D("alexandra", "neutre", "Je viens."),
@@ -63,7 +64,7 @@
 
   // ----- Le refus : le siège long, puis Moreuil ouvre quand même
   LC.scene("c15r_siege_long", { acte: 80, lieu: "valcourt", nomLieu: "Devant Valcourt, du 22 août au 9 septembre", tenue: "colonie", garde: "faible", presents: [], masque: true }, [
-    N("Le siège dure dix-neuf jours de plus. Les quatre obusiers tirent leurs derniers obus le 30 août. Ferrand fait trois sorties de nuit contre les tranchées des Caldenais. La troisième atteint le parc des obusiers et met le feu à un camion de munitions vide."),
+    N("Le siège dure dix-huit jours de plus. Les huit obusiers tirent leurs derniers obus le 30 août. Ferrand fait trois sorties de nuit contre les tranchées des Caldenais. La troisième atteint le parc des obusiers et met le feu à un camion de munitions vide."),
     EFFET("explosion"),
     N("Le 2 septembre, la Direktorin appelle à la radio. Elle ne dit qu'une phrase : « Je vous envoie quatre obusiers de plus et je retire le mot seules de mon rapport. » Le 6 septembre, les obusiers arrivent, avec trois cents obus et un Oberleutnant de la Kampfgruppe qui ne parle à personne."),
     EFFET("radio"),
@@ -76,12 +77,12 @@
   // ----- L'arche : la nuit du 22 août
   LC.scene("c15r_arche", { acte: 80, titre: "La Porte d'eau", lieu: "riviere-nuit", nomLieu: "La rivière, sous les murs de Valcourt, la nuit du 22 août", tenue: "colonie", nuit: true, garde: "faible", presents: [], pointReprise: true, masque: true }, [
     SI(e => K(e).porteEau === "entrer", [
-      N("Une heure quarante. L'eau de la rivière est tiède, à cause de l'été, et noire. Elle arrive à la taille. Huit cents hommes avancent dedans, le long du mur, en file, sans un bruit, les armes au-dessus de la tête. Les Targaiens ont enlevé leurs bottes et les portent autour du cou. Les Allemands ont gardé leurs masques sur le visage, les verres embués par la nuit. On n'y voit presque rien."),
+      N(e => tgx(e, "Une heure quarante. L'eau de la rivière est tiède, à cause de l'été, et noire. Elle arrive à la taille. Huit cents hommes avancent dedans, le long du mur, en file, sans un bruit, les armes au-dessus de la tête. Les Targaiens ont enlevé leurs bottes et les portent autour du cou. Les Allemands ont gardé leurs masques sur le visage, les verres embués par la nuit. On n'y voit presque rien.")),
       ENTRE("alexandra", "neutre"),
-      N("Alexandra marche devant Adelheid, derrière les deux premiers Targaiens. Elle a l'épée haute et le masque sur le visage. Elle se retourne une fois. Adelheid ne voit que les deux verres ronds, qui reflètent les étoiles."),
+      N(e => tgx(e, "Alexandra marche devant Adelheid, derrière les deux premiers Targaiens. Elle a l'épée haute et le masque sur le visage. Elle se retourne une fois. Adelheid ne voit que les deux verres ronds, qui reflètent les étoiles.")),
       N("À deux heures moins cinq, ils sont devant l'arche. La herse est baissée. Des pointes de fer, rouillées, qui plongent dans l'eau. Au-dessus, une tour carrée, sans lumière. Ils attendent."),
       N("Deux heures. La herse ne bouge pas."),
-      N("Deux heures deux. Deux heures quatre. Quelqu'un, derrière, dans la file, commence à prier à voix basse. Un Targaien le fait taire d'une main sur la bouche."),
+      N(e => tgx(e, "Deux heures deux. Deux heures quatre. Quelqu'un, derrière, dans la file, commence à prier à voix basse. Un Targaien le fait taire d'une main sur la bouche.")),
       P("S'il ne lève pas, il a prévenu Ferrand. Et Ferrand a mis des archers derrière les meurtrières, au-dessus de nos têtes. Et il attend qu'on soit tous dans l'eau, serrés contre la grille."),
       CHOIX([
         { t: "Attendre encore cinq minutes.", tag: "Attendre", defaut: true, effets: { fn: e => { K(e).herse = "attendre"; } }, suite: [
@@ -109,7 +110,7 @@
         N("Mais la cloche sonne déjà. Dans la rue des Tanneurs, des volets s'ouvrent. Des hommes sortent en chemise, avec des piques, des haches, des arbalètes. Au bout de la rue, sur une place, quelqu'un allume un feu de poix."),
         EFFETS({ fn: et(perte(9), perteA(70)) })
       ], [
-        N("La rue des Tanneurs est vide. Ils la remontent en courant, pieds nus pour les Targaiens, en bottes trempées pour les autres. Au corps de garde de la porte, les quarante hommes dorment. Les Targaiens entrent les premiers. Ils n'ont pas besoin d'aide.")
+        N(e => tgx(e, "La rue des Tanneurs est vide. Ils la remontent en courant, pieds nus pour les Targaiens, en bottes trempées pour les autres. Au corps de garde de la porte, les quarante hommes dorment. Les Targaiens entrent les premiers. Ils n'ont pas besoin d'aide."))
       ]),
       N("La porte de la route de Trières s'ouvre à deux heures cinquante. Dehors, dans le noir, deux mille Caldenais et le reste du groupement Sud attendent depuis une heure. Ils entrent."),
       SI(lichtSud, [
@@ -136,13 +137,13 @@
     N("La ville basse tombe en une heure. La ville haute, non. Elle est bâtie en escalier sur la butte du château, avec des rues de deux mètres de large, des passages voûtés, des cours intérieures. Chaque maison est une forteresse. On jette des tuiles depuis les toits, de l'huile bouillante depuis les fenêtres, des meubles, des pierres."),
     N("Et, pour la première fois, autre chose."),
     EFFET("tir"),
-    N("Une détonation sourde, un nuage de fumée blanche à une fenêtre. Un garde d'Alexandra tombe, la jambe arrachée sous le genou. Une deuxième détonation, plus loin. Un Targaien est jeté en arrière, la poitrine ouverte."),
+    N(e => tgx(e, "Une détonation sourde, un nuage de fumée blanche à une fenêtre. Un garde d'Alexandra tombe, la jambe arrachée sous le genou. Une deuxième détonation, plus loin. Un Targaien est jeté en arrière, la poitrine ouverte.")),
     ENTRE("karl", "neutre"),
     D("karl", "neutre", "(étouffé par le masque) Des arquebuses. Romaines. Des tubes de fer forgé de un mètre, chargés par la bouche, avec une mèche. Ça ne touche rien à plus de trente mètres. Mais dans une rue de deux mètres, Hauptmann, tout est à moins de trente mètres."),
     SORT("karl"),
     ENTRE("alexandra", "neutre"),
-    N(e => "À quatre heures vingt, en montant vers la place du couronnement par la rue des Orfèvres, le groupe d'Adelheid et d'Alexandra se fait couper. Une charrette en feu est poussée dans la rue derrière eux, par une ruelle. Devant, une barricade de tonneaux. Ils sont dix-sept : Adelheid, Alexandra, quatre gardes de " + pays(e) + ", six hommes de la colonne avec une MG34, trois Targaiens" + (clovisVa(e) && !K(e).clovisBras ? ", et Clovis, qui portait un message et qui n'a pas pu repartir" : ", et un officier de liaison") + "."),
-    N("Des fenêtres, de chaque côté, des arquebuses. Une explosion. Une autre. Le mitrailleur de la MG34 tombe sur son arme. Le Targaien qui était à côté de lui aussi."),
+    N(e => tgx(e, "À quatre heures vingt, en montant vers la place du couronnement par la rue des Orfèvres, le groupe d'Adelheid et d'Alexandra se fait couper. Une charrette en feu est poussée dans la rue derrière eux, par une ruelle. Devant, une barricade de tonneaux. Ils sont dix-sept : Adelheid, Alexandra, cinq gardes de " + pays(e) + ", six hommes de la colonne avec une MG34, trois Targaiens" + (clovisVa(e) && !K(e).clovisBras ? ", et Clovis, qui portait un message et qui n'a pas pu repartir" : ", et un officier de liaison") + ".")),
+    N(e => tgx(e, "Des fenêtres, de chaque côté, des arquebuses. Une explosion. Une autre. Le mitrailleur de la MG34 tombe sur son arme. Le Targaien qui était à côté de lui aussi.")),
     EFFET("tir"), EFFET("cri"),
     P("Dix-sept. Quinze. Dans une rue de deux mètres de large, entre deux barricades, sous des fenêtres. Si je ne fais rien dans les dix secondes qui viennent, ce sera onze."),
     CHOIX([
@@ -153,7 +154,7 @@
         EFFET("tir"),
         N("La femme regarde le masque d'Adelheid. Elle ne crie pas. Elle serre ses enfants. Le plus petit a trois ou quatre ans. Il regarde le masque, lui aussi, avec curiosité."),
         A("neutre", "(dans la langue d'ici, la voix déformée par le filtre) Restez là. Ne bougez pas."),
-        N("Ils tiennent la maison quarante minutes. Ils tirent par les fenêtres sur les fenêtres d'en face. À cinq heures, des Targaiens arrivent par les toits et nettoient la rue."),
+        N(e => tgx(e, "Ils tiennent la maison quarante minutes. Ils tirent par les fenêtres sur les fenêtres d'en face. À cinq heures, des Targaiens arrivent par les toits et nettoient la rue.")),
         EFFETS({ fn: et(m(1)) })
       ] },
       { t: "Foncer sur la barricade de devant, à la grenade, et passer.", tag: "La barricade", effets: { fn: e => { K(e).rue = "barricade"; } }, suite: [
@@ -168,7 +169,7 @@
       ] },
       { t: "Laisser Alexandra appeler les Caldenais qui sont à la rue d'à côté, par-dessus les toits.", tag: "Sa voix", si: e => e.traits.discipline >= 14 || K(e).chienneEtendard, effets: { fn: e => { K(e).rue = "voix"; } }, suite: [
         N("Alexandra arrache son masque. Elle monte sur la charrette renversée, en pleine vue, sous les fenêtres, et elle crie, d'une voix qu'Adelheid ne lui connaissait pas, une voix d'en bas du ventre, qui passe par-dessus les toits."),
-        D("alexandra", "neutre", e => K(e).chienneEtendard ? "CALDEN ! LA CHIENNE EST ICI ! RUE DES ORFÈVRES ! À MOI !" : "CALDEN ! RUE DES ORFÈVRES ! À MOI ! À VOTRE REINE !"),
+        D("alexandra", "neutre", e => K(e).chienneEtendard ? "CALDEN ! LA CHIENNE EST ICI ! RUE DES ORFÈVRES ! À MOI !" : "CALDEN ! RUE DES ORFÈVRES ! À MOI ! " + (roy(e) ? "À VOTRE REINE !" : "À VOTRE DUCHESSE !")),
         N("Une arquebuse tire. La balle passe à côté de sa tête et fait éclater un volet derrière elle. Elle ne bouge pas. Elle crie encore une fois."),
         EFFET("tir"),
         N("Les Caldenais arrivent. Ils sont à cinquante mètres, dans la rue parallèle. Ils l'ont entendue. Ils passent par les cours, par les toits, par les fenêtres. Ils sont deux cents. Ils nettoient les maisons de la rue des Orfèvres en vingt minutes, et ils ne font pas de prisonniers."),
@@ -186,14 +187,14 @@
     ENTRE("roi-germie", "neutre"),
     N("Ferrand II de Germie a mis sa couronne pour être pris. Il a mis aussi son manteau de sacre, et il tient son épée par la lame, la garde tendue en avant, comme on le fait pour se rendre. Il a de la barbe de trois jours. Il sent le vin."),
     ENTRE("alexandra", "neutre"),
-    SI(e => K(e).doigts, [N("Alexandra a la main gauche bandée. Deux doigts tenus par une attelle de fortune, deux bouts de bois et du fil de pêche.")]),
+    SI(e => K(e).doigts, [N("Alexandra a la main droite bandée. Deux doigts tenus par une attelle de fortune, deux bouts de bois et du fil de pêche.")]),
     D("roi-germie", "neutre", e => "La chienne de Trières. Avec une figure d'insecte. Tu as tellement changé, " + (roy(e) ? "Majesté" : "duchesse") + ". On t'a mis une muselière."),
     N("Alexandra retire son masque. C'est devenu un geste, chez elle. Elle le retire avant de parler à ceux qui ne sont pas de la Colonie."),
     D("alexandra", "neutre", "Votre Majesté a renvoyé ses paysans sans la moisson. Ils vont mourir de faim cet hiver, dans les bois. Votre Majesté a laissé Romen lui promettre une armée qui n'est jamais venue. Votre Majesté a mis sa couronne pour être prise. Je ne vois pas lequel de nous deux porte une muselière."),
     D("roi-germie", "neutre", "Romen viendra. Il viendra pour toi. Aurèle a un poteau qui t'attend, sur la place de la ville blanche. Il l'a fait planter en juin. On y brûlait les sorcières, autrefois."),
     N("Alexandra se tourne vers Adelheid. C'est son armée qui l'a pris. Mais c'est la Colonie qui décidera de ce qu'on en fait, et ils le savent tous les trois."),
     EFFET("radio"),
-    V("La Direktorin Achenhaus", e => "Stein. Valcourt. Je l'apprends par Brauer avant vous. " + (K(e).porteEau === "refus" ? "Le 9 septembre. Dix-neuf jours de retard sur mon calendrier." : "Le 23 août. Un jour d'avance sur mon calendrier.") + " Ferrand est à vous deux. C'est votre victoire. Décidez de ce que vous voulez qu'elle dise. Je m'adapterai."),
+    V("La Direktorin Achenhaus", e => "Stein. Valcourt. Je l'apprends par Brauer avant vous. " + (K(e).porteEau === "refus" ? "Le 9 septembre. Dix-huit jours de retard sur mon calendrier." : "Le 23 août. Un jour d'avance sur mon calendrier.") + " Ferrand est à vous deux. C'est votre victoire. Décidez de ce que vous voulez qu'elle dise. Je m'adapterai."),
     CHOIX([
       { t: "Le livrer à la Direktorin. Il sera jugé à Trières, et Germie administrée par la Colonie.", tag: "À Trières", effets: { fn: et(m(2), r(-1), e => { K(e).ferrand = "trieres"; }), alexandra: -1 }, suite: [
         A("neutre", "Il part pour Trières sous escorte. Germie passe sous l'administration de la Colonie. Un fonctionnaire sera nommé, comme ailleurs."),
@@ -218,9 +219,9 @@
     ]),
     SORT("roi-germie"),
     SI(e => K(e).porteEau !== "refus", [
-      N("Gaspard de Moreuil reçoit ses terres et celles du comte de Lys. Le comte de Lys est mort dans la ville haute. Sa veuve reçoit l'ordre de quitter son château dans les trois jours. Moreuil vient remercier Alexandra. Il a lavé ses manches. Il s'incline profondément, et en se relevant, il regarde Adelheid, pas Alexandra. Il sait déjà à qui il faudra écrire, la prochaine fois.")
+      N("Gaspard de Moreuil reçoit ses terres et celles du comte de Lys. Le comte de Lys, le petit comte de la table en fer à cheval, était passé à Ferrand en juin, avec ses terres de la frontière. Il est mort dans la ville haute. Sa veuve reçoit l'ordre de quitter son château dans les trois jours. Moreuil vient remercier Alexandra. Il a lavé ses manches. Il s'incline profondément, et en se relevant, il regarde Adelheid, pas Alexandra. Il sait déjà à qui il faudra écrire, la prochaine fois.")
     ], [
-      N("Gaspard de Moreuil réclame ses terres et celles du comte de Lys. Alexandra lui répond qu'il n'a rien fait que ses propres comptes. Il les obtient quand même, deux semaines plus tard, par un décret de la Direction de la Colonie. Il a écrit à Trières.")
+      N("Gaspard de Moreuil réclame ses terres et celles du comte de Lys, le petit comte de la table en fer à cheval, passé à Ferrand en juin et mort dans la ville haute. Alexandra lui répond qu'il n'a rien fait que ses propres comptes. Il les obtient quand même, deux semaines plus tard, par un décret de la Direction de la Colonie. Il a écrit à Trières.")
     ]),
     N("Sur la grande carte de la Direktorin, à Trières, un officier d'ordonnance retire le cube gris de Germie et le pose dans la boîte. Il reste le cube jaune et le cube de toutes les couleurs. Trois cent cinquante mille hommes. Romen."),
     SORT("alexandra"),

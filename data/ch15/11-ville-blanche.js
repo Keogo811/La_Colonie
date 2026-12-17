@@ -5,6 +5,7 @@
   const { ducLa, capLa, ludoLa } = LC.c14;
   const { rd, K, k, m, r, col, perte, perteA, nb, dis, luc, emp, mort, clovisVa, lichtSud, lichtEva, chienne } = LC.c15;
   const majV = e => roy(e) ? "Votre Majesté" : "Votre Grâce";
+  const { targOk } = LC.c15;
 
   LC.scene("c15r_ville_blanche", { acte: 83, titre: "La Ville blanche", lieu: "ville-blanche", nomLieu: "Devant Romen, le 5 octobre", tenue: "colonie", garde: "faible", presents: [], pointReprise: true, masque: true }, [
     N("Romen est blanche parce qu'elle est bâtie en calcaire. Les murs, les tours, les toits plats, les temples. Les remparts font onze kilomètres de tour, avec cent quarante tours carrées, et ils ont mille deux cents ans. Aucune armée ne les a jamais franchis. Les Romens le disent à tous ceux qui viennent les voir. On le dit encore aujourd'hui, en haut des tours, aux soldats qui regardent arriver les chars."),
@@ -74,7 +75,7 @@
     N("Les obusiers tirent pendant deux jours sur deux cents mètres de rempart, au sud-est, entre la tour des Muletiers et la tour de la Louve. Mille deux cents ans de calcaire résistent quarante heures. À la quarante et unième, un pan de trente mètres s'écroule dans le fossé, avec un bruit qu'on entend jusqu'à la mer, d'après ce qu'on dira plus tard. La poussière blanche monte à cent mètres et retombe sur les deux armées pendant une heure."),
     EFFET("explosion"), EFFET("secousse"),
     SI(e => K(e).severan === "accepte" || K(e).severan === "rapporte", [
-      N("À six heures, la porte d'Ostie s'ouvre. Pas complètement. Un battant, sur deux mètres. On voit des hommes se battre dans l'ouverture : la troisième cohorte contre d'autres miliciens. Les cavaliers targaiens de l'armée du nord s'engouffrent dans l'ouverture avant qu'elle ne se referme."),
+      N(e => "À six heures, la porte d'Ostie s'ouvre. Pas complètement. Un battant, sur deux mètres. On voit des hommes se battre dans l'ouverture : la troisième cohorte contre d'autres miliciens. " + (targOk(e) ? "Les cavaliers targaiens" : "Les lances d'Ostrelle") + " de l'armée du nord s'engouffrent dans l'ouverture avant qu'elle ne se referme."),
       EFFETS({ fn: m(1) })
     ]),
     N("À sept heures, l'assaut. Les chars passent les premiers sur les décombres de la brèche, en patinant sur les blocs. Derrière eux, la Kampfgruppe, puis l'armée du nord. Dans les rues derrière la brèche, Marcian a fait construire trois lignes de barricades, avec des arquebuses et des pots à feu à chaque fenêtre."),
@@ -124,7 +125,7 @@
     D("marcian", "neutre", "Je ne les vois toujours pas."),
     ENTRE("eva", "neutre"),
     N("La Direktorin entre dans la salle du trône par la porte de bronze éventrée. Elle marche sur la mosaïque, à travers la carte du monde connu, de la côte jusqu'à Romen. Elle s'arrête au centre, sous une des colonnes de lumière. Elle retire son masque. Elle a de la poussière blanche dans les cheveux."),
-    D("eva", "neutre", "Général Marcian. Vous avez été le meilleur adversaire que j'aie eu sur ce continent. Les tonneaux dans les villages, les télésièges, la lettre que vous avez fait semblant de croire et le lit de la rivière que vous n'avez pas fait semblant de cacher. Ce n'était pas assez. Mais c'était bien."),
+    D("eva", "neutre", "Général Marcian. Vous avez été le meilleur adversaire que j'aie eu sur ce continent. Les tonneaux dans les villages, les cabines au-dessus de la gorge, la lettre que vous avez fait semblant de croire et le lit de la rivière que vous n'avez pas fait semblant de cacher. Ce n'était pas assez. Mais c'était bien."),
     D("marcian", "neutre", "Le lit de la rivière était la vraie carte. Le reste, c'était pour que vous la trouviez trop tard."),
     D("eva", "neutre", "Je l'ai trouvée à six heures quatorze."),
     N("Marcian la regarde. Il hoche la tête, lentement. Il pose son épée sur la mosaïque, entre eux, et il la pousse vers elle du bout de sa botte."),
@@ -167,7 +168,7 @@
     D("eva", "neutre", "Dix-huit minutes. Vous pouvez rester assis jusque-là."),
     SI(e => K(e).severan === "accepte" || K(e).severan === "rapporte", [
       N("Severan est retrouvé dans l'après-midi, dans la salle des archives du palais, au sous-sol. Les prétoriens de Marcian l'y ont tué à l'aube, quand ils ont compris que la porte d'Ostie avait été ouverte, et par qui. Il est assis contre un rayonnage, sa canne en travers des jambes. Les archives sont intactes. Il a fermé la porte de l'intérieur avant de mourir, avec la clé qu'il a encore à la main."),
-      N(e => "Sa femme, ses deux filles et son neveu sont retrouvés vivants dans une maison de la rue des Tisserands, sous la garde de " + (K(e).severan === "rapporte" ? "deux Feldgendarmen que la Direktorin a fait envoyer au premier coup de canon." : "deux cavaliers targaiens qu'Adelheid avait fait envoyer, sans le dire à personne, au premier coup de canon.")),
+      N(e => "Sa femme, ses deux filles et son neveu sont retrouvés vivants dans une maison de la rue des Tisserands, sous la garde de " + (K(e).severan === "rapporte" ? "deux Feldgendarmen que la Direktorin a fait envoyer au premier coup de canon." : (targOk(e) ? "deux cavaliers targaiens" : "deux gardes de " + pays(e)) + " qu'Adelheid avait fait envoyer, sans le dire à personne, au premier coup de canon.")),
       EFFETS({ fn: mort("severanMort", "Le Légat Severan") })
     ]),
     SORT("aurele"), SORT("marcian"), SORT("eva"), SORT("alexandra"),

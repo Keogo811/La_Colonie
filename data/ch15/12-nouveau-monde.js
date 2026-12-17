@@ -6,6 +6,9 @@
   const { ducLa, capLa, ludoLa, hallerLa } = LC.c14;
   const { rd, K, k, m, r, col, perte, perteA, nb, dis, luc, emp, mort, clovisVa, lichtSud, lichtEva, chienne, SEUIL } = LC.c15;
   const gouv = e => K(e).merite >= SEUIL;
+  const { targOk } = LC.c15;
+  // ceux qui l'ont suivie, selon ce qui s'est passé
+  const fideles = e => [K(e).aumontVient ? "le duc d'Aumont" : "", K(e).margrave === "alexandra" ? "le régent d'Ostrelle" : "", K(e).ferrand === "tutelle" ? "les barons de Germie" : "", "les capitaines des compagnies franches de la côte", targOk(e) ? "les chefs targaiens qui ont fait la route en tenue de feutre rouge" : ""].filter(Boolean);
 
   LC.scene("c15r_nouveau_monde", { acte: 84, titre: "Le Nouveau Monde", lieu: "trieres-ville", nomLieu: "Trières, le 11 novembre", tenue: "colonie", garde: "faible", presents: [], pointReprise: true }, [
     N("Le 11 novembre, il gèle sur Trières. Les jardinières de la rue du Portail sont vides, la terre retournée pour l'hiver. Sur la façade du cinéma, l'affiche du printemps a été remplacée. La famille allemande est toujours là, devant sa ferme. Mais derrière la ferme, maintenant, il y a des collines blanches, une ville avec une coupole, une mer. Et en dessous, en allemand seulement : « Das Land ist da. » La terre est là."),
@@ -13,8 +16,8 @@
     N("Dans le grand hall du Gouvernement, la table en fer à cheval est revenue. Mais elle est deux fois plus longue. Il y a quarante et une chaises. Les cartons sont toujours rangés dans l'ordre des effectifs. Le carton d'Alexandra est au centre."),
     ENTRE("alexandra", "neutre"),
     SI(e => K(e).blessure === "joue", [N("Elle porte la robe noire des cérémonies de son pays, avec un col haut, et la cicatrice de Haut-Targ, rose maintenant, de la pommette à l'oreille. Elle n'a rien fait pour la cacher. Plusieurs dames de la cour de Calden se sont fait peindre une ligne rose sur la joue gauche, au fard, pour la soirée.")], [N("Elle porte la robe noire des cérémonies de son pays, avec un col haut. Elle a maigri depuis avril. Elle a pris quelque chose aussi, dans la façon de se tenir, que les autres regardent sans savoir le nommer.")]),
-    N(e => "Autour de la table, on se lève quand elle entre. Pas tous. Mais plus de la moitié. " + (K(e).renom >= 10 ? "Le duc d'Aumont, le régent de Germie, les capitaines des compagnies franches de la côte, les chefs targaiens qui ont fait la route en tenue de feutre rouge. Ceux qui l'ont suivie. Quarante mille hommes, sur le papier, qui viennent de la regarder s'asseoir." : "Ceux qui ont marché avec elle. Les autres restent assis, et la regardent, comme ils la regardaient en avril. Mais ils ne chuchotent plus.")),
-    SI(e => K(e).crachat === "ignore", [N("Le margrave de la Haute-Valdris n'est pas là. Sa chaise est vide, avec son carton. Alexandra regarde le carton, puis elle sort de sa manche un petit carnet noir, l'ouvre à la page de juillet, et y trace un trait.")]),
+    N(e => "Autour de la table, on se lève quand elle entre. Pas tous. Mais plus de la moitié. " + (K(e).renom >= 10 ? (s => s.charAt(0).toUpperCase() + s.slice(1))(fideles(e).join(", ")) + ". Ceux qui l'ont suivie. " + nb(K(e).collabos) + " hommes, sur le papier, qui viennent de la regarder s'asseoir." : "Ceux qui ont marché avec elle. Les autres restent assis, et la regardent, comme ils la regardaient en avril. Mais ils ne chuchotent plus.")),
+    SI(e => K(e).crachat === "ignore" && e.traits.lucidite >= 13, [N("Le margrave de la Haute-Valdris n'est pas là. Sa chaise est vide, avec son carton. Alexandra regarde le carton, puis elle sort de sa manche un petit carnet noir, l'ouvre à la page de juillet, et y trace un trait.")]),
     ENTRE("eva", "neutre"),
     N("La Direktorin entre à dix heures précises. Elle a son uniforme de cérémonie, gris, avec la croix au col que Berlin lui a envoyée par le convoi d'octobre. Elle n'a pas sa montre à la main. Elle s'arrête au centre du fer à cheval."),
     D("eva", "neutre", "Asseyez-vous. Je vais être brève, parce que, pour la première fois depuis que je suis sur ce continent, le temps n'est plus contre nous."),
@@ -30,12 +33,12 @@
     N("Le partage dure deux heures. La Direktorin lit les noms elle-même, sans notes. Chacun se lève à l'appel de son nom, et se rassied avec ce qu'on lui a donné. Personne ne discute. Ils ont tous fait leurs comptes en avril. Ils les refont en silence, à l'envers."),
     SI(e => K(e).porteEau !== "refus", [N("Gaspard de Moreuil reçoit les moulins de Valcourt et les terres du comte de Lys, comme promis. Il remercie à voix basse, avec une profonde inclinaison. Quand il se rassied, ses voisins écartent leurs chaises de quelques centimètres.")]),
     SI(e => K(e).aumontVient, [N("Le duc d'Aumont garde ses terres, et reçoit les deux duchés de la côte qui ont refusé de changer de camp aux Bornes. Il se lève, salue la Direktorin, puis, en se rasseyant, il salue Alexandra. Plus bas. Tout le monde le voit.")]),
-    SI(e => K(e).margrave === "alexandra", [N("Le régent d'Ostrelle reçoit trois villages de la Marche, un pour chacun de ses fils. Il en a perdu un à Haut-Targ, de la peste. Il ne dit pas que le troisième village ne servira à personne. Il remercie.")]),
+    SI(e => K(e).margrave === "alexandra", [N("Le régent d'Ostrelle reçoit trois villages de la Marche, un pour chacun de ses fils. Il en a perdu un à Haut-Targ, de la peste. Il ne dit pas qu'un des trois villages ne servira à personne. Il remercie.")]),
     N(e => "Puis la Direktorin se tourne vers le centre de la table. " + Reine(e) + " de " + pays(e) + "."),
     D("eva", "neutre", e => "Elle a commandé l'armée du nord. Trente mille hommes en avril. " + nb(K(e).collabos) + " aujourd'hui. Personne d'autre sur ce continent n'aurait pu les faire marcher ensemble. Je l'ai choisie pour ça, et je ne me suis pas trompée."),
     SI(e => K(e).renom >= 12, [
-      D("eva", "neutre", e => "La Colonie lui confie le gouvernement des plateaux targaiens, de " + (K(e).ferrand === "tutelle" ? "la régence de Germie, " : "") + "et de la Haute-Valdris, dont le margrave a été démis ce matin pour défaitisme. Sous l'autorité de la Colonie, comme tout le monde. Mais sous la sienne d'abord."),
-      N("Un murmure fait le tour de la table. Ce n'est pas de l'indignation. C'est un murmure de gens qui comprennent qu'il y a désormais, sur ce continent, deux personnes devant qui il faut se lever."),
+      D("eva", "neutre", e => "La Colonie lui confie le gouvernement des plateaux targaiens, " + (K(e).ferrand === "tutelle" ? "de la régence de Germie, " : "") + "et de la Haute-Valdris, dont le margrave a été démis ce matin pour défaitisme. Sous l'autorité de la Colonie, comme tout le monde. Mais sous la sienne d'abord."),
+      N("Un murmure fait le tour de la table, sans colère. Ils viennent de comprendre qu'il y a désormais, sur ce continent, deux personnes devant qui il faut se lever."),
       EFFETS({ fn: e => { K(e).terresAlex = "grandes"; } })
     ], [
       SI(e => K(e).renom >= 6, [
@@ -73,7 +76,7 @@
     SI(e => K(e).masques === "auxiliaires", [D("eva", "neutre", "Le 16 juin. Les masques. Vous les avez donnés. Le docteur vous a donné raison. Moi, je n'ai pas décidé.")]),
     SI(e => K(e).heyn === "ostrellois", [D("eva", "neutre", "Le 11 août. Heyn, devant les Ostrellois. C'est la décision que j'aurais prise. Vous l'avez prise plus vite que je ne l'aurais fait.")]),
     SI(e => K(e).heyn === "trieres", [D("eva", "neutre", "Le 11 août. Heyn. Vous me l'avez envoyé. Je vous avais dit que c'était à vous.")]),
-    SI(e => K(e).porteEau === "refus", [D("eva", "neutre", "Valcourt. Dix-neuf jours de plus. Et j'ai dû vous envoyer des obusiers.")]),
+    SI(e => K(e).porteEau === "refus", [D("eva", "neutre", "Valcourt. Dix-huit jours de plus. Et j'ai dû vous envoyer des obusiers.")]),
     SI(e => K(e).choixBornes === "eva", [D("eva", "neutre", "Les Bornes. Le téléphone.")]),
     SI(e => K(e).choixBornes === "alex", [D("eva", "neutre", e => rd(e, "Les Bornes. Vous avez choisi la reine. Je ne vous le reproche pas. Je le note."))]),
     SI(e => K(e).severan === "rapporte", [D("eva", "neutre", "Severan. Vous me l'avez dit dans l'heure.")]),
@@ -115,7 +118,7 @@
       CHOIX([
         { t: "« Qu'est-ce qui m'a manqué ? »", tag: "Pourquoi", effets: {}, suite: [
           A("neutre", "Qu'est-ce qui m'a manqué ?"),
-          D("eva", "neutre", e => rd(e, "Rien de ce qui s'apprend. Vous avez choisi, à chaque fois, quelque chose qui n'était pas à nous. Une reine, des auxiliaires, une parole donnée à un Romain. Ce sont de bonnes choses. Elles ne font pas un Gouverneur. Pas encore."))
+          D("eva", "neutre", e => rd(e, "Rien de ce qui s'apprend. Vous avez choisi, à chaque fois, quelque chose qui n'était pas à nous. Une reine, des auxiliaires, une parole donnée à un Romen. Ce sont de bonnes choses. Elles ne font pas un Gouverneur. Pas encore."))
         ] },
         { t: "« Je servirai Karl. »", tag: "Servir", effets: {}, suite: [
           A("neutre", "Je servirai le Gouverneur."),
@@ -140,7 +143,7 @@
       D("alexandra", "neutre", e => "C'est toi."),
       A("neutre", "Oui."),
       N("Alexandra ne dit rien pendant un long moment. Elle regarde la rue du Portail, les jardinières vides, l'affiche du cinéma éclairée par un réverbère. Das Land ist da."),
-      D("alexandra", "neutre", e => "En avril, je t'ai demandé si tu repartirais avec elle. Tu ne m'as pas répondu. Maintenant, je sais. " + Appel(e) + ", tu sais ce que ça veut dire, pour moi ?"),
+      D("alexandra", "neutre", e => "La veille des Bornes, je t'ai demandé si tu repartirais avec elle. Maintenant, je sais. " + Appel(e) + ", tu sais ce que ça veut dire, pour moi ?"),
       A("neutre", "Dis-le."),
       D("alexandra", "neutre", "Ça veut dire que la laisse est dans ta main. Que tu peux la tenir, la serrer, ou la lâcher. Elle ne l'aurait jamais lâchée. Toi, je ne sais pas. Personne ne sait. Même pas toi."),
       D("alexandra", "neutre", "Je ne te demande rien ce soir. Je te demanderai demain. Et après-demain. Et tous les jours."),
@@ -162,11 +165,11 @@
     N("Les premières familles sortent du portail à neuf heures quatorze. Elles sortent à pied, avec des valises, des sacs, des enfants dans les bras, des paniers, un chien. Elles clignent des yeux. Elles regardent autour d'elles. Certaines regardent le ciel. Il est gris, chargé de neige. C'est un ciel ordinaire. Elles le regardent quand même."),
     SI(lichtLa, [
       ENTRE("licht", "neutre"),
-      N("Licht est là, les mains encore gantées de coton à cause des brûlures, en uniforme de sortie. Il scrute chaque visage qui sort. Il cherche les Hoffmann. Il ne les a jamais vus. Il a une photo que Père lui a envoyée, un mariage, il y a vingt ans."),
+      N("Licht est là, les mains encore gantées de coton à cause des brûlures, en uniforme de sortie. Il scrute chaque visage qui sort. Il cherche les Hoffmann. Il les a connus avant de partir : la cave de l'immeuble, les deux petits qui pleuraient pendant les alertes."),
       D("licht", "neutre", "Là. La femme au manteau bleu, avec les deux gamins. C'est elle. Elle a vieilli. Mais c'est elle. C'est les Hoffmann du troisième."),
       SORT("licht")
     ], [
-      N("Adelheid cherche dans la foule une femme avec deux enfants. Elle a une photo que Père lui a envoyée, un mariage, il y a vingt ans. Elle les trouve. La femme au manteau bleu, avec deux gamins qui se tiennent par la main. Les Hoffmann du troisième.")
+      N("Adelheid cherche dans la foule les Hoffmann du troisième. Elle ne les a pas vus depuis huit ans. Elle les trouve quand même : la femme au manteau bleu, plus maigre, plus grise, avec deux enfants qui se tiennent par la main. Le plus grand marchait à peine quand elle est partie.")
     ]),
     N("La femme Hoffmann s'arrête au milieu de l'esplanade, avec ses deux enfants. Le plus petit tire sur sa manche et lui montre quelque chose en l'air. Un rayon de soleil, qui passe entre deux nuages, sur les toits de Trières. La femme le regarde. Elle ne bouge plus. Les gens qui sortent derrière elle doivent la contourner."),
     ENTRE("eva", "neutre"),

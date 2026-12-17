@@ -740,10 +740,10 @@ Demande de Keogo : le dernier chapitre radical, très long. La conquête complè
 
 Le chapitre comprend aussi un Bf 109, l'artillerie dans les villes et des traîtres des deux côtés. Les masques à gaz sont portés par tous pendant la période de peste, Alexandra comprise. La lettre du père arrive : le soleil revient sur Hambourg. Les répliques exactes de la Direktorin sont reprises. La fin : Adel Gouverneure ou Karl Strategger, puis la Direktorin repart.
 
-De mai à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Hauptmann à la convocation. La jauge Colonie reste figée à 100. Les compteurs sont dans `drapeaux.c15` (`LC.c15.K`) :
-- `merite`, le compteur de fin (`SEUIL = 17`). La simulation donne environ 44 % de fins « Gouverneure » sur des parties au hasard. Le mérite monte avec l'efficacité froide et la loyauté envers la ligne de la Direktorin (otages, mortiers, rapporter Severan, raser le village). Il baisse avec les ménagements coûteux ou les retards ;
+D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Hauptmann à la convocation. La jauge Colonie reste figée à 100. Les compteurs sont dans `drapeaux.c15` (`LC.c15.K`) :
+- `merite`, le compteur de fin (`SEUIL = 17`). La simulation donne environ 45 % de fins « Gouverneure » sur des parties au hasard. Le mérite monte avec l'efficacité froide et la loyauté envers la ligne de la Direktorin (otages, mortiers, rapporter Severan, raser le village). Il baisse avec les ménagements coûteux ou les retards ;
 - `renom`, la réputation d'Alexandra au commandement. Ses traits (discipline, lucidité, empathie) ouvrent ou ferment des options et décident des pertes ;
-- `collabos`, l'armée d'Alexandra. Elle part de 30 000, monte avec les ralliements (+2 500 au Loup, +6 000 aux Targaiens, +11 000 aux Bornes…) et baisse avec la peste. Elle finit entre 40 000 et 57 000 ;
+- `collabos`, l'armée d'Alexandra. Elle part de 30 000, monte avec les ralliements (+2 500 au Loup, +6 000 aux Targaiens, +11 000 aux Bornes…) et baisse avec chaque mort des troupes d'Argoos (`perteA` retire aussi de l'effectif) ;
 - `pertes` (coloniaux, environ 500 en fin de chapitre) et `pertesA` (auxiliaires) ;
 - `morts`, la liste du mémorial du carnet. Elle peut compter le capitaine ou Fournier, le lieutenant du col, Ludovic ou un caporal, Heyn, Ferrand, Severan, etc. Les clés sont propres au chapitre (`capitaineMort15`, `ludovicMort15`) pour ne pas réécrire les morts antérieures.
 
@@ -781,8 +781,34 @@ De mai à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Hauptm
 - le margrave de Haute-Valdris ;
 - l'empereur Aurèle et Marcian (repris du XIV) ;
 - les lieux : Haut-Targ, le défilé du Loup, Valcourt, la plaine des Bornes, Saint-Rémi-des-Bornes, Castel-Aure, la porte d'Ostie ;
-- les villages : Morcy, Varlon, Pierrelaine, Hautecombe, Saint-Aulde ;
+- les villages : Varlon, Pierrelaine, Hautecombe, Saint-Aulde (le registre reprend aussi Fougerolles et Saint-Aubin, du chapitre IV) ;
 - le convoi des Hoffmann, le 2 décembre.
+
+**Relecture de cohérence (v15.1).**
+- **Dates et comptes :**
+  - Haut-Targ : 19 jours d'obus, du 8 au 27 juin ;
+  - Valcourt : 18 jours de siège de plus ;
+  - la craie de Licht compte depuis le pré du 9 avril : 376 jours le 20 avril, 540 et 541 aux Bornes.
+- **Âges et effectifs :**
+  - Clovis a 15 ans en avril ;
+  - le fils aîné du régent d'Ostrelle a 22 ans ;
+  - Ostrelle : 900 lances, soit 4 500 hommes ;
+  - le groupement Sud garde ses huit obusiers à Valcourt.
+- **Pertes :**
+  - celles des troupes d'Argoos baissent l'effectif de l'armée du nord ;
+  - celles des Bornes correspondent au texte (412 Allemands, 6 800 ou 9 600 dans l'armée du nord, 2 000 au centre) ;
+  - les doubles comptes de l'embuscade sont retirés.
+- **Choix antérieurs respectés :**
+  - le registre des Targaiens (`registreTargaien`, chapitre IV) : si Adel ne l'a pas conseillé, Alexandra l'a tenu seule ;
+  - les cavaliers targaiens n'apparaissent que s'ils marchent avec l'armée du nord ;
+  - le capitaine n'est cité que s'il vit ;
+  - Aumont parle de la parole d'Alexandra ou de celle de la Direktorin ;
+  - l'épée d'Adel n'est prêtée que si Alexandra a perdu la sienne sur le névé.
+- **Détails :**
+  - la main blessée d'Alexandra à Valcourt est la droite ;
+  - le comte de Lys de la convocation est celui que Moreuil veut dépouiller ;
+  - les Hoffmann sont reconnus sans photo ;
+  - les cabines sont des téléphériques.
 
 ## Relecture de cohérence des chapitres XI à XIII (v13.1)
 

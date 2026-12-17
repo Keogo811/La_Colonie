@@ -23,7 +23,7 @@
     l.push({ cavaliers: "Six mille cavaliers targaiens ont marché sous Alexandra.", copie: "L'empereur des Targaiens recopie le registre.", pendu: "L'empereur des Targaiens a été pendu au sommet de la rampe.", eva: "Les Targaiens ont été remis à la Direktorin." }[c.targ] || "");
     l.push({ pendu: "Le colporteur de la chanson a été pendu à Malbec.", elle: c.chienneEtendard ? "Il y a une chienne noire sur l'étendard d'Alexandra." : "Alexandra a rangé la chanson dans le registre.", radio: "Trières a répondu à la chanson par une affiche." }[c.pamphlet] || "");
     l.push({ ostrellois: "Le Zahlmeister Heyn a été fusillé devant les Ostrellois.", allemands: "Le Zahlmeister Heyn a été fusillé entre Allemands.", trieres: "Le Zahlmeister Heyn a été fusillé à Trières." }[c.heyn] || "");
-    l.push({ entrer: "Tu es entrée dans Valcourt par la porte d'eau.", caldenais: "Les Caldenais sont entrés dans Valcourt par la porte d'eau.", refus: "Valcourt a tenu dix-neuf jours de plus." }[c.porteEau] || "");
+    l.push({ entrer: "Tu es entrée dans Valcourt par la porte d'eau.", caldenais: "Les Caldenais sont entrés dans Valcourt par la porte d'eau.", refus: "Valcourt a tenu dix-huit jours de plus." }[c.porteEau] || "");
     l.push({ trieres: "Ferrand de Germie a été envoyé à Trières.", tutelle: "Alexandra est tutrice du petit-fils de Ferrand.", execute: "Ferrand de Germie a été décapité sur la place du couronnement." }[c.ferrand] || "");
     if (d.ludovicMort15) l.push("Ludovic est mort à Saint-Rémi-des-Bornes. Il n'a jamais vu son fils.");
     l.push({ centre: "Aux Bornes, l'armée du nord tenait le centre.", aile: "Aux Bornes, l'armée du nord a fait le tour par les collines.", reserve: "Aux Bornes, l'armée du nord était en réserve." }[c.bornes] || "");

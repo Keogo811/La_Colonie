@@ -10,7 +10,7 @@
   LC.scene("c15r_hauttarg", { acte: 77, titre: "Haut-Targ", lieu: "haut-targ", nomLieu: "Devant Haut-Targ, le 7 juin", tenue: "colonie", garde: "faible", presents: [], pointReprise: true }, [
     N("Haut-Targ est bâtie sur un rocher qui sort du plateau comme une dent. Trois cents mètres de falaise sur trois côtés. Sur le quatrième, une rampe en lacets, fermée par quatre portes l'une au-dessus de l'autre. En haut, des maisons de pierre grise collées les unes aux autres jusqu'au bord du vide, et au sommet, une forteresse ronde avec un toit de cuivre vert."),
     N("D'après les déserteurs, il y a vingt-cinq mille personnes là-dedans. Huit mille combattants. Le reste, ce sont les familles des tribus du sud, qui sont venues s'y enfermer avec leurs bêtes en apprenant que le Loup était tombé. Les citernes sont creusées dans le rocher. Elles sont pleines : c'est la fonte des neiges."),
-    N("Pendant trois jours, la Direktorin fait le tour du rocher en voiture, avec ses jumelles et un topographe. Le quatrième jour, elle fait monter les douze obusiers sur une butte au nord-est, à trois kilomètres, et deux canons de 88 qui sont arrivés de Trières par camion, sur une autre butte, au nord."),
+    N("Le premier jour, la Direktorin fait le tour du rocher en voiture, avec ses jumelles et un topographe. Le soir même, elle fait monter les douze obusiers sur une butte au nord-est, à trois kilomètres, et deux canons de 88 qui sont arrivés de Trières par camion, sur une autre butte, au nord."),
     ENTRE("eva", "neutre"),
     ENTRE("karl", "neutre"),
     D("karl", "neutre", "On peut miner la rampe. Mes pionniers ont regardé : la roche est tendre en bas. Trois semaines de travail, et on fait sauter la première porte avec deux tonnes d'explosif."),
@@ -83,9 +83,9 @@
   LC.scene("c15r_peste2", { acte: 77, lieu: "camp-peste", nomLieu: "Le camp, du 17 au 26 juin", tenue: "colonie", garde: "faible", presents: [], masque: true }, [
     N(e => "La peste dure douze jours dans les camps. Brenner fait brûler le camp des Ostrellois, puis celui des seigneuries de l'est, puis une partie de celui des Caldenais. On creuse des fosses à la pelle mécanique de Karl, la seule pelle mécanique du continent. On y verse de la chaux vive. " + (K(e).masques === "auxiliaires" ? "Les fossoyeurs masqués travaillent jour et nuit. Il n'en meurt que quatre." : "Les fossoyeurs meurent les uns après les autres. On en prend d'autres parmi les prisonniers targaiens. Ceux-là meurent aussi.")),
     N(e => "Le 26 juin, on compte. " + (K(e).masques === "auxiliaires" ? "Mille neuf cents morts dans les troupes d'Argoos." : K(e).masques === "partage" ? "Deux mille six cents morts dans les troupes d'Argoos." : "Trois mille quatre cents morts dans les troupes d'Argoos.") + " Sept Allemands, dont deux infirmiers de Brenner, qui avaient retiré leur masque pour manger dans la tente des malades."),
-    EFFETS({ fn: e => { const n = { auxiliaires: 1900, partage: 2600, reserve: 3400 }[K(e).masques]; perteA(n)(e); col(-n)(e); perte(7)(e); } }),
+    EFFETS({ fn: e => { const n = { auxiliaires: 1900, partage: 2600, reserve: 3400 }[K(e).masques]; perteA(n)(e); perte(7)(e); } }),
     SI(e => K(e).margrave === "alexandra", [
-      N("Parmi les morts, il y a le fils aîné du régent d'Ostrelle, le chevalier de vingt-quatre ans qu'il n'avait pas voulu donner. Le régent l'enterre lui-même, masqué, dans la fosse commune, parce que Brenner refuse qu'on fasse une tombe à part. Après, il vient voir Alexandra, et il s'assied devant elle sans un mot pendant une heure. Puis il repart."),
+      N("Parmi les morts, il y a le fils aîné du régent d'Ostrelle, le chevalier de vingt-deux ans qu'il n'avait pas voulu donner. Le régent l'enterre lui-même, masqué, dans la fosse commune, parce que Brenner refuse qu'on fasse une tombe à part. Après, il vient voir Alexandra, et il s'assied devant elle sans un mot pendant une heure. Puis il repart."),
       EFFETS({ fn: e => { K(e).morts.push("Le fils aîné du régent d'Ostrelle"); } })
     ]),
     SI(ludoLa, [
@@ -132,8 +132,9 @@
     D("empTarg", "neutre", "Voici ce que je propose. Mes guerriers sortent avec leurs armes et leurs chevaux. Six mille. Les familles sortent derrière eux. Nous rentrons sur nos plateaux et nous ne descendons plus vers le nord. Pas cet hiver, pas les suivants. Tu as ma parole."),
     D("alexandra", "neutre", "Ta parole."),
     N("Elle sort le registre de sa sacoche. Le cahier de toile, gonflé, avec ses quarante pages. Elle l'ouvre à la première."),
-    D("alexandra", "neutre", "Morcy. Il y a sept ans. Quatorze morts, dont le meunier et ses deux fils. Trois granges. Soixante moutons. Les femmes emmenées : cinq."),
-    D("alexandra", "neutre", "Varlon. Le même hiver. Vingt-deux morts. L'église brûlée avec les gens dedans, parce qu'ils s'étaient réfugiés dedans. Je n'ai pas pu compter les femmes : il n'y avait plus personne pour me les dire."),
+    D("alexandra", "neutre", "Fougerolles. L'année de mes treize ans. Le hameau pillé « par erreur », c'est ce que vos gens ont dit. Quatorze morts, dont le meunier et ses deux fils. Trois granges. Soixante moutons. Les femmes emmenées : cinq."),
+    D("alexandra", "neutre", "Saint-Aubin. Le même mois. Deux paysans pendus « en représailles ». Contre quoi, personne ne l'a jamais su. Varlon, l'hiver suivant. Vingt-deux morts. L'église brûlée avec les gens dedans, parce qu'ils s'y étaient réfugiés. Je n'ai pas pu compter les femmes : il n'y avait plus personne pour me les dire."),
+    P("Fougerolles. Saint-Aubin. C'était l'hiver où la Colonie les a installés dans le duché, sur leurs terres d'hiver, pour chasser les bandits. Karl avait fait les comptes. Personne n'avait demandé leur avis aux gens de Fougerolles."),
     N("Elle tourne la page. Elle continue. L'empereur l'écoute sans bouger. Au bout de la sixième page, il l'interrompt."),
     D("empTarg", "neutre", "Et combien de tes villages avons-nous laissés debout, parce que ton grand-père nous payait pour passer à côté ? Tu as un registre pour ça ?"),
     D("alexandra", "neutre", "Non."),
@@ -164,7 +165,7 @@
         ], [
           N("Alexandra reprend le registre. Elle le serre contre elle."),
           D("alexandra", "neutre", "Il sera pendu demain, au sommet de la rampe, là où son peuple pourra le voir. Ses six mille marcheront avec moi. Ceux qui refusent rentreront chez eux à pied, sans chevaux."),
-          D("empTarg", "neutre", "Tu fais ce que mon père a fait au tien. Tu le sais ?"),
+          D("empTarg", "neutre", "Tu fais ce que ton grand-père a fait aux miens. Tu le sais ?"),
           D("alexandra", "neutre", "Oui. Mais moi, je l'écris."),
           EFFETS({ fn: et(r(2), col(4500), mort("targPendu", "L'empereur des Targaiens"), e => { K(e).targ = "pendu"; }) })
         ])
@@ -193,7 +194,7 @@
     D("eva", "neutre", e => "Soixante mille de moins. Ils ne les auraient pas tous eus en octobre. Peut-être quarante mille. Mais quarante mille cavaliers dans notre dos, pendant qu'on aurait été devant Romen, je n'en voulais pas. " + (K(e).targ === "cavaliers" || K(e).targ === "copie" || K(e).targ === "pendu" ? "Et maintenant, une partie de ces cavaliers est de notre côté. Les Romens vont les voir arriver sous la bannière de Vermillon. Ils vont réfléchir." : "Et six mille travailleurs de plus pour Trières.")),
     D("eva", "neutre", "Germie ensuite. Ferrand a fini sa moisson. Il a rassemblé ses trente-cinq mille à Valcourt. Les coalisés de Romen sont à la frontière, ils attendent les blés. Si on frappe Germie maintenant, Romen ne l'aidera pas. Il ne sait pas aider."),
     D("eva", "neutre", "Vous rentrez à Vermillon trois semaines, Hauptmann. Vos hommes ont besoin de dormir, vos chars de pièces, et l'armée d'Argoos a besoin de se recompter. Je vous veux à Valcourt le 1er août."),
-    P(e => "Soixante mille rayés. Il reste trois cent quatre-vingt-cinq mille hommes contre nous. En face, on a " + nb(K(e).collabos) + " auxiliaires. Le chiffre ne baisse pas encore assez vite. Mais il baisse."),
+    P(e => "Soixante mille rayés. Il reste trois cent quatre-vingt-cinq mille hommes contre nous. De notre côté, il y a " + nb(K(e).collabos) + " hommes dans l'armée du nord. Le chiffre ne baisse pas encore assez vite. Mais il baisse."),
     SORT("eva"),
     ALLER("c15r_ete")
   ]);

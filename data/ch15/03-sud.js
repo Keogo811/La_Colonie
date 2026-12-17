@@ -13,11 +13,13 @@
     ENTRE("karl", "neutre"),
     D("karl", "neutre", "Ils nous laissent le vide. C'est intelligent. Trente mille hommes et quatre mille chevaux boivent cent cinquante tonnes d'eau par jour. Nos camions en portent vingt. Faites le calcul, Hauptmann, je l'ai fait cette nuit et je n'ai pas dormi après."),
     ENTRE("alexandra", "neutre"),
-    N("Alexandra a un cahier sous le bras, relié de toile, gonflé par l'humidité de plusieurs hivers. Adelheid le reconnaît de loin. Le registre des Targaiens. Quarante pages de villages pillés, de sa main de treize ans, avec le nombre de morts, de bêtes, de granges, et les dates."),
-    D("alexandra", "neutre", e => "Ouskar n'est pas dedans. Ni les deux autres. Ce sont les leurs, " + appel(e) + ". Ils brûlent leurs propres maisons pour que je ne puisse pas y dormir. Chez moi, ils brûlaient les nôtres pour la même raison."),
+    N("Alexandra a un cahier sous le bras, relié de toile, gonflé par l'humidité de plusieurs hivers. Le registre des Targaiens. Quarante pages de villages pillés, de sa main d'enfant, avec le nombre de morts, de bêtes, de granges, et les dates."),
+    SI(e => d(e).registreTargaien, [P("Je le reconnais de loin. C'est moi qui lui ai dit de le tenir. « Le jour viendra où on le leur présentera. »")], [P("Je ne l'avais jamais vu. Elle l'a tenu seule, l'année de ses treize ans, sans le montrer à personne. Pas même à moi.")]),
+    D("alexandra", "neutre", e => "Ouskar n'est pas dedans. Ni les deux autres. Ce sont les leurs, " + appel(e) + ". Ils brûlent leurs propres maisons pour que je ne puisse pas y dormir. Chez moi, ils brûlaient les nôtres pour s'amuser."),
     SI(capLa, [
       ENTRE("capitaine", "neutre"),
       D("capitaine", "neutre", "Il y a quarante-deux ans, on est passés par ici avec votre grand-père. Il y avait un village là-bas, sous la crête, avec une source chaude. Les femmes y lavaient le linge en hiver. On l'a brûlé aussi, ce jour-là. Je ne sais pas s'ils l'ont reconstruit."),
+      N("Il plisse les yeux vers la crête. Il reste un moment sans rien dire."),
       D("capitaine", "neutre", "Ils l'ont reconstruit. Il fume."),
       SORT("capitaine")
     ]),
@@ -87,8 +89,7 @@
       N("Au milieu de la fumée, la garde d'Alexandra fait ce qu'on lui a appris tout l'hiver. Les cavaliers mettent pied à terre, lâchent les chevaux, et forment un cercle à genoux autour d'elle et de son étendard, l'épée et le pistolet à rouet à la main. Ceux qui ont des arbalètes tirent dans les visages."),
       N("Les Targaiens ne chargent pas un cercle d'hommes à pied. Ils tournent autour, ils lancent leurs pots par-dessus. Chaque pot tue deux ou trois hommes. Le cercle se resserre à chaque fois. Il ne se rompt pas.")
     ], [
-      N("Au milieu de la fumée, la garde d'Alexandra éclate. Les chevaux blessés emportent leurs cavaliers dans toutes les directions. Ceux qui restent essaient de former un cercle et n'y arrivent pas : les officiers crient trois ordres différents, dans deux langues. Les Targaiens passent dans les trous."),
-      EFFETS({ fn: perteA(60) })
+      N("Au milieu de la fumée, la garde d'Alexandra éclate. Les chevaux blessés emportent leurs cavaliers dans toutes les directions. Ceux qui restent essaient de former un cercle et n'y arrivent pas : les officiers crient trois ordres différents, dans deux langues. Les Targaiens passent dans les trous.")
     ]),
     SI(e => K(e).embuscade === "foncer", [
       N("Le Kübelwagen entre dans la fumée à soixante à l'heure. Le chauffeur ne voit rien. Il roule sur quelque chose de mou, puis sur quelque chose de dur. Un cheval sans cavalier passe en hurlant à un mètre de la portière. Adelheid voit Alexandra."),
