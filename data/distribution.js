@@ -141,6 +141,17 @@
     bailli:     { perso: 'noble-homme', variante: 0, nom: 'Le bailli de Malbec' },
     dameBrecy:  { perso: 'noble-femme', variante: 3, nom: 'La dame de Brécy' },
     envoyeNord: { perso: 'noble-homme', variante: 2, nom: 'Le secrétaire du duc d\'Aumont' },
-    refugieNord: { perso: 'paysan', variante: 1, nom: 'Un homme d\'Aumont' }
+    refugieNord: { perso: 'paysan', variante: 1, nom: 'Un homme d\'Aumont' },
+
+    // chapitre XV (figurants)
+    margrave:   { perso: 'noble-homme', variante: 1, nom: 'Le régent d\'Ostrelle' },
+    pilote:     { perso: 'officier-colonie', variante: 2, nom: 'Leutnant Brauer' },
+    brenner:    { perso: 'officier-colonie', variante: 0, nom: 'Le Stabsarzt Brenner' },
+    zahlmeister:{ perso: 'officier-colonie', variante: 4, nom: 'Zahlmeister Heyn' },
+    empTarg:    { perso: 'chevalier', variante: 1, nom: 'L\'empereur des Targaiens' },
+    baronGermie:{ perso: 'noble-homme', variante: 3, nom: 'Gaspard de Moreuil' },
+    ducAumont:  { perso: 'noble-homme', variante: 2, nom: 'Le duc d\'Aumont' },
+    aurele:     { perso: 'noble-homme', variante: 0, nom: 'L\'empereur Aurèle' },
+    marcian:    { perso: 'romen', variante: 1, nom: 'Marcian' }
   };
 })();

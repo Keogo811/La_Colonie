@@ -113,6 +113,6 @@
     V("La Direktorin Achenhaus", "Romen a convoqué ses vassaux pour le 1er mai. Nous, nous n'avons pas besoin de convoquer personne. Fin."),
     N("Le casque se tait. L'opérateur coupe, et il note l'heure dans son cahier."),
     N("Le lendemain, les premiers mulets de sel passent la borne du nord, couverts de boue jusqu'au ventre. Au marché de Vermillon, le sel est à onze sous la livre. Les femmes disent que c'est cher. Elles en achètent quand même, parce qu'on ne sait pas ce qu'il coûtera en été."),
-    FIN()
+    FIN("c15_debut")
   ]);
 })();

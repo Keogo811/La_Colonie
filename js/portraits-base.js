@@ -29,12 +29,51 @@
       pts.forEach(([x, y]) => px[y][x] = couleur);
     };
     const rendu = (canvas, X0 = 8, Y0 = 10) => {
+      if (LC.avantRendu) LC.avantRendu(api);
       const S = 80, ctx = canvas.getContext('2d');
       if (canvas.width !== S) { canvas.width = S; canvas.height = S; }
       ctx.clearRect(0, 0, S, S);
       for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const c = px[y + Y0][x + X0]; if (c) { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); } }
     };
-    return { px, fig, set, get, ell, contour, rendu, W, H };
+    const api = { px, fig, set, get, ell, contour, rendu, W, H };
+    return api;
+  };
+
+  /* ---------- le masque à gaz (chapitre XV) : caoutchouc, deux oculaires, la cartouche filtrante ----------
+     z = { cx, yeux, ecart, top, chin, peau: [clair, moyen, ombre, sombre] } : la peau du visage devient du caoutchouc,
+     en gardant ses ombres ; sous la ligne des sourcils, tout ce qui est entre les deux bords du visage est recouvert. */
+  LC.masqueScene = false;
+  LC.poserMasque = function (g, z) {
+    const { px } = g, cx = z.cx || 48, peau = z.peau, CAOU = ['#4d5243', '#3a3e32', '#2a2d24', '#1c1e18'];
+    const idx = c => peau.indexOf(c);
+    const haut = z.yeux - Math.max(4, Math.round(z.ecart * 0.55));
+    for (let y = z.top; y <= z.chin + 1; y++) {
+      const row = px[y]; if (!row) continue;
+      let x0 = -1, x1 = -1;
+      for (let x = 0; x < 96; x++) if (idx(row[x]) >= 0) { if (x0 < 0) x0 = x; x1 = x; }
+      if (x0 < 0) continue;
+      for (let x = x0; x <= x1; x++) {
+        const i = idx(row[x]);
+        if (i >= 0) g.set(x, y, CAOU[i]);
+        else if (y >= haut) g.set(x, y, x < cx - (x1 - x0) * 0.3 ? CAOU[2] : CAOU[1]);
+      }
+    }
+    const r = Math.max(3, Math.round(z.ecart * 0.5)), ey = z.yeux + 1;
+    [cx - z.ecart, cx + z.ecart].forEach(ex => {
+      g.ell(ex, ey, r + 1.2, r + 1.2, () => '#121310', false);
+      g.ell(ex, ey, r, r, (x, y, nx, ny) => (nx > 0.2 && ny < -0.2) ? '#cfe0e4' : (nx + ny < -0.6 ? '#3e5257' : '#6f8a90'), false);
+      g.set(ex + Math.round(r * 0.4), ey - Math.round(r * 0.5), '#ffffff', false);
+    });
+    // les sangles, sur les tempes
+    [[cx - z.ecart - r - 2, -1], [cx + z.ecart + r + 2, 1]].forEach(([x, s]) => { for (let k = 0; k < 5; k++) g.set(x + s * k, ey - 1 - Math.round(k * 0.6), '#17180f', false); });
+    // la cartouche filtrante, rivetée sous le nez, qui descend sur le menton
+    const cy = Math.round(z.yeux + (z.chin - z.yeux) * 0.62), w = Math.max(3, Math.round(z.ecart * 0.45)), h = Math.max(6, Math.round((z.chin - z.yeux) * 0.55));
+    for (let y = cy; y < cy + h; y++) for (let x = cx - w; x <= cx + w; x++) {
+      const bord = x === cx - w || x === cx + w, rainure = (y - cy) % 3 === 2;
+      g.set(x, y, bord ? '#23251c' : rainure ? '#3c4031' : (x > cx ? '#7a806a' : '#5c6150'), false);
+    }
+    for (let x = cx - w + 1; x < cx + w; x++) g.set(x, cy + h, '#1a1b14', false);
+    g.set(cx, cy - 1, '#8d937c', false); g.set(cx - 1, cy - 1, '#5c6150', false); g.set(cx + 1, cy - 1, '#5c6150', false);
   };
 
   /* ---------------- DÉCORS ---------------- */

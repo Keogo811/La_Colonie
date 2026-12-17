@@ -96,7 +96,7 @@
   /* ---------- l'écran de l'arbre ---------- */
   const $ = id => document.getElementById(id);
   const echapper = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const TITRES = { 1: 'La préceptrice étrangère', 2: 'Feu sur Vermillon', 3: 'Les fruits de l\'éducation', 4: 'L\'automne du Duc', 5: 'Les trois piliers', 6: 'La guerre d\'indépendance', 7: 'Le Trophée', 8: 'La Tutelle', 9: 'La Fracture', 10: 'Les Comptes', 11: 'Tenir', 12: 'Sueur et sang · Le Contrat', 13: 'Le Triomphe', 14: 'La Frontière' };
+  const TITRES = { 1: 'La préceptrice étrangère', 2: 'Feu sur Vermillon', 3: 'Les fruits de l\'éducation', 4: 'L\'automne du Duc', 5: 'Les trois piliers', 6: 'La guerre d\'indépendance', 7: 'Le Trophée', 8: 'La Tutelle', 9: 'La Fracture', 10: 'Les Comptes', 11: 'Tenir', 12: 'Sueur et sang · Le Contrat', 13: 'Le Triomphe', 14: 'La Frontière', 15: 'Le Nouveau Monde' };
   const ROMAINS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
   function texteOption(o) {
     let t; try { t = typeof o.t === 'function' ? o.t(LC.etat) : o.t; } catch (e) { t = '…'; }

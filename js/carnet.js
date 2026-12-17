@@ -154,6 +154,26 @@
         notes.push('Les duchés vassaux de Romen paient la dîme de guerre de l\'empereur. Des familles d\'Aumont, de Lisle et de Courtenay passent la frontière.' + ({ accueillis: ' Elles ont été accueillies.', trieres: ' Elles travaillent à Trières.', renvoyes: ' Elles ont été renvoyées.' }[k.refugies] || ''));
         notes.push(`Quatre bataillons levés dans ${f.vermhen ? 'le royaume' : 'le duché'} sont à Trières, prêts pour l'été.`);
       }
+      if (ch >= 15) {
+        const k = f.c15 || {}, alex = f.vermhen ? 'vermhen' : 'vermillon';
+        if (k.targ) {
+          if (k.terresAlex === 'grandes' || k.terresAlex === 'moyennes') { proprio.targaien = alex; suzerain.targaien = 'colonie'; } else proprio.targaien = 'colonie';
+          marques.push({ x: 60, y: 192, type: 'bataille', nom: 'le défilé du Loup' });
+          notes.push('Haut-Targ est tombée le 27 juin. Les Targaiens ne descendront plus de leurs montagnes.');
+        } else if (ch === 15) notes.push('La Colonie et ses alliés marchent contre la seconde Coalition : Romen, les Targaiens, Germie et les coalisés, environ 445 000 hommes.');
+        if (k.ferrand) {
+          if (k.ferrand === 'tutelle') suzerain.germie = 'colonie'; else proprio.germie = 'colonie';
+          m('germie', 'siege', 'Valcourt');
+          notes.push({ tutelle: 'Germie : le petit-fils de Ferrand règne sous la tutelle d\'Alexandra.', trieres: 'Germie est administrée par la Colonie. Ferrand est à Trières.', execute: 'Germie est administrée par la Colonie. Ferrand a été décapité à Valcourt.' }[k.ferrand]);
+        }
+        if (k.choixBornes) marques.push({ x: 62, y: 56, type: 'bataille', nom: 'la plaine des Bornes' });
+        if (k.aurele || k.fin) {
+          proprio.romen = 'colonie'; VASSAUX_ROMEN.forEach(r => { proprio[r] = 'colonie'; delete suzerain[r]; });
+          notes.push('Romen est prise le 8 octobre. L\'Empire n\'existe plus.');
+        }
+        if (k.fin === 'gouverneure') notes.push('Tu es Gouverneure de la Colonie. Les premiers colons sont arrivés le 2 décembre.');
+        if (k.fin === 'karl') notes.push('Karl est Gouverneur de la Colonie. Les premiers colons sont arrivés le 2 décembre.');
+      }
       if (proprio.vermillon === 'vermhen') suzerain.vermillon = suzerain.reyon = suzerain.sorne = 'colonie';
       else ['sorne', 'varenne', 'reyon'].forEach(r => { if (proprio[r] === 'vermillon') suzerain[r] = 'colonie'; });
     }

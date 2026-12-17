@@ -1767,9 +1767,17 @@
   /* ================= REGISTRE ================= */
   const ALEX = ['neutre', 'joie', 'rire', 'triste', 'larmes', 'colere', 'peur', 'surprise', 'determination'];
   // Dessine avec une expression : réglée le temps du dessin, puis remise à neutre.
+  // les personnages du côté de la Colonie, qui portent le masque à gaz dans les scènes où LC.masqueScene est vrai
+  const MASQUABLES = ['alexandra-ado', 'alexandra-adulte', 'licht', 'karl', 'eva', 'ludovic', 'agent', 'soldat-colonie', 'officier-colonie'];
   const avec = fn => (c, l, v, e, anim) => {
     EX = EXPRESSIONS[e] || EXPRESSIONS.neutre; VISAGE = null; ANIM = anim || {};
-    try { fn(c, l, v); } finally { EX = EXPRESSIONS.neutre; VISAGE = null; ANIM = {}; }
+    const masque = LC.masqueScene && MASQUABLES.includes(LC._cleDessin);
+    if (masque) LC.avantRendu = g => {
+      if (!VISAGE) return;
+      const p = VISAGE.p, Y = VISAGE.yeux || { y: Math.round(VISAGE.top + (VISAGE.chin - VISAGE.top) * 0.45), ecart: 8 };   // sous un casque, les yeux sont dans l'ombre
+      LC.poserMasque(g, { cx: 48, yeux: Y.y, ecart: Y.ecart, top: VISAGE.top, chin: VISAGE.chin, peau: [p.L, p.M, p.S, p.D] });
+    };
+    try { fn(c, l, v); } finally { EX = EXPRESSIONS.neutre; VISAGE = null; ANIM = {}; LC.avantRendu = null; }
   };
   LC.EXPRESSIONS_PERSOS = Object.fromEntries(Object.entries(EXPRESSIONS).map(([k, v]) => [k, v.nom]));
   LC.PERSONNAGES = {
@@ -1834,10 +1842,11 @@
     const plusTard = (fn, ms) => { const t = setTimeout(() => { if (!arrete) fn(); }, ms); minuteurs.push(t); };
     const dessiner = () => {
       if (arrete) return;
-      const cleEtat = JSON.stringify(etat) + expr;
+      const cleEtat = JSON.stringify(etat) + expr + (LC.masqueScene ? 'm' : '');
       if (cleEtat === dernierDessin) return;               // ne redessine que si quelque chose a changé
       dernierDessin = cleEtat;
-      P.dessiner(canvas, lieu, variante, etat.expr || expr, etat);
+      LC._cleDessin = cle;
+      try { P.dessiner(canvas, lieu, variante, etat.expr || expr, etat); } finally { LC._cleDessin = null; }
     };
     const CYCLE = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0];
     const boucle = setInterval(() => {

@@ -27,7 +27,10 @@
           d.revele === 'tout' ? 'Elle sait tout : le Reich, le portail.' : d.revele ? 'Elle sait la moitié de ce que tu es.' : '',
           d.adelLaisse ? 'Duchesse à quatorze ans, depuis le siège.' : '',
           d.alexBlessee ? 'Une cicatrice au bras, depuis le massacre du conseil.' : '',
-          chap(e) >= 12 && d.vermhen ? 'Proclamée reine de Vermhen le 1er mai.' : chap(e) >= 12 && b12(e) && b12(e).paix === 'reyon' ? 'Duchesse de Vermillon et de Reyon.' : ''
+          chap(e) >= 12 && d.vermhen ? 'Proclamée reine de Vermhen le 1er mai.' : chap(e) >= 12 && b12(e) && b12(e).paix === 'reyon' ? 'Duchesse de Vermillon et de Reyon.' : '',
+          d.c15 ? 'Elle commande l\'armée du nord : les troupes de métier de tous les pays alliés de la Colonie. Les coalisés l\'appellent la chienne de Trières.' : '',
+          d.c15 && d.c15.blessure === 'joue' ? 'Onze points sur la joue gauche, depuis la route du Loup.' : '',
+          d.c15 && d.c15.choixBornes ? 'Ceux qui l\'ont suivie aux Bornes l\'appellent la borne.' : ''
         ]); } },
     { g: 'vermillon', des: 1, nom: 'Claude von Bergmann', role: 'duc de Vermillon',
       texte: e => { const d = dr(e);
@@ -60,7 +63,7 @@
         'Il a fait le travail du sénéchal pendant quatre ans, sans le titre.',
         dr(e).sabotageCapitaine ? 'Tu as vendu sa route aux déserteurs.' : ''
       ]),
-      mort: e => dr(e).capitaineMort12 ? 'Mort dans l\'escalier de la tour, pendant le coup de Sorel.' : dr(e).capitaineMort ? 'Mort pendant la guerre contre Germie, l\'épée à la main.' : '' },
+      mort: e => dr(e).capitaineMort15 ? 'Mort sur la route du Loup, entre Alexandra et un pot à feu. Il avait soixante et un ans.' : dr(e).capitaineMort12 ? 'Mort dans l\'escalier de la tour, pendant le coup de Sorel.' : dr(e).capitaineMort ? 'Mort pendant la guerre contre Germie, l\'épée à la main.' : '' },
     { g: 'vermillon', des: 2, nom: e => dr(e).nomLothar || chap(e) >= 3 ? 'Lothar de Malvau' : 'Le jeune homme d\'armes', role: 'homme d\'armes du Duc',
       texte: e => { const d = dr(e);
         return phrases([
@@ -104,13 +107,14 @@
           'Soixante ans, un œil de verre, aucune patience. Le Gouverneur l\'a choisi pour Vermillon.',
           d.bagarre === 'parole' || d.bagarre === 'refus' || d.bagarre === 'brutale' ? 'Au village des déportations, c\'est lui qui a tiré.' : '',
           LC.carnet.route(e) === 'medieval' && chap(e) >= 9 && d.fin9 ? 'Parti seul à Trières pendant l\'insurrection.' + (d.resteDuche ? ' Tu as refusé de le suivre.' : '') : '',
-          { troupes: 'Il commande les troupes ; tu décides où elles vont.', 'etat-major': 'Ton chef d\'état-major.', gisement: 'Il tient le gisement, à part.' }[d.karlRole] || ''
+          { troupes: 'Il commande les troupes ; tu décides où elles vont.', 'etat-major': 'Ton chef d\'état-major.', gisement: 'Il tient le gisement, à part.' }[d.karlRole] || '',
+          d.c15 && d.c15.fin === 'karl' ? 'Major, Gouverneur de la Colonie depuis le 2 décembre.' : d.c15 && d.c15.fin === 'gouverneure' ? 'Ton adjoint pour les affaires militaires. Il l\'a demandé avant de savoir que ce serait toi.' : ''
         ]); },
       mort: e => { const d = dr(e); if (d.camp !== 'reformateurs' || (chap(e) < 10 && !d.karlFin && !d.fin9)) return '';
         return { seul: 'Mort seul, à son heure, au parc des blindés.', adel: 'Tué par toi, au parc des blindés. Bien tiré, comme à l\'école.', alexandra: 'Alexandra l\'a laissé mourir à son heure, au parc des blindés.' }[d.karlFin] || 'Mort au parc des blindés.'; } },
     { g: 'colonie', des: 4, nom: e => dr(e).nomLudovic ? 'Ludovic' : 'L\'aide de Karl', role: 'ordonnance de Karl',
       texte: e => phrases(['Il est toujours à deux pas derrière Karl.', dr(e).paroleLudovic ? 'Tu lui as promis d\'écrire à sa femme, s\'il mourait.' : '']),
-      mort: e => dr(e).ludovicMort ? 'Un coup de hache, au corps à corps, à côté de Karl, pendant la guerre contre Germie. Il avait vingt-deux ans.' : '' },
+      mort: e => dr(e).ludovicMort15 ? 'Une cave piégée de Saint-Rémi-des-Bornes, en criant aux trois autres de sortir. Il n\'a jamais vu son fils.' : dr(e).ludovicMort ? 'Un coup de hache, au corps à corps, à côté de Karl, pendant la guerre contre Germie. Il avait vingt-deux ans.' : '' },
     { g: 'colonie', des: 3, nom: e => dr(e).agentNomme || chap(e) >= 10 ? 'Konrad Vogel' : 'Le verrier', role: 'agent du QG à Vermillon',
       texte: e => { const d = dr(e), rt = LC.carnet.route(e);
         return phrases([
@@ -139,7 +143,9 @@
           rt === 'radical' && (chap(e) >= 10 || d.fin9) ? 'Sortie du portail à la fin de l\'insurrection, dix-neuf jours trop tôt. Il n\'y a plus de Gouverneur : elle commande Trières.' : '',
           rt === 'reformateur' && chap(e) >= 10 ? 'Elle a une copie de la lettre de Berlin.' + (chap(e) >= 11 ? ' Elle a inspecté la Colonie au printemps.' : ' Elle inspectera la Colonie au printemps.') : '',
           rt === 'medieval' && chap(e) >= 10 ? 'Elle t\'a convoquée au portail, seule, le premier du mois.' : '',
-          c && c.note != null ? `Son examen d'Alexandra : ${c.note} point${c.note > 1 ? 's' : ''}.` : ''
+          c && c.note != null ? `Son examen d'Alexandra : ${c.note} point${c.note > 1 ? 's' : ''}.` : '',
+          d.c15 ? 'Elle a conduit la guerre contre la seconde Coalition, de la convocation d\'avril à la ville blanche.' : '',
+          d.c15 && d.c15.fin ? 'Repartie par le portail le 2 décembre. D\'autres sujets l\'attendent au Reich.' : ''
         ]); } },
     { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', nom: 'Leutnant Marga Kessler', role: 'Administration civile',
       texte: e => { const rt = LC.carnet.route(e);
@@ -186,7 +192,8 @@
           d.lichtVient ? 'Ton ordonnance au gisement.' : '',
           (d.romLicht || 0) >= 2.5 && !d.lichtMort ? 'Alexandra lui écrit, et il garde toutes ses réponses.' : '',
           d.fiance === 'licht' ? 'Fiancé à Alexandra, pour gagner un an.' : '',
-          c13(e) && c13(e).lichtEcole === true ? (dr(e).c14 ? 'À l\'école d\'officiers de Trières. Leutnant en septembre.' : 'Il part à l\'école d\'officiers.') : c13(e) && c13(e).lichtEcole === false ? 'Il reste au sud.' : ''
+          c13(e) && c13(e).lichtEcole === true ? (dr(e).c15 ? 'Leutnant, trois chars à lui, dans la Kampfgruppe de la Direktorin.' : dr(e).c14 ? 'À l\'école d\'officiers de Trières. Leutnant en septembre.' : 'Il part à l\'école d\'officiers.') : c13(e) && c13(e).lichtEcole === false ? 'Il reste au sud.' : '',
+          dr(e).c15 && dr(e).c15.lichtBrule ? 'Brûlé aux deux mains aux Bornes, quand son char a sauté sur un tonneau de poudre.' : ''
         ]); },
       mort: e => { const d = dr(e);
         if (d.lichtMort12) return LC.carnet.route(e) === 'reformateur' ? 'Mort devant Reyon, à côté de son char.' : 'Mort dans son char, au milieu du pré, pendant la guerre contre Germie.';
@@ -305,6 +312,10 @@
       ['Le bataillon de travail', 10, 'Là où vont les prisonniers qui ne sont pas sur la liste du mur.'],
       ['Feldgendarmerie', 8, 'La gendarmerie de campagne.'],
       ['Les bataillons d\'Argoos', 14, 'Les hommes levés dans les pays protégés, formés à Trières par des sergents allemands. Sur les papiers : Hilfswillige.'],
+      ['Zahlmeister', 15, 'Payeur. Heyn, de Stettin, vendu à Romen pour trois cent douze sous d\'or.'],
+      ['Meldebeutel', 15, 'Le sac lesté, à banderole, que le pilote lâche au-dessus d\'un camp pour y déposer un message.'],
+      ['Le 109', 15, 'Le seul avion du continent. Un Messerschmitt, un pilote, le Leutnant Brauer, et de l\'essence pour une sortie par jour. Les Targaiens l\'appellent le dragon.'],
+      ['Le registre des foyers', 15, 'Les noms des soldats de métier des pays alliés, et ceux de leurs familles, tenus par les fonctionnaires de la Colonie pendant la guerre.'],
       ['Hohlstein', 13, 'Le camp, à quatorze kilomètres au sud-ouest de Trières. Les sujets de la Coalition y vont, femmes et enfants compris.']
     ]],
     ['Argoos', [
@@ -325,7 +336,13 @@
       ['Vermhen', 12, 'Le royaume de Vermillon et de Reyon, s\'il est proclamé.'],
       ['Le meilleur catel', 14, 'Quand un paysan meurt, le seigneur prend la meilleure bête de la maison. Souvent la seule.'],
       ['La Haute-Marche', 14, 'L\'ancienne principauté du col, annexée par la Colonie il y a quatre ans. On renomme ses villages en allemand.'],
-      ['Aumont, Lisle, Courtenay', 14, 'Trois duchés de la côte, vassaux de Romen. L\'empereur Aurèle y lève la dîme de guerre.']
+      ['Aumont, Lisle, Courtenay', 14, 'Trois duchés de la côte, vassaux de Romen. L\'empereur Aurèle y lève la dîme de guerre.'],
+      ['Haut-Targ', 15, 'La capitale des Targaiens, sur un rocher de trois cents mètres. Tombée le 27 juin, après dix-neuf jours d\'obus.'],
+      ['Le défilé du Loup', 15, 'La seule route praticable vers les plateaux targaiens. Trois murs de pierre sèche, et un névé sur la gauche.'],
+      ['Valcourt', 15, 'La capitale de Germie, dans une boucle de rivière. La porte d\'eau, les moulins, la place du couronnement.'],
+      ['La plaine des Bornes', 15, 'La dernière plaine avant Romen, plantée de bornes de pierre par les légions. Le 2 octobre.'],
+      ['La ville blanche', 15, 'Romen, la capitale. Onze kilomètres de remparts de calcaire, mille deux cents ans, quatre aqueducs.'],
+      ['La chienne de Trières', 15, 'Le nom que les coalisés donnent à Alexandra. Une gravure sur bois et une chanson de onze couplets.']
     ]]
   ];
 
@@ -363,7 +380,8 @@
     11: rt => rt === 'radical' ? 'De janvier au 5 avril. La Coalition marche sur Trières ; le duché se prépare contre Germie.' : 'De janvier à avril. L\'inspection de la Direktorin.',
     12: (rt, e) => rt === 'radical' ? 'Du 6 au 15 avril, la guerre contre Germie. Puis la paix' + (dr(e).vermhen ? ', et le 1er mai, Vermhen.' : '.') : 'D\'avril au 1er septembre : le sud, Reyon, la Ligue, la Diète.',
     13: () => 'Du 14 juin au 1er octobre. Trières délivrée, l\'examen, Hohlstein, la foire.',
-    14: () => 'Du 3 novembre au 21 mars. La levée, le col, la lettre de l\'empereur, le dégel. Alexandra a dix-sept ans.'
+    14: () => 'Du 3 novembre au 21 mars. La levée, le col, la lettre de l\'empereur, le dégel. Alexandra a dix-sept ans.',
+    15: () => 'Du 2 avril au 2 décembre. La guerre ouverte : les Targaiens, Germie, Romen. Puis le partage, et le départ de la Direktorin.'
   };
   const garder = l => typeof l === 'string' && l && !/^Tentatives|^Discipline \d|^À suivre|^Soupçons de la Direction/.test(l);
 
@@ -386,7 +404,7 @@
   function chronologie(e, o) {
     const E = o.echapper, n = chap(e), bc = e.bilansChapitres || {};
     let html = '<p class="cn-intro">Ce qui s\'est passé, chapitre par chapitre, dans ta partie.</p><dl class="cn-chrono">';
-    for (let i = 1; i <= Math.min(n, 14); i++) {
+    for (let i = 1; i <= Math.min(n, 15); i++) {
       const rt = o.route(e, i), sq = SQUELETTE[i] ? SQUELETTE[i](rt, e) : '';
       const fini = i < n || !!bc[i];
       let lignes = fini ? (bc[i] || bilanStable(e, i)).filter(garder) : [];
@@ -444,6 +462,11 @@
     const k14 = d.c14;
     if (k14 && c && c.brecySort === 'trieres') add(14, 'Le sire de Brécy', 'Une « pneumonie », à Trières, le 19 janvier.');
     if (k14 && k14.canal === 'refus') add(14, 'Le baron de Cuzac', 'Retrouvé dans son puits.');
+    const k15 = d.c15;
+    if (k15) {
+      const ou = { "Le régent d'Ostrelle": "Fusillé dans la cour du Gouvernement, le 2 avril.", "Gautier Mercœur, sergent de Malbec": "Fusillé au pont, à six heures.", "Le capitaine": "La route du Loup, entre Alexandra et un pot à feu.", "Fournier, sergent de la garde": "La route du Loup.", "L'empereur des Targaiens": "Pendu au sommet de la rampe de Haut-Targ.", "Le fils aîné du régent d'Ostrelle": "La peste, devant Haut-Targ.", "Le colporteur de Malbec": "Pendu un jour de foire.", "Le Zahlmeister Heyn": "Fusillé.", "Ferrand II de Germie": "Décapité sur la place du couronnement.", "Le lieutenant du poste du col": "Les cabines de bronze, la nuit du 19 septembre.", "Ludovic": "Une cave de Saint-Rémi-des-Bornes. Il n'a jamais vu son fils.", "Un caporal de la colonne, à Saint-Rémi": "Une trappe, dans une cave.", "Le Légat Severan": "Pour une porte et des archives." };
+      (k15.morts || []).forEach(nom => add(15, nom, ou[nom] || 'La guerre contre la seconde Coalition.'));
+    }
 
     // les morts qu'on compte
     const C = []; // [chapitre, texte]
@@ -462,6 +485,7 @@
       if (c.evasion === 'alexandra' && c.garcon) cpt(13, 'Deux garçons d\'Ostrelle pendus à l\'appel, à Hohlstein. Alexandra a obtenu le plus jeune.');
       cpt(13, 'Hohlstein : quatorze morts par jour, en moyenne.');
     }
+    if (d.c15) { const f = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); cpt(15, `La guerre contre la seconde Coalition : ${f(d.c15.pertes)} morts allemands, ${f(d.c15.pertesA)} morts dans les troupes d'Argoos.`); }
     return { M, C };
   }
 

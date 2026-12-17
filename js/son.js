@@ -112,6 +112,11 @@
     cloche(t) { [[1, 0.25], [2.76, 0.08], [5.4, 0.04], [0.5, 0.12]].forEach(([r, g]) => ton(t, 5, { f: mtof(57) * r, gain: g, a: 0.003, rev: 0.8 })); },
     glas(t) { for (let k = 0; k < 3; k++) [[1, 0.22], [2.76, 0.07], [0.5, 0.12]].forEach(([r, g]) => ton(t + k * 2.6, 4.5, { f: mtof(45) * r, gain: g, a: 0.003, rev: 0.9 })); },
     chevaux(t) { for (let k = 0; k < 10; k++) { const tt = t + k * 0.19 + (k % 3 === 2 ? 0.06 : 0); bruit(tt, 0.06, { f: 500, gain: 0.25 * (1 - k / 12) }); ton(tt, 0.06, { f: 140, gain: 0.12 }); } },
+    avion(t) {         // le 109 qui passe en rase-mottes : le moteur qui monte, le souffle, l'effet Doppler
+      ton(t, 3.2, { type: 'sawtooth', f: 160, f2: 70, glisse: 3, gain: 0.16, a: 1.2, filtre: 900 });
+      ton(t, 3.2, { type: 'square', f: 82, f2: 36, glisse: 3, gain: 0.07, a: 1.2, filtre: 500 });
+      bruit(t, 3.4, { f: 1200, f2: 300, gain: 0.35, a: 1.3, rev: 0.4 });
+    },
     moteur(t) { const o = ton(t, 3.5, { type: 'sawtooth', f: 38, f2: 52, glisse: 2.5, gain: 0.18, a: 0.6, filtre: 220 }); bruit(t, 3.5, { f: 180, gain: 0.25, a: 0.6 }); for (let k = 0; k < 14; k++) bruit(t + 0.4 + k * 0.2, 0.05, { filtre: 'bandpass', f: 1400, q: 3, gain: 0.08 }); },
     radio(t) { bruit(t, 1.4, { filtre: 'bandpass', f: 2400, q: 1.5, gain: 0.18, a: 0.05 }); ton(t, 1.2, { type: 'square', f: 1100, gain: 0.02, filtre: 2000 }); },
     verre(t) { for (let k = 0; k < 9; k++) ton(t + Math.random() * 0.4, 0.4 + Math.random() * 0.6, { f: 2500 + Math.random() * 3500, gain: 0.05, a: 0.001, rev: 0.4 }); bruit(t, 0.2, { filtre: 'highpass', f: 3000, gain: 0.3 }); },
@@ -344,16 +349,16 @@
   /* ---------- le choix d'après le lieu ---------- */
   const LIEUX = {
     medieval: 'salle-conseil chambre etude grande-salle bureau couloir appartements salle-a-manger cour cour-hiver jardin jardin-automne halle cuisine tente-duc examen pre-levee',
-    folk: 'village village-sud fete bourg-reyon champs-secs montagne-ski auberge chantier-route',
+    folk: 'plateau-targaien telepherique piste-avion village village-sud fete bourg-reyon champs-secs montagne-ski auberge chantier-route',
     colonie: 'portail parc-blindes station-radio bureau-gouverneur salon-gouverneur trieres-ville gouvernement-hall poste-trieres route-controle baraque-garnison armurerie cour-defile cour-recrues entrepot petrole chantier-petrole cour-auto atelier-verrier trieres-defile ballon',
-    guerre: 'trieres-guerre camp-germie remparts-hiver muraille-nuit colline-bataille armee toits colonne-nuit frontiere-romen',
+    guerre: 'defile-loup haut-targ valcourt plaine-bataille ville-blanche poste-commandement foret-germie trieres-guerre camp-germie remparts-hiver muraille-nuit colline-bataille armee toits colonne-nuit frontiere-romen',
     oppression: 'geole bureau-eva cave-abri egouts film-prison film-noir camp-travail',
     nuit: 'greniers-varenne clairiere-nuit camp-nuit jardin-nuit riviere-nuit clairiere-pluie foret route route-sud rue-hiver film-foret film-fuite film-lune film-plaine',
-    deuil: 'camp-refugies village-brule'
+    deuil: 'camp-refugies village-brule camp-peste marche-brulee palais-romen'
   };
   const FONDS_LIEUX = {
-    vent: 'ballon camp-travail remparts-hiver muraille-nuit cour-hiver route route-sud route-controle montagne-ski rue-hiver frontiere-romen colline-bataille champs-secs portail film-plaine',
-    feu: 'auberge camp-germie camp-nuit camp-refugies village-brule trieres-guerre armee colonne-nuit cuisine grande-salle tente-duc atelier-verrier',
+    vent: 'plateau-targaien defile-loup telepherique piste-avion plaine-bataille poste-commandement palais-romen ballon camp-travail remparts-hiver muraille-nuit cour-hiver route route-sud route-controle montagne-ski rue-hiver frontiere-romen colline-bataille champs-secs portail film-plaine',
+    feu: 'haut-targ camp-peste foret-germie valcourt marche-brulee ville-blanche auberge camp-germie camp-nuit camp-refugies village-brule trieres-guerre armee colonne-nuit cuisine grande-salle tente-duc atelier-verrier',
     foule: 'trieres-defile pre-levee village fete halle bourg-reyon cour-defile trieres-ville village-sud',
     radio: 'station-radio',
     machine: 'petrole chantier-petrole parc-blindes chantier-route',

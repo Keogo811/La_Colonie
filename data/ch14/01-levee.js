@@ -13,11 +13,11 @@
   const K = e => d(e).c14;
   const k = (cle, n) => e => { K(e)[cle] = (K(e)[cle] || 0) + n; };
   const ducLa = e => !d(e).ducMort && !d(e).ducMort12;
-  const capLa = e => !d(e).capitaineMort && !d(e).capitaineMort12;
+  const capLa = e => !d(e).capitaineMort && !d(e).capitaineMort12 && !d(e).capitaineMort15;
   const lichtIci = e => lichtLa(e) && C(e).lichtEcole !== true;
   const lichtEcole = e => lichtLa(e) && C(e).lichtEcole === true;
   const hallerLa = e => !!d(e).hallerSort && d(e).hallerSort !== "tuee";
-  const ludoLa = e => !d(e).ludovicMort;
+  const ludoLa = e => !d(e).ludovicMort && !d(e).ludovicMort15;
   const clerc = e => lieANous(e) ? "le curé de Saint-Lié" : "le chapelain";
   const Clerc = e => lieANous(e) ? "Le curé de Saint-Lié" : "Le chapelain";
   const demande = e => (roy(e) ? 800 : 500) + (reyon(e) ? 300 : 0);

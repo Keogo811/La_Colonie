@@ -725,6 +725,65 @@ De novembre à mars. Alexandra a 17 ans en janvier (âge 16 jusqu'à `c14r_diner
 - Marthe Viel ;
 - le chien Bismarck du lieutenant du col.
 
+## Chapitre XV (actes 73 à 84) : Le Nouveau Monde (route radicale)
+
+Demande de Keogo : le dernier chapitre radical, très long. La conquête complète du continent : les Targaiens, puis la Germie, puis Romen. Effectifs de départ : 200 000 Romen, 60 000 Targaiens, 35 000 Germie et 150 000 coalisés, contre 22 000 coloniaux, 10 000 Vermhen et 30 000 collaborateurs (le nombre monte avec les victoires). Les ordres de la Direktorin : soldats professionnels seulement, agents de la Colonie sur les terres, familles en otage, récompenses dans le nouveau monde. Les ruses de la coalition :
+- arquebuses improvisées ;
+- charges explosives ;
+- guérilla ;
+- téléphériques hydrauliques ;
+- faux uniformes coloniaux ;
+- cavalerie explosive ;
+- terre brûlée ;
+- peste volontaire ;
+- aqueducs détruits.
+
+Le chapitre comprend aussi un Bf 109, l'artillerie dans les villes et des traîtres des deux côtés. Les masques à gaz sont portés par tous pendant la période de peste, Alexandra comprise. La lettre du père arrive : le soleil revient sur Hambourg. Les répliques exactes de la Direktorin sont reprises. La fin : Adel Gouverneure ou Karl Strategger, puis la Direktorin repart.
+
+De mai à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Hauptmann à la convocation. La jauge Colonie reste figée à 100. Les compteurs sont dans `drapeaux.c15` (`LC.c15.K`) :
+- `merite`, le compteur de fin (`SEUIL = 17`). La simulation donne environ 44 % de fins « Gouverneure » sur des parties au hasard. Le mérite monte avec l'efficacité froide et la loyauté envers la ligne de la Direktorin (otages, mortiers, rapporter Severan, raser le village). Il baisse avec les ménagements coûteux ou les retards ;
+- `renom`, la réputation d'Alexandra au commandement. Ses traits (discipline, lucidité, empathie) ouvrent ou ferment des options et décident des pertes ;
+- `collabos`, l'armée d'Alexandra. Elle part de 30 000, monte avec les ralliements (+2 500 au Loup, +6 000 aux Targaiens, +11 000 aux Bornes…) et baisse avec la peste. Elle finit entre 40 000 et 57 000 ;
+- `pertes` (coloniaux, environ 500 en fin de chapitre) et `pertesA` (auxiliaires) ;
+- `morts`, la liste du mémorial du carnet. Elle peut compter le capitaine ou Fournier, le lieutenant du col, Ludovic ou un caporal, Heyn, Ferrand, Severan, etc. Les clés sont propres au chapitre (`capitaineMort15`, `ludovicMort15`) pour ne pas réécrire les morts antérieures.
+
+**Les scènes.**
+1. `c15_debut`, `c15r_convocation`, `c15r_bureau`, `c15r_retour`. Le conseil de guerre à Trières. La Direktorin dirige la stratégie, et l'ordre de conquête est fixé. Adel est nommée Hauptmann et commande le groupement Sud. Alexandra prend les collaborateurs qui ne sont pas affectés à la Colonie.
+2. `c15r_foyers`, `c15r_clovis`, `c15r_pont`, `c15r_armee`. Le registre des foyers (les otages), Clovis, le pont, la revue de l'armée du nord.
+3. `c15r_plateau`, `c15r_cavaliers`, `c15r_soir_loup`. Le plateau en terre brûlée (bergers : otages, paye ou camions). L'embuscade des cavaliers aux pots à feu, avec un choix minuté. Le capitaine meurt s'il était encore en vie, sinon le sergent Fournier. Alexandra est blessée à la joue (onze points).
+4. `c15r_avion`, `c15r_kampfgruppe`, `c15r_neve` ou `c15r_murs`, `c15r_apres_loup`. Le 109 arrive. Le défilé du Loup est pris par les chars, par le névé avec Alexandra, ou par les Hilfswillige. L'épée est donnée ou reprise.
+5. `c15r_hauttarg`, `c15r_peste`, `c15r_peste2`, `c15r_reddition`, `c15r_carte_targ`. Haut-Targ sous l'artillerie, la peste volontaire, puis les masques (pour les auxiliaires, en réserve, ou partagés). La reddition de l'empereur targaien et le registre des villages.
+6. `c15r_ete`, `c15r_pamphlet`, `c15r_lettre_pere`, `c15r_ralliements`. Vermillon en été (l'école devient hôpital). La gravure de « la chienne de la Colonie ». La lettre du père. Les ralliements (Aumont, Brécy, Severan).
+7. `c15r_germie`, `c15r_etang`, `c15r_faux_gris`, `c15r_heyn`. La guérilla en forêt. Les faux Gris massacrent 340 Ostrellois. La nuit des faux uniformes, avec un choix minuté. L'or du Zahlmeister Heyn.
+8. `c15r_valcourt`, `c15r_moreuil`, `c15r_arche` (ou `c15r_siege_long`), `c15r_rues`, `c15r_ferrand`. Le porteur d'eau, la herse, les arquebuses dans les rues, le sort du roi Ferrand.
+9. `c15r_conseil_romen`, `c15r_telepherique`, `c15r_marche_brulee`. La désinformation par Moreuil. Le téléphérique du col et le chien Bismarck. Le village à raser.
+10. `c15r_veille_bornes`, `c15r_bornes`, `c15r_bornes_eva` ou `c15r_bornes_alex`, `c15r_bornes_fin`. La plaine des Bornes : chars, cataphractes, le char de Licht miné. Adel choisit de rejoindre la Direktorin ou Alexandra. Aumont fait défection s'il a été rallié.
+11. `c15r_ville_blanche`, `c15r_severan`, `c15r_assaut`, `c15r_palais`. Les aqueducs de Romen, le légat Severan, l'assaut (la Direktorin marche sous le feu ; l'option « Seule » mène à un échec), le palais, Aurèle et Marcian.
+12. `c15r_nouveau_monde`, `c15r_terres`, `c15r_nomination`, `c15r_alexandra_fin`, `c15r_portail`. Le discours du 11 novembre, le partage des terres, les répliques de la Direktorin. La nomination : Adel Gouverneure si `merite ≥ 17`, sinon Karl. Le premier convoi de colons arrive le 2 décembre, puis la Direktorin repart. Le chapitre s'arrête là.
+
+**Décors nouveaux (animés).** `plateau-targaien`, `defile-loup`, `piste-avion`, `haut-targ`, `camp-peste`, `foret-germie`, `valcourt`, `telepherique`, `marche-brulee`, `plaine-bataille`, `poste-commandement`, `ville-blanche`, `palais-romen`. Ils viennent avec un bruitage d'avion et de nouveaux sons de lieu.
+
+**Masques à gaz.** L'option de scène `masque` (booléen ou fonction) pose `LC.masqueScene`. Les portraits masquables (Alexandra, la Direktorin, Karl, Licht…) et Adel en tenue coloniale sont alors dessinés avec un masque.
+
+**Carte et carnet.** À partir du chapitre XV sur la route radicale :
+- la carte passe le Targaien, la Germie, Romen et ses vassaux à la Colonie. Une part revient au domaine d'Alexandra selon les terres reçues. Valcourt et les Bornes sont marqués ;
+- le carnet ajoute le mémorial des morts du chapitre, un lexique (Zahlmeister, Meldebeutel, le 109, le registre des foyers…) et le gouverneur.
+
+**Inventions à valider :**
+- Dorsch ;
+- Gautier Mercœur ;
+- le sergent Fournier ;
+- le Leutnant Brauer, pilote du 109 ;
+- le Zahlmeister Heyn ;
+- Gaspard de Moreuil ;
+- le comte de Lys ;
+- le régent d'Ostrelle ;
+- le margrave de Haute-Valdris ;
+- l'empereur Aurèle et Marcian (repris du XIV) ;
+- les lieux : Haut-Targ, le défilé du Loup, Valcourt, la plaine des Bornes, Saint-Rémi-des-Bornes, Castel-Aure, la porte d'Ostie ;
+- les villages : Morcy, Varlon, Pierrelaine, Hautecombe, Saint-Aulde ;
+- le convoi des Hoffmann, le 2 décembre.
+
 ## Relecture de cohérence des chapitres XI à XIII (v13.1)
 
 Keogo a signalé des incohérences majeures dans les trois derniers chapitres. Décisions de canon prises pendant la relecture (à valider) :

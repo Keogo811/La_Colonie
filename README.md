@@ -55,6 +55,7 @@ Ce qu'Adelheid lui apprend, Alexandra le refera plus tard, à sa façon, avec le
 | XII | 51 à 57 | Sueur et sang (radicale) · Le Contrat (réformatrice) | ✅ |
 | XIII | 58 à 65 | Le Triomphe (radicale) | ✅ |
 | XIV | 66 à 72 | La Frontière (radicale) | ✅ |
+| XV | 73 à 84 | Le Nouveau Monde (radicale) | ✅ |
 | | | Chapitres suivants, routes médiévales, portraits définitifs | à venir |
 
 Une route complète fait environ 40 minutes par chapitre.

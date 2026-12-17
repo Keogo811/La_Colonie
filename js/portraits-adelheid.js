@@ -354,6 +354,7 @@ LC.dessinerAdelheid = function (canvas, look, lieu, expr, anim) {
     }
   }
 
+  if (colonie && LC.masqueScene && LC.poserMasque) LC.poserMasque(g, { cx: 48, yeux: y0, ecart: 8, top, chin, peau: [C.skinL, C.skin, C.skinS, C.skinD] });
   g.rendu(canvas);
 };
 

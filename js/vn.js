@@ -148,6 +148,7 @@
       LC.etat.reprise = copie(LC.etat);
       LC.etat.repriseChapitre = rc;
     }
+    LC.masqueScene = !!(typeof s.masque === 'function' ? s.masque(LC.etat) : s.masque);    // chapitre XV : masques à gaz
     LC.etat.drapeaux.alexTenue = (typeof s.tenueAlex === 'function' ? s.tenueAlex(LC.etat) : s.tenueAlex) || 'robe';      // Alexandra en robe, ou en uniforme de la Colonie   // l'âge d'Alexandra, pour les reprises depuis l'arbre
     LC.sauver();
     R.chemin = [];
