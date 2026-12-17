@@ -26,7 +26,7 @@
         N("Elle reste sur la pierre froide, le front contre le sol, haletante."),
         P("Le corps s'est tu. La tête, non.")
       ] },
-      { t: "Écrire à Lili. N'importe quoi. Juste pour tenir une plume.", tag: "Écrire", effets: { famille: 3, soupcons: 1 }, suite: [
+      { t: "Écrire à Lili. N'importe quoi. Juste pour tenir une plume.", tag: "Écrire", effets: { soupcons: 1 }, suite: [
         N("Elle prend une feuille. Elle écrit « Mon petit Lili », puis rien. Elle reste longtemps la plume levée. Une goutte d'encre tombe sur le papier."),
         N("Elle écrit enfin trois lignes sur le temps qu'il fait, et sur les pommes du verger, qui sont petites cette année. Elle ne l'enverra pas. Elle la plie quand même, et la garde contre elle."),
         P("Lili. Je n'ai plus écrit ce nom depuis des années.")
@@ -43,7 +43,6 @@
     V("Lili, six ans", "Quand je serai grand, je veux être comme toi, Adelheid."),
     P("Jamais un conflit. Jamais une dispute. Un amour sans condition. J'aurais dû le leur rendre plus souvent."),
     LIEU("chambre"),
-    EFFETS({ famille: 2 }),
     P("Premier pilier : ma famille. Prioritaire. À protéger. Chaque décision doit aller dans le sens de leur sécurité."),
     P("Puis le Reich. Ma patrie. En ai-je peur ? Est-ce que je l'aime encore ?"),
     CHOIX([

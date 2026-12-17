@@ -103,7 +103,7 @@
     SI(e => C(e).atelier === "garde", [V("La Direktorin Achenhaus", "Deux de mes ouvriers sont morts dans votre atelier, à côté de gens que vous aviez mis là. Je n'ai pas besoin de vous dire ce que j'en pense. Le contremaître l'a fait.")]),
     SI(e => d(e).fin13 === "vitrine", [
       V("La Direktorin Achenhaus", e => "C'est ce que je voulais. Une vitrine. Quand Romen aura fini de rassembler ses mécontents, il y aura de l'autre côté de chaque frontière quelqu'un qui aura entendu parler de " + pays(e) + ". C'est la meilleure arme que vous pouviez me fabriquer cet été."),
-      EFFETS({ colonie: 5, famille: 2 })
+      EFFETS({ colonie: 5 })
     ]),
     SI(e => d(e).fin13 === "correct", [
       V("La Direktorin Achenhaus", e => "C'est correct. " + Etat(e) + " tient, il produit, il ne fait envie à personne. Ce sera suffisant pour cet hiver. Ce ne le sera pas pour la guerre."),

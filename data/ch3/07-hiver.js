@@ -62,16 +62,16 @@
     P('Les marges. Une fleur. Un oiseau. Et une tige brisée en deux : « contact présent ». Ils savent déjà que Vogel est là. Ils me le confirment.'),
     P('Et mon frère à Trières. Dans un an, dans deux, il sera ici. Dans la Colonie. Peut-être sous les ordres de quelqu\'un comme Vogel.'),
     CHOIX([
-      { t: 'Lui répondre : « Ne viens pas. » Dans le texte, pas dans les marges.', tag: 'Protection', effets: { colonie: -3, famille: 2, soupcons: 1, drapeaux: { frereDissuade: true } }, suite: [
+      { t: 'Lui répondre : « Ne viens pas. » Dans le texte, pas dans les marges.', tag: 'Protection', effets: { colonie: -3, soupcons: 1, drapeaux: { frereDissuade: true } }, suite: [
         N('Elle écrit, au milieu des formules polies : « Ne te presse pas de venir. La vallée n\'est pas ce que tu crois. Termine tes études. »'),
         P('Le QG lira. Le QG comprendra que je dissuade un futur cadre. Le QG le notera.'),
         P('Mon frère lira aussi. Il ne comprendra pas. Il viendra quand même. Mais j\'aurai essayé.')
       ] },
-      { t: 'L\'encourager. « Je t\'attendrai. »', tag: 'Loyauté', effets: { colonie: 2, famille: 1 }, suite: [
+      { t: 'L\'encourager. « Je t\'attendrai. »', tag: 'Loyauté', effets: { colonie: 2 }, suite: [
         N('Elle écrit : « Je suis fière de toi. Je t\'attendrai. Apprends bien, la vallée aura besoin d\'hommes comme toi. »'),
         P('Le QG sera content. Mon frère sera heureux. Père mettra la lettre dans le tiroir, avec la médaille.')
       ] },
-      { t: 'Demander dans les marges qu\'on soigne son père.', tag: 'Demande', si: e => role(e) === 'inquisiteur', effets: { colonie: -2, famille: 3, drapeaux: { demandePere: true } }, suite: [
+      { t: 'Demander dans les marges qu\'on soigne son père.', tag: 'Demande', si: e => role(e) === 'inquisiteur', effets: { colonie: -2, drapeaux: { demandePere: true } }, suite: [
         N('Dans les marges, une fleur, un cercle, et un signe qu\'elle n\'a jamais utilisé : une croix dans un carré. « Demande personnelle. »'),
         P('On ne fait pas de demande personnelle au QG. On le sait tous. Je viens de la faire.'),
         P('Vogel la verra passer. Il saura ce qui me tient.')

@@ -121,7 +121,6 @@
         N("Le treuil se met à tourner. Le ballon monte d'un seul mouvement, sans secousse, avec Alexandra et l'observatrice dans la nacelle. Les photographes reculent pour le garder dans le cadre."),
         N("Adelheid va s'adosser à la voiture, à deux mètres de la Direktorin. Elles regardent monter le ballon, toutes les deux, la tête en arrière."),
         D("eva", "neutre", e => C(e).note >= 5 ? "La lettre pour votre père est partie ce matin, Stein. Il l'aura dans un mois, avec l'ouverture de juillet." : "Votre père m'a écrit, Stein. En avril. Il demandait si vous mangiez. Je lui ai répondu que vous mangiez. Il écrit bien, pour un fermier."),
-        EFFETS({ famille: 3 }),
         SI(lichtLa, [
           D("eva", "neutre", "Et votre frère. Il a conduit un char contre des chevaliers, il a tenu le pré, et il ne s'est pas fait tuer. Je peux le prendre à l'école des officiers, ici, à l'automne. Il en sortirait Leutnant dans un an."),
           CHOIX([
@@ -129,7 +128,7 @@
               A("neutre", "Laissez-le au sud, Frau Direktorin. Le char de Vermillon n'a qu'un équipage, et c'est le sien."),
               D("eva", "neutre", e => "Et " + reine(e) + " a seize ans, et lui pas beaucoup plus. Je ne suis pas aveugle, Stein. Je vous le laisse.")
             ] },
-            { t: "« Prenez-le. Il sera mieux à l'école qu'au sud. »", tag: "L'école", effets: { famille: 2, fn: et(ev(1), e => { C(e).lichtEcole = true; }) }, suite: [
+            { t: "« Prenez-le. Il sera mieux à l'école qu'au sud. »", tag: "L'école", effets: { fn: et(ev(1), e => { C(e).lichtEcole = true; }) }, suite: [
               A("neutre", "Prenez-le. Il sera mieux à l'école qu'au sud."),
               D("eva", "neutre", "Mieux pour lui, ou pour votre reine ? Ne répondez pas. Il partira en septembre."),
               P("Il me demandera pourquoi. Je lui dirai que c'est un ordre. Ce sera presque vrai.")

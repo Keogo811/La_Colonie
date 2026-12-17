@@ -41,7 +41,7 @@
         A('neutre', 'Oui.'),
         P('Je l\'ai dit sans hésiter. C\'est ce qui m\'inquiète.')
       ] },
-      { t: 'Demander des nouvelles de son père.', tag: 'Famille', effets: e => role(e) === 'inquisiteur' ? { famille: -2 } : { famille: 2 }, suite: [
+      { t: 'Demander des nouvelles de son père.', tag: 'Famille', effets: {}, suite: [
         A('neutre', 'Mon père. Comment va-t-il ?'),
         SI(e => role(e) === 'inquisiteur', [
           D('officiere', 'froide', 'Il travaille. Il travaillera tant que vous travaillerez.'),

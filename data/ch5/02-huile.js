@@ -115,7 +115,7 @@
     N("Adelheid, d'ordinaire si maîtresse d'elle-même, marque un arrêt. Ses traits se figent. Elle transpire en un instant."),
     P("Non. Ce n'est pas mon problème. Ce n'est pas ma famille. Ce n'est pas…"),
     CHOIX([
-      { t: "Aller vers Karl. « Une garantie de protection. Pas pour le Duc. Pour la fille. »", tag: "La fille", effets: { colonie: -3, famille: -4, alexandra: 6, traits: { empathie: 2 }, drapeaux: { garantie: "alexandra" } }, suite: [
+      { t: "Aller vers Karl. « Une garantie de protection. Pas pour le Duc. Pour la fille. »", tag: "La fille", effets: { colonie: -3, alexandra: 6, traits: { empathie: 2 }, drapeaux: { garantie: "alexandra" } }, suite: [
         N("Elle marche vers Karl, crispée. Elle se penche et chuchote. Alexandra remarque que sa voix manque de sa fermeté habituelle."),
         A("neutre", "Oberleutnant… et si nous leur offrions une garantie de protection ? Pas au Duc. À la fille."),
         D("karl", "mefiance", "Camarade Stein… vous ne vous seriez pas attachée à cette… médiévale ?"),
@@ -125,7 +125,7 @@
         A("neutre", "Jawohl."),
         D("karl", "exaspere", "Très bien, Duc. Sur la recommandation de ma camarade Stein, la Colonie concède une faveur supplémentaire. Elle vous en parlera en privé. Acceptez maintenant, ou rien.")
       ] },
-      { t: "Ne pas bouger. Ce n'est pas une négociation : c'est une reddition.", tag: "Marbre", effets: { colonie: 4, alexandra: -6, famille: -1, traits: { discipline: 2, empathie: -1 }, drapeaux: { garantie: "aucune" } }, suite: [
+      { t: "Ne pas bouger. Ce n'est pas une négociation : c'est une reddition.", tag: "Marbre", effets: { colonie: 4, alexandra: -6, traits: { discipline: 2, empathie: -1 }, drapeaux: { garantie: "aucune" } }, suite: [
         N("Elle ne bouge pas. Elle soutient le regard d'Alexandra, sans rien y mettre. Une seconde. Deux. C'est Alexandra qui baisse les yeux."),
         D("karl", "neutre", "Alors, Duc ? Maintenant, ou rien."),
         N("Le Duc n'a aucune carte en main."),
@@ -133,7 +133,7 @@
         N("Plus tard, en remontant dans le véhicule, Karl lui parle sans la regarder."),
         D("karl", "froide", "Elle vous a suppliée, Stein. Devant le Duc. Une héritière qui supplie la conseillère, c'est une héritière qui doute. J'ai lu votre dossier, et celui de vos proches. Si elle devient un problème, c'est vous et votre famille qui le paierez. Arrangez ça.")
       ] },
-      { t: "Plaider pour le duché. « Une garnison limitée au gisement. Rien au nord. »", tag: "Le duché", verrou: e => e.traits.lucidite >= 8 || d(e).contratJuste, raison: "Tu n'as rien pour appuyer une telle demande.", effets: { colonie: -6, famille: -4, alexandra: 3, rel: { duc: 3, karl: -2 }, drapeaux: { garantie: "duche", garnisonLimitee: true } }, suite: [
+      { t: "Plaider pour le duché. « Une garnison limitée au gisement. Rien au nord. »", tag: "Le duché", verrou: e => e.traits.lucidite >= 8 || d(e).contratJuste, raison: "Tu n'as rien pour appuyer une telle demande.", effets: { colonie: -6, alexandra: 3, rel: { duc: 3, karl: -2 }, drapeaux: { garantie: "duche", garnisonLimitee: true } }, suite: [
         N("Elle va vers Karl. Elle parle en allemand, assez fort pour que le ton s'entende, pas les mots."),
         A("neutre", "Oberleutnant. La garnison au gisement, et rien au nord. Pas de pacification. Sinon il refusera, et nous devrons prendre le pétrole par la force, et Reyon le saura dans le mois."),
         D("karl", "colereFroide", "Vous défendez le Duc, maintenant, Stein ?"),

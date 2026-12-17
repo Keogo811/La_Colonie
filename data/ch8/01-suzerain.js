@@ -90,7 +90,7 @@
     SI(ducMort, [D("alexandra", "neutre", e => "Et toi, " + appel(e) + " ? Ne me dis pas ce que veut la Colonie. Je le sais. Dis-moi ce que je dois répondre.")], [D("duc", "neutre", "Mademoiselle Stein. Ma fille dit que vous voyez plus loin que nous tous. Voyez, alors.")]),
     P(e => col(e) >= LC.SEUILS_C8.accepter ? "Accepter, c'est perdre le duché. Pour la Colonie, pour le Gouverneur, pour moi. Je suis allée trop loin avec eux pour pouvoir le dire à voix haute. Il faut un prétexte. Un bon." : "Je pourrais dire oui. Ce serait raisonnable pour eux. Ce serait une trahison pour nous. Les deux ne sont pas incompatibles : c'est même souvent comme ça que ça se passe."),
     CHOIX([
-      { t: "« Acceptez. Un seigneur lige qui gagne vaut mieux qu'une indépendance qui saigne. »", tag: "Accepter", si: e => col(e) < LC.SEUILS_C8.accepter, raison: "Vous êtes trop liée à la Colonie : le Gouverneur ne vous laisserait jamais le dire, et Karl l'entendrait.", effets: { colonie: -12, alexandra: 2, famille: -3, soupcons: 6, drapeaux: { vassal: "germie" }, fn: rom("romGermie", 1) }, suite: [
+      { t: "« Acceptez. Un seigneur lige qui gagne vaut mieux qu'une indépendance qui saigne. »", tag: "Accepter", si: e => col(e) < LC.SEUILS_C8.accepter, raison: "Vous êtes trop liée à la Colonie : le Gouverneur ne vous laisserait jamais le dire, et Karl l'entendrait.", effets: { colonie: -12, alexandra: 2, soupcons: 6, drapeaux: { vassal: "germie" }, fn: rom("romGermie", 1) }, suite: [
         A("neutre", "Acceptez. Un seigneur lige qui gagne vaut mieux qu'une indépendance qui saigne. Il vous laisse vos lois. Reyon ne vous laissait que vos larmes."),
         N("Karl tourne la tête vers elle. Lentement. Comme on tourne la tête vers un bruit qu'on n'attendait pas dans une maison qu'on croyait vide."),
         D("karl", "colereFroide", "Fräulein Stein. Je n'ai pas bien entendu."),
@@ -205,7 +205,7 @@
     D("roi-germie", "rire", "Tout le monde prend note, aujourd'hui. C'est une belle journée pour les scribes."),
     SORT("karl"),
     P("Karl ne m'a pas regardée. Pas une seule fois. C'est la première fois depuis que je le connais. Il fait déjà ce que le Gouverneur va faire : il me range."),
-    EFFETS({ colonie: -3, famille: -2 }),
+    EFFETS({ colonie: -3 }),
     SORT("roi-germie"),
     SI(e => !ducMort(e), [SORT("duc")]), SI(ducMort, [SORT("alexandra")]),
     ALLER("c8_karl_31")

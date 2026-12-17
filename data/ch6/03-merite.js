@@ -21,7 +21,7 @@
         A("neutre", "La guerre est la mienne, Herr Gouverneur. Les morts aussi. Je les porterai au rapport, un par un."),
         V("Le Gouverneur", "Un par un ! Elle veut faire de la comptabilité ! Stein, gardez ça pour la petite. Moi, je compte en principautés.")
       ] },
-      { t: "« Ma famille. Si la guerre tourne mal, je veux qu'elle soit à l'abri. »", tag: "Famille", effets: { famille: 3, colonie: -1 }, suite: [
+      { t: "« Ma famille. Si la guerre tourne mal, je veux qu'elle soit à l'abri. »", tag: "Famille", effets: { colonie: -1 }, suite: [
         A("neutre", "Herr Gouverneur. Ma famille. Si la guerre tourne mal ici, je veux qu'elle soit à l'abri. Mon père. Mon frère."),
         V("Le Gouverneur", "Votre famille est à l'abri tant que vous réussissez. C'est la définition même de l'abri, chez nous. Mérite, famille. Dans cet ordre, Stein. C'est le Leader qui l'a voulu, et c'est très bien pensé."),
         SI(licht, [V("Le Gouverneur", "Et votre frère est à une lieue de vous, dans un char. On ne peut pas être plus à l'abri qu'à l'intérieur d'un char. Ha.")])

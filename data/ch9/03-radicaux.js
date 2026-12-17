@@ -64,7 +64,7 @@
         N("Des hommes courent en feu entre les caisses. Elle ne les compte pas. Elle prend Alexandra par le bras et court vers la porte à glissière, dans la chaleur, sans regarder derrière."),
         SI(vivant, [N("Licht court derrière elles. Il a les sourcils brûlés et il rit, comme un idiot, comme un enfant, parce qu'il est vivant.")])
       ] },
-      { t: "Laisser Licht courir pour les attirer.", tag: "Licht", si: vivant, raison: "Licht n'est plus là.", effets: { famille: -6, alexandra: -2, drapeaux: { lichtMort: true, lichtMortOu: "entrepot" } }, suite: [
+      { t: "Laisser Licht courir pour les attirer.", tag: "Licht", si: vivant, raison: "Licht n'est plus là.", effets: { alexandra: -2, drapeaux: { lichtMort: true, lichtMortOu: "entrepot" } }, suite: [
         A("neutre", "…Vas-y, Lili. Cours vite."),
         N("Il lui sourit. Il part en courant vers la porte de droite, en tirant au pistolet par-dessus son épaule, en criant en allemand des mots qui ne veulent rien dire."), N("Les six hommes se retournent. Ils le suivent. Le sapeur ouvre la lance."),
         EFFET("eclair"),
@@ -106,7 +106,7 @@
       N("Il met son casque d'écoute, son laryngophone autour du cou. Il regarde sa sœur. Il regarde Alexandra."), N("Il n'a pas l'air d'avoir peur. Il a l'air d'un garçon qui va enfin faire ce pour quoi on l'a formé."),
       CHOIX([
         { t: "Le laisser monter.", tag: "Monter", effets: { colonie: 2, drapeaux: { lichtChar: true } }, suite: [A("neutre", "Monte, Lili. Et reste dans la tourelle. Ne sors jamais la tête."), D("licht", "joie", "Jamais. Promis.")] },
-        { t: "« Non. Il reste avec moi. Prenez un autre chargeur, Oberleutnant. »", tag: "Le garder", effets: { colonie: -3, famille: 3, rel: { karl: -2 } }, suite: [A("neutre", "Non. Il reste avec moi, Oberleutnant. Prenez un autre chargeur."), D("karl", "colereFroide", "Il n'y a pas d'autre chargeur, Stein. C'est votre frère, ou un char qui tire deux fois moins vite."), A("neutre", "Alors il tirera deux fois moins vite."), N("Karl la regarde. Puis il désigne un soldat de vingt ans, le bras bandé, assis contre une chenille. Le soldat monte à la place de Licht. Licht ne dit rien. Il a l'air soulagé et honteux en même temps.")] }
+        { t: "« Non. Il reste avec moi. Prenez un autre chargeur, Oberleutnant. »", tag: "Le garder", effets: { colonie: -3, rel: { karl: -2 } }, suite: [A("neutre", "Non. Il reste avec moi, Oberleutnant. Prenez un autre chargeur."), D("karl", "colereFroide", "Il n'y a pas d'autre chargeur, Stein. C'est votre frère, ou un char qui tire deux fois moins vite."), A("neutre", "Alors il tirera deux fois moins vite."), N("Karl la regarde. Puis il désigne un soldat de vingt ans, le bras bandé, assis contre une chenille. Le soldat monte à la place de Licht. Licht ne dit rien. Il a l'air soulagé et honteux en même temps.")] }
       ])
     ]),
     N("À midi, ils attaquent. Trois Panzer IV aux brassards blancs peints à la chaux sur les tourelles, par la rue de l'arsenal."), N("Derrière, de l'infanterie, des mitrailleurs, deux canons antichars tirés à bras sur les toits."),
@@ -144,7 +144,7 @@
       ], [
         N("Le char numéro deux ne revient pas. Un canon antichar, sur un toit de la rue de l'arsenal, l'a pris au flanc, au moment où il tournait."), N("On le voit brûler au bout de la rue, la tourelle ouverte. Personne n'est sorti."),
         EFFET("mort"),
-        EFFETS({ famille: -6, drapeaux: { lichtMort: true, lichtMortOu: "char" } }),
+        EFFETS({ drapeaux: { lichtMort: true, lichtMortOu: "char" } }),
         D("alexandra", "larmes", e => Appel(e) + "… c'était le numéro deux… c'était le char de Licht…"),
         P("Le canon sur le toit. Je l'avais vu. J'ai choisi une autre cible.")
       ])

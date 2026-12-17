@@ -18,14 +18,13 @@
     N("Licht m'écrit que la petite duchesse a grandi d'un coup. Il écrit son nom trois fois par lettre."), N("Je ne lui fais pas remarquer. Il y a des choses qu'un père voit et qu'il ne dit pas. Tu me reconnais là, j'espère."),
     N("Ton père."),
     EFFET("lettre-fin"),
-    EFFETS({ famille: 3 }),
     P("« La rue où vous avez grandi. » Il n'écrit jamais ce genre de phrase."),
     P("Les Hoffmann du troisième. Une cave. Deux enfants. Ils veulent du ciel."), P("Il y a des gens à Hambourg qui attendent ces terres. Et des gens ici qui vivent dessus."),
     CHOIX([
-      { t: "Lui répondre la vérité : « Ne pars pas, Père. Ce n'est pas le ciel. Pas encore. »", tag: "Vérité", effets: { famille: 2, traits: { lucidite: 1 } }, suite: [
+      { t: "Lui répondre la vérité : « Ne pars pas, Père. Ce n'est pas le ciel. Pas encore. »", tag: "Vérité", effets: { traits: { lucidite: 1 } }, suite: [
         N("Elle écrit : « Ne pars pas, Père. Ce n'est pas le ciel. Pas encore. Il y a des gens ici. Ils ne sont pas sur les photos. Ils ne sourient pas non plus. »"), N("Elle hésite. Elle ne barre rien. Elle envoie la lettre avec le courrier de la prochaine ouverture, en décembre.")
       ] },
-      { t: "Lui répondre ce qu'il espère : « Il y aura de la place, Père. Pour les Hoffmann aussi. »", tag: "Espoir", effets: { famille: 3, colonie: 1 }, suite: [
+      { t: "Lui répondre ce qu'il espère : « Il y aura de la place, Père. Pour les Hoffmann aussi. »", tag: "Espoir", effets: { colonie: 1 }, suite: [
         N("Elle écrit : « Il y aura de la place, Père. Pour les Hoffmann aussi. Le blé pousse bien ici. Le ciel est très grand. » Tout est vrai. Rien n'est la vérité. Elle envoie la lettre.")
       ] }
     ]),

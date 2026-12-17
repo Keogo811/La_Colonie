@@ -35,7 +35,7 @@
     clearTimeout(minuteur);
     minuteur = setTimeout(() => { try { localStorage.setItem(CLE, JSON.stringify(A)); } catch (e) { console.warn('Arbre trop gros pour être gardé', e); } }, 300);
   }
-  const instantane = () => { const e = copie(LC.etat); delete e.reprise; e.journal = e.journal.slice(-20); return e; };
+  const instantane = () => { const e = copie(LC.etat); delete e.reprise; delete e.repriseChapitre; e.journal = e.journal.slice(-20); return e; };
 
   let entree = null;   // état au début de la scène en cours, pour les points de choix
   LC.arbre = {
@@ -65,6 +65,7 @@
       const scene = id.split('#')[0], ch = chapitreDe(scene);
       LC.etat = copie(p.snap);
       LC.etat.reprise = A.reprises[ch] ? copie(A.reprises[ch]) : null;
+      LC.etat.repriseChapitre = LC.etat.reprise ? copie(LC.etat.reprise) : null;
       entree = copie(p.snap);
       R.rejeu = { cible: id, chemin: copie(p.chemin), k: 0, derniere: null };
       R.entrer(scene, true);
@@ -81,6 +82,7 @@
       }
       LC.etat = copie(snap);
       LC.etat.reprise = A.reprises[ch] ? copie(A.reprises[ch]) : (A.debloque ? copie(snap) : null);
+      LC.etat.repriseChapitre = LC.etat.reprise ? copie(LC.etat.reprise) : null;
       R.rejeu = null;
       R.entrer(id, true);
     },

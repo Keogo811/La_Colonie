@@ -60,16 +60,16 @@
     P("Il me montre qu'il a mon frère sous la main. Et il me le montre avec un compliment. C'est sa manière de signer."),
     SI(e => d(e).demandePere, [P("Et Père a eu un médecin. La faveur, c'est moi qui l'ai demandée. Le prix, ce n'est pas moi qui le fixerai.")]),
     CHOIX([
-      { t: "Répondre avec fierté. Pour le Gouverneur qui lira aussi.", tag: "Loyauté", effets: { colonie: 3, famille: 2 }, suite: [
+      { t: "Répondre avec fierté. Pour le Gouverneur qui lira aussi.", tag: "Loyauté", effets: { colonie: 3 }, suite: [
         N("Elle écrit : « Je suis fière de toi. Sers bien. Le Gouverneur est un grand homme et un grand Allemand. Ce qu'il dit de moi, je le mérite chaque jour. »"),
         P("Un grand homme et un grand Allemand. Il aime qu'on lui parle du pays. Il aime qu'on lui parle de lui comme d'un morceau du pays.")
       ] },
-      { t: "Répondre à son frère seulement. Des souvenirs, la maison, rien sur la Colonie.", tag: "Famille", effets: { famille: 4, colonie: -1, traits: {} }, suite: [
+      { t: "Répondre à son frère seulement. Des souvenirs, la maison, rien sur la Colonie.", tag: "Famille", effets: { colonie: -1, traits: {} }, suite: [
         N("Elle écrit des choses qu'elle n'avait pas écrites depuis des années. Le poêle de la cuisine. Les dessins qu'il glissait dans ses lettres quand il avait six ans. La prothèse de Père qui grinçait l'hiver."),
         N("Pas un mot sur le Gouverneur. Pas un mot sur la vallée."),
         P("Le bureau de censure trouvera ça mièvre. Mon frère, lui, la gardera dans sa poche.")
       ] },
-      { t: "Glisser dans les marges : « Frère : affectation loin de Vermillon, si possible. »", tag: "Protection", effets: { famille: 2, colonie: -3, soupcons: 1, drapeaux: { frereEloigne: true } }, suite: [
+      { t: "Glisser dans les marges : « Frère : affectation loin de Vermillon, si possible. »", tag: "Protection", effets: { colonie: -3, soupcons: 1, drapeaux: { frereEloigne: true } }, suite: [
         N("Dans la marge, une montagne et un oiseau qui s'envole. Personne n'a jamais utilisé ces deux signes ensemble. Elle compte sur quelqu'un pour comprendre."),
         P("Je ne veux pas de mon frère dans cette vallée. Pas quand elle commencera à brûler pour de bon.")
       ] }

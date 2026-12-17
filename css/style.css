@@ -53,7 +53,6 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .jauge b i { position: absolute; left: 0; top: 0; bottom: 0; background: #8b7fb0; transition: width .6s ease, background .3s; }
 .jauge.soupcons b i { background: #b5585a; }
 .jauge.alexandra b i { background: #8fbf86; }
-.jauge.famille b i { background: #c9a35b; }
 .jauge.danger { color: #ff9a9a; }
 .jauge.cible { color: #fff; }
 .jauge.cible b { border-color: #fff; }
@@ -132,6 +131,9 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 #titre::before { content: ''; position: absolute; right: 0; top: 0; width: 620px; height: 100%; background: linear-gradient(90deg, transparent, rgba(5,4,7,.85) 45%); z-index: 1; pointer-events: none; }
 .titre-contenu { position: relative; z-index: 2; text-align: center; width: 760px; margin: 80px 440px 0 0; }
 .titre-contenu .menu { width: 520px; margin: 0 auto; }
+.menu-ligne { display: flex; gap: 8px; }
+.menu .menu-ligne button { flex: 1 1 0; width: auto; font-size: 18px; padding: 8px 4px; white-space: nowrap; }
+.menu .menu-ligne button.discret { flex: 0 0 70px; font-size: 16px; }
 #titre h1 { font-family: var(--texte); font-weight: normal; font-size: 72px; letter-spacing: .28em; margin: 0 0 10px; text-shadow: 0 2px 12px #000; }
 .sous-titre { color: var(--gris); font-style: italic; font-size: 21px; margin: 0 0 30px; }
 .credit { color: var(--pale); font-size: 17px; margin-top: 26px; }
@@ -184,6 +186,8 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 #ecran.compact #historique-liste { font-size: 28px; }
 #ecran.compact #historique-liste .h-nom, #ecran.compact #historique-liste .h-scene, #ecran.compact #historique-liste .h-choix { font-size: 24px; }
 #ecran.compact .titre-contenu .menu { width: 640px; }
+#ecran.compact .menu .menu-ligne button { font-size: 21px; padding: 10px 4px; }
+#ecran.compact .menu .menu-ligne button.discret { flex-basis: 80px; font-size: 19px; }
 #bas.deborde::after { content: '▼ autres choix'; position: absolute; right: 124px; bottom: 2px; font-family: var(--pixel); font-size: 16px; color: var(--violet); background: #09080c; padding: 0 8px; pointer-events: none; }
 #ecran.compact #bas.deborde::after { right: 64px; font-size: 21px; }
 
@@ -273,3 +277,14 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .sv-grille label { display: flex; flex-direction: column; gap: 3px; }
 .sv-grille label.case { flex-direction: row; align-items: center; gap: 8px; grid-column: span 2; }
 .sv-grille input[type=number], .sv-grille select { background: #0b0a10; color: #e4e0ee; border: 1px solid var(--bord2); padding: 4px 6px; font: inherit; }
+
+/* ---------- trois emplacements de sauvegarde ---------- */
+#emp-liste .emp { display: flex; align-items: center; gap: 16px; border: 1px solid #3c3648; background: #17141f; padding: 12px 16px; margin-top: 12px; }
+#emp-liste .emp.courant { border-color: var(--violet); }
+#emp-liste .emp.vide { opacity: .7; }
+#emp-liste .emp-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+#emp-liste .emp-info b { font-weight: normal; color: #e6dff0; }
+#emp-liste .emp-lieu { font-size: .85em; color: #9b93a8; }
+#emp-liste .emp-actions { display: flex; flex-direction: column; gap: 6px; width: 170px; }
+#emp-liste .emp-actions button { margin-top: 0; }
+#emp-liste .emp-actions button.discret { opacity: .6; font-size: .8em; padding: 4px; }

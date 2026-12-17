@@ -4,9 +4,10 @@
   const { d, appel, Appel } = LC.c5;
   const garantie = e => d(e).garantie || "aucune";
   const enUniforme = e => d(e).alexTrieres !== "robe" || d(e).alexCadeau ? "colonie" : "robe";
-  // Licht peut rejoindre la garnison du gisement si la Colonie et la famille sont assez hautes
-  LC.LICHT_SEUILS = { colonie: 60, famille: 65 };
-  const lichtVient = e => e.jauges.colonie >= LC.LICHT_SEUILS.colonie && e.jauges.famille >= LC.LICHT_SEUILS.famille;
+  // Licht peut rejoindre la garnison du gisement si la Colonie a assez confiance en Adelheid
+  // (seuil choisi pour garder la même fréquence qu'avant le retrait de la jauge Famille : environ une partie sur trois)
+  LC.LICHT_SEUILS = { colonie: 68 };
+  const lichtVient = e => e.jauges.colonie >= LC.LICHT_SEUILS.colonie;
 
   LC.scene("c5_convocation", { acte: 23, lieu: "bureau", nomLieu: "Le cabinet du sénéchal, au matin", tenue: "colonie", garde: "faible", presents: ["karl:neutre"] }, [
     N("Au matin, Karl la fait appeler dans son cabinet. La boîte métallique grésille déjà sur la table."),
@@ -180,12 +181,12 @@
     N("Il manque de sauter de la tourelle. Il se reprend. Il se met au garde-à-vous, à moitié sorti de la trappe, ce qui est difficile et un peu ridicule. Il rougit."),
     D("licht", "joie", "Cadet Licht Stein, Herr Gouverneur ! Je… Bonjour, ma sœur."),
     CHOIX([
-      { t: "Lui répondre en sœur. « Bonjour, Lili. »", tag: "Lili", effets: { famille: 4, colonie: -1, drapeaux: { retrouvailles: "lili" } }, suite: [
+      { t: "Lui répondre en sœur. « Bonjour, Lili. »", tag: "Lili", effets: { colonie: -1, drapeaux: { retrouvailles: "lili" } }, suite: [
         A("joie", "Bonjour, Lili."),
         N("Il rougit jusqu'aux oreilles. Il jette un coup d'œil vers ses camarades dans le hangar, qui ont entendu. Il sourit quand même, un sourire qui lui prend tout le visage."),
         D("gouverneur", "rireMoqueur", "Lili ! Un tankiste qui s'appelle Lili. Je vais devoir le faire changer d'arme.")
       ] },
-      { t: "Lui répondre en officier. « Cadet. »", tag: "Cadet", effets: { colonie: 2, famille: 1, drapeaux: { retrouvailles: "cadet" } }, suite: [
+      { t: "Lui répondre en officier. « Cadet. »", tag: "Cadet", effets: { colonie: 2, drapeaux: { retrouvailles: "cadet" } }, suite: [
         A("neutre", "Cadet."),
         N("Il comprend. Il hoche la tête, sérieux comme un pape. Mais ses yeux brillent, et elle voit qu'il compte les jours qu'elle a passés loin de lui, comme quand il avait six ans."),
         D("gouverneur", "joie", "Quelle tenue ! Vous voyez, mademoiselle la duchesse, chez nous, même les familles saluent.")
@@ -198,7 +199,7 @@
     N("Licht ne bouge pas. Il regarde le hangar. Puis il regarde sa sœur. Juste une seconde. La même seconde que quand il avait six ans et qu'il fallait sauter dans la rivière froide."),
     P("Il attend que je lui dise que c'est bien."),
     CHOIX([
-      { t: "Hocher la tête. Une fois.", tag: "Soutenir", effets: { colonie: 5, famille: 5, alexandra: -3, traits: { empathie: -1 }, drapeaux: { lichtTire: true } }, suite: [
+      { t: "Hocher la tête. Une fois.", tag: "Soutenir", effets: { colonie: 5, alexandra: -3, traits: { empathie: -1 }, drapeaux: { lichtTire: true } }, suite: [
         N("Elle hoche la tête. Une fois."),
         N("Licht redescend dans la tourelle. Le canon pivote, s'abaisse d'un degré."),
         EFFET("eclair"),
@@ -210,7 +211,7 @@
         A("neutre", "C'était bien, Lili."),
         P("Il l'a fait parce que j'étais là. Il fera tout ce qu'on lui demande, tant que je serai là pour hocher la tête.")
       ] },
-      { t: "Secouer la tête. Non.", tag: "Refuser", effets: { colonie: -5, famille: -6, alexandra: 3, traits: { empathie: 1 }, drapeaux: { lichtRefus: true } }, suite: [
+      { t: "Secouer la tête. Non.", tag: "Refuser", effets: { colonie: -5, alexandra: 3, traits: { empathie: 1 }, drapeaux: { lichtRefus: true } }, suite: [
         N("Elle secoue la tête. Imperceptiblement. Il le voit."),
         N("Licht reste immobile dans la trappe. Ses mains ne descendent pas vers les commandes."),
         D("gouverneur", "sourireCruel", "Cadet ?"),
@@ -222,7 +223,7 @@
         N("On emmène Licht. Il ne se retourne pas. Il se tient très droit."),
         P("Je l'ai protégé de son premier mort. Je lui ai donné trois jours de cachot et une marque dans son dossier. Et Brandt est mort quand même.")
       ] },
-      { t: "Monter à sa place. « Je tire. Il regardera. »", tag: "À sa place", effets: { colonie: 1, famille: 1, alexandra: -1, drapeaux: { adelTireTank: true } }, suite: [
+      { t: "Monter à sa place. « Je tire. Il regardera. »", tag: "À sa place", effets: { colonie: 1, alexandra: -1, drapeaux: { adelTireTank: true } }, suite: [
         A("neutre", "Herr Gouverneur. Permettez. Je tire. Le cadet regardera. Il apprendra mieux."),
         D("gouverneur", "rireMoqueur", "Elle protège tout le monde ! La petite, le Duc, le capitaine, et maintenant son frère. Stein, c'est épuisant de vous regarder vivre. Allez-y."),
         N("Elle monte. Licht lui fait de la place dans la tourelle, les yeux grands ouverts. Elle cale l'œil contre le viseur, règle la hausse. Elle tire."),

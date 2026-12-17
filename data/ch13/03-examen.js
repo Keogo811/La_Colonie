@@ -159,7 +159,7 @@
       SI(e => C(e).note >= 5, [
         D("eva", "neutre", "Stein. Vous avez fait du bon travail. Je le dis rarement. Je l'écrirai, ce qui est plus rare."),
         D("eva", "neutre", "Votre père recevra une lettre de moi. Il pourra la montrer à ses voisins."),
-        EFFETS({ famille: 4, colonie: 3, fn: ev(2) })
+        EFFETS({ colonie: 3, fn: ev(2) })
       ], [
         D("eva", "neutre", "Elle fera l'affaire.")
       ]),

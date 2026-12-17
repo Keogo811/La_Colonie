@@ -20,17 +20,18 @@ L'histoire peut s'écarter du livre, tant que c'est réaliste et cohérent avec 
 
 ## 2. Ce que le joueur voit
 
-### Les quatre jauges (0 à 100)
+### Les trois jauges (0 à 100)
+
+La jauge **Famille** (sécurité du père et du petit frère) a été retirée en version 14 : on ne s'en servait pas. La famille reste dans l'histoire (lettres, Licht), sans jauge.
 
 | Jauge | Sens | Départ | Échec |
 |---|---|---|---|
 | **Colonie** | Confiance du QG en Adelheid | 50 | À 0 : rappel |
-| **Famille** | Sécurité du père et du petit frère | 60 | À 0 : la famille est punie |
 | **Alexandra** | Le lien entre Adelheid et Alexandra | 20 | À 0, **avant les révélations** : échec |
 | **Soupçons** | Méfiance de la cour | 35 | À 100 : Adelheid est démasquée |
 
 - Survoler un choix montre **quelles** jauges il touche, pas dans quel sens. C'est le principe de Reigns.
-- Les gains de Colonie, Famille et Alexandra sont ralentis (`LC.ECHELLE_GAINS` : ×0,45, ×0,6, ×0,6) pour qu'elles montent sur plusieurs chapitres. Les baisses et les soupçons ne sont pas ralentis.
+- Les gains de Colonie et Alexandra sont ralentis (`LC.ECHELLE_GAINS` : ×0,45, ×0,6) pour qu'elles montent sur plusieurs chapitres. Les baisses et les soupçons ne sont pas ralentis.
 
 ### Paliers de la jauge Colonie (validés par Keogo)
 
@@ -48,7 +49,6 @@ L'histoire peut s'écarter du livre, tant que c'est réaliste et cohérent avec 
 | 99-100 | Fin spéciale (préparée par Keogo), avec des avantages pour l'avenir lointain |
 
 Dans le code : `LC.palierColonie(valeur)`.
-- La jauge **Famille** ne baisse que pour des fautes d'Adelheid que la Colonie remarque : un rapport vide, une mission compromise, la mort de Karl causée par elle…
 
 ### La fiche d'Alexandra
 
@@ -97,7 +97,6 @@ Chaque scène déclare le niveau de garde du lieu. Par défaut, c'est celui du c
 | Échec | Cause | Fin |
 |---|---|---|
 | **Rappel** | Colonie à 0 | Rappelée par le QG. La mission est confiée à un autre, la famille paie. |
-| **Famille punie** | Famille à 0 | Lettre du QG. Fin de la mission. |
 | **Alexandra perdue** | Lien à 0, avant les révélations (acte 23) | Alexandra la rejette, le Duc la congédie. |
 | **Mort** | Adelheid ou Alexandra meurt dans une scène d'action | Échec. |
 

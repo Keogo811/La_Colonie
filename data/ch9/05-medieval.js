@@ -163,7 +163,6 @@
     A("neutre", "Je ne sais pas, Sophie. On le saura quand quelqu'un viendra. Ou quand personne ne viendra."),
     D("alexandra", "neutre", e => licht(e) ? "Et Licht ? Il est parti avec eux, ton frère." : "Et Licht ? Il est à Trières, ton frère."),
     P("Lili. Il est dans un char, à Trières, dans un camp ou dans l'autre. Je ne sais pas lequel."), P("Je ne saurai peut-être pas s'il vit. C'est le prix d'être restée."),
-    EFFETS({ famille: -4 }),
     SORT("alexandra"),
     ALLER("c9m_fin")
   ]);

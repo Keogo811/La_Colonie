@@ -70,7 +70,7 @@
     ], [
       P("Mon frère est peut-être là. Je cherche un menton, une démarche. Ils se ressemblent tous, avec ce crâne."),
       CHOIX([
-        { t: "Demander à l'officier de garde où est le cadet Stein.", tag: "Famille", effets: { famille: 3, colonie: -1 }, suite: [
+        { t: "Demander à l'officier de garde où est le cadet Stein.", tag: "Famille", effets: { colonie: -1 }, suite: [
           ENTRE("aide", "neutre"),
           A("neutre", "Le cadet Stein. Deuxième année. Où est-il ?"),
           D("aide", "neutre", "En manœuvre au col nord, Frau Stein. Toute la section. Retour dans dix jours."),

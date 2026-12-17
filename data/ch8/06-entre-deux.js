@@ -146,7 +146,7 @@
     N("Alexandra regarde l'écran tout le film, sans bouger. À l'avalanche, elle crie. Trois soldats se retournent, puis rient avec elle. Personne ne se moque. C'est une duchesse qui crie à une avalanche ; c'est charmant."),
     N("Trois : la caserne. Licht leur montre son Panzer, la nouvelle radio, sa couchette, la photo de Père punaisée au-dessus, et la photo d'Adelheid à côté, celle de la remise des diplômes, qu'elle ne savait pas qu'il avait."),
     CHOIX([
-      { t: "Lui demander où il a eu cette photo.", tag: "La photo", effets: { famille: 3 }, suite: [
+      { t: "Lui demander où il a eu cette photo.", tag: "La photo", effets: {}, suite: [
         A("neutre", "Où as-tu eu cette photo, Lili ?"),
         D("licht", "joie", "Père me l'a donnée quand je suis parti. Il a dit : « Elle ne t'écrira pas souvent. Regarde-la quand même. » Tu m'as écrit trois fois, en deux ans. Je les ai toutes."),
         P("Trois fois. Je n'avais pas compté. Il a compté.")
@@ -196,7 +196,7 @@
     N("Ils s'assoient sur le garde-boue. Il lui donne un chiffon pour ne pas salir son uniforme. Elle ne s'en sert pas."),
     D("licht", "neutre", "Le Gouverneur est fâché contre toi ?"),
     CHOIX([
-      { t: "« Il me regarde. C'est pire. »", tag: "Vérité", effets: { famille: 3, traits: { lucidite: 0.5 } }, suite: [
+      { t: "« Il me regarde. C'est pire. »", tag: "Vérité", effets: { traits: { lucidite: 0.5 } }, suite: [
         A("neutre", "Il me regarde, Lili. C'est pire que fâché."),
         D("licht", "inquiet", "Tu as fait quelque chose de mal ?"),
         A("neutre", "J'ai fait quelque chose de bien pour quelqu'un d'autre que lui."),
@@ -204,7 +204,7 @@
         A("neutre", "Pour la duchesse."),
         D("licht", "joie", "Alors tu as bien fait. Je ne le dirai à personne. Même pas au Gouverneur. Même s'il me le demande. Surtout s'il me le demande.")
       ] },
-      { t: "« Non. Tout va bien. Ne t'inquiète pas. »", tag: "Rassurer", effets: { famille: 1, traits: { discipline: 1 } }, suite: [
+      { t: "« Non. Tout va bien. Ne t'inquiète pas. »", tag: "Rassurer", effets: { traits: { discipline: 1 } }, suite: [
         A("neutre", "Non. Tout va bien, Lili. Un rapport, c'est un rapport."),
         D("licht", "neutre", "D'accord."),
         P("Il me croit. Il me croit toujours. Ses yeux froids, son visage gentil. Il me croit, et c'est le plus lourd de tout.")

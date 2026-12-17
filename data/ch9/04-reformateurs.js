@@ -78,7 +78,7 @@
         EFFET("eclair"),
         N("La bouche d'égout. L'échelle. La lumière du jour. Des brassards blancs autour de la plaque, des fusils braqués, puis baissés.")
       ] },
-      { t: "Laisser Licht bloquer l'embranchement.", tag: "Licht", si: vivant, raison: "Licht n'est plus là.", effets: { famille: -6, alexandra: -2, drapeaux: { lichtMort: true, lichtMortOu: "egouts" } }, suite: [
+      { t: "Laisser Licht bloquer l'embranchement.", tag: "Licht", si: vivant, raison: "Licht n'est plus là.", effets: { alexandra: -2, drapeaux: { lichtMort: true, lichtMortOu: "egouts" } }, suite: [
         A("neutre", "…Deux minutes, Lili. Puis tu cours."),
         D("licht", "joie", "Deux minutes."),
         N("Il se met en travers de la galerie, à genoux, le pistolet à deux mains. Il tire vers la lumière jaune. Le sapeur recule, surpris."), N("Elles courent. Derrière elles, d'autres coups de feu. Puis le rugissement du lance-flammes, qui remplit toute la galerie, d'un mur à l'autre."),
@@ -119,7 +119,7 @@
       EFFETS({ drapeaux: { lichtCasque: true, lichtCalot: false } }),
       CHOIX([
         { t: "Le laisser monter dans le char numéro trois.", tag: "Monter", effets: { colonie: -1, drapeaux: { lichtChar: true } }, suite: [A("neutre", "Monte. Garde la trappe fermée. Ne sors jamais la tête."), D("licht", "joie", "Promis.")] },
-        { t: "« Non. Il vient sur les toits avec moi. »", tag: "Les toits", effets: { famille: 2 }, suite: [A("neutre", "Non. Il vient sur les toits avec moi. Il portera les munitions."), D("vahl", "neutre", "Bien. Le numéro trois fera sans.")] }
+        { t: "« Non. Il vient sur les toits avec moi. »", tag: "Les toits", effets: {}, suite: [A("neutre", "Non. Il vient sur les toits avec moi. Il portera les munitions."), D("vahl", "neutre", "Bien. Le numéro trois fera sans.")] }
       ])
     ]),
     SORT("vahl"),
@@ -151,7 +151,7 @@
         N("Mais les MG42 de la poste n'ont pas été réduites au silence."), N("Quand le numéro trois s'arrête pour tirer, un soldat radical sort des ruines de la poste, couvert par ses mitrailleuses, et pose une mine magnétique contre le flanc de la tourelle."),
         EFFET("secousse"), EFFET("eclair"),
         N("Le numéro trois brûle. La trappe s'ouvre à moitié. Personne n'en sort."),
-        EFFETS({ famille: -6, drapeaux: { lichtMort: true, lichtMortOu: "char" } }),
+        EFFETS({ drapeaux: { lichtMort: true, lichtMortOu: "char" } }),
         D("alexandra", "larmes", "Non… non, non, non…"),
         P("Les mitrailleuses. Elle me l'avait dit. Je ne les ai pas visées.")
       ])

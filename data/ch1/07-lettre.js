@@ -139,18 +139,18 @@
     A('neutre', 'C\'est une habitude de ma patrie. Une lettre doit plaire à l\'œil autant qu\'à l\'esprit.'),
     P('Les marges. Combien en mettre ? Le Duc lira cette lettre. Une servante la recopiera trait pour trait.'),
     CHOIX([
-      { t: 'Tout : finances, villages, points d\'entrée, rondes, horaires, corruption.', effets: e => ({ colonie: 4 + infos(e) * 2, famille: 3, soupcons: 6, drapeaux: { rapport: 'complet' } }), suite: [
+      { t: 'Tout : finances, villages, points d\'entrée, rondes, horaires, corruption.', effets: e => ({ colonie: 4 + infos(e) * 2, soupcons: 6, drapeaux: { rapport: 'complet' } }), suite: [
         N('Les marges se remplissent. Des kanjis cachés dans des feuilles de vigne, des chiffres dans les nervures. La position des villages non répertoriés. Les portes du château. Les heures des domestiques.'),
         N('La lettre ressemble à un manuscrit enluminé.'),
         P('Trop chargée. Si quelqu\'un ici a déjà vu une lettre de la Colonie, il remarquera que celle-ci a deux fois plus d\'ornements.'),
         P('Mais personne ici n\'a jamais vu de lettre de la Colonie.')
       ] },
-      { t: 'L\'essentiel : ce qui compte vraiment, et rien de plus.', tag: 'Discipline', effets: e => ({ colonie: 2 + infos(e), famille: 2, soupcons: 1, drapeaux: { rapport: 'essentiel' } }), suite: [
+      { t: 'L\'essentiel : ce qui compte vraiment, et rien de plus.', tag: 'Discipline', effets: e => ({ colonie: 2 + infos(e), soupcons: 1, drapeaux: { rapport: 'essentiel' } }), suite: [
         N('Elle choisit. Les rondes, les horaires, les finances. Le reste attendra la prochaine lettre.'),
         N('Les ornements restent sobres. Une fleur, un oiseau, une frise. Une lettre de jeune femme bien élevée.'),
         P('Le QG voudra plus. Il l\'aura. Lentement. Une agente pressée est une agente pendue.')
       ] },
-      { t: 'Rien de compromettant. Des fleurs, juste des fleurs.', effets: { colonie: -12, famille: -10, soupcons: -4, drapeaux: { rapport: 'vide' } }, suite: [
+      { t: 'Rien de compromettant. Des fleurs, juste des fleurs.', effets: { colonie: -12, soupcons: -4, drapeaux: { rapport: 'vide' } }, suite: [
         N('Elle dessine des fleurs. De vraies fleurs, qui ne veulent rien dire. Des oiseaux qui ne désignent aucun chemin.'),
         P('Pas encore. Pas tant qu\'ils lisent tout. Je suis trop près de la corde.'),
         P('Le QG ne le comprendra pas. Le QG ne comprend que les marges pleines.', 'triste'),

@@ -93,20 +93,20 @@
     D("licht", "inquiet", "Est-ce que je suis quelqu'un de mauvais ?"),
     P("Ses yeux. Les miens, en plus pâles. On ne voit rien dedans, quand il ne sourit pas. On voit tout dans le reste de son visage. Il ne sait pas ça de lui."),
     CHOIX([
-      { t: "« Non. Tu es un bon soldat. Ce n'est pas la même chose, mais ce n'est pas le contraire. »", tag: "Soldat", effets: { famille: 2, colonie: 1 }, suite: [
+      { t: "« Non. Tu es un bon soldat. Ce n'est pas la même chose, mais ce n'est pas le contraire. »", tag: "Soldat", effets: { colonie: 1 }, suite: [
         A("neutre", "Non. Tu es un bon soldat, Lili. Ce n'est pas la même chose qu'une bonne personne. Mais ce n'est pas le contraire."),
         D("licht", "neutre", "…D'accord. Si tu le dis."),
         N("Il le croit. Il croit toujours ce qu'elle dit. Il se remet à tourner la cuillère, plus calme."),
         P("Si je le dis. Il fera tout, si je le dis. C'est le cadeau du Gouverneur : un frère qui tire quand je hoche la tête, et qui dort bien.")
       ] },
-      { t: "« Je dors bien aussi. Ce n'est pas une preuve, ni dans un sens ni dans l'autre. »", tag: "Même chose", effets: { famille: 3, traits: { lucidite: 1 } }, suite: [
+      { t: "« Je dors bien aussi. Ce n'est pas une preuve, ni dans un sens ni dans l'autre. »", tag: "Même chose", effets: { traits: { lucidite: 1 } }, suite: [
         A("neutre", "Je dors bien aussi, Lili. Après le conseil, j'ai dormi six heures. Ce n'est pas une preuve. Ni dans un sens, ni dans l'autre."),
         D("licht", "surprise", "Toi aussi ?"),
         A("neutre", "C'est de famille. Père aussi dormait bien. Il se réveillait la nuit pour d'autres raisons. Pour la jambe."),
         D("licht", "neutre", "…Alors c'est la jambe qui pense pour nous. Ha."),
         P("Une blague nulle. Il fait toujours une blague nulle quand il a eu peur. Je le sais depuis qu'il a six ans.")
       ] },
-      { t: "« Le jour où tu sentiras quelque chose, viens me le dire. Ce jour-là, n'aie pas honte. »", tag: "Préparer", effets: { famille: 2, traits: { empathie: 1 }, drapeaux: { lichtPorteOuverte: true } }, suite: [
+      { t: "« Le jour où tu sentiras quelque chose, viens me le dire. Ce jour-là, n'aie pas honte. »", tag: "Préparer", effets: { traits: { empathie: 1 }, drapeaux: { lichtPorteOuverte: true } }, suite: [
         A("neutre", "Ça viendra peut-être, Lili. Un jour, pour une autre raison. Ce jour-là, viens me le dire. Et n'aie pas honte."),
         D("licht", "neutre", "Et si ça ne vient jamais ?"),
         A("neutre", "Alors tu seras un très bon officier. Et je t'aimerai quand même."),
@@ -140,10 +140,9 @@
     N("Le Leader s'est déguisé en femme au carnaval de Cologne. Tu as vu ? Tout le monde a ri. Père aussi, je pense, s'il a eu le journal."),
     N("Ton petit frère, Licht. (Lili, si tu veux. Seulement toi.)"),
     EFFET("lettre-fin"),
-    EFFETS({ famille: 2 }),
     P("« Seulement toi. » Il le souligne deux fois. Il a dix-sept ans, il pointe un canon de soixante-quinze, et il souligne deux fois."),
     CHOIX([
-      { t: "Lui répondre ce soir. Longuement.", tag: "Répondre", effets: { famille: 3, traits: {} }, suite: [
+      { t: "Lui répondre ce soir. Longuement.", tag: "Répondre", effets: { traits: {} }, suite: [
         N("Elle écrit jusqu'à minuit. Sur le hangar, elle écrit : « Ce n'est pas grave. Ce n'est pas une preuve. Viens me le dire le jour où ça changera. » Sur la duchesse : « Garde tes réponses. Elle reviendra les chercher. »"),
         EFFETS({ fn: rom("romLicht", 0.5) })
       ] },

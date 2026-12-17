@@ -66,7 +66,7 @@
           A('neutre', 'À Rondepierre, il n\'y a que des sœurs et des paysans. Qu\'ils parlent de tonnerre. Ils parlent déjà de miracles.'),
           SI(e => role(e) === 'inquisiteur', [D('agent', 'severe', 'Je le noterai, Stein. Ce n\'était pas une suggestion.'), P('Il le notera. Et la note ira jusqu\'à mon père.', 'colere')])
         ] },
-        { t: '« Il est à moi. Un garde qui me doit la vie vaut plus mort que vivant ? Faites le calcul. »', tag: 'Défi', effets: e => role(e) === 'allie' ? { colonie: 1, drapeaux: { lotharProtege: true } } : role(e) === 'evaluateur' ? { colonie: -4, drapeaux: { lotharProtege: true, agentDefie: true } } : { colonie: -10, famille: -6, drapeaux: { lotharProtege: true, agentDefie: true } }, suite: [
+        { t: '« Il est à moi. Un garde qui me doit la vie vaut plus mort que vivant ? Faites le calcul. »', tag: 'Défi', effets: e => role(e) === 'allie' ? { colonie: 1, drapeaux: { lotharProtege: true } } : role(e) === 'evaluateur' ? { colonie: -4, drapeaux: { lotharProtege: true, agentDefie: true } } : { colonie: -10, drapeaux: { lotharProtege: true, agentDefie: true } }, suite: [
           A('neutre', 'Ce garçon me doit la vie. Il dort devant ma porte. Il ira au feu pour moi, et il croit que c\'est pour son Duc.'),
           A('neutre', 'Un témoin mort, c\'est une enquête. Un témoin qui m\'aime, c\'est un garde de plus. Faites le calcul.'),
           SI(e => role(e) === 'allie', [

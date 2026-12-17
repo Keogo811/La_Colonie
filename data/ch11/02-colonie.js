@@ -187,7 +187,7 @@
         N("Ils courent jusqu'au camion. Le chauffeur démarre trop tôt ; on hisse le dernier homme par le col de sa capote. Derrière eux, le ciel au-dessus de Varenne est rouge."),
         P("Trois greniers sur quatre. Il lui faudra du fourrage d'ailleurs, et ça prendra du temps.")
       ] },
-      { t: "Rester une minute de plus. Des grenades dans le quatrième grenier.", tag: "Finir", effets: { colonie: 2, famille: -2, drapeaux: { raidResultat: "complet", raidPerte: true } }, suite: [
+      { t: "Rester une minute de plus. Des grenades dans le quatrième grenier.", tag: "Finir", effets: { colonie: 2, drapeaux: { raidResultat: "complet", raidPerte: true } }, suite: [
         N("Deux hommes repartent vers le quatrième grenier avec des grenades. L'une entre par la lucarne, le foin s'embrase. Le premier homme revient en courant. Le second, Brückner, est rattrapé par deux cavaliers à dix mètres du camion."),
         EFFET("decoupe"),
         N("Adelheid le voit tomber. Il n'y a plus rien à faire pour lui. Elle frappe deux fois sur la tôle de la cabine, et le camion démarre."),

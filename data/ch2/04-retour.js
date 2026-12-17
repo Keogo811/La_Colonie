@@ -246,7 +246,7 @@
     P('Et dans les marges, tout le reste.'),
     SI(e => e.drapeaux.tactiques || e.drapeaux.armuresVues, [P('Les armures. Les petites unités. Les signaux. Les arbalètes à poulies. Ça, le QG l\'aura de toute façon.'), EFFETS({ colonie: 3 })]),
     CHOIX([
-      { t: 'Le complot de Reyon, en entier : le sénéchal, Montclair, l\'armée prête avant les incendies.', tag: 'Loyauté', si: e => e.drapeaux.complotConfirme || e.drapeaux.lettreLue || e.drapeaux.lettreDuc, effets: e => ({ colonie: e.drapeaux.lettreGardee ? 10 : 6, famille: 3, soupcons: 2, drapeaux: { rapportReyon: true } }), suite: [
+      { t: 'Le complot de Reyon, en entier : le sénéchal, Montclair, l\'armée prête avant les incendies.', tag: 'Loyauté', si: e => e.drapeaux.complotConfirme || e.drapeaux.lettreLue || e.drapeaux.lettreDuc, effets: e => ({ colonie: e.drapeaux.lettreGardee ? 10 : 6, soupcons: 2, drapeaux: { rapportReyon: true } }), suite: [
         SI(e => e.drapeaux.lettreGardee, [
           N('Elle recopie la lettre du roi, mot pour mot, en caractères minuscules cachés dans les feuilles d\'une vigne.'),
           P('Une preuve écrite qu\'un roi a vendu le duché de son vassal. Le Gouverneur en fera quelque chose. Je ne veux pas savoir quoi.')
@@ -304,7 +304,7 @@
       N('Le même jour, deux mulets montent au château. Des caisses. Un violon. Un échiquier. Un gramophone et ses disques. Du chocolat.'),
       SI(e => e.drapeaux.pistolet || e.drapeaux.pistoletPris, [P('Et dans le double fond de la caisse du gramophone, deux boîtes de cartouches. « Le paquet spécial. »'), EFFETS({ drapeaux: { munitions: true } })]),
       SI(e => e.drapeaux.demandeSoins, [P('Et un flacon de poudre blanche, sans étiquette. Des sulfamides. Ils ont lu jusqu\'au bout.'), EFFETS({ drapeaux: { sulfamides: true, blessure: 'grave' } })]),
-      EFFETS({ famille: 4, drapeaux: { gramophone: true } }),
+      EFFETS({ drapeaux: { gramophone: true } }),
       SI(e => LC.palierColonie(e.jauges.colonie).startsWith('renfort'), [
         P('Et dans la dernière marge, un signe que je n\'ai vu qu\'une fois, au centre : une tige brisée en deux.'),
         P('« Un contact viendra. » Un agent de liaison, quelque part dans le duché, avant l\'hiver.'),
@@ -327,14 +327,12 @@
       N('Ma sœur. Ta lettre est arrivée en retard. Le bureau du Gouverneur a demandé pourquoi.'),
       N('Père a été changé de poste. Il travaille maintenant à la station de lavage. Il dit que ce n\'est pas grave.'),
       P('La station de lavage. Là où on lave la cendre du fourrage. Avec sa jambe de fer, debout dans l\'eau froide, douze heures.', 'triste'),
-      P('Dans la marge : un cercle barré. Faute constatée.'),
-      EFFETS({ famille: -6 })
+      P('Dans la marge : un cercle barré. Faute constatée.')
     ]),
     SI(e => LC.palierColonie(e.jauges.colonie) === 'abandon', [
       N('Adelheid. Ta lettre est arrivée. Nous allons bien. Je ne pourrai plus t\'écrire aussi souvent.'),
       P('« Adelheid. » Pas « ma sœur ». Il n\'a pas choisi ce mot.'),
-      P('Pas de marges. Rien. On ne me parle plus en code. On ne me parle plus.'),
-      EFFETS({ famille: -10 })
+      P('Pas de marges. Rien. On ne me parle plus en code. On ne me parle plus.')
     ]),
     N('Elle replie la lettre.'),
     P('Le QG compte. Il compte tout. Les fleurs, les oiseaux, les cercles. Et les pères.'),

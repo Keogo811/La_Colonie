@@ -45,7 +45,7 @@
         N("Alexandra boit une gorgée. Elle fait une grimace. Puis elle boit une deuxième gorgée, pour ne pas avoir l'air de quelqu'un qui fait des grimaces. Elle garde le parapluie. Elle le gardera toute sa vie, dans le cahier, entre deux pages."),
         D("gouverneur", "joie", "Voilà ! La civilisation entre au duché de Vermillon par un parapluie. Je l'écrirai à Berlin.")
       ] },
-      { t: "« Pas d'alcool. Un jus de fruit. Elle a quatorze ans. »", tag: "Non", effets: { famille: 1, traits: { discipline: 1 } }, suite: [
+      { t: "« Pas d'alcool. Un jus de fruit. Elle a quatorze ans. »", tag: "Non", effets: { traits: { discipline: 1 } }, suite: [
         A("neutre", "Un jus de fruit. Elle a quatorze ans, Excellence."),
         D("gouverneur", "rireMoqueur", "Stein la mère poule. Je ne l'aurais jamais cru. Bon. Un jus d'orange. Avec un parapluie quand même : on n'est pas des barbares."),
         N("Alexandra a son parapluie. Elle a l'air presque contente que ce soit un jus d'orange.")
@@ -113,7 +113,7 @@
     D("alexandra", "colere", "Je regarde où je veux aller ! C'est la neige qui ne veut pas !"),
     N("Elle tombe. Elle se relève. Elle tombe encore, dans la poudreuse jusqu'aux épaules. Elle reste un moment assise dans la neige, essoufflée, et puis elle éclate de rire. Un vrai rire. Adelheid ne l'a pas entendue rire comme ça depuis le conseil de l'automne. Depuis avant."),
     CHOIX([
-      { t: "Descendre la rejoindre. Tomber aussi, exprès.", tag: "Tomber", effets: { alexandra: 3, famille: 1, traits: { empathie: 1 } }, suite: [
+      { t: "Descendre la rejoindre. Tomber aussi, exprès.", tag: "Tomber", effets: { alexandra: 3, traits: { empathie: 1 } }, suite: [
         N("Adelheid descend vers eux, raide, et tombe exprès à côté d'Alexandra, dans la poudreuse. Ce n'est pas difficile : elle allait tomber de toute façon."),
         D("alexandra", "rire", e => "Tu tombes aussi, " + appel(e) + " !"),
         A("joie", "Je tombe toujours. Je cache bien, c'est tout."),

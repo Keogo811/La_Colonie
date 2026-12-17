@@ -248,7 +248,7 @@
         D("karl", "neutre", "Joli. Inutile, mais joli. Le Gouverneur aurait préféré une duchesse. Je dis ça, je ne dis rien."),
         P("Il le dit. Il le dira aussi à Trières.")
       ] },
-      { t: "Ne pas bouger. Et regarder.", tag: "Laisser faire", si: e => !d(e).alexLuger && !d(e).alexCouteau, raison: "Alexandra a une arme : elle agira.", effets: { colonie: 6, alexandra: -4, famille: 2, traits: { discipline: 2 }, drapeaux: { ducMort: true, adelLaisse: true } }, suite: [
+      { t: "Ne pas bouger. Et regarder.", tag: "Laisser faire", si: e => !d(e).alexLuger && !d(e).alexCouteau, raison: "Alexandra a une arme : elle agira.", effets: { colonie: 6, alexandra: -4, traits: { discipline: 2 }, drapeaux: { ducMort: true, adelLaisse: true } }, suite: [
         N("Adelheid ne bouge pas. Le Luger reste le long de sa cuisse."),
         N("Alexandra hurle. Elle court. Elle n'a rien dans les mains. Elle arrive au moment où la dague trouve la jointure."),
         EFFET("mort:duc_armure"),

@@ -48,14 +48,13 @@
     N("Tu me manques. Je l'écris parce que je ne le dirais pas."),
     N("Ton père."),
     EFFET("lettre-fin"),
-    EFFETS({ famille: 3 }),
     P("« Intelligente comme Adelheid et gentille comme personne. » Lili. Il n'a jamais su garder un secret, même ceux qu'il ne sait pas qu'il a."),
     CHOIX([
-      { t: "Lui répondre longuement. Lui parler d'Alexandra.", tag: "Répondre", effets: { famille: 3, traits: { empathie: 1 } }, suite: [
+      { t: "Lui répondre longuement. Lui parler d'Alexandra.", tag: "Répondre", effets: { traits: { empathie: 1 } }, suite: [
         N("Elle écrit quatre pages. Sur le duché, sur la guerre, sur l'école allemande dans la salle d'étude. Sur Alexandra, surtout. Elle se relit. Trois pages sur Alexandra. Elle ne barre rien."),
         P("Père va lire trois pages sur une petite fille qu'il ne verra jamais. Il comprendra. Il comprend toujours, tard, comme moi.")
       ] },
-      { t: "Répondre trois lignes. La médaille, la jambe, Licht.", tag: "Trois lignes", effets: { famille: 1, traits: { discipline: 1 } }, suite: [
+      { t: "Répondre trois lignes. La médaille, la jambe, Licht.", tag: "Trois lignes", effets: { traits: { discipline: 1 } }, suite: [
         N("« Père. Félicitations pour la médaille. Mets-la plus loin de la cuisinière, elle va noircir. Je surveille Licht. Ta fille. »"),
         P("Trois lignes. Il les accrochera aussi dans la cuisine.")
       ] }

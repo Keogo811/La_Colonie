@@ -116,7 +116,7 @@
     D("alexandra", "larmes", e => Appel(e) + "… tu m'expliques tout ça si soudainement. Tout paraît si inconcevable. Mais je veux savoir une chose. Pourquoi ? Pourquoi tu fais tout ça ?"),
     N("Le silence s'installe, plus lourd que tous les autres. Adelheid ferme les yeux un instant."),
     CHOIX([
-      { t: "« Pour ma famille. Pour ma patrie. Et maintenant… pour toi. »", tag: "Aveu", effets: { alexandra: 8, famille: 1, colonie: -2, traits: { empathie: 2 }, drapeaux: { aveu: true } }, suite: [
+      { t: "« Pour ma famille. Pour ma patrie. Et maintenant… pour toi. »", tag: "Aveu", effets: { alexandra: 8, colonie: -2, traits: { empathie: 2 }, drapeaux: { aveu: true } }, suite: [
         A("neutre", "Pour ma famille. Mon père. Mon petit frère. Leur sécurité dépend de mon succès ici."),
         A("neutre", "Pour ma patrie. Je crois en sa nécessité."),
         N("Puis, plus bas encore :"),

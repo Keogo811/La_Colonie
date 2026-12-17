@@ -136,7 +136,7 @@
         D("kessler", "joie", "Deux ! Strategger n'a plus que quatre chars dans la ville !"),
         P("Deux chars. Dix hommes. J'ai attendu pour en avoir dix.")
       ] },
-      { t: "Laisser Licht appuyer. C'est le char de son chef. C'est à lui de choisir.", tag: "Licht", si: vivant, raison: "Licht n'est plus là.", effets: { famille: -2, drapeaux: { pontSaute: true, lichtAppuie: true } }, suite: [
+      { t: "Laisser Licht appuyer. C'est le char de son chef. C'est à lui de choisir.", tag: "Licht", si: vivant, raison: "Licht n'est plus là.", effets: { drapeaux: { pontSaute: true, lichtAppuie: true } }, suite: [
         A("neutre", "Lili. C'est ton chef. C'est à toi."),
         N("Licht la regarde. Ses yeux pâles, froids, qui ne laissent rien passer. Puis son visage, qui laisse tout passer. Il pose les mains sur la poignée. Il ne tremble pas."),
         D("licht", "froide", "Jawohl."),

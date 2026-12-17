@@ -5,7 +5,7 @@
   const LC = window.LA_COLONIE, R = LC.vn;
   const $ = id => document.getElementById(id);
   const ecran = $('ecran'), haut = $('haut'), milieu = $('milieu');
-  const NOMS_JAUGES = { colonie: 'Colonie', famille: 'Famille', alexandra: 'Alexandra', soupcons: 'Soupçons' };
+  const NOMS_JAUGES = { colonie: 'Colonie', alexandra: 'Alexandra', soupcons: 'Soupçons' };
   const NOMS_TRAITS = { discipline: 'discipline', lucidite: 'lucidité', empathie: 'empathie' };
   const VITESSES = [['lente', 28], ['normale', 55], ['rapide', 120], ['instantanée', 0]];
 
@@ -455,7 +455,7 @@
     const r = LC.etat.reprise, sr = r && LC.scenes[r.scene], milieu = sr && !sr.debutChapitre;
     $('echec-texte').innerHTML = (e.texte || []).map(p => `<p>${echapper(p)}</p>`).join('') + `<p class="note">${milieu ? 'La partie reprend au dernier point de reprise : ' + echapper(sr.nomLieu && typeof sr.nomLieu === 'string' ? sr.nomLieu : (sr.titre || 'début de l\'acte ' + sr.acte)) + '.' : 'Le chapitre reprend à son début.'}</p>`;
     $('echec-reprise').textContent = milieu ? 'Reprendre au dernier point' : 'Recommencer le chapitre';
-    $('echec-debut').hidden = !(milieu && LC.arbre && LC.arbre.repriseDuChapitre && LC.arbre.repriseDuChapitre(LC.etat.chapitre));
+    $('echec-debut').hidden = !(milieu && (LC.etat.repriseChapitre || (LC.arbre && LC.arbre.repriseDuChapitre && LC.arbre.repriseDuChapitre(LC.etat.chapitre))));
     $('echec').hidden = false;
     if (LC.son) LC.son.echec();
   };
@@ -473,7 +473,7 @@
   };
 
   /* ---------- fenêtres ---------- */
-  const voiles = ['historique', 'fiche', 'menu', 'apropos', 'arbre', 'code', 'sauvegardes'];
+  const voiles = ['historique', 'fiche', 'menu', 'apropos', 'arbre', 'code', 'sauvegardes', 'emplacements'];
   const voileOuvert = () => voiles.some(v => !$(v).hidden) || !$('titre').hidden || !$('echec').hidden || !$('fin').hidden;
   function ouvrir(id) {
     if (id === 'historique') {
@@ -525,7 +525,11 @@
   $('echec-debut').onclick = () => { $('echec').hidden = true; etatEcran.histo = []; R.recommencerDebutChapitre(); };
   $('fin-retour').onclick = () => montrerTitre();
   $('fin-suite').onclick = () => { $('fin').hidden = true; R.entrer(etatEcran.suiteChapitre); };
-  $('b-nouvelle').onclick = () => { etatEcran.histo = []; R.nouvellePartie(); };
+  ui.viderHistorique = () => { etatEcran.histo = []; };
+  ui.montrerTitre = () => montrerTitre();
+  // trois emplacements de sauvegarde : la fenêtre de choix est dans js/sauvegarde.js
+  $('b-nouvelle').onclick = () => LC.ouvrirEmplacements('nouvelle');
+  $('b-charger').onclick = () => LC.ouvrirEmplacements('charger');
   $('b-continuer').onclick = () => { etatEcran.histo = []; R.continuer(); };
   $('b-apropos').onclick = () => ouvrir('apropos');
   /* code auteur : débloque tout l'arbre des choix */
@@ -555,7 +559,16 @@
     clearInterval(etatEcran.frappe); clearTimeout(etatEcran.minuteurAuto); viderChoix();
     etatEcran.auto = etatEcran.rapide = false; majBoutons(); R.attente = null;
     $('fin').hidden = true; $('echec').hidden = true;
+    // « Continuer » reprend l'emplacement en cours ; s'il est vide, le plus récent des autres
+    if (!LC.lireSauvegarde()) {
+      let mieux = 0, date = -1;
+      for (let n = 1; n <= LC.EMPLACEMENTS; n++) { const e = LC.lireEmplacement(n); if (e && (e.sauveLe || 0) > date) { mieux = n; date = e.sauveLe || 0; } }
+      if (mieux) LC.choisirEmplacement(mieux);
+    }
+    const auMoinsUne = [1, 2, 3].some(n => LC.lireEmplacement(n));
     $('b-continuer').hidden = !LC.lireSauvegarde();
+    $('b-continuer').textContent = 'Continuer' + (auMoinsUne && LC.EMPLACEMENTS > 1 ? ' (partie ' + LC.emplacement + ')' : '');
+    $('b-charger').hidden = !auMoinsUne;
     LC.dessinerDecor($('titre-decor'), 'route');
     $('titre').hidden = false;
     if (LC.animerAdelTitre) LC.animerAdelTitre($('titre-adel'));

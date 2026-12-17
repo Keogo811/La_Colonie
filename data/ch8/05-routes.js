@@ -121,7 +121,7 @@
         A("neutre", "Ils apprennent. Ou ils restent sur le bord de la route, avec leur grain."),
         P("Je le crois. Ce soir, je le crois un peu moins qu'hier.")
       ] },
-      { t: "« Ça finira par toi. C'est la seule chose dont je sois sûre. »", tag: "Toi", effets: { alexandra: 3, famille: 1, traits: { empathie: 1 } }, suite: [
+      { t: "« Ça finira par toi. C'est la seule chose dont je sois sûre. »", tag: "Toi", effets: { alexandra: 3, traits: { empathie: 1 } }, suite: [
         A("neutre", "Ça finira par toi. Le Gouverneur, Vahl, Germie, Romen : ils te regardent tous. Ils ont tous besoin que tu dises oui à quelque chose. Un jour, tu diras oui à l'un d'eux. Ou non à tous. Ce jour-là, ça finira."),
         D("alexandra", "neutre", "Et toi, tu seras où, ce jour-là ?"),
         A("neutre", "Près de toi. C'est ma mission."),

@@ -23,7 +23,7 @@
     SORT("duchesse"),
     D("alexandra", "neutre", e => Appel(e) + ", tu as grandi d'un coup, toi aussi, à mon âge ?"),
     CHOIX([
-      { t: "« En un été. Père disait que je sortais de mes chaussures comme un serpent de sa peau. »", tag: "Souvenir", effets: { alexandra: 2, famille: 1 }, suite: [
+      { t: "« En un été. Père disait que je sortais de mes chaussures comme un serpent de sa peau. »", tag: "Souvenir", effets: { alexandra: 2 }, suite: [
         A("neutre", "En un été. Quatorze ans, quinze ans. Père disait que je sortais de mes chaussures comme un serpent de sa peau. Il a dû vendre sa montre pour m'en acheter deux paires."),
         D("alexandra", "joie", "Tu ne parles presque jamais de ton père."),
         A("neutre", "Non. Il écrit assez pour nous deux.")

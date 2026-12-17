@@ -6,7 +6,7 @@
   LC.scenes = LC.scenes || {};
 
   const CLE = 'la-colonie-vn-v2';
-  const JAUGES = ['colonie', 'famille', 'alexandra', 'soupcons'];
+  const JAUGES = ['colonie', 'alexandra', 'soupcons'];      // la jauge Famille a été retirée (v14) : les anciennes sauvegardes la gardent, sans effet
   const TRAITS = ['discipline', 'lucidite', 'empathie'];
   const copie = o => JSON.parse(JSON.stringify(o));
   const borne = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -15,9 +15,9 @@
   LC.TRAIT_MAX = 20;
   // les traits d'Alexandra montent de moitié (sept chapitres à remplir) ; les baisses ne sont pas ralenties
   LC.ECHELLE_TRAITS = 0.5;
-  // Les gains de jauge sont ralentis pour que Colonie, Famille et Alexandra montent sur plusieurs chapitres.
+  // Les gains de jauge sont ralentis pour que Colonie et Alexandra montent sur plusieurs chapitres.
   // Les baisses et les soupçons ne sont pas ralentis.
-  LC.ECHELLE_GAINS = { colonie: 0.45, famille: 0.6, alexandra: 0.6 };
+  LC.ECHELLE_GAINS = { colonie: 0.45, alexandra: 0.6 };
   // Le chapitre IV est long (quatre ans) : ses gains sont encore ralentis, pour garder de la marge aux chapitres V à VII.
   LC.ECHELLE_CHAPITRE = { 4: { traits: 0.45, colonie: 0.6, alexandra: 0.8 }, 5: { traits: 0.6 }, 6: { traits: 0.55, colonie: 0.8, soupcons: 0.5 }, 7: { traits: 0.4, colonie: 0.8, soupcons: 0.5 }, 8: { traits: 0.35, colonie: 0.9, soupcons: 0.5 }, 9: { traits: 0.3, colonie: 0.9, soupcons: 0.4 }, 10: { traits: 0.3, colonie: 0.9, soupcons: 0.5 }, 11: { traits: 0.3, colonie: 0.9, soupcons: 0.5 }, 12: { traits: 0.3 }, 13: { traits: 0.3 } };   // au chapitre VI, tout le monde sait qu'elle est de la Colonie
   const echelleChap = (cle) => { const c = LC.ECHELLE_CHAPITRE[LC.etat.chapitre]; return c && c[cle] != null ? c[cle] : 1; };
@@ -31,18 +31,24 @@
   LC.palierColonie = v => v <= 0 ? 'assassin' : v < 25 ? 'abandon' : v < 40 ? 'malus' : v < 50 ? 'neutre' : v < 60 ? 'infos' : v < 70 ? 'objets' : v < 80 ? 'renfort-petit' : v < 90 ? 'renfort-leger' : v < 99 ? 'renfort-massif' : 'fin-speciale';
   LC.etatInitial = () => ({
     version: 3, chapitre: 1, scene: null,
-    jauges: { colonie: 50, famille: 60, alexandra: 20, soupcons: 35 },
+    jauges: { colonie: 50, alexandra: 20, soupcons: 35 },
     traits: { discipline: 2, lucidite: 2, empathie: 10 },
     rel: { duc: 0, duchesse: 0, senechal: 0, capitaine: 0, nourrice: 0, karl: 0 },
     drapeaux: {}, journal: [], tentatives: 1, reprise: null
   });
   LC.etat = LC.etatInitial();
 
-  /* ---------- sauvegarde (au début de chaque scène) ---------- */
-  LC.sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(LC.etat)); } catch (e) { } };
-  LC.lireSauvegarde = () => {
+  /* ---------- sauvegarde (au début de chaque scène), en trois emplacements ---------- */
+  // L'emplacement 1 garde l'ancienne clé : les parties d'avant la v14 s'y retrouvent.
+  LC.EMPLACEMENTS = 3;
+  const CLE_EMPLACEMENT = 'la-colonie-emplacement';
+  LC.cleEmplacement = n => n > 1 ? CLE + '-' + n : CLE;
+  LC.emplacement = (() => { try { const n = +localStorage.getItem(CLE_EMPLACEMENT); return n >= 1 && n <= LC.EMPLACEMENTS ? n : 1; } catch (e) { return 1; } })();
+  LC.choisirEmplacement = n => { LC.emplacement = n; try { localStorage.setItem(CLE_EMPLACEMENT, n); } catch (e) { } };
+  LC.sauver = () => { try { LC.etat.sauveLe = Date.now(); localStorage.setItem(LC.cleEmplacement(LC.emplacement), JSON.stringify(LC.etat)); } catch (e) { } };
+  LC.lireEmplacement = n => {
     try {
-      const e = JSON.parse(localStorage.getItem(CLE));
+      const e = JSON.parse(localStorage.getItem(LC.cleEmplacement(n)));
       if (e && e.version === 2) {           // anciennes parties : empathie passée de 5 à 10 au départ
         const maj = x => { if (x && x.traits) x.traits.empathie = Math.min(20, x.traits.empathie + 5); };
         maj(e); maj(e.reprise); e.version = 3; if (e.reprise) e.reprise.version = 3;
@@ -50,7 +56,9 @@
       return e && e.version === 3 && LC.scenes[e.scene] ? e : null;
     } catch (e) { return null; }
   };
-  LC.effacerSauvegarde = () => { try { localStorage.removeItem(CLE); } catch (e) { } };
+  LC.lireSauvegarde = () => LC.lireEmplacement(LC.emplacement);
+  LC.effacerEmplacement = n => { try { localStorage.removeItem(LC.cleEmplacement(n)); } catch (e) { } };
+  LC.effacerSauvegarde = () => LC.effacerEmplacement(LC.emplacement);
 
   /* ---------- effets ---------- */
   LC.appliquerEffets = function (fx) {
@@ -87,10 +95,6 @@
       '« Agente Stein. Résultats insuffisants. Vous êtes relevée. Un remplaçant sera désigné. »',
       'Trois nuits plus tard, un colporteur demande l\'hospitalité au château. Il a un accent qu\'elle reconnaît.',
       'Elle sait ce que le Parti fait des agents relevés. Elle comprend trop tard qu\'on ne la ramènera pas.'] },
-    famille: { titre: 'Le prix de l\'échec', texte: [
-      'La lettre porte l\'écriture de son petit frère. Les mots ne sont pas les siens.',
-      '« Père a été relevé de la ferme collective. Nous avons été relogés. Je ne pourrai plus t\'écrire aussi souvent. »',
-      'Dans la marge, un seul signe : un cercle barré. Faute constatée.'] },
     alexandra: { titre: 'Congédiée', texte: [
       'Alexandra ne vient plus en cours. Elle se serre contre sa mère quand la préceptrice passe dans un couloir.',
       'Le Duc n\'élève pas la voix : « Ma fille a peur de vous, mademoiselle Stein. Vous partirez demain à l\'aube. »',
@@ -113,7 +117,6 @@
     const perso = cle => (s.echecs && s.echecs[cle]) || ECHECS[cle];
     if (j.soupcons >= 100) return Object.assign({ type: 'demasquee' }, perso('demasquee_' + garde));
     if (j.colonie <= 0) return Object.assign({ type: 'rappel' }, perso('rappel'));
-    if (j.famille <= 0) return Object.assign({ type: 'famille' }, perso('famille'));
     if (j.alexandra <= 0 && !e.drapeaux.revelation) return Object.assign({ type: 'alexandra' }, perso('alexandra'));
     return null;
   };
@@ -132,13 +135,19 @@
     if (!s) throw new Error('Scène introuvable : ' + id);
     R.scene = s;
     if (!depuisSauvegarde && s.debutChapitre) {
-      LC.etat.chapitre = s.debutChapitre; LC.etat.scene = id; LC.etat.reprise = null;
+      LC.etat.chapitre = s.debutChapitre; LC.etat.scene = id; LC.etat.reprise = null; LC.etat.repriseChapitre = null;
       LC.etat.reprise = copie(LC.etat);
+      LC.etat.repriseChapitre = copie(LC.etat.reprise);      // le début du chapitre, gardé même après un point de reprise
     }
     LC.etat.scene = id;
     if (s.age != null) LC.etat.drapeaux.ageAlex = s.age;
     // point de reprise au milieu d'un chapitre (chapitre IX) : un échec ramène ici, pas au début du chapitre
-    if (!depuisSauvegarde && s.pointReprise) { LC.etat.reprise = null; LC.etat.reprise = copie(LC.etat); }
+    if (!depuisSauvegarde && s.pointReprise) {
+      const rc = LC.etat.repriseChapitre || LC.etat.reprise;
+      LC.etat.reprise = null; LC.etat.repriseChapitre = null;
+      LC.etat.reprise = copie(LC.etat);
+      LC.etat.repriseChapitre = rc;
+    }
     LC.etat.drapeaux.alexTenue = (typeof s.tenueAlex === 'function' ? s.tenueAlex(LC.etat) : s.tenueAlex) || 'robe';      // Alexandra en robe, ou en uniforme de la Colonie   // l'âge d'Alexandra, pour les reprises depuis l'arbre
     LC.sauver();
     R.chemin = [];
@@ -203,12 +212,21 @@
     R.avancer();
   };
 
-  R.nouvellePartie = function () { LC.etat = LC.etatInitial(); R.entrer(LC.premiereScene); };
-  R.continuer = function () { const e = LC.lireSauvegarde(); if (!e) return R.nouvellePartie(); LC.etat = e; R.entrer(e.scene, true); };
+  R.nouvellePartie = function (n) { if (n) LC.choisirEmplacement(n); LC.etat = LC.etatInitial(); R.entrer(LC.premiereScene); };
+  R.continuer = function (n) {
+    if (n) LC.choisirEmplacement(n);
+    const e = LC.lireSauvegarde(); if (!e) return R.nouvellePartie();
+    LC.etat = e;
+    // partie quittée sur l'écran de fin de chapitre : la scène gardée est le début du chapitre suivant, pas encore entré.
+    // On y entre normalement, pour poser son point de reprise (sinon un échec ramènerait au chapitre précédent).
+    const s = LC.scenes[e.scene];
+    R.entrer(e.scene, !(s && s.debutChapitre && e.chapitre !== s.debutChapitre));
+  };
   R.recommencerChapitre = function () {
-    const r = LC.etat.reprise, n = (LC.etat.tentatives || 1) + 1;
+    const r = LC.etat.reprise, rc = LC.etat.repriseChapitre, n = (LC.etat.tentatives || 1) + 1;
     LC.etat = r ? copie(r) : LC.etatInitial();
     LC.etat.reprise = r ? copie(r) : null;
+    LC.etat.repriseChapitre = rc || null;
     LC.etat.tentatives = n;
     LC.etat.drapeaux.dernierEchec = R.dernierEchec || null;
     if (LC.etat.reprise) LC.etat.reprise.tentatives = n;
@@ -217,11 +235,11 @@
   // repartir du début du chapitre, même si un point de reprise a été passé depuis
   // (les choix d'avant le point de reprise peuvent avoir rendu la suite impossible)
   R.recommencerDebutChapitre = function () {
-    const r = LC.arbre && LC.arbre.repriseDuChapitre ? LC.arbre.repriseDuChapitre(LC.etat.chapitre) : null;
+    const r = LC.etat.repriseChapitre || (LC.arbre && LC.arbre.repriseDuChapitre ? LC.arbre.repriseDuChapitre(LC.etat.chapitre) : null);
     if (!r) return R.recommencerChapitre();
     const n = (LC.etat.tentatives || 1) + 1;
     LC.etat = copie(r);
-    LC.etat.reprise = copie(r);
+    LC.etat.reprise = copie(r); LC.etat.repriseChapitre = copie(r);
     LC.etat.tentatives = n; LC.etat.reprise.tentatives = n;
     LC.etat.drapeaux.dernierEchec = R.dernierEchec || null;
     R.entrer(LC.etat.scene, true);
