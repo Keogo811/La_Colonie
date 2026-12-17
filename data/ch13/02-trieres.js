@@ -24,56 +24,56 @@
       N("Alexandra regarde la foule plus que le commissaire. Elle compte les rangs, peut-être, ou elle regarde comment on fait crier autant de gens en même temps.")
     ]),
     P("Trois cent quatre-vingt-quatre. À Vermillon, j'ai écrit les noms de mes morts un par un. Ici, on écrit le chiffre sur les murs."),
-    ENTRE("kessler", "neutre"),
-    N("Leutnant Kessler les attend au coin de la rue du Portail. Il a pris trois kilos et une décoration depuis l'hiver. Il salue Adelheid, puis Alexandra, plus bas, en claquant les talons, comme il a dû le voir faire dans un film."),
-    D("kessler", "neutre", "Stein. La Direktorin veut que vous voyiez la ville basse avant demain. Elle a dit : « Avant qu'ils la nettoient pour les photographes. » J'ai une voiture."),
+    ENTRE("brandt", "neutre"),
+    N("Le major Brandt les attend au coin de la rue du Portail. Celui du parc des blindés, qui avait fait le calcul pour Karl, le dernier matin. Il a encore la main gauche raide, et une décoration de plus depuis l'hiver. Il salue Adelheid, puis Alexandra, plus bas, en claquant les talons."),
+    D("brandt", "neutre", "Stein. La Direktorin veut que vous voyiez la ville basse avant demain. Elle a dit : « Avant qu'ils la nettoient pour les photographes. » J'ai une voiture."),
     LIEU("trieres-guerre"),
     N("La ville basse, c'était les entrepôts, la gare des citernes, les ateliers de la raffinerie et trois rues d'ouvriers. On l'a vidée en avril. Aujourd'hui, il n'en reste que les façades, et derrière les façades, rien."),
     N("Les pionniers ont déblayé la chaussée, pas le reste. On a passé de la chaux sur les murs noirs, par plaques. Ça ne cache rien, mais ça empêche l'odeur de sortir des caves. Pas tout à fait."),
-    D("kessler", "neutre", "Le quarante-quatrième jour, la Direktorin a retiré deux compagnies du puits sept. En plein jour, en musique. Elle voulait qu'ils le voient."),
-    D("kessler", "neutre", "La nuit d'avant, les pionniers avaient posé quatre mille mines de part et d'autre de la brèche. Ça faisait un couloir de trois cents mètres de large, qui ne menait qu'à un endroit : ici."),
-    D("kessler", "neutre", "Ils sont entrés le quarante-cinquième jour au matin. Vingt-six mille en deux jours. Leurs rois sont restés au camp de la Plaine-Haute, avec le pain, les chevaux de rechange et leurs cuisiniers. Le quarante-septième jour, on a refermé le couloir derrière eux. Des mines, et les mitrailleuses du puits six et du puits huit."),
-    D("kessler", "rire", "Ils ne comprenaient pas la ville, Stein. Ils cherchaient des remparts. Il n'y en avait pas. Ils prenaient une rue, elle donnait sur une autre rue. Ils ouvraient une porte, c'était une cave. Ils ont mis le feu à la gare des citernes pour s'éclairer, et ils ont brûlé avec."),
-    D("kessler", "neutre", "Nos tireurs étaient sur le château d'eau, là, et dans les cheminées de la raffinerie. Ils tiraient d'abord sur ceux qui avaient des plumes et des chevaux. Au bout de trois jours, il n'y avait plus personne avec des plumes."),
-    D("kessler", "neutre", "Les caves, on les a faites au lance-flammes. On ne descendait pas. On ouvrait le soupirail, et on envoyait. Douze secondes par soupirail, c'était la consigne."),
-    D("kessler", "neutre", "Pendant ce temps, les chars sont sortis par le nord. Seize. Au camp de la Plaine-Haute, il n'y avait plus que des valets. Deux rois ont été pris dans leur lit, un troisième dans la rivière. Puis les chars ont continué. Calden, Ostrelle, la moitié de Valdris. Trois semaines. Leur armée était ici. Chez eux, il n'y avait plus personne pour défendre quoi que ce soit."),
-    D("kessler", "neutre", "La poche a tenu cinq semaines. Ils ont mangé les chevaux, puis le cuir des selles. Ce qu'ils ont mangé la dernière semaine, on l'a trouvé dans les caves de la rue des Tonneliers, et on ne le met pas dans les communiqués."),
-    D("kessler", "neutre", "Le 13, on a annoncé au haut-parleur, dans leur langue, que ceux qui sortiraient sans armes avant midi seraient nourris. Huit mille sept cents sont sortis. Ils ont été nourris. Les autres ont été nettoyés le 14 au matin."),
+    D("brandt", "neutre", "Le quarante-quatrième jour, la Direktorin a retiré deux compagnies du puits sept. En plein jour, en musique. Elle voulait qu'ils le voient."),
+    D("brandt", "neutre", "La nuit d'avant, les pionniers avaient posé quatre mille mines de part et d'autre de la brèche. Ça faisait un couloir de trois cents mètres de large, qui ne menait qu'à un endroit : ici."),
+    D("brandt", "neutre", "Ils sont entrés le quarante-cinquième jour au matin. Vingt-six mille en deux jours. Leurs rois sont restés au camp de la Plaine-Haute, avec le pain, les chevaux de rechange et leurs cuisiniers. Le quarante-septième jour, on a refermé le couloir derrière eux. Des mines, et les mitrailleuses du puits six et du puits huit."),
+    D("brandt", "rire", "Ils ne comprenaient pas la ville, Stein. Ils cherchaient des remparts. Il n'y en avait pas. Ils prenaient une rue, elle donnait sur une autre rue. Ils ouvraient une porte, c'était une cave. Ils ont mis le feu à la gare des citernes pour s'éclairer, et ils ont brûlé avec."),
+    D("brandt", "neutre", "Nos tireurs étaient sur le château d'eau, là, et dans les cheminées de la raffinerie. Ils tiraient d'abord sur ceux qui avaient des plumes et des chevaux. Au bout de trois jours, il n'y avait plus personne avec des plumes."),
+    D("brandt", "neutre", "Les caves, on les a faites au lance-flammes. On ne descendait pas. On ouvrait le soupirail, et on envoyait. Douze secondes par soupirail, c'était la consigne."),
+    D("brandt", "neutre", "Pendant ce temps, les chars sont sortis par le nord. Seize. Au camp de la Plaine-Haute, il n'y avait plus que des valets. Deux rois ont été pris dans leur lit, un troisième dans la rivière. Puis les chars ont continué. Calden, Ostrelle, la moitié de Valdris. Trois semaines. Leur armée était ici. Chez eux, il n'y avait plus personne pour défendre quoi que ce soit."),
+    D("brandt", "neutre", "La poche a tenu cinq semaines. Ils ont mangé les chevaux, puis le cuir des selles. Ce qu'ils ont mangé la dernière semaine, on l'a trouvé dans les caves de la rue des Tonneliers, et on ne le met pas dans les communiqués."),
+    D("brandt", "neutre", "Le 13, on a annoncé au haut-parleur, dans leur langue, que ceux qui sortiraient sans armes avant midi seraient nourris. Huit mille sept cents sont sortis. Ils ont été nourris. Les autres ont été nettoyés le 14 au matin."),
     SI(e => e.traits.lucidite >= 10, [
       D("alexandra", "neutre", "Si vous pouviez les tenir devant les puits, pourquoi les avoir laissés entrer ?"),
-      D("kessler", "neutre", e => "Devant les puits, ils seraient repartis chez eux, " + maj(e) + ". Il fallait qu'ils ne repartent pas."),
+      D("brandt", "neutre", e => "Devant les puits, ils seraient repartis chez eux, " + maj(e) + ". Il fallait qu'ils ne repartent pas."),
       N("Alexandra ne pose pas d'autre question. Elle regarde la rue, puis le château d'eau, puis encore la rue, comme si elle refaisait le chemin dans sa tête.")
     ], [
       D("alexandra", "neutre", "Combien des vôtres ?"),
-      D("kessler", "neutre", "Quarante-deux dans la ville basse. Trois cent quatre-vingt-quatre en tout, depuis mars.")
+      D("brandt", "neutre", "Quarante-deux dans la ville basse. Trois cent quatre-vingt-quatre en tout, depuis mars.")
     ]),
-    D("kessler", "neutre", "La Direktorin m'a demandé de vous montrer une chose en particulier. La cave du 9, rue des Tonneliers. On ne l'a pas encore vidée."),
+    D("brandt", "neutre", "La Direktorin m'a demandé de vous montrer une chose en particulier. La cave du 9, rue des Tonneliers. On ne l'a pas encore vidée."),
     CHOIX([
       { t: "Descendre, toutes les deux. Si elle veut qu'on la voie, on la voit.", tag: "Descendre", effets: { colonie: 1, traits: { discipline: 0.5 }, fn: et(ev(1), e => { C(e).cave = "deux"; }) }, suite: [
-        N("L'escalier fait onze marches. En bas, la lampe de Kessler éclaire une pièce basse où le feu est passé partout, jusqu'au plafond. Il y a une trentaine de corps, ou ce qui reste d'eux, recroquevillés comme le font les corps brûlés, les poings levés devant la figure."),
+        N("L'escalier fait onze marches. En bas, la lampe de Brandt éclaire une pièce basse où le feu est passé partout, jusqu'au plafond. Il y a une trentaine de corps, ou ce qui reste d'eux, recroquevillés comme le font les corps brûlés, les poings levés devant la figure."),
         N("Contre le mur du fond, il y a un tas plus petit, à part, qui n'a pas brûlé. Les os sont propres. Ils ont été coupés au couteau, et quelqu'un les a rangés."),
         SI(e => e.traits.discipline >= 12, [
           N("Alexandra regarde tout, du premier au dernier. Elle ne met pas sa main devant sa bouche. En remontant, elle compte les marches à voix basse.")
         ], [
-          N("Alexandra se retourne vers l'escalier avant la fin. En haut, elle vomit contre le mur, longtemps, et s'essuie la bouche avec sa manche. Kessler regarde ailleurs, poliment.")
+          N("Alexandra se retourne vers l'escalier avant la fin. En haut, elle vomit contre le mur, longtemps, et s'essuie la bouche avec sa manche. Brandt regarde ailleurs, poliment.")
         ]),
-        D("kessler", "neutre", "La Direktorin voulait que vous sachiez à quoi ils en étaient arrivés. Pour que personne, plus tard, ne vienne vous dire qu'on aurait pu les nourrir.")
+        D("brandt", "neutre", "La Direktorin voulait que vous sachiez à quoi ils en étaient arrivés. Pour que personne, plus tard, ne vienne vous dire qu'on aurait pu les nourrir.")
       ] },
       { t: "Descendre seule. Alexandra reste en haut.", tag: "Seule", effets: { alexandra: 2, fn: et(ev(-1), e => { C(e).cave = "seule"; }) }, suite: [
         A("neutre", "Tu restes ici."),
         D("alexandra", "neutre", e => "Pourquoi ? J'ai vu le pré, " + appel(e) + ". J'ai vu la poterne."),
         A("neutre", "Tu restes ici."),
         N("En bas, il y a une trentaine de corps brûlés, recroquevillés, les poings devant la figure. Contre le mur du fond, il y a aussi des os propres, coupés au couteau et rangés en tas. Adelheid reste une minute, pour pouvoir dire qu'elle est restée une minute."),
-        D("kessler", "neutre", e => "Je le dirai à la Direktorin, que " + reine(e) + " est restée en haut. Elle me le demandera."),
+        D("brandt", "neutre", e => "Je le dirai à la Direktorin, que " + reine(e) + " est restée en haut. Elle me le demandera."),
         A("neutre", "Dites-le-lui.")
       ] },
       { t: "Refuser. On a vu assez de caves à Vermillon.", tag: "Refuser", effets: { fn: et(ev(-1), e => { C(e).cave = "non"; }) }, suite: [
-        A("neutre", "Non, Kessler. On a eu nos caves, à Vermillon. On sait ce qu'il y a dedans."),
-        D("kessler", "neutre", "Comme vous voudrez. Elle m'a dit que vous diriez peut-être ça."),
+        A("neutre", "Non, Major. On a eu nos caves, à Vermillon. On sait ce qu'il y a dedans."),
+        D("brandt", "neutre", "Comme vous voudrez. Elle m'a dit que vous diriez peut-être ça."),
         N("Il remonte dans la voiture sans attendre de réponse. Sur le chemin du retour, il siffle la marche de la deuxième division, juste, et entièrement.")
       ] }
     ]),
-    SORT("kessler"), SORT("alexandra"),
+    SORT("brandt"), SORT("alexandra"),
     ALLER("c13r_defile")
   ]);
 

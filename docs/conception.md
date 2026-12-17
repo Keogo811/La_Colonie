@@ -22,7 +22,7 @@ L'histoire peut s'écarter du livre, tant que c'est réaliste et cohérent avec 
 
 ### Les trois jauges (0 à 100)
 
-La jauge **Famille** (sécurité du père et du petit frère) a été retirée en version 14 : on ne s'en servait pas. La famille reste dans l'histoire (lettres, Licht), sans jauge.
+La jauge **Famille** (sécurité du père et du petit frère) a été retirée en version 13.5 : on ne s'en servait pas. La famille reste dans l'histoire (lettres, Licht), sans jauge.
 
 | Jauge | Sens | Départ | Échec |
 |---|---|---|---|
@@ -234,7 +234,7 @@ Retour sur le chapitre 1 en visual novel : l'écriture et les scènes ajoutées 
 - **Uniforme** : Adelheid porte l'uniforme de la Colonie dans la plupart des scènes à partir du retour de la déportation (option `tenue` des scènes). Alexandra a une variante en uniforme (`alexandra-ado`, variante 1) ; option de scène `tenueAlex` (`'colonie'` ou fonction de l'état).
 - **Le Gouverneur** porte désormais la casquette. Caractère à garder, comme Karl : fidèles sans cœur, ils comprennent la logique.
 - **Licht Stein, « Lili »** (surnom donné par sa sœur), 17 ans, cadet pointeur de chars à Trières. Fier de son pays, de sa sœur et de son père, gentil, modeste, un peu innocent, capable d'obéir à des ordres durs quand sa sœur le soutient. Portrait `licht` (variante 1 : calot), `tests-de-style/12-licht-uniformes.html`.
-- **Visite à Trières avec Alexandra** (après l'acte 23) : le Panzer IV, « le Reich garde ses derniers modèles pour la Patrie ; sur Argoos, les modèles obsolètes suffisent largement ». Licht rejoint la garnison du gisement si Colonie ≥ 60 et Famille ≥ 65 au moment de la visite (`LC.LICHT_SEUILS`).
+- **Visite à Trières avec Alexandra** (après l'acte 23) : le Panzer IV, « le Reich garde ses derniers modèles pour la Patrie ; sur Argoos, les modèles obsolètes suffisent largement ». Licht rejoint la garnison du gisement si Colonie ≥ 68 au moment de la visite (`LC.LICHT_SEUILS` ; avant la v13.5 : Colonie ≥ 60 et Famille ≥ 65).
 - **Acte 20** : le joueur choisit de rester au château (scène courte du point de vue d'Alexandra) ou de suivre la bataille en secret, au fusil.
 - **Contexte** : le Leader (Führer) est Io. Eva Achenhaus est sa subordonnée directe et sa pupille, cheffe de la Gestapo ; son visuel viendra de Keogo.
 - **Plus tard (vers l'arc 40)** : rébellion entre radicaux (le Gouverneur, ligne dure) et réformateurs (un peu plus conciliants avec les médiévaux, pas des gentils non plus). Le Gouverneur sera tué. Adelheid choisira qui soutenir. Le drapeau `doutePatrie` (acte 22) prépare ce choix.
@@ -557,7 +557,7 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
 7. Jour 3 :
    - la fumée, puis les chevaliers à pied ;
    - la poterne : le capitaine peut mourir ;
-   - la baïonnette : Ludovic ou Kröger peuvent mourir ;
+   - la baïonnette : Ludovic ou le chef de char peuvent mourir (Kröger est déjà mort, abattu au chapitre X) ;
    - le char : Licht peut mourir (`lichtMort12`) ;
    - le moment de sortir.
 8. Après la bataille :
@@ -621,7 +621,7 @@ Le cas du duché (sans Vermhen) est traité partout : « le royaume » ou « le 
    - à réciter des chiffres, ce qui est un piège ;
    - ou pas du tout.
 2. La route de Trières. Marcy est rasée, et une colonne de déportés passe, femmes et enfants compris. Jeanne Aubry appelle Alexandra par son nom.
-3. Trières en fête : discours radicaux, chant « Ach-en-haus ». Kessler raconte la bataille :
+3. Trières en fête : discours radicaux, chant « Ach-en-haus ». Le major Brandt (le comptable du parc des blindés, chapitre IX) raconte la bataille :
    - la brèche du puits sept, les 4 000 mines, les 26 000 hommes enfermés dans la ville basse ;
    - les tireurs sur le château d'eau, les lance-flammes, douze secondes par soupirail ;
    - les seize chars sur le camp de Plaine-Haute, puis Calden, Ostrelle et Valdris ;
@@ -682,7 +682,7 @@ Le cas du duché (sans Vermhen) est traité partout : « le royaume » ou « le 
 **Inventions (à valider par Keogo).** Ce chapitre ajoute :
 - des lieux : Calden, Ostrelle, Valdris (royaumes de la coalition), Marcy, la carrière de Hohlstein, le camp de Plaine-Haute, Les Fosses ;
 - des personnages : Berthe, le sire de Brécy, Jeanne Aubry, le commandant du camp, l'observatrice du ballon, le contremaître ;
-- des faits : les chiffres de Kessler, le toluène tiré du pétrole de Vermillon, les 38 collaborateurs.
+- des faits : les chiffres de Brandt, le toluène tiré du pétrole de Vermillon, les 38 collaborateurs.
 
 ## Relecture de cohérence des chapitres XI à XIII (v13.1)
 
@@ -709,3 +709,28 @@ La colonne part à 107 hommes. Les pertes (morts, blessés) sont comptées dans 
 Un point de reprise en milieu de chapitre (`pointReprise`) peut enregistrer un état déjà perdu. Exemple trouvé au chapitre XII réformateur : en juin, avec une Ligue à 1 ou 3 et sans force, aucune suite de choix ne mène à septembre. La reprise ramenait toujours en juin. Deux corrections :
 - l'écran d'échec propose aussi « Recommencer le chapitre » quand la reprise est en milieu de chapitre (`R.recommencerDebutChapitre`, état de début de chapitre gardé par l'arbre) ;
 - en juin, les hausses de soupçons imposées par les événements (fusils revendus, Reyon tombée) ne peuvent pas à elles seules dépasser 97 : ce sont les choix qui démasquent.
+
+## Le carnet d'Adelheid et la carte d'Argoos (v14)
+
+Bouton **Carnet** dans la barre du haut (touche C), et sur l'écran de fin de chapitre. Cinq onglets. Rien dans le carnet ne modifie la partie : tout est calculé à partir du chapitre, de la route et des drapeaux.
+
+**Carte** (`js/carte-argoos.js`, `js/carnet.js`). Le continent d'après la carte de Keogo, redessiné en pixel art : grille de 134 × 250 cases (une case = 6 pixels du dessin d'origine), 2 pixels d'écran par case. Les flèches ◀ ▶ montrent la carte à chaque chapitre déjà joué. Le survol donne le nom des régions et des lieux.
+- Chapitres I à V : Vermillon vassal de Reyon (hachures). Le gisement à partir du V.
+- Chapitre VIII et suivants : Reyon, la Sorne et Varenne passent à Germie. Vermillon vassal de Germie (`vassal === 'germie'`), sinon sous la tutelle de la Colonie (sauf route médiévale).
+- Route radicale : la Coalition (Calden, Ostrelle, Valdris) aux chapitres XI et XII ; au XII, Saint-Lié, Varenne et la paix (`b12.paix`) changent les frontières, Vermhen si `drapeaux.vermhen` ; au XIII, Calden, Ostrelle et le nord de Valdris passent à la Colonie, avec Hohlstein, la Plaine-Haute et Marcy.
+- Route réformatrice : Reyon soulevée contre Ferrand au chapitre XII.
+
+**Emplacements inventés, à valider par Keogo** (le dessin ne les nomme pas) :
+- Calden : la petite région au sud de la Colonie ; Ostrelle : à l'est de Vermillon ; Valdris : la grande terre du sud-est, coupée en deux par le trait du dessin (la moitié nord prise au chapitre XIII).
+- Dans le vert de Reyon : la vallée haute de la Sorne (bande le long de la frontière ouest de Vermillon), Varenne (bande nord), Reyon (le reste, avec la capitale).
+- Hohlstein (au sud-ouest de Trières, comme dans le texte), la Plaine-Haute, Marcy, Saint-Lié, Hautbois et le col de la frontière : placés d'après le texte, à vue.
+
+**Personnages** (`js/carnet-textes.js`). Quatre groupes : Vermillon, la Colonie, les tiens, Argoos. Une fiche apparaît au chapitre de la première rencontre (et selon la route) ; les morts sont barrés, avec la façon dont ils sont morts. Seul ce que l'héroïne sait est écrit.
+
+**Lexique**. Les mots allemands (grades, formules, armes) et les institutions (la Colonie, le portail, le QG, l'Administration civile, la Direction, la Coalition, la Ligue…), à mesure qu'ils apparaissent.
+
+**Chronologie**. Pour chaque chapitre : une ligne fixe (saison, événement principal, selon la route), puis les lignes du bilan de fin de chapitre, gardées dans `etat.bilansChapitres[n]` (nouveau champ, rempli par `ui.finChapitre`). Pour une partie sauvegardée avant la v14, le carnet recalcule les lignes du bilan qui ne dépendent ni des jauges ni des traits.
+
+**Mémorial**. Les morts que l'héroïne connaissait, chapitre par chapitre, et les morts comptés (massacre du conseil, les 83 réformateurs, les pertes de la colonne, le siège de Trières, le typhus, le toluène, Hohlstein…).
+
+**Correction de cohérence (v14)**. Au chapitre XIII radical, la visite de la ville basse était guidée par un « Leutnant Kessler » masculin et radical ; or Marga Kessler est une réformatrice, prisonnière de la Direktorin au chapitre X. Le guide est désormais le **major Brandt**, l'officier radical (comptable avant la guerre) du parc des blindés au chapitre IX, vivant sur cette route. Attention : un autre Brandt, simple soldat (le voleur de cuivre des chapitres IV et V), est mort au chapitre V.

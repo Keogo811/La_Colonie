@@ -175,7 +175,8 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 #ecran.compact .option { font-size: 27px; line-height: 1.18; padding: 8px 14px 8px 36px; }
 #ecran.compact .option .tag { font-size: 22px; }
 #ecran.compact .option::before { top: 14px; font-size: 13px; }
-#ecran.compact #boutons button { font-size: 27px; padding: 6px 14px; }
+#ecran.compact #boutons { gap: 5px; }
+#ecran.compact #boutons button { font-size: 27px; padding: 6px 9px; }
 #ecran.compact #lieu-acte { font-size: 26px; }
 #ecran.compact .jauge { width: 120px; font-size: 22px; }
 #ecran.compact .jauge b { height: 9px; }
@@ -288,3 +289,66 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 #emp-liste .emp-actions { display: flex; flex-direction: column; gap: 6px; width: 170px; }
 #emp-liste .emp-actions button { margin-top: 0; }
 #emp-liste .emp-actions button.discret { opacity: .6; font-size: .8em; padding: 4px; }
+
+/* carnet : carte, personnages, lexique, chronologie, mémorial */
+.fenetre.carnet { width: 1120px; height: 660px; max-height: 660px; display: flex; flex-direction: column; overflow: hidden; padding: 18px 26px 16px; }
+#cn-onglets { display: flex; gap: 6px; border-bottom: 1px solid #2e2a38; margin-bottom: 12px; flex: 0 0 auto; }
+#cn-onglets button { width: auto; margin: 0 0 -1px; padding: 6px 16px; font-family: var(--pixel); font-size: 21px; letter-spacing: .06em; background: transparent; border: 1px solid transparent; border-bottom: none; color: var(--gris); }
+#cn-onglets button.actif { color: #fff; border-color: #3c3648; background: #1a1723; }
+#cn-onglets button:hover { color: #fff; border-color: var(--violet); }
+#cn-contenu { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding-right: 8px; }
+.fenetre.carnet > .fermer { flex: 0 0 auto; margin-top: 10px; padding: 7px; }
+.cn-carte { display: flex; gap: 26px; align-items: flex-start; }
+.cn-plan { position: relative; flex: 0 0 auto; border: 2px solid #2e2a38; line-height: 0; }
+#cn-canvas { display: block; image-rendering: pixelated; cursor: crosshair; }
+#cn-noms { position: absolute; inset: 0; pointer-events: none; line-height: normal; }
+.cn-nom { position: absolute; transform: translate(-50%, -50%); font-family: var(--pixel); font-size: 17px; letter-spacing: .12em; text-transform: uppercase; color: #fbf6ea; text-shadow: 1px 0 #1a120a, -1px 0 #1a120a, 0 1px #1a120a, 0 -1px #1a120a, 0 0 4px #000; white-space: nowrap; }
+.cn-nom.petit { font-size: 14px; letter-spacing: .06em; }
+.cn-nom.lieu { font-size: 14px; letter-spacing: 0; text-transform: none; color: #f4ecd8; transform: translate(-50%, 0); }
+.cn-nom.vertical { writing-mode: vertical-rl; letter-spacing: .4em; color: #f1e4c8; }
+.cn-legende { flex: 1 1 auto; font-size: 19px; line-height: 1.4; }
+.cn-nav { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-variant: small-caps; letter-spacing: .06em; font-size: 22px; }
+.cn-nav span { flex: 1 1 auto; text-align: center; }
+.cn-nav button { width: 40px; margin: 0; padding: 4px 0; font-family: var(--pixel); font-size: 18px; }
+.cn-nav button:disabled { opacity: .3; cursor: default; }
+.cn-survol { min-height: 1.4em; color: var(--violet); font-family: var(--pixel); font-size: 19px; margin: 0 0 10px; }
+.cn-puissances { list-style: none; padding: 0; margin: 0 0 12px; columns: 2; column-gap: 18px; font-size: 17px; }
+.cn-puissances li { margin: 0 0 4px; break-inside: avoid; }
+.cn-puissances i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -1px; border: 1px solid #1a120a; }
+.cn-puissances i.raye { background: repeating-linear-gradient(45deg, #e4d296 0 3px, #24243a 3px 5px); }
+.cn-lieux { list-style: none; padding: 0; margin: 0 0 12px; columns: 3; column-gap: 14px; font-size: 16px; color: #d8d1e2; }
+.cn-lieux li { margin: 0 0 3px; break-inside: avoid; white-space: nowrap; }
+.cn-lieux img { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; image-rendering: pixelated; }
+.cn-notes { margin: 0 0 10px; padding-left: 20px; color: #d8d1e2; }
+.cn-notes li { margin-bottom: 6px; }
+.cn-source { font-size: 15px; }
+/* les fiches */
+.cn-intro { color: var(--gris); font-style: italic; font-size: 17px; margin: 0 0 12px; }
+.cn-groupe { font-family: var(--pixel); font-size: 18px; color: var(--pale); letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid #2a2633; margin: 18px 0 8px; padding-bottom: 2px; }
+.cn-groupe:first-child { margin-top: 0; }
+.cn-fiche { margin: 0 0 12px; font-size: 19px; line-height: 1.42; }
+.cn-fiche b { font-weight: normal; font-variant: small-caps; letter-spacing: .05em; color: var(--violet); font-size: 20px; }
+.cn-fiche .cn-role { color: var(--gris); font-style: italic; font-size: 17px; margin-left: 6px; }
+.cn-fiche.mort b { color: #b9b2c3; text-decoration: line-through; text-decoration-color: #7d4a4a; }
+.cn-fiche p { margin: 2px 0 0; }
+.cn-chrono { display: grid; grid-template-columns: 210px 1fr; gap: 4px 16px; font-size: 18px; line-height: 1.4; }
+.cn-chrono dt { color: var(--violet); font-family: var(--pixel); font-size: 18px; text-align: right; padding-top: 2px; }
+.cn-chrono dd { margin: 0 0 6px; }
+.cn-memorial { text-align: center; }
+.cn-memorial .cn-fiche { margin-bottom: 14px; }
+.cn-memorial .cn-date { display: block; color: var(--pale); font-family: var(--pixel); font-size: 16px; letter-spacing: .1em; }
+.cn-chiffres { color: var(--gris); font-size: 17px; }
+#ecran.compact .fenetre.carnet { width: 1220px; height: 690px; max-height: 690px; }
+#ecran.compact #cn-onglets button { font-size: 26px; }
+#ecran.compact .cn-legende, #ecran.compact .cn-fiche, #ecran.compact .cn-chrono { font-size: 24px; }
+#ecran.compact .cn-puissances { font-size: 21px; }
+#ecran.compact .cn-fiche, #ecran.compact .cn-chrono { font-size: 28px; }
+#ecran.compact .cn-intro, #ecran.compact .cn-chiffres { font-size: 25px; }
+#ecran.compact .cn-groupe { font-size: 25px; }
+#ecran.compact .cn-fiche b { font-size: 29px; }
+#ecran.compact .cn-fiche .cn-role { font-size: 24px; }
+#ecran.compact .cn-memorial .cn-date { font-size: 24px; }
+#ecran.compact .cn-lieux { font-size: 20px; }
+#ecran.compact .cn-chrono { grid-template-columns: 260px 1fr; }
+#ecran.compact .cn-chrono dt { font-size: 25px; }
+.cn-chrono dd > p { margin: 2px 0 4px; }
