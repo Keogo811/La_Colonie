@@ -151,7 +151,7 @@
         N("Une lame chauffée sous la cire. La lettre. Deux pages d'une écriture appliquée : Germie salue le courage de Vermillon ; le roi son père verrait d'un bon œil une amitié entre les deux maisons ; et lui, personnellement, a appris à danser."),
         N("Elle recachète. Elle donne la lettre. Alexandra la tourne entre ses doigts, examine le sceau longtemps."),
         SI(e => e.traits.lucidite >= 12, [D("alexandra", "mefiance", "La cire a été chauffée. Le bord est plus brillant. Tu l'as lue."), A("neutre", "Je lis tout ce qui entre dans ce château. Même ce qui t'est adressé."), D("alexandra", "froide", "Je sais. Je voulais juste que tu saches que je sais."), EFFETS({ alexandra: -2 })], [N("Elle ne voit rien. Elle lit. Elle sourit à la moitié de la deuxième page.")]),
-        P("« Une amitié entre les deux maisons. » Ce n'est pas un garçon qui écrit. C'est un roi, avec la main d'un garçon.")
+        P("« Une amitié entre les deux maisons. » L'écriture est celle du cadet. Cette phrase-là, c'est son père qui la lui a dictée.")
       ] },
       { t: "La porter à Karl.", tag: "Rapport", effets: { colonie: 4, rel: { karl: 1 }, alexandra: -1, drapeaux: { lettreGermie: "karl" } }, suite: [
         N("Elle la porte à Karl. Il la lit sans la recacheter."),

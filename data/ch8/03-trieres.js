@@ -181,7 +181,7 @@
     ENTRE("alexandra", "neutre"),
     N("Pendant que les chars s'éloignent, Alexandra se penche vers sa préceptrice. Elle parle bas, en langue d'Argoos, sous le bruit des moteurs."),
     D("alexandra", "neutre", e => "L'Oberst Vahl. Il me semble mieux que le Gouverneur, " + appel(e) + ". Il dit la même chose, mais il a l'air de le penser pour nous. Pas pour lui."),
-    P("Ce n'est pas une question. C'est une enfant de quatorze ans qui dit ce qu'elle a vu. Elle me demande juste si elle a bien vu."),
+    P("Elle a quatorze ans, elle raconte ce qu'elle a vu, et elle veut seulement savoir si elle a bien vu."),
     CHOIX([
       { t: "« Tu as raison. Il pense à vous. C'est rare, ici. »", tag: "Vahl", effets: { alexandra: 2, traits: { lucidite: 1 }, drapeaux: { avisAdel: "vahl" } }, suite: [
         A("neutre", "Tu as raison. Il pense à vous. Il est le seul, ici, à penser à vous comme à des gens qui existeront encore dans cinquante ans. Le Gouverneur pense à vous comme à un pétrole qui marche."),

@@ -91,7 +91,7 @@
 
   // le royaume, ou le duché
   LC.scene("c12r_couronne", { acte: 57, titre: "Vermhen", lieu: "grande-salle", nomLieu: "Vermillon, la grande salle, le 1er mai", tenue: "colonie", garde: "forte", presents: [] }, [
-    N("Le 24 avril, les Reyonnais apprennent qu'ils ne sont plus à Ferrand. À Reyon, on sonne les cloches pendant une journée entière. Ce n'est pas pour Vermillon. C'est contre Ferrand. Ça revient au même, pour l'instant."),
+    N("Le 24 avril, les Reyonnais apprennent qu'ils ne sont plus à Ferrand. À Reyon, on sonne les cloches pendant une journée entière, contre Ferrand bien plus que pour Vermillon."),
     N("Le 26, la Direktorin Achenhaus appelle pour la première fois de jour."),
     EFFET("radio"),
     V("La Direktorin Achenhaus", "Stein. Berlin a lu votre rapport. Berlin a lu aussi le traité de la borne, deux fois. On me demande ce que je compte faire d'un duché qui a doublé de taille en trois semaines et qui obéit à une enfant de seize ans."),

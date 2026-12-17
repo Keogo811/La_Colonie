@@ -32,7 +32,7 @@
       D("alexandra", "neutre", "Il m'a écrit. Il a trouvé deux nouvelles réponses. Sur ce qui casse les chars en hiver : l'huile qui gèle, et les chenilles qui collent à la boue la nuit. Il dit qu'on les fait tourner toutes les deux heures. Même la nuit."),
       CHOIX([
         { t: "« Réponds-lui. Pose-lui une question difficile. »", tag: "Encourager", effets: { fn: rom("romLicht", 0.5) }, suite: [A("neutre", "Réponds-lui. Pose-lui une question difficile. Il aime ça."), D("alexandra", "joie", "Je lui demanderai pourquoi il n'a jamais froid.")] },
-        { t: "Ne rien dire. Ce n'est pas ton affaire.", tag: "Neutre", effets: {}, suite: [P("Ce n'est pas mon affaire. C'est mon frère. C'est ma mission. Ça fait deux affaires, et aucune n'est à moi.")] }
+        { t: "Ne rien dire. Ce n'est pas ton affaire.", tag: "Neutre", effets: {}, suite: [P("Mon frère d'un côté, la mission de l'autre. Je n'ai voix au chapitre ni sur l'un ni sur l'autre.")] }
       ])
     ]),
     SORT("alexandra"),

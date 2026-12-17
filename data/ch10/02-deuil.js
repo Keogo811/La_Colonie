@@ -268,7 +268,7 @@
     ]),
     N("Dans le couloir, le planton la croise avec sa tasse de café. Il la salue. Il ne se doute de rien."), N("Adelheid ne lui dit rien non plus. Elle marche jusqu'au bout du couloir, tourne à l'angle, et s'arrête contre le mur."),
     P("Quarante portraits. Une voix d'enfant. Et trois secondes plus tard, la voix qui a fait fusiller quatre-vingt-trois hommes contre un bunker."),
-    P("Le Gouverneur avait peur d'elle. Je crois que je comprends pourquoi, maintenant. Ce n'est pas la cruauté. C'est qu'on ne sait jamais à laquelle des deux on parle."),
+    P("Le Gouverneur avait peur d'elle. Je crois que je comprends pourquoi, maintenant. La cruauté, il s'y était fait. Ce qu'il ne supportait pas, c'était de ne jamais savoir à laquelle des deux il parlait."),
     SORT("eva"),
     ALLER("c10r_mission")
   ]);

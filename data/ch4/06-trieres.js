@@ -14,7 +14,7 @@
     D("alexandra", "determination", "C'est logique. On ne peut pas être fort partout si on n'a pas assez d'hommes."),
     N("Le Duc regarde sa fille avec surprise. Si elle avait été un garçon, il l'aurait mêlée à ses affaires militaires depuis longtemps. Clovis est trop jeune. Et trop… enfantin."),
     D("duc", "neutre", "Que proposez-vous, concrètement ?"),
-    A("neutre", "Une réorganisation. Votre capitaine ne peut pas commander les troupes sur le terrain et planifier la stratégie de tout le duché. Ce n'est pas un problème de moyens. C'est un problème d'organisation."),
+    A("neutre", "Une réorganisation. Votre capitaine ne peut pas commander les troupes sur le terrain et préparer la guerre de tout le duché. Il a assez d'hommes. Il lui manque quelqu'un qui tienne les cartes et les registres pendant qu'il est à cheval."),
     D("alexandra", "surprise", "Tu veux dire que papa a besoin d'un nouveau sénéchal ? Quelqu'un qui coordonne tout, pendant que le capitaine dirige les soldats ?"),
     A("neutre", "Précisément, jeune duchesse."),
     D("duc", "fatigue", "Trouver un homme compétent, avec nos ressources… Le prix d'un vrai stratège dépasse de loin nos moyens."),

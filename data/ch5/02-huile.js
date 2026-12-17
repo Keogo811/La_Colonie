@@ -144,7 +144,7 @@
     ]),
     D("duc", "fatigue", "Soit. J'accepte."),
     N("Adelheid se tourne vers Alexandra. Elle pose les mains sur ses épaules. Son regard est planté dans le sien, beaucoup plus dur qu'à l'accoutumée."),
-    A("neutre", "Alexandra. À partir de maintenant, tu devras obéir à mes instructions sans faute. Ce n'est pas une demande. C'est un ordre. Pire encore : une nécessité."),
+    A("neutre", "Alexandra. À partir de maintenant, tu fais ce que je te dis, tout de suite, sans discuter. Après, tu pourras me demander pourquoi, et je te répondrai."),
     N("C'est la première fois que sa tutrice l'appelle par son prénom. En d'autres temps, Alexandra en aurait été comblée. Cette fois, la gravité l'écrase."),
     D("alexandra", "triste", "Oui, mademoiselle Stein."),
     ALLER("c5_piliers")
