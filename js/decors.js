@@ -1554,6 +1554,85 @@
     g.rect(60, 70, 18, 6, '#6a4a2a'); ell2(g, 64, 77, 3, 3, '#3a2a1a'); ell2(g, 74, 77, 3, 3, '#3a2a1a'); g.rect(48, 70, 10, 4, '#7a5a3a');
   };
 
+  /* ---------- le mouvement des décors du chapitre XIII (et du pré de la levée) ---------- */
+  const teinteSombre = (c, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('');
+  const oiseaux = (a, t, periode, y0, c) => { const p = t % periode; if (p < 40) { const x = W + 10 - p * 7, y = y0 + Math.sin(t / 2) * 2; [[0, 0], [-1, -1], [1, -1], [3, 2], [2, 1], [4, 1]].forEach(([dx, dy], k) => { if (k < 3 || Math.floor(t / 2) % 2) a.set(x + dx + (k > 2 ? 6 : 0), y + dy, c); }); } };
+  // un pli qui court sur une étoffe déjà dessinée : une colonne plus sombre se déplace, sans décaler les pixels
+  const pli = (a, t, x0, y0, w, h, c, i) => { const k = Math.floor((t / 2 + i * 3) % (w + 4)); for (let y = y0; y < y0 + h; y++) { if (k < w) a.set(x0 + k, y, teinteSombre(c, 0.72)); if (k - 1 >= 0 && k - 1 < w) a.set(x0 + k - 1, y, teinteSombre(c, 0.86)); } };
+
+  ANIM['pre-levee'] = (a, t) => {
+    nuages(a, t, 0, 3, '#c4ccd6', 0.3);
+    pli(a, t, 77, 0, 6, 2, '#a8302a', 9);                                                   // l'étendard sur la tour
+    fumee(a, t, 36, 1, 8, ['#8a8a90', '#9a9aa0']);                                           // une cheminée du château
+    [[104, 30, '#a8302a'], [160, 32, '#2e4a6a'], [214, 30, '#5a3a5a'], [130, 28, '#a8302a']].forEach(([x, y, c], i) => pli(a, t, x + 1, y, 7, 3, c, i * 5));
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 26; i++) {                               // un éclat sur un fer de pique, une tête qui tourne
+      const x = 110 + i * 5 + (r % 2) * 2, y = 44 + r * 7, h = hash(i, r);
+      if ((t + h) % 47 === 0) a.set(x + 2, y - 16, '#ffffff');
+      if ((t + h) % 61 < 6 && h % 5 === 0) a.set(x + 1, y - 7, '#c8a890');
+    }
+    for (let x = 0; x < W; x += 3) if ((hash(x, 5) + t) % 9 === 0) a.set(x, 33 + hash(x, 8) % 26, '#8a8650');   // le vent dans l'herbe
+  };
+
+  ANIM['trieres-defile'] = (a, t) => {
+    nuages(a, t, 0, 1, '#dfe6ee', 0.2);
+    // aux fenêtres, des bras qui s'agitent
+    let x0 = -6;
+    [40, 46, 38, 44, 40, 46, 40].forEach((h, i) => {
+      for (let r = 0; r < Math.floor((h - 12) / 9); r++) for (let k = 0; k < 3; k++) {
+        const wx = x0 + 3 + k * 12, wy = 60 - h + r * 9;
+        if ((i + r + k) % 3 === 0 && (t + i * 3 + k * 5 + r) % 8 < 4) { a.set(wx + 3, wy + 1, '#d2b8a0'); a.set(wx + 4, wy, '#d2b8a0'); }
+      }
+      x0 += 38;
+    });
+    // la foule : des chapeaux et des bras levés au passage
+    for (let i = 0; i < 96; i++) {
+      const x = hash(i, 7) % 256, h = 6 + hash(i, 3) % 4, yy = 62 + hash(i, 5) % 4, ph = (t + i * 7) % 18;
+      if (i % 4 === 0 && ph < 9) { a.set(x + 2, yy - h - 1, '#d2b8a0'); a.set(x + 2, yy - h - 2, '#d2b8a0'); if (i % 8 === 0) a.set(x + 2, yy - h - 3, '#c8202a'); }
+      if (i % 9 === 1 && ph < 4) a.set(x, yy - h - 2, '#2a2a30');
+    }
+    particules(a, t, 26, ['#c8202a', '#e8e2d6', '#f0d878'], 0.3, 0.45, 2, 76);              // fleurs et papiers lancés
+    // les prisonniers avancent d'un pas traînant : la chaîne tressaute
+    for (let x = 20; x < 118; x++) if ((x + t) % 7 === 0) a.set(x, 68, '#2a2622');
+    fumee(a, t, 244, 58, 10, ['#3a3c40', '#4a4c50', '#5a5c60']);                              // l'échappement du Panzer
+  };
+
+  ANIM['camp-travail'] = (a, t) => {
+    [[55, 26], [111, 28], [163, 30]].forEach(([x, y], i) => fumee(a, t + i * 11, x, y, 12, ['#5a5c60', '#6a6c70', '#7a7c80']));
+    // sur les gradins, des files de détenus qui portent les blocs
+    for (let j = 0; j < 5; j++) for (let n = 0; n < 3; n++) {
+      const y = 13 + j * 6, sens = j % 2 ? 1 : -1, x = 100 + (((j * 37 + n * 50 + sens * t * 0.35) % 150) + 150) % 150;
+      a.rect(x, y - 3, 1, 3, '#3a3634'); a.set(x, y - 4, '#7a6a5a'); if (sens > 0) a.set(x + 1, y - 3, '#e4e0d4');
+    }
+    if (t % 30 < 15) a.set(225 + (t % 15) / 3, 21, '#1a1614');                                 // la sentinelle dans le mirador
+    particules(a, t, 46, ['#9ca0a6', '#a8acb2'], -0.3, 1.6, 0, 80);                            // la bruine
+    for (let k = 0; k < 10; k++) { const x = hash(k, t % 40) % W, y = 46 + hash(t % 40, k) % 34; if (Math.sin(x / 13 + y / 4) + Math.sin(x / 5 - y / 3) * 0.5 > 1.1) a.set(x, y, '#8a9298'); }   // des ronds dans les flaques
+  };
+
+  ANIM['ballon'] = (a, t) => {
+    nuages(a, t, 1, 3, '#f0f4f8', 0.25);
+    oiseaux(a, t, 120, 30, '#2a2a30');
+    [20, 58, 160, 196, 238].forEach((x, i) => {                                                 // les torchères des puits
+      const f = (t + i * 3) % 5; a.set(x, 38, f < 3 ? '#ffd060' : '#ff9a40'); if (f % 2) a.set(x, 37, '#ff7030'); if (f === 1) a.set(x + (i % 2 ? 1 : -1), 36, '#e06a30');
+      if (i % 2 === 0) fumee(a, t + i * 9, x, 35, 6, ['#5a5a5c', '#6a6a6c']);
+    });
+    const o = Math.round(Math.sin(t / 10));                                                     // la nacelle oscille, les hommes regardent
+    a.set(97 + o, 37, '#d2b8a0');
+    for (let x = 0; x < W; x += 4) if ((hash(x, 2) + t) % 7 === 0) a.set(x + (t % 2), 55 + hash(x, 6) % 6, '#a4a468');   // le vent dans les herbes
+  };
+
+  ANIM['chantier-route'] = (a, t) => {
+    nuages(a, t, 0, 3, '#e8eef4', 0.25);
+    oiseaux(a, t, 140, 12, '#3a3a40');
+    for (let k = 0; k < 34; k++) {                                                              // la Sorne coule
+      const x = (hash(k, 3) + t * (1 + k % 2)) % W, y = 57 + hash(k, 7) % 9;
+      if (x < 112 || x > 210) { a.set(x, y, k % 3 ? '#9ab8c8' : '#c8dce6'); a.set(x + 1, y, '#7a9aaa'); }
+    }
+    // les pierres qu'on casse sur la route : de petits nuages de poussière
+    [[150, 70], [176, 74], [196, 69], [134, 76]].forEach(([x, y], i) => { const f = (t + i * 5) % 12; if (f < 4) { a.set(x + f, y - f, '#cfc8b8'); a.set(x - f, y - f, '#cfc8b8'); a.set(x, y - f - 1, '#b8b0a0'); } });
+    const g = Math.round(Math.sin(t / 8) * 2); a.rect(242 + g, 32, 5, 3, '#a09888'); a.set(244 + Math.round(g / 2), 31, '#2a2a2a');   // la charge de la grue se balance
+    fumee(a, t, 58, 68, 6, ['#a89878', '#b8a888']);                                             // la poussière derrière la charrette
+  };
+
   LC.LIEUX_DECORS = Object.keys(DECORS);
   const boucles = new WeakMap();
   const enRGB = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
