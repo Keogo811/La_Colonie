@@ -186,7 +186,7 @@ Si un fichier ne se charge pas, un bandeau rouge « Erreur de chargement » appa
 
 ### Police
 
-Le jeu utilise la police pixel **VT323** si `fonts/VT323-Regular.woff2` existe, sinon la police à chasse fixe du système. VT323 est gratuite (licence OFL) sur Google Fonts.
+L'interface (jauges, boutons, onglets du carnet) utilise la police pixel **VT323**, fournie dans `fonts/VT323-Regular.woff2`. Elle est sous licence SIL Open Font License 1.1 (`fonts/VT323-OFL.txt`), qui permet de la distribuer avec le jeu, y compris dans une version vendue.
 
 ## Crédits
 
