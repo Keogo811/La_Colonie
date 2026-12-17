@@ -147,6 +147,13 @@
         notes.push('La Coalition est écrasée. Le Reich tient Calden, Ostrelle et la moitié de Valdris.');
         if (proprio.vermillon === 'vermhen' || f.vermhen) notes.push('Le royaume de Vermhen, sous la protection de la Colonie : Alexandra est reine.');
       }
+      if (ch >= 14) {
+        const k = f.c14 || {};
+        m('col', 'col', 'le col de la frontière');
+        notes.push('Romen a planté une tour de bois en deçà de la borne du col, l\'hiver de la levée.');
+        notes.push('Les duchés vassaux de Romen paient la dîme de guerre de l\'empereur. Des familles d\'Aumont, de Lisle et de Courtenay passent la frontière.' + ({ accueillis: ' Elles ont été accueillies.', trieres: ' Elles travaillent à Trières.', renvoyes: ' Elles ont été renvoyées.' }[k.refugies] || ''));
+        notes.push(`Quatre bataillons levés dans ${f.vermhen ? 'le royaume' : 'le duché'} sont à Trières, prêts pour l'été.`);
+      }
       if (proprio.vermillon === 'vermhen') suzerain.vermillon = suzerain.reyon = suzerain.sorne = 'colonie';
       else ['sorne', 'varenne', 'reyon'].forEach(r => { if (proprio[r] === 'vermillon') suzerain[r] = 'colonie'; });
     }

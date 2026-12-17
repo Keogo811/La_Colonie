@@ -1202,6 +1202,50 @@
       NUAGE.forEach(([dx, dy, w]) => a.rect(x + dx + (i % 2) * 3, y + dy, w + i % 4, 1, coul));
     }
   }
+  /* ---------- chapitre XIV : le col en hiver, les remparts au dégel ---------- */
+  DECORS['col-hiver'] = function (g) {
+    // le col en janvier : la même borne, la neige partout, et une tour de bois neuve de Romen plantée de notre côté
+    DECORS['frontiere-romen'](g);
+    const ciel = { '#b8bcc8': '#a4a8b2', '#d8d4cc': '#b8bac0', '#8a8e9a': '#9a9ea8', '#7a7e8a': '#8a8e98' };
+    for (let y = 0; y < 40; y++) for (let x = 0; x < W; x++) { const c = ciel[g.px[y][x]]; if (c) g.set(x, y, c); }
+    for (let y = 22; y < H; y++) for (let x = 0; x < W; x++) {
+      const c = g.px[y][x];
+      if (c === '#8a8676' || c === '#7a7666') g.set(x, y, hash(x, y) % 5 ? '#e4e8ee' : '#cfd4dc');        // la neige sur les deux versants
+      else if (c === '#6a6a66' || c === '#5e5e5a') g.set(x, y, (hash(x, y) % 3) ? '#a8a49c' : '#8a867e');  // la route damée, traces de roues
+    }
+    for (let x = 120; x < W; x++) g.set(x, 22, '#f4f6fa');                                                   // neige sur le chemin de ronde de Romen
+    [[136, 12], [196, 8], [240, 14]].forEach(([x, top]) => g.rect(x - 7, top - 7, 15, 1, '#f4f6fa'));
+    // la tour de Romen, en rondins, trois kilomètres en deçà de la borne : quatre poteaux, une plateforme, un toit, une bannière
+    const tx = 92, ty = 30;
+    for (let y = ty; y < 58; y++) { g.set(tx, y, '#4a3626'); g.set(tx + 14, y, '#4a3626'); if (y % 2) { g.set(tx + 4, y, '#5a4430'); g.set(tx + 10, y, '#5a4430'); } }
+    for (let y = ty + 8; y < 58; y += 9) for (let k = 0; k < 14; k++) g.set(tx + k, y + Math.round(k * 0.5) % 2, '#5a4430');
+    g.rect(tx - 2, ty, 19, 3, '#5a4430'); g.rect(tx - 2, ty - 1, 19, 1, '#f0f2f6');
+    for (let k = 0; k < 5; k++) g.rect(tx - 1 + k, ty - 7 + k, 17 - 2 * k, 1, k === 0 ? '#f0f2f6' : '#3a2a1e');
+    g.rect(tx + 7, ty - 16, 1, 9, '#3a2a1e'); g.rect(tx + 8, ty - 16, 6, 4, '#9a1e2c'); g.set(tx + 10, ty - 15, '#d4af5a');
+    g.rect(tx + 3, ty - 3, 2, 3, '#2a2a30');                                                                  // un guetteur
+    // le poste de la Colonie : toit enneigé, tas de bois, la fumée de son poêle (animée)
+    g.rect(12, 33, 44, 2, '#f0f2f6'); g.rect(56, 50, 10, 6, '#6a4a2e'); for (let x = 56; x < 66; x += 2) g.set(x, 50, '#8a6a3e'); g.rect(56, 49, 10, 1, '#f0f2f6');
+    for (let x = 140; x < 144; x++) g.set(x, 45, '#f4f6fa');                                                 // neige sur la borne
+    for (let i = 0; i < 18; i++) { const x = 70 + i * 3, y = 60 + (i % 2); g.set(x, y, '#9ea4ae'); }           // des traces de pas vers la tour
+  };
+  DECORS['remparts-degel'] = function (g) {
+    // le chemin de ronde de Vermillon en mars : la plaine qui dégèle, champs bruns, flaques, la route neuve, le bourg
+    ciel(g, '#8aa0b8', '#b4c0cc', 26);
+    for (let x = 0; x < W; x++) { const h = 20 + Math.round(Math.sin(x / 23) * 3 + Math.sin(x / 9)); for (let y = h; y < 27; y++) g.set(x, y, y < h + 2 && x % 11 < 4 ? '#d8dce2' : '#6a7a6a'); }
+    for (let y = 26; y < 58; y++) for (let x = 0; x < W; x++) {
+      const bande = Math.floor((x + y * 3) / 26) % 3;
+      g.set(x, y, hash(x, y) % 37 === 0 ? '#e0e4ea' : ['#6a5a44', '#5e6a46', '#7a6a50'][bande]);
+    }
+    for (let i = 0; i < 14; i++) { const x = 8 + hash(i, 11) % 236, y = 30 + hash(i, 13) % 24, w = 6 + hash(i, 3) % 10; g.rect(x, y, w, 1, '#8aa0b8'); g.rect(x + 1, y + 1, w - 2, 1, '#9ab0c4'); }  // les flaques
+    for (let y = 26; y < 58; y++) { const x = Math.round(170 - (y - 26) * 1.6); g.rect(x, y, 4 + Math.floor((y - 26) / 6), 1, '#8a867c'); }  // la route neuve
+    for (let i = 0; i < 6; i++) { const x = 26 + i * 12, h = 6 + hash(i, 4) % 5; g.rect(x, 34 - h, 9, h, '#8a7a64'); for (let k = 0; k < 4; k++) g.rect(x - 1 + k, 34 - h - 4 + k, 11 - 2 * k, 1, '#5a3a2e'); }   // le bourg
+    g.rect(44, 18, 3, 12, '#7a6a58'); for (let k = 0; k < 3; k++) g.rect(44 - k + 1, 18 - 3 + k, 1 + 2 * (k), 1, '#4a3a30');   // le clocher
+    // le chemin de ronde au premier plan, mouillé
+    for (let y = 58; y < 66; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 6 ? '#6a6a6e' : '#7a8a9a');
+    for (let y = 58; y < H; y++) for (let x = 0; x < W; x++) { const m = Math.floor(x / 22) % 2 === 0; if (y < 66 && !m) continue; g.set(x, y, y === 58 || y === 66 ? '#7a7a80' : (hash(Math.floor(x / 6), Math.floor(y / 4)) % 3 ? '#5a5a62' : '#525058')); }
+    for (let x = 0; x < W; x++) if (hash(x, 66) % 7 === 0) g.set(x, 67, '#3a3a42');   // l'eau qui coule des créneaux
+  };
+
   function particules(a, t, n, coul, vx, vy, y0, y1, x0 = 0, x1 = W) {
     for (let i = 0; i < n; i++) {
       const span = y1 - y0, larg = x1 - x0;
@@ -1351,6 +1395,8 @@
   ANIM['salon-gouverneur'] = (a, t) => { particules(a, t, 8, ['#f0e4c0'], 0.05, 0.1, 4, 30, 40, 220); if (t % 6 < 3) a.set(207, 22 - (t % 3), '#2a2a2a'); };
   ANIM['montagne-ski'] = (a, t) => { nuages(a, t, 2, 3, '#ffffff', 0.3); const x = (t * 2) % 120; a.set(80 + x * 1.6 / 1.6, 40 + x / 1.6, '#9a1b1f'); a.set(81 + x * 1.6 / 1.6, 40 + x / 1.6, '#1a1a1a'); fumee(a, t, 172, 34, 8, ['#d8d8dc']); };
   ANIM['frontiere-romen'] = (a, t) => { nuages(a, t, 2, 3, '#eceae4', 0.2); if (t % 14 < 2) a.set(179, 36, '#fff0b0'); };
+  ANIM['col-hiver'] = (a, t) => { particules(a, t, 40, ['#f4f6fa', '#dfe3ea'], -0.5, 0.45, 0, 80); fumee(a, t, 46, 33, 12, ['#9a9aa0', '#b0b0b4']); if (t % 16 < 3) a.set(95, 27, '#d8a050'); };
+  ANIM['remparts-degel'] = (a, t) => { nuages(a, t, 3, 4, '#c8d0d8', 0.25); for (let k = 0; k < 6; k++) { const x = 11 + k * 44, y = 67 + ((t + k * 3) % 13); if (y < 80) a.set(x, y, '#9ab0c4'); } if (t % 20 < 10) a.set(60 + (t % 10), 40, '#e8ecf2'); };
   ANIM['route-controle'] = (a, t) => { nuages(a, t, 2, 3, '#e4e8ec', 0.25); };
 
   const animBraises = (a, t, an) => { (an.braisesRue || []).forEach(([x, y], i) => { fumee(a, t + i * 13, x, y, 26, ['#2a2626', '#3a3434', '#4a4442']); if ((t + i) % 5 < 2) a.set(x + (i % 3) - 1, y + 1, '#ff8a30'); }); };

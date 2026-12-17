@@ -117,6 +117,6 @@
     N("Le casque se tait. L'opérateur coupe. Dehors, on entend encore la foire, qui continue sans elle : un violon, des cris, un âne."),
     N("Le lendemain, un marchand de sel de Varenne raconte au marché de Vermillon ce qu'on dit chez lui : le 20 septembre, à Romen, l'empereur a reçu à sa cour le fils du roi de Calden, deux princes de Valdris, et un envoyé de Ferrand de Germie. Ils ont dîné ensemble. Ils sont restés tard."),
     P(e => e.traits.lucidite >= 10 ? "Deux ans, a dit Alexandra. Peut-être moins." : "Un an ou deux, a dit la Direktorin. Peut-être moins."),
-    FIN()
+    FIN("c14_debut")
   ]);
 })();

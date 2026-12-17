@@ -48,7 +48,8 @@
     { g: 'vermillon', des: 1, nom: 'Clovis', role: 'le petit frère d\'Alexandra',
       texte: e => phrases([
         dr(e).clovisEspion ? 'Il a trouvé pour toi deux gardes qui parlaient de Reyon.' : '',
-        dr(e).clovisParti === 'aubin' ? 'Tu l\'as fait sortir du château, vers Saint-Aubin, pendant la guerre contre Reyon.' : ''
+        dr(e).clovisParti === 'aubin' ? 'Tu l\'as fait sortir du château, vers Saint-Aubin, pendant la guerre contre Reyon.' : '',
+        dr(e).c14 && dr(e).c14.clovis === 'avec' ? 'À quinze ans, il voulait partir avec la levée. Tu l\'as emmené au col à la place.' : dr(e).c14 && dr(e).c14.clovis === 'reste' ? 'À quinze ans, il voulait partir avec la levée. Il est resté au château.' : ''
       ]) },
     { g: 'vermillon', des: 1, nom: 'Le sénéchal', role: 'premier officier du Duc',
       texte: 'Il tenait les comptes du duché, et la taille à six setiers. Il préparait la chute du Duc avec le roi de Reyon.',
@@ -85,8 +86,8 @@
           c13(e) && c13(e).ostrelle === 'installes' ? 'Ses terres ont été données aux réfugiés d\'Ostrelle.' : ''
         ]); } },
     { g: 'vermillon', des: 13, si: e => c13(e) && (c13(e).brecySort || c13(e).brecyFui), nom: 'Le sire de Brécy', role: 'seigneur du duché',
-      texte: e => { const c = c13(e); return phrases(['Il écrivait à Romen, par un marchand de sel de Varenne.', c.brecySort === 'trieres' ? 'Livré à Trières.' : c.brecySort === 'retourne' ? 'Il écrit maintenant à Romen sous ta dictée.' : c.brecyFui ? 'Enfui à Romen.' : '']); },
-      mort: e => c13(e) && c13(e).brecySort === 'juge' ? 'Décapité à la foire.' : '' },
+      texte: e => { const c = c13(e); return phrases(['Il écrivait à Romen, par un marchand de sel de Varenne.', c.brecySort === 'trieres' ? 'Livré à Trières.' + (dr(e).c14 ? ' Mort en prison, le 19 janvier.' : '') : c.brecySort === 'retourne' ? 'Il écrit maintenant à Romen sous ta dictée.' : c.brecyFui ? 'Enfui à Romen.' : '']); },
+      mort: e => c13(e) && c13(e).brecySort === 'juge' ? 'Décapité à la foire.' : c13(e) && c13(e).brecySort === 'trieres' && dr(e).c14 ? 'Une « pneumonie », dans la prison de la caserne Nord.' : '' },
 
     /* --- La Colonie --- */
     { g: 'colonie', des: 4, nom: 'Le Gouverneur', role: 'gouverneur de la Colonie, à Trières',
@@ -185,7 +186,7 @@
           d.lichtVient ? 'Ton ordonnance au gisement.' : '',
           (d.romLicht || 0) >= 2.5 && !d.lichtMort ? 'Alexandra lui écrit, et il garde toutes ses réponses.' : '',
           d.fiance === 'licht' ? 'Fiancé à Alexandra, pour gagner un an.' : '',
-          c13(e) && c13(e).lichtEcole === true ? 'Il part à l\'école d\'officiers.' : c13(e) && c13(e).lichtEcole === false ? 'Il reste au sud.' : ''
+          c13(e) && c13(e).lichtEcole === true ? (dr(e).c14 ? 'À l\'école d\'officiers de Trières. Leutnant en septembre.' : 'Il part à l\'école d\'officiers.') : c13(e) && c13(e).lichtEcole === false ? 'Il reste au sud.' : ''
         ]); },
       mort: e => { const d = dr(e);
         if (d.lichtMort12) return LC.carnet.route(e) === 'reformateur' ? 'Mort devant Reyon, à côté de son char.' : 'Mort dans son char, au milieu du pré, pendant la guerre contre Germie.';
@@ -233,7 +234,8 @@
           'Légat de la Marche orientale, par la volonté de l\'Empereur. Il parle la langue d\'Argoos.',
           { luger: 'À la frontière, une cuirasse de Romen a arrêté ta balle de pistolet.', mauser: 'À la frontière, ta balle de fusil a traversé une cuirasse de Romen.', refus: 'À la frontière, tu as refusé de tirer.' }[d.romenTest] || '',
           r ? ({ parole: 'Tu lui as donné ta parole.', officiel: 'Tu l\'as renvoyé vers Trières.', bluff: 'Il n\'a pas cru à tes dix mille hommes.' }[r.romen] || '') : '',
-          c ? ({ montrer: 'Tu lui as tout montré.', surveiller: 'Tu l\'as fait surveiller.', renvoyer: 'Tu l\'as renvoyé.', vendre: 'Tu lui as vendu de l\'huile.' }[c.legat] || '') : ''
+          c ? ({ montrer: 'Tu lui as tout montré.', surveiller: 'Tu l\'as fait surveiller.', renvoyer: 'Tu l\'as renvoyé.', vendre: 'Tu lui as vendu de l\'huile.' }[c.legat] || '') : '',
+          dr(e).c14 ? ({ ferme: 'Au col, en janvier, tu lui as posé un ultimatum pour la tour.', echange: 'Au col, en janvier, tu lui as échangé la tour contre le péage du sel.', commission: 'Au col, en janvier, vous avez convenu d\'une commission d\'arpenteurs.', menti: 'Au col, en janvier, vous avez parlé de la tour. Ton rapport a dit autre chose.' }[dr(e).c14.col] || '') : ''
         ]); } }
   ];
 
@@ -302,6 +304,7 @@
       ['La Direction de la Colonie', 10, 'Ce qui remplace le Gouverneur sur la route radicale : la Direktorin, et ceux qui écrivent sous sa dictée.'],
       ['Le bataillon de travail', 10, 'Là où vont les prisonniers qui ne sont pas sur la liste du mur.'],
       ['Feldgendarmerie', 8, 'La gendarmerie de campagne.'],
+      ['Les bataillons d\'Argoos', 14, 'Les hommes levés dans les pays protégés, formés à Trières par des sergents allemands. Sur les papiers : Hilfswillige.'],
       ['Hohlstein', 13, 'Le camp, à quatorze kilomètres au sud-ouest de Trières. Les sujets de la Coalition y vont, femmes et enfants compris.']
     ]],
     ['Argoos', [
@@ -319,7 +322,10 @@
       ['La Coalition', 11, 'Les rois qui ont marché sur Trières. Germie n\'en fait pas partie.'],
       ['Calden, Ostrelle, Valdris', 13, 'Trois royaumes de la Coalition. Les chars de la Colonie les ont traversés en trois semaines, pendant que leur armée mourait dans la ville basse de Trières.'],
       ['La Ligue', 12, 'Les duchés de l\'est réunis autour de Vermillon contre Ferrand, sur la route réformatrice. Ils délibèrent en Diète.'],
-      ['Vermhen', 12, 'Le royaume de Vermillon et de Reyon, s\'il est proclamé.']
+      ['Vermhen', 12, 'Le royaume de Vermillon et de Reyon, s\'il est proclamé.'],
+      ['Le meilleur catel', 14, 'Quand un paysan meurt, le seigneur prend la meilleure bête de la maison. Souvent la seule.'],
+      ['La Haute-Marche', 14, 'L\'ancienne principauté du col, annexée par la Colonie il y a quatre ans. On renomme ses villages en allemand.'],
+      ['Aumont, Lisle, Courtenay', 14, 'Trois duchés de la côte, vassaux de Romen. L\'empereur Aurèle y lève la dîme de guerre.']
     ]]
   ];
 
@@ -356,7 +362,8 @@
     10: rt => rt === 'radical' ? 'L\'hiver. La Direktorin reprend Trières.' : rt === 'reformateur' ? 'L\'hiver. Vahl gouverne Trières.' : 'L\'hiver au duché, sans nouvelles.',
     11: rt => rt === 'radical' ? 'De janvier au 5 avril. La Coalition marche sur Trières ; le duché se prépare contre Germie.' : 'De janvier à avril. L\'inspection de la Direktorin.',
     12: (rt, e) => rt === 'radical' ? 'Du 6 au 15 avril, la guerre contre Germie. Puis la paix' + (dr(e).vermhen ? ', et le 1er mai, Vermhen.' : '.') : 'D\'avril au 1er septembre : le sud, Reyon, la Ligue, la Diète.',
-    13: () => 'Du 14 juin au 1er octobre. Trières délivrée, l\'examen, Hohlstein, la foire.'
+    13: () => 'Du 14 juin au 1er octobre. Trières délivrée, l\'examen, Hohlstein, la foire.',
+    14: () => 'Du 3 novembre au 21 mars. La levée, le col, la lettre de l\'empereur, le dégel. Alexandra a dix-sept ans.'
   };
   const garder = l => typeof l === 'string' && l && !/^Tentatives|^Discipline \d|^À suivre|^Soupçons de la Direction/.test(l);
 
@@ -379,7 +386,7 @@
   function chronologie(e, o) {
     const E = o.echapper, n = chap(e), bc = e.bilansChapitres || {};
     let html = '<p class="cn-intro">Ce qui s\'est passé, chapitre par chapitre, dans ta partie.</p><dl class="cn-chrono">';
-    for (let i = 1; i <= Math.min(n, 13); i++) {
+    for (let i = 1; i <= Math.min(n, 14); i++) {
       const rt = o.route(e, i), sq = SQUELETTE[i] ? SQUELETTE[i](rt, e) : '';
       const fini = i < n || !!bc[i];
       let lignes = fini ? (bc[i] || bilanStable(e, i)).filter(garder) : [];
@@ -434,6 +441,9 @@
       if (d.lichtMort12) add(12, 'Licht Stein', 'Devant Reyon, à côté de son char.');
     }
     if (c && c.brecySort === 'juge') add(13, 'Le sire de Brécy', 'Décapité à la foire.');
+    const k14 = d.c14;
+    if (k14 && c && c.brecySort === 'trieres') add(14, 'Le sire de Brécy', 'Une « pneumonie », à Trières, le 19 janvier.');
+    if (k14 && k14.canal === 'refus') add(14, 'Le baron de Cuzac', 'Retrouvé dans son puits.');
 
     // les morts qu'on compte
     const C = []; // [chapitre, texte]

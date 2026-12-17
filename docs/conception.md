@@ -684,6 +684,47 @@ Le cas du duché (sans Vermhen) est traité partout : « le royaume » ou « le 
 - des personnages : Berthe, le sire de Brécy, Jeanne Aubry, le commandant du camp, l'observatrice du ballon, le contremaître ;
 - des faits : les chiffres de Brandt, le toluène tiré du pétrole de Vermillon, les 38 collaborateurs.
 
+## Chapitre XIV (actes 66 à 72) : La Frontière (route radicale)
+
+Demande de Keogo (sujets adoptés) : la levée pour la prochaine guerre, le col de la frontière, l'offre de Romen à Alexandra, le canal de Brécy, les vassaux de Romen. Plus d'échanges avec les gens du duché, au sens social. Les avis des personnages vivants sur ce que sont devenus le continent, le pays et Alexandra, sans forcer. La nostalgie d'Alexandra avec sa tutrice. L'avancement du royaume. Pas d'incident en mars : le chapitre finit à plat. Licht ne vient pas à Argoos comme officier.
+
+De novembre à mars. Alexandra a 17 ans en janvier (âge 16 jusqu'à `c14r_diner`, 17 ensuite). La jauge Colonie reste figée à 100. Trois compteurs dans `drapeaux.c14` :
+- `eva` (repris de `c13.eva`) ;
+- `pays` (+2 vitrine, 0 correct, −2 fragile au départ) ;
+- `romen` (+1 si `c13.fuite > 2`).
+
+**Les scènes.**
+1. `c14r_radio`, 3 novembre. La Direktorin demande 500 hommes, 800 si Vermhen, +300 si Reyon est tenu, pour le 1er décembre. Réponses : obéir, en deux fois (si `eva ≥ 3`), ou contre 150 fusils.
+2. `c14r_conseil`. Le capitaine, le trésorier, Karl et le vieux Duc donnent leur avis. Choix du mode : volontaires, tirage au sort, ou les suspects d'abord.
+3. `c14r_depart`, 24 novembre. Les familles à la grille. Clovis, quinze ans, veut partir.
+4. La tournée de décembre :
+   - la route ;
+   - le bailli de Malbec et la vache de Marthe Viel (le meilleur catel) ;
+   - l'école ;
+   - l'auberge, avec les avis du marchand et du vieillard, et le budget de l'hiver : greniers, dispensaire ou route ;
+   - le dîner avec la duchesse mère sur le mariage, puis la cuisine avec la nourrice.
+5. `c14r_col`, janvier. Une tour de Romen à trois kilomètres en deçà de la borne. Severan. Quatre réponses : ultimatum, échange contre le péage du sel, commission d'arpenteurs, ou mensonge dans le rapport.
+6. `c14r_anniversaire`, 23 janvier. Les cadeaux, le cahier bleu de ses neuf ans, la leçon de géographie au tableau, les souvenirs. La lettre de l'empereur arrive par le canal du sel. Alexandra la montre si sa confiance est d'au moins 50 (jauge Alexandra, +8 si elle appelle Adel par son nom, +5 pour le ballon sans mensonge, −3 si Adel a soufflé le jugement de la vache). Sinon, la nourrice en parle, et Adel peut demander, forcer le tiroir ou prévenir Trières. Destin de la lettre : la Direktorin, brûlée, réponse en latin, ou ignorée.
+7. `c14r_canal`, février. La suite de Brécy selon `c13.brecySort` :
+   - retourné : piège ou canal pour Alexandra seule ;
+   - jugé : la veuve, et le partage des terres ;
+   - livré : il meurt le 19 janvier, et Varonne et Cuzac sont dénoncés ;
+   - enfui : le conseil « Vermhen libre » à Romen.
+8. `c14r_nord` et `c14r_aumont`, 24 et 25 février. 640 réfugiés des duchés vassaux de Romen fuient la dîme de guerre. Le secrétaire du duc d'Aumont demande une promesse.
+9. `c14r_degel`, `c14r_remparts` et `c14r_radio_fin`, mars. Les lettres de la levée, la deuxième moitié qui part le 15 (si en deux fois), Karl et le capitaine sur le chemin de ronde, le bilan de l'hiver, Alexandra et le cahier bleu. Verdict : T = eva + pays − romen, −4 si la Direktorin lisait le canal (`evaSait`) et n'a pas eu la lettre. `fin14` vaut `solide` (≥ 6), `tendu` (1 à 5) ou `fissure` (≤ 0). Le mensonge au col baisse le verdict d'un cran.
+
+**Décors nouveaux.** `col-hiver` (la frontière de Romen sous la neige, avec la tour de rondins) et `remparts-degel` (le chemin de ronde en mars), tous deux animés.
+
+**Inventions à valider :**
+- la Haute-Marche (principauté du col annexée il y a quatre ans) ;
+- Morvaux / Morwald ;
+- l'empereur Aurèle et son petit-fils Marcian ;
+- les duchés d'Aumont, de Lisle et de Courtenay ;
+- les barons de Varonne et de Cuzac ;
+- le seigneur de Fresnes ;
+- Marthe Viel ;
+- le chien Bismarck du lieutenant du col.
+
 ## Relecture de cohérence des chapitres XI à XIII (v13.1)
 
 Keogo a signalé des incohérences majeures dans les trois derniers chapitres. Décisions de canon prises pendant la relecture (à valider) :

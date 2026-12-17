@@ -133,6 +133,14 @@
     roiCalden:  { perso: 'noble-homme', variante: 2, nom: 'Le roi de Calden' },
     brecy:      { perso: 'noble-homme', variante: 1, nom: 'Le sire de Brécy' },
     refugie:    { perso: 'paysan', variante: 1, nom: 'Un homme d\'Ostrelle' },
-    contremaitre: { perso: 'soldat-colonie', variante: 0, nom: 'Le contremaître' }
+    contremaitre: { perso: 'soldat-colonie', variante: 0, nom: 'Le contremaître' },
+
+    // chapitre XIV (figurants)
+    haller:     { perso: 'officier-colonie', variante: 1, nom: 'Fräulein Haller' },
+    greffier:   { perso: 'officier-colonie', variante: 0, nom: 'Le greffier' },
+    bailli:     { perso: 'noble-homme', variante: 0, nom: 'Le bailli de Malbec' },
+    dameBrecy:  { perso: 'noble-femme', variante: 3, nom: 'La dame de Brécy' },
+    envoyeNord: { perso: 'noble-homme', variante: 2, nom: 'Le secrétaire du duc d\'Aumont' },
+    refugieNord: { perso: 'paysan', variante: 1, nom: 'Un homme d\'Aumont' }
   };
 })();
