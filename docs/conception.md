@@ -603,6 +603,100 @@ Au début du chapitre, les soupçons sont ramenés entre 40 et 55. À 100, le co
    - **Résultat partiel** : la cour martiale se réunira en avril.
    - **Effondrement** : échec, Vahl et Adel sont fusillés.
 
+## Chapitres XIII à XV et épilogue : la guerre de défense (route réformatrice, v15.9)
+
+Consigne de Keogo : une route à part, plus difficile, qui met le pilote en avant. Adel ne devient pas gouverneure et Alexandra ne devient pas reine. Une guerre vient quand même, mais c'est une guerre pour défendre la Colonie, pas pour conquérir le continent. La Direktorin n'est pas là, et la Colonie tourne beaucoup moins bien sans elle. Il y a deux fins : un échec, où l'on devine que la Direktorin arrive pour purger et réparer, ou une réussite partielle suivie des réformes des réformateurs.
+
+**Pourquoi la Direktorin n'est pas là.** Berlin la garde pendant l'hiver. Vahl a fait passer par le portail d'octobre le convoi le plus lourd de l'histoire de la Colonie : 212 tonnes, avec des livres, des tracteurs, et un avion au lieu d'une compagnie de chars. Le capitaine Rehberg tient le registre de la tour. Il avait noté que le portail s'ouvre plus tôt quand on y fait passer moins de choses, et donc plus tard quand on en fait passer plus. Le 9 avril, le miroir reste éteint. Il ne s'ouvre que le 19 juillet.
+
+**Pourquoi la Colonie fonctionne moins bien.**
+- Les décisions se prennent en comité.
+- Des soldats désertent : 32 hommes veulent rentrer.
+- Les radicaux libérés se mutinent au dépôt nord.
+- Vahl est blessé et commande depuis un lit.
+- La jauge Colonie est cachée et figée (`drapeaux.colonieCachee`). Ce qui compte se trouve dans `drapeaux.rf` :
+  - `def` : ce qui tient vraiment ;
+  - `ligue` : la Ligue de l'Est et la levée d'Alexandra ;
+  - `moral` : le moral des soldats allemands ;
+  - `vols` : les sorties du 109, 14 au départ, l'essence d'aviation ne se fabrique pas ici ;
+  - `mun` : les semaines de munitions ;
+  - `ennemi` : la coalition.
+- La coalition grossit d'elle-même : +3 quand elle entre en Argoos (chapitre XIV), +5 quand les légions de Marcian sont devant Trières (chapitre XV).
+
+**Brauer, le pilote, est au centre de la route.**
+- Il arrive avec le convoi d'octobre. C'est Vahl qui l'a choisi, à la place des chars.
+- Ses observations passent par son carnet de vol, en chiffres : il compte les tentes, les fours et les chevaux. Vahl en épingle les pages au mur.
+- Il fait un tonneau au-dessus du château pour les dix-sept ans d'Alexandra, et joue du Schubert à Noël.
+- Il est abattu le 3 mai. On peut aller le chercher avec des bœufs et l'aide d'une fermière. Alexandra peut envoyer ses cavaliers. Ou on le laisse, et il finit prisonnier de Ferrand, dans une cage.
+- Son dernier vol, la nuit du 16 juin, consiste à lâcher des bombes sur la cible ou à survoler la ville. Il peut en mourir.
+- L'épilogue finit sur lui : au lac de la Sorne, l'avion de Brauer passe au-dessus d'Adel et d'Alexandra. S'il est mort, c'est un avion de bois, que le fils du meunier fait voler.
+
+**Les chapitres.**
+- **XIII, La Saison morte (actes 58 à 63)** :
+  - le convoi d'octobre et la lettre de la Direktorin ;
+  - la base du 109, et le sort des 312 radicaux détenus ;
+  - le premier vol ;
+  - le Légat Romen offre une couronne à Alexandra, et elle refuse si elle te fait confiance ;
+  - Noël ;
+  - l'ultimatum de Castel-Aure : partir avant le 1er mars.
+- **XIV, Le Portail éteint (actes 65 à 71)** :
+  - le plan de Kessler ;
+  - le gué de la Sorne avec la Ligue ;
+  - la garnison qui veut partir ;
+  - le 9 avril, le portail ne s'ouvre pas. Vahl dit à la radio que c'est sa faute, et Adel choisit de dire la vérité aux hommes ou de mentir ;
+  - le siège du gisement, avec les puits minés ou défendus. Licht sort son char ;
+  - Brauer est abattu ;
+  - l'appel de Vahl.
+- **XV, Les Murs de Trières (actes 73 à 79)** :
+  - la colonne de secours, et la route par le canal, les collines ou les bergers ;
+  - la cible de la nuit du 16 juin : la mine de Romen, Marcian, ou le camp de Ferrand, où Brauer est en cage ;
+  - le flanc gauche, avec un choix minuté ;
+  - juillet ;
+  - le portail.
+
+**Le compte.** `score = def + moral + ligue/2 − ennemi + bonus`, plus le modificateur de la cible et des munitions. Le seuil est 7.
+- Licht meurt sous `SEUIL − 3`.
+- Si Brauer a lâché ses bombes, il meurt sous `SEUIL − 1`.
+- Au chapitre XIV, le gisement tient si le score de siège atteint 5.
+- Sur 500 parties au hasard :
+  - environ 57 % de réussites partielles ;
+  - le gisement tient deux fois sur trois ;
+  - Licht meurt dans une partie sur quatre ;
+  - Brauer meurt dans 3 % des parties.
+
+**Les deux fins.**
+- **Réussite partielle** :
+  - le traité de Trières : le col, la Ligue, ou l'huile ;
+  - une commission de Berlin ;
+  - deux réformes à choisir parmi les auxiliaires, les écoles, les terres, le conseil et l'amnistie ;
+  - l'avenir d'Adel : le sud, l'inspection des écoles (elle rend l'uniforme et n'apparaît plus en portrait), ou Hambourg ;
+  - l'épilogue « À l'essai » : la Direktorin passe trois jours en octobre et laisse une lettre. La dernière phrase de l'épilogue : « Elle a dit : dans un an. Ça fait un an. Elle n'est pas revenue. »
+- **Échec** :
+  - la mine saute et la ville basse tombe ;
+  - le 19 juillet, le portail s'ouvre sur des chars, et une silhouette en casquette demande : « Qui commande ici ? » On ne la nomme pas ;
+  - Vahl est fusillé le 21 juillet, assis sur une chaise ;
+  - le dernier tableau : on frappe à cinq heures du matin, et Adel met sa casquette.
+  - le bilan finit par : « La Colonie est sauvée. Ce n'est pas vous qui l'avez sauvée. »
+
+**Parallèles avec la route radicale.**
+- Romen offre une couronne à Alexandra, qui la refuse.
+- Le père retrouve Adel au portail.
+- Le carnet du commissaire.
+- La coalition se forme ici parce que la Colonie est faible, et non parce qu'elle terrorise.
+
+**Le reste.**
+- Neuf décors animés neufs :
+  - `pre-vermillon`, `ciel-vol`, `portail-eteint`, `vermillon-siege`, `champ-avion` ;
+  - `trieres-siege`, `portail-purge`, `trieres-paix`, `lac-avion`.
+- Le carnet :
+  - une fiche Brauer ;
+  - Vahl, Licht et Brauer au mémorial ;
+  - les pertes de la guerre de défense ;
+  - quatre entrées de lexique réservées à la route réformatrice ;
+  - les entrées radicales des chapitres XIV et XV masquées.
+- La chronologie et la carte suivent la route.
+- Les nouveaux lieux ont leur musique et leur ambiance sonore.
+
 ## Chapitre XIII (actes 58 à 65) : Le Triomphe (route radicale)
 
 Demande de Keogo : un chapitre en deux grandes phases. D'abord les célébrations et la nouvelle Colonie, avec une Direktorin très dure. Ensuite la modernisation du royaume d'Alexandra. Alexandra porte une couronne si elle est reine (tenue `reine`, variante 3 du portrait), sinon sa tenue de guerre de duchesse.
@@ -878,6 +972,8 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - sur la route, les réfugiés morts dans les fossés qu'on n'enterre pas, les puits comblés, la section qui boit à un ruisseau et perd onze hommes sur vingt-deux ;
   - devant Romen, Brenner compte entre 800 et 1 200 morts par jour dans la ville, puis les charrettes qui n'atteignent plus les carrières ;
   - le 6 octobre, Romen fait sortir trois ou quatre cents malades par une poterne et referme derrière eux.
+
+**La route réformatrice jusqu'au bout (v15.9).** Les chapitres XIII à XV et l'épilogue de la route réformatrice, décrits plus haut dans « Chapitres XIII à XV et épilogue : la guerre de défense ». Le chapitre XII réformateur mène maintenant à `c13f_debut` au lieu de finir le jeu.
 
 **Ludovic est un homme du pays (v15.8).** C'est un conscrit de Valdris, une principauté rasée, devenu l'ordonnance de Karl : un collabo. Sa femme et ses enfants sont gardés dans un camp de relogement de la Colonie « tant qu'il sert fidèlement » (chapitre IV). Ce qui le contredisait est corrigé :
 - chapitre VIII : son fils n'est plus « à Brême », il est au camp ;

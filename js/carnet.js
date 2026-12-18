@@ -185,6 +185,24 @@
       notes.push('Reyon se soulève contre la double taxe de guerre de Ferrand. En juin, son armée est devant la ville.');
       if (f.fin12f === 'victoire') notes.push('Le 1er septembre : la région du sud est tenue, comme Berlin le voulait.');
     }
+    // route réformatrice, chapitres XIII à XV : la guerre de défense, sans la Direktorin
+    if (rt === 'reformateur' && ch >= 13 && f.rf) {
+      const r = f.rf;
+      if (ch === 13) notes.push('Romen prépare une route et des camps au nord du col. L\'ultimatum de Castel-Aure : Romen, Germie, Calden, Ostrelle et Valdris.');
+      m('col', 'col', r.ultimatum === 'ceder' || r.paix === 'col' ? 'le col (Romen)' : 'le col de la frontière');
+      if (ch >= 14) {
+        ['calden', 'ostrelle', 'valdris'].forEach(k => { suzerain[k] = 'coalition'; });
+        marques.push({ x: 120, y: 104, type: 'siege', nom: 'Trières' });
+        notes.push('La coalition marche sur Trières. Le 9 avril, le portail ne s\'ouvre pas.');
+        if (r.gisement === 'perdu') { suzerain.vermillon = 'germie'; notes.push('Ferrand tient le gisement de Vermillon.'); }
+        if (r.gisement === 'brule') notes.push('Six puits du gisement brûlent.');
+        notes.push(r.gueTenu ? 'La Ligue a tenu le gué de la Sorne.' : 'Ferrand a brûlé trois bourgs de la Ligue.');
+      }
+      if (ch >= 15) {
+        if (f.fin15f === 'echec') notes.push('La ville basse de Trières est tombée. Le 19 juillet, la Direktorin passe le portail avec ses chars.');
+        else if (f.fin15f === 'partiel') { ['calden', 'ostrelle', 'valdris'].forEach(k => { delete suzerain[k]; }); notes.push('Romen a levé le siège de Trières. Le traité est signé le 9 juillet. Le portail s\'ouvre le 19.'); }
+      }
+    }
     return { proprio, suzerain, marques, notes, noms, route: rt };
   };
 
@@ -298,7 +316,7 @@
 
   const titreChapitre = (e, ch) => {
     const rt = route(e, ch);
-    const id = ch === 12 && rt === 'reformateur' ? 'c12f_debut' : Object.keys(LC.scenes).find(k => LC.scenes[k].debutChapitre === ch && !/^c12f/.test(k));
+    const id = ch >= 12 && ch <= 15 && rt === 'reformateur' ? 'c' + ch + 'f_debut' : Object.keys(LC.scenes).find(k => LC.scenes[k].debutChapitre === ch && !/^c1[2-5]f_/.test(k));
     const s = id && LC.scenes[id];
     return 'Chapitre ' + ROMAINS[ch] + (s && s.carte ? ' · ' + s.carte[1] : '');
   };

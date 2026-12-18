@@ -120,7 +120,7 @@
   /* ---------- jauges ---------- */
   function dessinerJauges() {
     const j = LC.etat.jauges;
-    $('jauges').innerHTML = LC.JAUGES.filter(k => !(k === 'soupcons' && LC.etat.drapeaux.colonieFigee)).map(k => {
+    $('jauges').innerHTML = LC.JAUGES.filter(k => !(k === 'soupcons' && LC.etat.drapeaux.colonieFigee) && !(k === 'colonie' && LC.etat.drapeaux.colonieCachee)).map(k => {
       const danger = k === 'soupcons' ? j[k] >= 75 : j[k] <= 20;
       return `<div class="jauge ${k}${danger ? ' danger' : ''}" data-j="${k}">${NOMS_JAUGES[k]}<b><i style="width:${j[k]}%"></i></b></div>`;
     }).join('');
@@ -296,7 +296,7 @@
     const look = R.texte(s.tenue) || 'infiltree';
     if (!etatEcran.adelAnim || look !== etatEcran.adelLook) { etatEcran.adelLook = look; relancerAdel(); }
     else etatEcran.adelAnim.expression(etatEcran.adelExpr);
-    poserAdel(s.adel !== false);
+    poserAdel(R.texte(s.adel) !== false);
     (s.presents || []).forEach(p => { const [q, e] = p.split(':'); ajouterPerso(q, e); });
     const nomLieu = R.texte(s.nomLieu) || '';
     $('lieu-acte').textContent = [s.acte ? 'Acte ' + s.acte : '', nomLieu].filter(Boolean).join(' · ');

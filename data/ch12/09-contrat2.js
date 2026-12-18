@@ -288,6 +288,6 @@
       ECHEC("La Ligue s'est effondrée", ["Elle arrive le 14 septembre, avec quatre cents hommes cette fois, et deux chars.", "Vahl est fusillé le lendemain, contre le mur du manège. L'Oberleutnant Stein, le même jour, à midi. Le commissaire a lu leurs deux dossiers avant, à voix haute.", "La Direktorin Achenhaus prend Trières en main. Elle passe la Sarre au printemps suivant. Personne ne lui a demandé sa parole."])
     ]),
     SORT("vahl"),
-    FIN()
+    FIN("c13f_debut")
   ]);
 })();

@@ -132,9 +132,11 @@
           { gouverneur: 'Tu lui as dit que tu servais le Gouverneur.', ecoute: 'Tu l\'as écouté.', denonce: 'Tu l\'as menacé de le dénoncer à Karl.' }[d.penchantVahl] || '',
           d.camp === 'reformateurs' && chap(e) >= 10 ? 'Gouverneur de Trières depuis l\'insurrection. Berlin a dit oui.' : '',
           d.fin11 === 'reformateurs' ? 'Une cour martiale suivra la conquête : il comparaîtra le premier.' : '',
-          d.fin12f === 'victoire' ? 'La cour martiale est ajournée.' : d.fin12f === 'partiel' ? 'La cour martiale se réunira en avril.' : ''
+          d.fin12f === 'victoire' ? 'La cour martiale est ajournée.' : d.fin12f === 'partiel' ? 'La cour martiale se réunira en avril.' : '',
+          d.rf && chap(e) >= 14 ? 'Le portail ne s\'est pas ouvert le 9 avril. À la radio, il a dit que c\'était sa faute.' : '',
+          d.rf && d.fin15f === 'partiel' ? 'Il a tenu Trières jusqu\'au 19 juillet, depuis un lit.' : ''
         ]); },
-      mort: e => dr(e).fin10 === 'eva' ? ({ eva: 'Exécuté par la Direktorin elle-même.', adel: 'Exécuté par toi. Il t\'a demandé de bien viser.', alexandra: 'Exécuté par Alexandra.' }[dr(e).vahlTireur] || 'Exécuté.') : '' },
+      mort: e => dr(e).vahlFusille15 ? 'Fusillé contre le mur du manège, le 21 juillet. On l\'a porté sur une chaise.' : dr(e).fin10 === 'eva' ? ({ eva: 'Exécuté par la Direktorin elle-même.', adel: 'Exécuté par toi. Il t\'a demandé de bien viser.', alexandra: 'Exécuté par Alexandra.' }[dr(e).vahlTireur] || 'Exécuté.') : '' },
     { g: 'colonie', des: 8, si: e => chap(e) >= 9 || dr(e).confidence === 'eva', nom: 'La Direktorin Achenhaus', role: 'directrice générale de la Gestapo',
       texte: e => { const d = dr(e), rt = LC.carnet.route(e), c = c13(e);
         return phrases([
@@ -155,6 +157,20 @@
           rt === 'radical' && chap(e) >= 10 ? 'Prisonnière après la reprise de Trières. Emmenée avec les autres. Tu ne l\'as pas revue.' : '',
           rt === 'reformateur' && dr(e).brandtFusille ? 'Elle a fait fusiller le major Brandt, sur ton silence.' : ''
         ]); } },
+    { g: 'colonie', des: 13, si: e => !!(dr(e).rf || dr(e).c15), nom: 'Leutnant Brauer', role: 'pilote du 109',
+      texte: e => { const d = dr(e), r = d.rf;
+        return phrases([
+          'Vingt-quatre ans. Petit, sec, des mains de pianiste, les pommettes brûlées par le vent. Il parle peu, et en chiffres.',
+          r ? 'Venu par le convoi d\'octobre, avec son avion en caisses. Vahl l\'a choisi à la place d\'une compagnie de chars.' : '',
+          r && r.base ? (r.base === 'trieres' ? 'Basé à Trières, sur le terrain de la plaine.' : 'Basé à Vermillon, sur le pré sous le château.') : '',
+          r ? 'Il a fait un tonneau au-dessus du château pour les dix-sept ans d\'Alexandra. À Noël, il a joué du Schubert sur l\'épinette.' : '',
+          r && r.brauer && r.brauer !== 'vivant' && r.brauer !== 'mort' ? 'Abattu le 3 mai au-dessus de la Sorne.' : '',
+          r && r.brauer === 'prisonnier' ? 'Prisonnier de Ferrand, exposé dans une cage devant sa tente.' + (d.fin15f === 'partiel' ? ' Rendu après le traité.' : '') : '',
+          r && r.brauer === 'libere' ? 'Prisonnier de Ferrand, sorti de sa cage la nuit du 16 juin.' : '',
+          r && r.brauer === 'blesse' && r.dernierVol === 'bombes' ? 'La nuit du 16 juin, il s\'est posé sur le ventre dans un champ de seigle, une jambe cassée. On l\'a retrouvé assis sur l\'aile, en train d\'écrire son carnet.' : '',
+          r && r.avion !== 'perdu' && r.brauer !== 'mort' && r.brauer !== 'prisonnier' && r.vols != null ? `Essence restante : ${r.vols} sortie${r.vols > 1 ? 's' : ''}.` : ''
+        ]); },
+      mort: e => dr(e).brauerMort ? 'Tombé dans un bois au sud de Trières, la nuit du 16 juin. On a retrouvé l\'avion trois jours plus tard, à l\'envers. Son carnet était à jour.' : '' },
     { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', nom: 'Hauptmann Reinhold Fiedler', role: 'Administration civile',
       texte: 'Trente-cinq ans, une alliance, des lunettes de lecture. Il est venu à Vermillon avec le plan des chantiers de la route. Sur la caisse qui lui sert de bureau, la photo d\'une femme et de deux enfants.',
       mort: e => dr(e).camp === 'reformateurs' ? 'Tué à la station radio, le premier matin, par les hommes du Gouverneur. Sa femme et ses enfants devaient passer le portail en décembre.' : '' },
@@ -197,6 +213,8 @@
         ]); },
       mort: e => { const d = dr(e);
         if (d.lichtMort12) return LC.carnet.route(e) === 'reformateur' ? 'Mort devant Reyon, à côté de son char.' : 'Mort dans son char, au milieu du pré, pendant la guerre contre Germie.';
+        if (d.lichtMort14) return 'Mort au gisement de Vermillon, la nuit du 26 avril, en sortant son char.';
+        if (d.lichtMort15) return 'Mort devant Trières, la nuit du 16 juin.';
         if (d.lichtMort) return { entrepot: 'Mort dans l\'entrepôt de l\'intendance, en courant pour vous.', egouts: 'Mort dans la galerie 9, en retenant le lance-flammes.', char: 'Mort dans son char, la trappe fermée, comme il l\'avait promis.' }[d.lichtMortOu] || 'Mort pendant l\'insurrection.';
         return ''; } },
     { g: 'tiens', des: 5, nom: 'Ton père', role: 'de l\'autre côté du portail',
@@ -315,6 +333,10 @@
       ['Zahlmeister', 15, 'Payeur. Heyn, de Stettin, vendu à Romen pour trois cent douze sous d\'or.'],
       ['Meldebeutel', 15, 'Le sac lesté, à banderole, que le pilote lâche au-dessus d\'un camp pour y déposer un message.'],
       ['Le 109', 15, 'Le seul avion du continent. Un Messerschmitt, un pilote, le Leutnant Brauer, et de l\'essence pour une sortie par jour. Les Targaiens l\'appellent le dragon.'],
+      ['Le 109 (Vermillon)', 13, 'Le seul avion du continent : un Messerschmitt, venu par le convoi d\'octobre à la place d\'une compagnie de chars, parce que Vahl l\'a demandé. Un pilote, le Leutnant Brauer. L\'essence d\'aviation ne se fabrique pas ici : chaque sortie est comptée.'],
+      ['Le carnet de vol', 13, 'Le cahier de Brauer : la durée, la cible, ce qu\'il a vu, en chiffres. Il compte les tentes, les fours et les chevaux. Vahl en épingle les pages au mur.'],
+      ['La saison morte', 13, 'D\'octobre à avril, entre deux ouvertures du portail. Pas de renforts, pas de courrier, pas de Direktorin. Ce que la Colonie vaut seule.'],
+      ['L\'ultimatum de Castel-Aure', 13, 'Les princes d\'Argoos, réunis sous l\'empereur Aurèle, donnent à la Colonie jusqu\'au 1er mars pour repasser le miroir, avec ses armes, ses biens et ses gens. Ils ne veulent pas conquérir la Colonie. Ils veulent qu\'elle parte.'],
       ['Le registre des foyers', 15, 'Les noms des soldats de métier des pays alliés, et ceux de leurs familles, tenus par les fonctionnaires de la Colonie pendant la guerre.'],
       ['Hohlstein', 13, 'Le camp, à quatorze kilomètres au sud-ouest de Trières. Les sujets de la Coalition y vont, femmes et enfants compris.']
     ]],
@@ -353,7 +375,8 @@
       const vus = mots.filter(([m, des]) => {
         if (n < des) return false;
         if (m === 'La Direction de la Colonie' || m === 'Hohlstein' || m === 'La Coalition' || m === 'Calden, Ostrelle, Valdris') return rt === 'radical';
-        if (m === 'La Ligue') return rt === 'reformateur';
+        if (m === 'La Ligue' || /^Le 109 \(|^La saison morte|^L'ultimatum de Castel-Aure|^Le carnet de vol/.test(m)) return rt === 'reformateur';
+        if (['Les bataillons d\'Argoos', 'Zahlmeister', 'Le 109', 'Le registre des foyers', 'Haut-Targ', 'Le défilé du Loup', 'La plaine des Bornes'].includes(m)) return rt === 'radical';
         if (m === 'Vermhen') return !!dr(e).vermhen;
         return true;
       });
@@ -379,9 +402,9 @@
     10: rt => rt === 'radical' ? 'L\'hiver. La Direktorin reprend Trières.' : rt === 'reformateur' ? 'L\'hiver. Vahl gouverne Trières.' : 'L\'hiver au duché, sans nouvelles.',
     11: rt => rt === 'radical' ? 'De janvier au 5 avril. La Coalition marche sur Trières ; le duché se prépare contre Germie.' : 'De janvier à avril. L\'inspection de la Direktorin.',
     12: (rt, e) => rt === 'radical' ? 'Du 6 au 15 avril, la guerre contre Germie. Puis la paix' + (dr(e).vermhen ? ', et le 1er mai, Vermhen.' : '.') : 'D\'avril au 1er septembre : le sud, Reyon, la Ligue, la Diète.',
-    13: () => 'Du 14 juin au 1er octobre. Trières délivrée, l\'examen, Hohlstein, la foire.',
-    14: () => 'Du 3 novembre au 21 mars. La levée, le col, la lettre de l\'empereur, le dégel. Alexandra a dix-sept ans.',
-    15: () => 'Du 2 avril au 2 décembre. La guerre ouverte : les Targaiens, Germie, Romen. Puis le partage, et le départ de la Direktorin.'
+    13: rt => rt === 'reformateur' ? 'D\'octobre à février. Le convoi d\'octobre, le Leutnant Brauer, l\'offre de Romen à Alexandra, l\'ultimatum de Castel-Aure. Alexandra a dix-sept ans.' : 'Du 14 juin au 1er octobre. Trières délivrée, l\'examen, Hohlstein, la foire.',
+    14: rt => rt === 'reformateur' ? 'De mars à mai. La coalition entre en Argoos ; le portail ne s\'ouvre pas le 9 avril ; le siège du gisement ; Brauer abattu.' : 'Du 3 novembre au 21 mars. La levée, le col, la lettre de l\'empereur, le dégel. Alexandra a dix-sept ans.',
+    15: rt => rt === 'reformateur' ? 'Juin et juillet. La colonne du sud monte à Trières. La nuit du 16 juin. Le portail du 19 juillet.' : 'Du 2 avril au 2 décembre. La guerre ouverte : les Targaiens, Germie, Romen. Puis le partage, et le départ de la Direktorin.'
   };
   const garder = l => typeof l === 'string' && l && !/^Tentatives|^Discipline \d|^À suivre|^Soupçons de la Direction/.test(l);
 
@@ -431,7 +454,7 @@
     if (d.malvernMort) add(6, 'Le comte de Malvern', 'Le massacre du conseil.');
     if (d.adelLaisse) add(7, 'Claude von Bergmann, duc de Vermillon', 'Le siège.');
     if ((n >= 10 || d.fin9) && rt !== 'medieval') add(9, 'Le Gouverneur', 'À la radio, le premier jour, sept heures quatorze.');
-    if (d.lichtMort && !d.lichtMort12) add(9, 'Licht Stein', { entrepot: 'L\'entrepôt de l\'intendance.', egouts: 'La galerie 9.', char: 'Dans son char, la trappe fermée.' }[d.lichtMortOu] || 'L\'insurrection.');
+    if (d.lichtMort && !d.lichtMort12 && !d.lichtMort14 && !d.lichtMort15) add(9, 'Licht Stein', { entrepot: 'L\'entrepôt de l\'intendance.', egouts: 'La galerie 9.', char: 'Dans son char, la trappe fermée.' }[d.lichtMortOu] || 'L\'insurrection.');
     if (d.camp === 'reformateurs' && (d.karlFin || n >= 10)) add(9, 'Karl Strategger', 'Le parc des blindés.');
     if (d.camp === 'reformateurs' && (n >= 10 || d.fin9)) add(9, 'Hauptmann Fiedler', 'La station radio, le premier matin.');
     if (d.brandtFusille) add(9, 'Le major Brandt', 'Contre les sacs de sable, après sa reddition.');
@@ -468,6 +491,13 @@
       (k15.morts || []).forEach(nom => add(15, nom, ou[nom] || 'La guerre contre la seconde Coalition.'));
     }
 
+    const rf = d.rf;
+    if (rf) {
+      if (d.lichtMort14) add(14, 'Licht Stein', 'Le gisement, la nuit du 26 avril.');
+      if (d.lichtMort15) add(15, 'Licht Stein', 'Devant Trières, la nuit du 16 juin.');
+      if (d.brauerMort) add(15, 'Leutnant Brauer', 'Un bois au sud de Trières, l\'avion à l\'envers.');
+      if (d.vahlFusille15) add(15, 'Oberst Vahl', 'Fusillé contre le mur du manège, le 21 juillet, assis sur une chaise.');
+    }
     // les morts qu'on compte
     const C = []; // [chapitre, texte]
     const cpt = (ch, t) => { if (ch <= n) C.push([ch, t]); };
@@ -485,6 +515,7 @@
       if (c.evasion === 'alexandra' && c.garcon) cpt(13, 'Deux garçons d\'Ostrelle pendus à l\'appel, à Hohlstein. Alexandra a obtenu le plus jeune.');
       cpt(13, 'Hohlstein : quatorze morts par jour, en moyenne.');
     }
+    if (rf && n >= 14) { const f = x => String(Math.round(x || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); cpt(n >= 15 ? 15 : 14, `La guerre de défense : ${f(rf.pertes)} morts allemands, ${f(rf.pertesL)} morts de la Ligue.`); }
     if (d.c15) { const f = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); cpt(15, `La guerre contre la seconde Coalition : ${f(d.c15.pertes)} morts allemands, ${f(d.c15.pertesA)} morts dans les troupes d'Argoos.`); }
     return { M, C };
   }
