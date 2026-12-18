@@ -51,7 +51,7 @@
 
   LC.scene("c15r_bornes", { acte: 82, titre: "La Plaine", lieu: "plaine-bataille", nomLieu: "La plaine des Bornes, le 2 octobre, six heures", tenue: "colonie", garde: "faible", presents: [], pointReprise: true, masque: true }, [
     N("À cinq heures cinquante, le Leutnant Brauer décolle de la piste improvisée derrière le camp, au phare, dans le noir. À six heures dix, il est au-dessus de la plaine, dans la première lumière. À six heures quatorze, sa voix arrive au poste de commandement, à travers les crachotements de la radio de bord."),
-    EFFET("avion"), EFFET("radio"),
+    EFFET("avion:loin"), EFFET("radio"),
     V("Le Leutnant Brauer, à la radio", "Hier ist Falke. Les légions sont au nord, sur la route, comme prévu. Six légions, en carrés, avec des pieux. Devant elles, des lignes de tireurs, des tubes, plusieurs milliers. Au centre, les coalisés, en masse. Au sud, rien sur les collines. Je répète, rien sur les collines."),
     V("Le Leutnant Brauer, à la radio", "Un point. Le lit de la rivière sèche, au centre, derrière les coalisés. Il y a des chevaux dedans. Beaucoup. Couchés. Ils les ont fait coucher. Deux mille, peut-être trois. Je ne vois pas les cavaliers, ils sont sous des bâches couleur de terre."),
     N("Au poste de commandement, la Direktorin écoute sans rien dire. Puis elle prend le téléphone de campagne."),
@@ -155,7 +155,7 @@
 
   LC.scene("c15r_bornes_fin", { acte: 82, lieu: "plaine-bataille", nomLieu: "La plaine des Bornes, l'après-midi du 2 octobre", tenue: "colonie", garde: "faible", presents: [], masque: true }, [
     N(e => "À midi, les légions du nord sont prises entre les chars et la Kampfgruppe. Elles se rendent par carrés entiers, en plantant leurs enseignes en terre. Les coalisés du centre fuient vers la ville blanche. Ils sont rattrapés par " + (targOk(e) ? "les cavaliers targaiens" : "les lances d'Ostrelle") + ", et par le 109, qui revient au-dessus d'eux trois fois dans l'après-midi."),
-    EFFET("avion"),
+    EFFET("avion:pique"),
     SI(e => K(e).aumontVient, [
       N(e => "À une heure, à l'aile droite des coalisés, quatre mille hommes se retournent. Ils plantent leurs lances en terre, la pointe en bas, et ils ôtent leurs casques. Leurs bannières portent trois tours d'argent sur fond bleu. Aumont. Le duc d'Aumont s'avance seul vers les lignes de l'armée du nord, à cheval, sans armes. Il demande " + reine(e) + " de " + pays(e) + "."),
       N("Les coalisés qui étaient à côté d'Aumont voient ça. Ils voient tout leur flanc droit changer de camp au milieu de la bataille. Ils cessent de se battre. Ils ne se rendent pas, ils ne fuient pas : ils cessent, simplement, et ils regardent autour d'eux comme des hommes qui se réveillent."),

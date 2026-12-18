@@ -810,6 +810,30 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - les Hoffmann sont reconnus sans photo ;
   - les cabines sont des téléphériques.
 
+**Pilote, texte qui défile, bruitages longs (v15.2).**
+- **Le Leutnant Brauer a son portrait** (`pilote`), au lieu d'un officier de la Colonie :
+  - casque de vol en cuir brun, avec coutures, écouteurs ronds et jugulaire défaite ;
+  - lunettes relevées sur le front ;
+  - le haut des pommettes brûlé par le vent ;
+  - combinaison couleur sable ouverte sur la chemise bleu-gris ;
+  - pattes de col jaunes et insigne de grade des tenues de vol (une aile, une barre) ;
+  - laryngophone desserré et cordon de l'écouteur ;
+  - variante tête nue, cheveux aplatis, avec la marque du casque sur le front ;
+  - il porte le masque à gaz dans les scènes masquées.
+- **Le texte trop long défile** :
+  - pendant la frappe, la bande glisse ligne par ligne ;
+  - une fois le texte écrit, un clic fait d'abord glisser la suite, puis passe à la ligne suivante ;
+  - la molette et les flèches haut/bas font défiler à la main ; tout en haut, la molette ouvre l'historique comme avant ;
+  - un fondu et « suite du texte ▼ » signalent ce qui reste à lire.
+- **Les bruitages durent le temps de ce qu'ils racontent** :
+  - le 109 s'entend venir, passe avec l'effet Doppler, vire et s'éloigne (13 s) ;
+  - `avion:pique` : il pique, tire avec ses deux mitrailleuses de capot, revient et repasse (16 s) ;
+  - `avion:bombe` : il lâche sa bombe au passage ; l'explosion, puis l'éboulement (14 s) ;
+  - `avion:loin` : un bourdonnement lointain (9 s) ;
+  - plus longs aussi : les chevaux au galop (5 s), les moteurs (6 s), les tirs lointains (7 s), le feu qui prend (5 s), l'alarme, le tonnerre, les pas ;
+  - l'explosion et l'obus ont un écho et des retombées ;
+  - « on entend le moteur » ne joue plus un bruit de camion quand c'est l'avion qui arrive.
+
 ## Relecture de cohérence des chapitres XI à XIII (v13.1)
 
 Keogo a signalé des incohérences majeures dans les trois derniers chapitres. Décisions de canon prises pendant la relecture (à valider) :

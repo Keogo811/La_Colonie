@@ -146,32 +146,62 @@
 
   /* ---------- texte ---------- */
   function vitesse() { return VITESSES[etatEcran.vitesse][1]; }
+  /* Un texte plus long que la bande défile : pendant la frappe, la bande glisse d'une ligne à chaque retour à la ligne ;
+     une fois le texte écrit, un clic fait d'abord glisser la suite avant de passer à la ligne suivante.
+     La molette et les flèches font défiler à la main. Un fondu en bas signale qu'il reste du texte. */
+  const texteEl = $('texte');
+  const resteEnBas = () => texteEl.scrollHeight - texteEl.clientHeight - texteEl.scrollTop > 3;
+  function majDefilement() {
+    const bas = resteEnBas(), haut = texteEl.scrollTop > 3;
+    texteEl.classList.toggle('plus-bas', bas); texteEl.classList.toggle('plus-haut', haut);
+    milieu.classList.toggle('texte-suite', bas && etatEcran.fini);
+  }
+  function suivreFrappe() {
+    const cible = texteEl.scrollHeight - texteEl.clientHeight;
+    if (cible > 0 && cible !== etatEcran.cibleDefil) { etatEcran.cibleDefil = cible; texteEl.scrollTo({ top: cible, behavior: 'smooth' }); }
+  }
+  function pageSuivante() {
+    const ligne = parseFloat(getComputedStyle(texteEl).lineHeight) || 36;
+    texteEl.scrollTo({ top: Math.min(texteEl.scrollHeight - texteEl.clientHeight, texteEl.scrollTop + Math.max(ligne, texteEl.clientHeight - ligne)), behavior: 'smooth' });
+  }
+  texteEl.addEventListener('scroll', majDefilement, { passive: true });
   function ecrire(texte) {
     clearInterval(etatEcran.frappe); clearTimeout(etatEcran.minuteurAuto);
-    const el = $('texte');
-    etatEcran.texteComplet = texte; etatEcran.fini = false;
+    const el = texteEl;
+    etatEcran.texteComplet = texte; etatEcran.fini = false; etatEcran.cibleDefil = 0;
     milieu.classList.remove('pret');
+    el.scrollTop = 0;
     const cps = etatEcran.rapide ? 0 : vitesse();
     if (!cps) return terminerTexte();
     let n = 0; el.textContent = '';
     const pas = Math.max(1, Math.round(cps / 60));
     etatEcran.frappe = setInterval(() => {
       n += pas; el.textContent = texte.slice(0, n);
+      suivreFrappe(); majDefilement();
       if (n >= texte.length) terminerTexte();
     }, 1000 / 60);
   }
   function terminerTexte() {
-    clearInterval(etatEcran.frappe);
-    $('texte').textContent = etatEcran.texteComplet;
+    const enFrappe = !etatEcran.fini && etatEcran.frappe;
+    clearInterval(etatEcran.frappe); etatEcran.frappe = null;
+    texteEl.textContent = etatEcran.texteComplet;
+    // texte sauté au clic : on garde la bande là où la frappe en était, pour ne pas faire relire le début
+    if (!enFrappe) texteEl.scrollTop = 0;
     etatEcran.fini = true;
     milieu.classList.add('pret');
+    majDefilement();
+    armerAuto();
+  }
+  function armerAuto() {
+    clearTimeout(etatEcran.minuteurAuto);
     if (etatEcran.rapide) etatEcran.minuteurAuto = setTimeout(avancer, 70);
-    else if (etatEcran.auto) etatEcran.minuteurAuto = setTimeout(avancer, 1300 + etatEcran.texteComplet.length * 38);
+    else if (etatEcran.auto) etatEcran.minuteurAuto = setTimeout(avancer, 1300 + etatEcran.texteComplet.length * 38 / (resteEnBas() ? 2 : 1));
   }
   function avancer() {
     if (R.attente !== 'ligne' || voileOuvert()) return;
     if (!etatEcran.fini) return terminerTexte();
     clearTimeout(etatEcran.minuteurAuto);
+    if (!etatEcran.rapide && resteEnBas()) { pageSuivante(); if (etatEcran.auto) etatEcran.minuteurAuto = setTimeout(avancer, 2600); return; }
     R.avancer();
   }
 
@@ -415,7 +445,7 @@
 
   ui.effet = function (nom, statique) {
     const [base, victime] = String(nom).split(':');
-    if (LC.son && !(statique || etatEcran.rapide)) LC.son.effet(base);
+    if (LC.son && !(statique || etatEcran.rapide)) LC.son.effet(nom);
     if (PERSISTANTS.includes(base)) return mort(base, statique || etatEcran.rapide, victime);
     if (etatEcran.rapide || statique) return;
     switch (nom) {
@@ -585,11 +615,17 @@
   /* ---------- entrées ---------- */
   milieu.addEventListener('click', avancer);
   haut.addEventListener('click', e => { if (!e.target.closest('#boutons')) avancer(); });
-  milieu.addEventListener('wheel', e => { if (e.deltaY < 0 && R.attente === 'ligne') ouvrir('historique'); });
+  // la molette fait défiler un texte trop long ; tout en haut du texte, elle ouvre l'historique comme avant
+  milieu.addEventListener('wheel', e => {
+    const defile = texteEl.scrollHeight > texteEl.clientHeight + 3;
+    if (defile && !texteEl.contains(e.target)) { texteEl.scrollBy({ top: e.deltaY }); e.preventDefault(); }
+    if (e.deltaY < 0 && R.attente === 'ligne' && texteEl.scrollTop <= 0) ouvrir('historique');
+  }, { passive: false });
   addEventListener('keydown', e => {
     if (e.key === 'Escape') { if (voiles.some(v => !$(v).hidden)) fermer(); else if ($('titre').hidden) ouvrir('menu'); return; }
     if (voileOuvert()) return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); avancer(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const ligne = parseFloat(getComputedStyle(texteEl).lineHeight) || 36; texteEl.scrollBy({ top: e.key === 'ArrowDown' ? ligne : -ligne, behavior: 'smooth' }); }
     else if (e.key === 'h' || e.key === 'H') ouvrir('historique');
     else if (e.key === 'f' || e.key === 'F') ouvrir('fiche');
     else if (e.key === 'c' || e.key === 'C') ouvrir('carnet');

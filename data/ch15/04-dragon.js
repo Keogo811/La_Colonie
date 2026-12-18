@@ -172,7 +172,7 @@
       N("Ils descendent en courant, en glissant, en tombant. Au pied du névé, les MG34 se mettent en batterie sur un replat. Les cavaliers targaiens arrivent du fond du cirque. Il fait encore nuit."),
       EFFET("rafale"),
       N("Ils tiennent le replat pendant quarante minutes. Les cavaliers chargent quatre fois. À la quatrième, les pots à feu arrivent jusqu'aux mitrailleuses. Puis, à cinq heures moins le quart, on entend le moteur."),
-      EFFET("avion"),
+      EFFET("avion:pique"),
       N("Brauer passe au-dessus du cirque à cinquante mètres, plein gaz, et tire avec ses deux mitrailleuses de capot dans les chevaux. Puis il revient, et il repasse. Les cavaliers ne chargent plus. Ils regardent en l'air."),
       EFFETS({ fn: et(perte(31), perteA(46), m(-1)) }),
       EFFETS({ fn: e => { K(e).neveBilan = "dur"; } })

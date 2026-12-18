@@ -100,7 +100,7 @@
       ] }
     ], { minuteur: 10 }),
     N("Le soir, Brauer passe au-dessus de la station de l'autre côté de la gorge et y lâche sa bombe de deux cent cinquante kilos. La roue, la station et quarante mètres d'aqueduc partent dans la gorge. En aval, à Romen, l'eau d'un quartier de la ville blanche s'arrête."),
-    EFFET("avion"), EFFET("explosion"),
+    EFFET("avion:bombe"),
     EFFETS({ fn: perte(14) }),
     EFFETS({ fn: mort("lieutenantCol", "Le lieutenant du poste du col") }),
     N("On enterre les quatorze hommes du poste derrière la maison de douane, dans la terre gelée du matin. Le chien suit le corps du lieutenant jusqu'à la fosse. Quand on la referme, il se couche dessus."),

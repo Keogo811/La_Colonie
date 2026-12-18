@@ -1200,6 +1200,145 @@
     finir(g, canvas);
   }
 
+  /* ================= LEUTNANT BRAUER, LE PILOTE DU BF 109 (chapitre XV) =================
+     Vingt-quatre ans, petit, sec. Visage étroit, brûlé par le vent sur le haut des pommettes, là où les lunettes
+     ne protègent pas. Casque de vol en cuir brun (Fliegerhaube d'été) : coutures, écouteurs ronds sur les oreilles,
+     jugulaire défaite qui pend, le cordon de l'écouteur qui descend sur la poitrine. Les lunettes relevées sur le front.
+     Combinaison de vol couleur sable ouverte sur la chemise bleu-gris, fermeture éclair en biais ; sur la manche,
+     l'insigne de grade des tenues de vol (une aile, une barre : Leutnant). Pattes de col jaunes, comme le nez de son avion.
+     Variante 1 : tête nue, les cheveux aplatis et la marque rouge du casque sur le front. */
+  function pilote(canvas, lieu, v) {
+    const g = preparer(canvas, lieu || 'colonie'), { set, ell } = g, p = PEAU.clair;
+    const C = { D: '#24160d', S: '#3e2818', M: '#5c3c24', L: '#7a5232', R: '#a0744a' };        // cuir du casque
+    const S = { D: '#3e3a2c', S: '#5a5440', M: '#7a7258', L: '#968c6e', R: '#b0a684' };        // toile de la combinaison
+    const H = { D: '#3a2c1c', M: '#6a5236', L: '#8a6e4a' };                                     // cheveux châtain clair
+    const casque = v !== 1;
+    // la combinaison : épaules étroites, grand col rabattu ouvert en V sur la chemise
+    const hwB = buste(g, { cou: 13, epaules: 30, M: S.M, S: S.S, L: S.L, y0: 77 });
+    for (let y = 80; y < 96; y++) { const hw = hwB(y); for (let x = Math.ceil(48 - hw) + 4; x <= Math.floor(47.99 + hw) - 5; x++) if ((x * 5 + y * 3) % 17 === 0) set(x, y, S.S); }   // grain de la toile
+    const ouv = y => Math.max(0, 9 - (y - 74) * 0.32);                    // demi-largeur de l'ouverture
+    for (let y = 74; y < 96; y++) {
+      const o = ouv(y);
+      for (let x = Math.ceil(48 - o); x <= Math.floor(47.99 + o); x++) {
+        let c = (x + y) % 5 === 0 ? '#76809a' : '#8a94ab';                   // la chemise bleu-gris
+        if (x > 48 + o - 2) c = '#5e6880';
+        set(x, y, c);
+      }
+      // le col de la chemise, ouvert, sans cravate
+      if (y >= 74 && y <= 79) { set(Math.ceil(48 - o) + 1 + (y - 74), y, '#a6aec2'); set(Math.floor(47.99 + o) - 1 - (y - 74), y, '#9aa2b8'); }
+      // les revers de la combinaison, rabattus de chaque côté de l'ouverture
+      const r = Math.max(0, 6 - (y - 74) * 0.3);
+      for (let k = 1; k <= r; k++) { set(Math.ceil(48 - o) - k, y, k === 1 ? S.D : (k > r - 1 ? S.S : S.L)); set(Math.floor(47.99 + o) + k, y, k === 1 ? S.D : (k > r - 1 ? S.R : S.L)); }
+    }
+    // pattes de col jaunes sur la chemise (couleur d'arme du personnel volant), une mouette blanche
+    [[40, 77], [53, 77]].forEach(([x0, y0]) => { for (let y = y0; y <= y0 + 3; y++) for (let x = x0; x <= x0 + 4; x++) set(x, y, (y === y0 + 3 || x === x0 || x === x0 + 4) ? '#a88a20' : '#d8b830'); set(x0 + 1, y0 + 1, '#f0ece0'); set(x0 + 2, y0 + 2, '#f0ece0'); set(x0 + 3, y0 + 1, '#f0ece0'); });
+    // la fermeture éclair en biais, à moitié ouverte : dents de métal le long du revers droit
+    for (let k = 0; k < 14; k++) { const x = 56 + Math.round(k * 0.45), y = 82 + k; set(x, y, k % 2 ? '#c4c2b4' : '#6a685c'); }
+    set(62, 95, '#d8d6c8'); set(62, 94, '#8a887a');
+    // insigne de grade des tenues de vol, sur le haut de la manche droite (à gauche de l'image) : une aile, une barre
+    for (let y = 85; y <= 92; y++) for (let x = 21; x <= 28; x++) set(x, y, (y === 85 || y === 92 || x === 21 || x === 28) ? '#1a1e28' : '#2c3242');
+    [[22, 88], [23, 87], [24, 87], [25, 88], [26, 88], [27, 87], [23, 88], [24, 88]].forEach(([x, y]) => set(x, y, '#e8e6de'));
+    for (let x = 23; x <= 26; x++) set(x, 90, '#e8e6de');
+    // le cou, puis le visage étroit
+    cou(g, p, 43, 53, 66, 76);
+    const hw = tete(g, { peau: p, top: 30, chin: 71, cheekY: 50, largeur: 15, forme: 'ovale', menton: 6.5, oreilles: !casque });
+    for (let y = 53; y <= 61; y++) set(Math.ceil(48 - hw(y)) + 3, y, p.S);                // joues creuses
+    for (let y = 62; y <= 70; y++) set(Math.ceil(48 - hw(y)) + 1, y, p.S);
+    yeux(g, { y: 47, ecart: 7, couleur: 'gris', taille: 'petit', homme: true, reflets: 1, sourcils: { couleur: '#5a4630', forme: 'bas' } }, p);
+    // le haut des pommettes brûlé par le vent, juste sous le bord des lunettes : rouge sec, un peu pelé
+    for (let y = 51; y <= 53; y++) {
+      const c = y === 51 ? '#d49a86' : (y === 52 ? '#c8826c' : '#d6a08e');
+      for (let x = Math.ceil(48 - hw(y)) + 3; x <= 42 - (y - 51); x++) set(x, y, (x * 7 + y) % 5 === 0 ? '#b8735e' : c);
+      for (let x = 54 + (y - 51); x <= Math.floor(47.99 + hw(y)) - 3; x++) set(x, y, (x * 7 + y) % 5 === 0 ? '#b8735e' : c);
+    }
+    set(48, 51, '#d49a86'); set(49, 51, '#c8826c');                                          // et l'arête du nez
+    set(37, 52, '#f2ddd2'); set(58, 51, '#f2ddd2');                                          // la peau qui pèle
+    nezDroit(g, 50, 57, p);
+    bouche(g, { y: 63, l: 3, D: '#965c56', M: '#ad7670', mince: true, levre: false }, p);
+    set(48, 67, p.S);
+    if (!casque) {
+      // tête nue : cheveux courts aplatis par le cuir, coiffés en arrière d'un coup de main, raie à peine marquée
+      for (let x = 31; x <= 65; x++) for (let y = 21; y <= 40; y++) {
+        if (Math.pow((x - 48) / 17.5, 2) + Math.pow((y - 37) / 16, 2) > 1) continue;
+        if (y > 33 && Math.abs(x - 48) < 12) continue;
+        if (y > 36 && Math.abs(x - 48) < 15) continue;
+        let c = (x + y * 2) % 5 === 0 ? H.D : H.M;
+        if (y < 27 && x > 46 && (x + y) % 3 === 0) c = H.L;
+        if (y === 32 && Math.abs(x - 48) < 12) c = H.D;                // le pli laissé par le bord du casque
+        set(x, y, c);
+      }
+      for (let x = 37; x <= 59; x++) set(x, 34 + Math.round(Math.pow((x - 48) / 11, 2) * 2), '#d8a090');   // la marque rouge du casque
+      for (let x = 36; x <= 60; x += 3) set(x, 33, H.L);
+      finir(g, canvas);
+      return;
+    }
+    // le casque de cuir : calotte, côtés qui descendent sur les joues, ouverture du visage
+    const haut = x => 37 + Math.round(Math.pow((x - 48) / 12, 2) * 2);
+    const ouvert = (x, y) => y >= haut(x) && y <= 71 && Math.abs(x - 48) < hw(y) - 3;
+    ell(48, 41, 18.5, 23, (x, y, nx, ny) => {
+      if (y > 61 || ouvert(x, y)) return null;
+      if (y > 44 && Math.abs(x - 48) > Math.max(hw(y), 13) + 1.5) return null;          // le cuir colle aux joues : pas de volume sous les oreilles
+      let c = C.M;
+      if (nx < -0.5) c = C.S;
+      if (nx < -0.82) c = C.D;
+      if (ny < -0.5 && nx > -0.1 && nx < 0.5) c = C.L;
+      if (ny < -0.78 && nx > 0.05 && nx < 0.35) c = C.R;
+      if (y === 61) c = C.D;
+      return c;
+    });
+    // le bourrelet qui borde le visage
+    for (let y = 36; y <= 61; y++) for (let x = 28; x <= 68; x++) {
+      if (ouvert(x, y) || !g.fig[y][x]) continue;
+      if (ouvert(x + 1, y) || ouvert(x - 1, y) || ouvert(x, y + 1)) { set(x, y, C.D); const d = x < 48 ? -1 : 1; if (!ouvert(x + d, y)) set(x + d, y, C.S); }
+    }
+    // les coutures : une au milieu, deux en arc sur les côtés, points de piqûre clairs
+    for (let y = 19; y <= 35; y++) { set(48, y, C.D); if (y % 2 === 0) set(49, y, C.L); }
+    for (let y = 22; y <= 50; y++) {
+      const dx = 11 + Math.round(Math.sin((y - 22) / 28 * Math.PI) * 4);
+      if (!ouvert(48 - dx, y)) { set(48 - dx, y, C.D); if (y % 3 === 0) set(49 - dx, y, C.S); }
+      if (!ouvert(48 + dx, y)) { set(48 + dx, y, C.D); if (y % 3 === 0) set(47 + dx, y, C.L); }
+    }
+    // les écouteurs, sous des coques de cuir rondes sur les oreilles
+    [[30, 51, -1], [66, 51, 1]].forEach(([cx, cy, s]) => {
+      ell(cx, cy, 4.6, 6.6, (x, y, nx, ny) => {
+        const r = nx * nx + ny * ny;
+        if (r > 0.72) return C.D;
+        if (r < 0.25 && ny < 0.1) return s < 0 ? C.M : C.R;
+        return s < 0 ? C.S : (ny < -0.2 ? C.L : C.M);
+      });
+      set(cx + s, cy - 2, s < 0 ? C.L : '#c09060');
+    });
+    // la jugulaire défaite : la boucle de laiton au bout du rabat droit, la languette percée au bout du rabat gauche
+    for (let y = 58; y <= 60; y++) { set(Math.floor(47.99 + hw(y)) - 1, y, '#a8883a'); set(Math.floor(47.99 + hw(y)) + 1, y, '#a8883a'); }
+    set(Math.floor(47.99 + hw(58)), 58, '#c8a850'); set(Math.floor(47.99 + hw(60)), 60, '#7a6228');
+    for (let y = 61; y <= 64; y++) { const x = Math.ceil(48 - hw(y)) - 1; set(x, y, C.M); set(x + 1, y, C.S); }
+    set(Math.ceil(48 - hw(63)), 63, C.D);
+    // le cordon de l'écouteur, qui descend derrière l'épaule et sur la poitrine, avec sa fiche
+    for (let k = 0; k < 30; k++) { const x = 28 - Math.round(Math.sin(k / 9) * 3) + Math.round(k * 0.25), y = 57 + k; set(x, y, '#141210'); }
+    for (let y = 87; y <= 90; y++) { set(35, y, '#2a2826'); set(36, y, '#4a4640'); } set(35, 91, '#8a8478'); set(36, 91, '#b0a898');
+    // le laryngophone, desserré, qui pend sur le col
+    for (let x = 42; x <= 54; x++) set(x, 74 + Math.round(Math.pow((x - 48) / 6, 2) * 1.2), '#2e2418');
+    [[44, 75], [51, 75]].forEach(([x, y]) => { set(x, y, '#3a3630'); set(x + 1, y, '#3a3630'); set(x, y + 1, '#1e1c18'); set(x + 1, y + 1, '#1e1c18'); set(x, y - 1, '#6a6458'); });
+    // les lunettes relevées sur le front : sangle élastique, deux verres ronds cerclés de métal, coussinets de caoutchouc
+    for (let x = 28; x <= 68; x++) { const y = 30 + Math.round(Math.pow((x - 48) / 20, 2) * 4); if (Math.abs(x - 41) > 6 && Math.abs(x - 55) > 6) { set(x, y, '#5e5c4c'); set(x, y + 1, '#7a7862'); set(x, y + 2, '#4a4838'); } }
+    [[41, 31], [55, 31]].forEach(([cx, cy]) => {
+      ell(cx, cy, 6.2, 5.2, (x, y, nx, ny) => nx * nx + ny * ny > 0.62 ? '#1c1a18' : null);
+      ell(cx, cy, 4.8, 3.9, (x, y, nx, ny) => {
+        const r = nx * nx + ny * ny;
+        if (r > 0.7) return ny < 0 ? '#c8ccd0' : '#7a7e84';                  // le cerclage
+        if (nx - ny > 0.9) return '#cfe0ea';
+        return ny < -0.1 ? '#6c8ca4' : '#4a6880';                             // le verre teinté, le ciel dedans
+      });
+      set(cx - 2, cy - 1, '#eef6fa');
+    });
+    for (let x = 46; x <= 50; x++) { set(x, 31, '#2a2826'); set(x, 32, '#5a5854'); }   // le pont
+    if (ANIM.reflet != null) {                       // un reflet qui passe sur les verres
+      const xr = Math.round(34 + ANIM.reflet * 28);
+      for (let y = 28; y <= 34; y++) for (let x = xr; x <= xr + 1; x++) { const c = g.get(x, y); if (c === '#6c8ca4' || c === '#4a6880') set(x, y, x === xr ? '#e4f0f6' : '#a8c4d4'); }
+    }
+    finir(g, canvas);
+  }
+
   /* ================= LE GOUVERNEUR DE LA COLONIE (chapitre IV) =================
      Grand, jeune, beau, svelte, sans cicatrice. Cheveux blond cendré coiffés en arrière, raie nette.
      Visage étroit et rasé de près, sourire facile. Tenue d'officier supérieur : col blanc, pattes argentées,
@@ -1768,7 +1907,7 @@
   const ALEX = ['neutre', 'joie', 'rire', 'triste', 'larmes', 'colere', 'peur', 'surprise', 'determination'];
   // Dessine avec une expression : réglée le temps du dessin, puis remise à neutre.
   // les personnages du côté de la Colonie, qui portent le masque à gaz dans les scènes où LC.masqueScene est vrai
-  const MASQUABLES = ['alexandra-ado', 'alexandra-adulte', 'licht', 'karl', 'eva', 'ludovic', 'agent', 'soldat-colonie', 'officier-colonie'];
+  const MASQUABLES = ['alexandra-ado', 'alexandra-adulte', 'licht', 'karl', 'eva', 'ludovic', 'agent', 'soldat-colonie', 'officier-colonie', 'pilote'];
   const avec = fn => (c, l, v, e, anim) => {
     EX = EXPRESSIONS[e] || EXPRESSIONS.neutre; VISAGE = null; ANIM = anim || {};
     const masque = LC.masqueScene && MASQUABLES.includes(LC._cleDessin);
@@ -1800,6 +1939,7 @@
     'roi-germie': { nom: 'Ferrand II, roi de Germie', groupe: 'Personnages', speciales: ['sourire', 'rire', 'regardCoin'], expressions: ['neutre', 'joie', 'rire', 'sourireCruel', 'colereFroide', 'surprise', 'mefiance', 'mepris'], dessiner: avec(roiGermie) },
     romen:     { nom: 'Chevaliers de Romen', groupe: 'Personnages', speciales: ['reflet', 'respiration', 'regard'], variantes: VAR_ROMEN.map(v => v.nom), expressions: ['neutre', 'severe', 'mefiance', 'joie', 'surprise', 'mepris'], dessiner: avec(romen) },
     ludovic:   { nom: 'Ludovic', groupe: 'Personnages', speciales: ['regard', 'plisse', 'soupir'], expressions: ['neutre', 'mefiance', 'joie', 'inquiet', 'colere', 'peur'], dessiner: avec(ludovic) },
+    pilote:    { nom: 'Leutnant Brauer, pilote', groupe: 'Personnages', speciales: ['regard', 'plisse', 'reflet'], variantes: ['Casque de vol, lunettes relevées', 'Tête nue'], expressions: ['neutre', 'joie', 'severe', 'fatigue', 'surprise', 'inquiet', 'determination', 'mefiance', 'triste'], dessiner: avec(pilote) },
     nourrice:  { nom: 'La nourrice', groupe: 'Personnages', speciales: ['sourire', 'regard', 'baisse'], expressions: ['neutre', 'joie', 'inquiet', 'triste', 'severe'], dessiner: avec(nourrice) },
     'noble-homme':  { nom: 'Noble', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_H.map(v => v.nom), dessiner: avec(nobleHomme) },
     'noble-femme':  { nom: 'Noble dame', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_F.map(v => v.nom), dessiner: avec(nobleFemme) },

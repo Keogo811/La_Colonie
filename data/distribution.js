@@ -145,7 +145,7 @@
 
     // chapitre XV (figurants)
     margrave:   { perso: 'noble-homme', variante: 1, nom: 'Le régent d\'Ostrelle' },
-    pilote:     { perso: 'officier-colonie', variante: 2, nom: 'Leutnant Brauer' },
+    pilote:     { perso: 'pilote', variante: 0, nom: 'Leutnant Brauer' },
     brenner:    { perso: 'officier-colonie', variante: 0, nom: 'Le Stabsarzt Brenner' },
     zahlmeister:{ perso: 'officier-colonie', variante: 4, nom: 'Zahlmeister Heyn' },
     empTarg:    { perso: 'chevalier', variante: 1, nom: 'L\'empereur des Targaiens' },
