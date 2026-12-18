@@ -139,6 +139,22 @@
   LC.scene("c15r_alexandra_fin", { acte: 84, lieu: "trieres-ville", nomLieu: "Trières, la rue du Portail, la nuit", tenue: "colonie", nuit: true, garde: "faible", presents: [] }, [
     N("Alexandra attend dans la voiture, devant le Gouvernement, avec le chauffeur qui fume dehors. Elle a vu les fenêtres du bureau de la Direktorin rester allumées une heure. Quand Adelheid ouvre la portière, elle ne demande rien. Elle regarde son visage."),
     ENTRE("alexandra", "neutre"),
+    SI(e => gouv(e) && e.jauges.alexandra >= 65, [
+      D("alexandra", "neutre", "C'est toi ?"),
+      A("neutre", "Oui."),
+      N("Alexandra est dehors avant qu'Adelheid ait fini le mot. Elle ne prend pas sa cape, restée sur la banquette. Elle se jette sur elle, sur le trottoir gelé de la rue du Portail, si fort qu'Adelheid recule d'un pas contre la portière et que le chauffeur lâche sa cigarette."),
+      EXPR("alexandra", "larmes"),
+      N("Elle pleure. Elle rit en même temps, le visage dans le col du manteau d'Adelheid, et elle serre. Dix-sept ans, une couronne, une armée qui l'a suivie de la frontière jusqu'au trône de Romen : elle serre sa préceptrice comme à neuf ans, quand elle ne savait pas encore qui était cette étrangère."),
+      D("alexandra", "larmes", e => "Elle s'en va. " + Appel(e) + ", elle s'en va, et c'est toi qui restes. Toi."),
+      D("alexandra", "larmes", "Plus de pendus à l'aube parce qu'il faut un exemple. Plus de villages rasés pour un baril de poudre. Plus de morts lus dans le hall comme une liste de fournitures. Plus elle."),
+      N("Elle se recule, juste assez pour la regarder. Elle a les yeux rouges, le nez qui coule, du givre dans les cheveux. Elle ne fait rien pour s'essuyer."),
+      D("alexandra", "neutre", "Depuis Romen, je me demandais ce que je ferais quand la guerre serait finie. Je me voyais à cette table, mon carton au milieu, à baisser la tête devant elle chaque année, en attendant le jour où elle déciderait que je ne servais plus à rien. Je n'osais pas penser plus loin."),
+      EXPR("alexandra", "joie"),
+      D("alexandra", "joie", "Maintenant je peux. Je veux des écoles. Des vraies, avec des pupitres et du chauffage. Je viendrai te demander de l'argent pour les routes de Vermhen, tu diras non, et je reviendrai le lendemain."),
+      A("neutre", "Je dirai peut-être oui."),
+      D("alexandra", "joie", "Tu vois. Je n'ai plus besoin de te le demander tous les jours. Je te fais confiance. C'est tout."),
+      N("Le chauffeur ramasse sa cigarette, regarde le bout mouillé, et en allume une autre en tournant le dos. Sur la route de Vermillon, Alexandra s'endort contre l'épaule d'Adelheid, la montre de la Direktorin dans sa paume ouverte. Elle ne l'a pas regardée. Elle l'a seulement tenue.")
+    ], [
     SI(gouv, [
       D("alexandra", "neutre", e => "C'est toi."),
       A("neutre", "Oui."),
@@ -155,12 +171,13 @@
       D("alexandra", "neutre", e => "Karl. Il pendra. Il comptera. Il fera venir les colons et il leur donnera les terres que j'ai prises. Et il te gardera au sud, parce qu'il a besoin de quelqu'un à qui je parle. " + Appel(e) + ", ce n'est pas la pire des fins. Ce n'est même pas une fin."),
       D("alexandra", "neutre", "On a gagné la guerre pour eux. On a dix ans pour savoir ce qu'on fera de la paix, nous. Moi, je compte. Comme toi."),
       N("Elle prend la main d'Adelheid sur la banquette, et la garde jusqu'à Vermillon.")
+    ])
     ]),
     SORT("alexandra"),
     ALLER("c15r_portail")
   ]);
 
-  LC.scene("c15r_portail", { acte: 84, titre: "Le Portail", lieu: "portail", nomLieu: "Le portail, le 2 décembre", tenue: "colonie", garde: "faible", presents: [] }, [
+  LC.scene("c15r_portail", { acte: 84, titre: "Le Portail", finSuite: "Épilogue", lieu: "portail", nomLieu: "Le portail, le 2 décembre", tenue: "colonie", garde: "faible", presents: [] }, [
     N("Le 2 décembre, le portail s'ouvre à neuf heures du matin. Il neige. Sur l'esplanade, devant la haute forme pâle qui scintille, il y a une fanfare, des drapeaux, des fonctionnaires, une estrade, et deux files de camions vides qui attendent, moteurs tournants, pour emmener les familles vers les districts."),
     N("Les premières familles sortent du portail à neuf heures quatorze. Elles sortent à pied, avec des valises, des sacs, des enfants dans les bras, des paniers, un chien. Elles clignent des yeux. Elles regardent autour d'elles. Certaines regardent le ciel. Il est gris, chargé de neige. C'est un ciel ordinaire. Elles le regardent quand même."),
     SI(lichtLa, [
@@ -191,6 +208,6 @@
       SORT("karl")
     ]),
     SORT("eva"),
-    FIN()
+    FIN("c15e_debut")
   ]);
 })();

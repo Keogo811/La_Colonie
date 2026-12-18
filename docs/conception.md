@@ -879,6 +879,27 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - devant Romen, Brenner compte entre 800 et 1 200 morts par jour dans la ville, puis les charrettes qui n'atteignent plus les carrières ;
   - le 6 octobre, Romen fait sortir trois ou quatre cents malades par une poterne et referme derrière eux.
 
+**La joie d'Alexandra, et l'épilogue de la route radicale (v15.6).**
+- **Alexandra apprend qu'Adel est Gouverneure** (`c15r_alexandra_fin`). Si la jauge d'Alexandra est à 65 ou plus, elle saute de la voiture, se jette dans ses bras et pleure en riant :
+  - pour elle, c'est fini : les pendus à l'aube, les villages rasés, la Direktorin ;
+  - elle ose enfin penser à l'après : des écoles, des routes ;
+  - elle a confiance.
+  En dessous de 65, la scène reste la version réservée d'avant.
+- **Après le bilan du chapitre XV**, un bouton « Épilogue » ouvre une suite d'actes (acte 85). Ce sont presque uniquement des tableaux et de la narration, sans Adel à l'écran :
+  - **les noces** (`c15e_noces`) : seulement si Licht est vivant et que la romance l'a permis (`romLicht` ≥ 2,5, ou fiancés et ≥ 1,5). Le soir, la danse de la Saint-Jean en sept pas. On parle de la maison Stein-Bergmann, coloniale et médiévale ;
+  - **les terres** : les hectares des morts, partagés entre les vainqueurs et les colons. Fermes collectives, maisons familiales en série. Les enfants allemands courent dans le blé ; les enfants du pays travaillent sur le bord, ceux qui n'ont pas eu de place à l'école ;
+  - **les routes** : l'autoroute de 410 km, le barrage de la Sorne, l'eau courante et l'électricité, les districts colons servis d'abord ;
+  - **la ville** : Trières la nuit, un havre pour les arrivants. Le barrage de contrôle et les papiers de quatre couleurs. Avec Adel, moins de répression, mais la main posée et le bâton pas loin ; avec Karl, les pendaisons du premier lundi ;
+  - **Vermhen** : l'exception. Une reine (ou duchesse) sage, une école sur examen, un essor qui rivalise avec l'ancienne Romen ;
+  - **le père** : il arrive par le portail en mai et embrasse ses enfants, sans dialogue. Si Licht est mort, il ne retrouve qu'Adel, et la boîte à cigares va dans la chapelle ;
+  - **ce que deviennent les autres** : chaque personnage vivant a une fin courte, ouverte ou non, selon l'état du jeu ;
+  - **le dernier tableau** : Adel et Alexandra de dos, sur le chemin de ronde de Vermillon, au coucher du soleil :
+    - Adel en Gouverneure (col de fourrure, pattes d'épaule dorées) ou en commandante du sud (capote de campagne, sacoche) ;
+    - Alexandra reine (cape vermillon, hermine, couronne) ou duchesse (cape verte, galon d'or, couronne fine) ;
+    - main dans la main si elle lui fait confiance, un pas d'écart sinon.
+- **Moteur.** Une scène peut porter son propre écran de fin : `finTitre`, `bilan`, et `finSuite` pour le libellé du bouton (js/ecran.js). Le bilan du chapitre XV ne dit plus « Fin de la route radicale » ; c'est le bilan de l'épilogue qui le dit.
+- **Huit décors animés neufs** : `noces-vermillon`, `fermes-colons`, `autobahn`, `ville-colonie`, `vermhen-essor`, `retrouvailles`, `retrouvailles-seule`, `final-gouverneure` / `final-commandante`.
+
 ## Relecture de cohérence des chapitres XI à XIII (v13.1)
 
 Keogo a signalé des incohérences majeures dans les trois derniers chapitres. Décisions de canon prises pendant la relecture (à valider) :

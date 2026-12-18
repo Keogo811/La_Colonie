@@ -491,13 +491,16 @@
   };
   ui.finChapitre = function (suite) {
     etatEcran.rapide = false; etatEcran.auto = false; majBoutons(); viderChoix();
-    const n = LC.etat.chapitre || 1, bilan = (LC.bilans && LC.bilans[n]) ? LC.bilans[n](LC.etat) : [];
-    $('fin-titre').textContent = 'Fin du chapitre ' + ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'][n];
+    // une scène peut porter son propre écran de fin (l'épilogue de la route radicale) : titre, bilan, libellé du bouton
+    const sc = R.scene || {}, propre = typeof sc.bilan === 'function';
+    const n = LC.etat.chapitre || 1, bilan = propre ? sc.bilan(LC.etat) : (LC.bilans && LC.bilans[n]) ? LC.bilans[n](LC.etat) : [];
+    $('fin-titre').textContent = sc.finTitre ? R.texte(sc.finTitre) : 'Fin du chapitre ' + ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'][n];
+    $('fin-suite').textContent = sc.finSuite || 'Chapitre suivant';
     $('fin-texte').innerHTML = bilan.map(p => `<p>${echapper(p)}</p>`).join('');
     etatEcran.suiteChapitre = suite && LC.scenes[suite] ? suite : null;
     // le carnet garde le bilan tel qu'il était à la fin du chapitre (chronologie)
     LC.etat.bilansChapitres = LC.etat.bilansChapitres || {};
-    LC.etat.bilansChapitres[n] = bilan.filter(l => typeof l === 'string' && l && !/^Tentatives/.test(l));
+    if (!propre) LC.etat.bilansChapitres[n] = bilan.filter(l => typeof l === 'string' && l && !/^Tentatives/.test(l));
     if (!etatEcran.suiteChapitre) LC.sauver();
     $('fin-suite').hidden = !etatEcran.suiteChapitre;
     // la sauvegarde reste : après la dernière scène écrite, « Continuer » y ramène

@@ -2511,6 +2511,567 @@
     const dx = Math.round(Math.sin(t / 5)); for (let y = 38; y < 42; y++) a.set(48 + 4 + dx + (y % 3), y, '#9a1e2c');
   };
 
+  /* ================= ÉPILOGUE DE LA ROUTE RADICALE : le pays d'après ================= */
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const melange = (c1, c2, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(c1.slice(i, i + 2), 16) * (1 - k) + parseInt(c2.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+  // un ciel en dégradé tramé, de plusieurs couleurs
+  function degrade(g, y0, y1, cs) {
+    for (let y = y0; y < y1; y++) {
+      const u = (y - y0) / Math.max(1, y1 - y0 - 1) * (cs.length - 1), i = Math.min(cs.length - 2, Math.floor(u)), f = u - i;
+      for (let x = 0; x < W; x++) g.set(x, y, BAYER[(y % 4) * 4 + (x % 4)] / 16 < f ? cs[i + 1] : cs[i]);
+    }
+  }
+  // une maison de colon : murs crépis, toit de tuiles, deux fenêtres, une cheminée
+  function maisonColon(g, x, base, w, h, toit, mur, lumiere) {
+    mur = mur || '#e6dece'; toit = toit || '#a8442e';
+    g.rect(x, base - h, w, h, mur); g.rect(x + w - 1, base - h, 1, h, melange(mur, '#000000', 0.18));
+    const rh = Math.min(Math.ceil(w / 2), Math.max(2, Math.ceil(h * 0.9)));
+    for (let k = 0; k <= rh; k++) g.rect(x - 1 + k, base - h - k, w + 2 - 2 * k, 1, k === 0 ? melange(toit, '#000000', 0.25) : (k % 2 ? toit : melange(toit, '#ffffff', 0.1)));
+    if (w >= 6) {
+      const fc = lumiere || '#5a7088';
+      if (h >= 4) { g.set(x + 1, base - h + 1, fc); g.set(x + w - 3, base - h + 1, fc); if (w >= 9) { g.set(x + 2, base - h + 1, fc); g.set(x + w - 2, base - h + 1, fc); } }
+      if (h >= 6 && w >= 8) { const dx = x + Math.floor(w / 2) - 1; g.rect(dx, base - 3, 2, 3, '#6a4a2e'); }
+      g.rect(x + w - 3, base - h - rh + 1, 1, 2, '#7a4a3a');
+    } else g.set(x + 1, base - h + 1, lumiere || '#5a6a7a');
+  }
+  // une grange de ferme collective : planches rouges, grand portail en croix, toit à la Mansart
+  function grange(g, x, base, w, h) {
+    g.rect(x, base - h, w, h, '#8a3a2a'); for (let xx = x; xx < x + w; xx += 2) g.rect(xx, base - h, 1, h, '#7a3224');
+    const dh = Math.max(3, Math.round(h * 0.75)), dw = Math.max(4, Math.round(w / 3)), dx = x + Math.round((w - dw) / 2);
+    g.rect(dx, base - dh, dw, dh, '#5e2418');
+    for (let k = 0; k < dw; k++) { const v = Math.round(k * (dh - 1) / (dw - 1)); g.set(dx + k, base - 1 - v, '#e8e0d0'); g.set(dx + k, base - dh + v, '#e8e0d0'); }
+    g.rect(dx - 1, base - dh - 1, dw + 2, 1, '#e8e0d0');
+    let l = x - 1, r = x + w, y = base - h - 1;
+    for (let k = 0; l <= r; k++) { g.rect(l, y, r - l + 1, 1, k % 2 ? '#6a6662' : '#5a5654'); y--; if (k < 2) { l += 1; r -= 1; } else { l += 3; r -= 3; } }
+  }
+  function silo(g, x, base, h) {
+    const C = ['#8a867e', '#b0aca4', '#c8c4bc', '#bcb8b0', '#9a968e', '#7a766e'];
+    for (let y = base - h; y < base; y++) for (let k = 0; k < 6; k++) g.set(x + k, y, (base - y) % 5 === 0 ? melange(C[k], '#000000', 0.15) : C[k]);
+    g.rect(x + 1, base - h - 1, 4, 1, '#6a6e74'); g.rect(x + 2, base - h - 2, 2, 1, '#6a6e74');
+  }
+  // un pylône de la ligne haute tension ; rend les points d'accroche des câbles
+  function pylone(g, x, base, h, c) {
+    c = c || '#4a4c52';
+    for (let k = 0; k <= h; k++) { const e = Math.round(3 * (1 - k / h)) + 1; g.set(x - e, base - k, c); g.set(x + e, base - k, c); if (k % 4 === 0) g.rect(x - e, base - k, 2 * e + 1, 1, c); if (k % 4 === 2) g.set(x, base - k, c); }
+    g.rect(x - 6, base - h + 3, 13, 1, c); g.rect(x - 5, base - h + 8, 11, 1, c); g.rect(x, base - h - 2, 1, 2, c);
+    [x - 6, x + 6, x - 5, x + 5].forEach((xx, i) => g.set(xx, base - h + (i < 2 ? 4 : 9), '#c8c8c0'));
+    return [[x - 6, base - h + 5], [x + 6, base - h + 5], [x - 5, base - h + 10], [x + 5, base - h + 10]];
+  }
+  function cable(g, x0, y0, x1, y1, fleche, c) {
+    const n = Math.abs(x1 - x0); for (let k = 0; k <= n; k++) { const u = k / n; g.set(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + fleche * 4 * u * (1 - u), c); }
+  }
+  // un enfant, de profil ; f : la foulée ; cours : les bras écartés
+  function enfant(a, x, base, h, chev, habit, f, cours) {
+    x = Math.round(x); base = Math.round(base);
+    const tete = base - h, corps = Math.max(2, Math.round(h * 0.45));
+    a.rect(x, tete, 2, 1, chev); a.set(x, tete + 1, chev); a.set(x + 1, tete + 1, '#e8c8a8');
+    a.rect(x, tete + 2, 2, corps, habit);
+    if (cours) { a.set(x - 1, tete + 2 + (f % 2), '#e0bc9c'); a.set(x + 2, tete + 3 - (f % 2), '#e0bc9c'); }
+    const j = tete + 2 + corps;
+    for (let y = j; y < base; y++) { if (f % 2) { a.set(x - (y - j > 0 ? 1 : 0), y, '#d8b898'); a.set(x + 1 + (y - j > 0 ? 1 : 0), y, '#d8b898'); } else a.rect(x, y, 2, 1, '#d8b898'); }
+  }
+  function voiture(a, x, base, c, droite) {
+    x = Math.round(x);
+    a.rect(x + 1, base - 4, 8, 2, c); a.rect(x + 2, base - 6, 5, 2, c); a.rect(x + 3, base - 6, 3, 1, '#9ab0c0');
+    a.rect(x + 1, base - 2, 2, 2, '#141414'); a.rect(x + 7, base - 2, 2, 2, '#141414');
+    a.set(droite ? x + 9 : x, base - 3, '#f8f0c8'); a.set(droite ? x : x + 9, base - 3, '#a82020');
+  }
+  function poidsLourd(a, x, base, bache, droite) {
+    x = Math.round(x);
+    const cab = droite ? x + 14 : x, caisse = droite ? x : x + 7;
+    a.rect(caisse, base - 8, 14, 6, bache); a.rect(caisse, base - 8, 14, 1, melange(bache, '#ffffff', 0.15));
+    a.rect(cab, base - 6, 7, 4, '#3a3f34'); a.rect(droite ? cab + 3 : cab + 1, base - 5, 3, 2, '#8a9aa4');
+    a.rect(x, base - 2, 21, 1, '#1e1e1a');
+    [x + 3, x + 10, x + 18].forEach(r => a.rect(r - 1, base - 2, 3, 2, '#121210'));
+    a.set(droite ? x + 20 : x, base - 3, '#f8f0c8');
+  }
+  function tracteur(a, x, base, t) {   // tourné vers la droite, une lieuse attelée derrière
+    x = Math.round(x);
+    a.rect(x - 14, base - 5, 10, 3, '#8a6a3a'); a.rect(x - 15, base - 7, 12, 1, '#6a4a2a');
+    for (let k = 0; k < 4; k++) { const ang = t / 2 + k * Math.PI / 2; a.set(x - 9 + Math.round(Math.cos(ang) * 3), base - 7 + Math.round(Math.sin(ang) * 2), '#c8a040'); }
+    a.rect(x - 4, base - 3, 4, 1, '#3a3a3a');
+    a.rect(x, base - 6, 9, 3, '#3a6a7a'); a.rect(x + 1, base - 8, 2, 2, '#2a2a2e'); a.set(x + 1, base - 9, '#c8a890'); a.rect(x + 7, base - 9, 1, 3, '#2a2a2a');
+    ell2(a, x + 2, base - 2, 2, 2, '#1a1a1a'); a.set(x + 2, base - 2, '#c83a2a'); a.rect(x + 7, base - 2, 2, 2, '#1a1a1a');
+    if (t % 4 < 2) a.set(x + 7, base - 11, '#8a8a8a'); else a.set(x + 8, base - 12, '#9a9a9a');
+  }
+  const VERM = { c1: '#b81e26', c2: '#8a1418', or: '#d4af5a' };
+  function fanion(a, t, x, y, w, h, c1, c2, i) {
+    for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+      const dy = Math.round(Math.sin(t / 3 + xx / 2 + (i || 0)) * (xx / w) * 1.2);
+      a.set(x + xx, y + yy + dy, yy === Math.floor(h / 2) && xx > 0 && xx < w - 1 ? c2 : c1);
+    }
+  }
+
+  /* --- les noces : la place de la cathédrale de Vermillon, le soir de la Saint-Jean --- */
+  DECORS['noces-vermillon'] = function (g) {
+    degrade(g, 0, 42, ['#3e5a8a', '#7a90b8', '#d8a888', '#f2cc98']);
+    // les maisons à colombages, de part et d'autre de la place
+    const colomb = (x, w, h, toit, i) => {
+      const base = 64;
+      g.rect(x, base - h, w, h, i % 2 ? '#e8dcc4' : '#e0d0b0');
+      for (let y = base - h; y < base; y += 8) g.rect(x, y, w, 1, '#5a3e2a');
+      for (let xx = x; xx < x + w; xx += 5) g.rect(xx, base - h, 1, h, '#5a3e2a');
+      for (let y = base - h + 1; y < base - 8; y += 8) for (let xx = x + 1; xx < x + w - 4; xx += 5) { if (hash(xx, y) % 2) { for (let k = 0; k < 4; k++) g.set(xx + k, y + k + 1, '#5a3e2a'); } else { g.rect(xx + 1, y + 2, 3, 3, '#f0c870'); g.rect(xx + 1, y + 5, 3, 1, '#c8202a'); } }
+      const rh = Math.round(w * 0.7);
+      for (let k = 0; k < rh; k++) { const m = Math.round(k * (w / 2 + 1) / rh); g.rect(x - 1 + m, base - h - k, w + 2 - 2 * m, 1, k % 2 ? toit : melange(toit, '#000000', 0.15)); }
+      g.rect(x + 2, base - 7, 3, 7, '#5a3a24');
+    };
+    [[0, 18, 44, '#7a3a2e'], [18, 21, 38, '#6a4a3e'], [39, 19, 48, '#8a3e2e'], [58, 20, 42, '#6a3a30'], [78, 20, 36, '#7a4434'],
+     [158, 20, 38, '#7a4434'], [178, 19, 46, '#6a3a30'], [197, 22, 40, '#8a3e2e'], [219, 18, 48, '#6a4a3e'], [237, 20, 42, '#7a3a2e']].forEach(([x, w, h, t], i) => colomb(x, w, h, t, i));
+    // la cathédrale : deux tours, la rose, le portail ouvert
+    const P = ['#c8bca8', '#bcb09c', '#a89c88', '#8a7e6c'];
+    const tour = x => {
+      for (let y = 10; y < 64; y++) for (let k = 0; k < 15; k++) g.set(x + k, y, k > 11 ? P[2] : (y % 6 === 0 ? P[2] : P[hash(x + k, y) % 2]));
+      for (let k = 0; k < 9; k++) { const w = 15 - Math.round(k * 1.6); g.rect(x + Math.round((15 - w) / 2), 9 - k, w, 1, k % 2 ? '#5a8a7a' : '#4e7a6c'); }
+      g.set(x + 7, 0, '#d4af5a');
+      [[16, 7], [30, 8]].forEach(([y, h]) => { g.rect(x + 4, y, 2, h, '#2e2838'); g.rect(x + 9, y, 2, h, '#2e2838'); g.set(x + 4, y - 1, P[3]); g.set(x + 10, y - 1, P[3]); });
+      g.rect(x + 3, 46, 9, 1, P[3]);
+    };
+    tour(97); tour(144);
+    for (let y = 18; y < 64; y++) for (let x = 112; x < 144; x++) g.set(x, y, y % 6 === 0 ? P[2] : P[hash(x, y) % 2]);
+    for (let k = 0; k < 9; k++) g.rect(112 + k * 2, 17 - k, 32 - k * 4, 1, P[k % 2 ? 1 : 2]);
+    for (let y = 22; y <= 38; y++) for (let x = 120; x <= 136; x++) {
+      const dx = x - 128, dy = y - 30, d = Math.hypot(dx, dy); if (d > 8) continue;
+      const ang = Math.atan2(dy, dx), sect = ((Math.round(ang / (Math.PI / 6)) % 12) + 12) % 12;
+      g.set(x, y, d > 7 ? P[3] : d < 1.5 ? '#e8c050' : (Math.abs(Math.sin(ang * 6)) < 0.25 ? '#2a2440' : ['#c84a4a', '#4a6ac8', '#e8c050', '#5a9a6a'][sect % 4]));
+    }
+    for (let y = 42; y < 64; y++) {
+      const hw = y < 50 ? Math.max(1, 8 - Math.round((50 - y) * (50 - y) / 9)) : 8;
+      for (let x = 128 - hw - 2; x <= 127 + hw + 2; x++) {
+        const bord = x < 128 - hw || x > 127 + hw;
+        g.set(x, y, bord ? (x % 2 ? P[3] : P[2]) : melange('#f8d888', '#b86a3a', Math.min(1, (y - 42) / 30 + Math.abs(x - 128) / 16)));
+      }
+    }
+    for (let k = 0; k < 6; k++) g.set(122 + k * 2 + (k > 2 ? 1 : 0), 52 + (k % 2), '#fff4c0');                 // les cierges au fond
+    // le parvis, les pavés, le tapis rouge du portail à la foule
+    for (let y = 64; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, (x + (y % 2) * 2) % 4 === 0 || y % 3 === 0 ? '#7a6c60' : (hash(x, y) % 3 ? '#a8988a' : '#9a8a7c'));
+    g.rect(110, 62, 36, 2, P[2]); g.rect(108, 63, 40, 1, P[3]);
+    for (let y = 62; y < H; y++) { const hw = 6 + (y - 62) * 0.6; for (let x = Math.round(128 - hw); x <= Math.round(127 + hw); x++) g.set(x, y, Math.abs(x - 128) > hw - 1 ? '#d4af5a' : (hash(x, y) % 5 ? '#9a1b1f' : '#8a1418')); }
+    // les guirlandes de fanions d'une maison à l'autre
+    [[0, 96, 24], [158, 256, 22]].forEach(([x0, x1, y]) => { for (let x = x0; x < x1; x++) { const u = (x - x0) / (x1 - x0), yy = y + Math.round(Math.sin(u * Math.PI) * 6); g.set(x, yy, '#3a2a22'); if (x % 4 === 0) { const c = ['#c8202a', '#f0ece0', '#d4af5a', '#2e5a3e'][(x >> 2) % 4]; g.set(x, yy + 1, c); g.set(x + 1, yy + 1, c); g.set(x, yy + 2, c); } } });
+    // les mariés sur le seuil : lui en uniforme noir, elle en blanc, voile et couronne
+    g.rect(124, 52, 2, 7, '#24262c'); g.rect(124, 59, 2, 4, '#1a1a1e'); g.rect(124, 50, 2, 2, '#e8c8b0'); g.rect(124, 49, 2, 1, '#14141e'); g.set(126, 54, '#24262c');
+    for (let y = 52; y < 63; y++) { const w = 2 + Math.floor((y - 52) / 3); g.rect(130 - Math.floor(w / 2), y, w, 1, '#f4efe4'); }
+    g.rect(129, 50, 2, 2, '#e8c8b0'); g.rect(129, 49, 2, 1, '#6d4a31'); g.set(131, 50, '#6d4a31'); g.set(129, 48, '#d4af5a'); g.set(130, 48, '#e8c050'); g.set(131, 48, '#d4af5a');
+    for (let y = 49; y < 60; y++) g.set(132 + Math.floor((y - 49) / 4), y, '#fbf8f0');
+    g.set(127, 55, '#e8c8b0'); g.set(128, 55, '#e8c8b0');                                                       // les mains jointes
+    // la foule : la ville, les soldats de la Colonie, les gens des fermes
+    foule(g, 14, 112, 71, 30, ['#3a4a6a', '#6a2a2a', '#e8e0d0', '#4a5040', '#2a2a2e', '#7a5a3a', '#c8b898']);
+    foule(g, 146, 242, 71, 30, ['#4a5040', '#2a2a2e', '#e8e0d0', '#5a3a5a', '#3a4a6a', '#8a6a3a']);
+    g.anims.bras = [];
+    for (let i = 0; i < 26; i++) { const cote = i % 2, x0 = cote ? 146 : 14; g.anims.bras.push([x0 + (hash(i, 7) % 96), 71 + (hash(i, 5) % 4) - 6 - hash(i, 3) % 4]); }
+    g.anims.drapeaux.push({ x0: 100, y0: 34, w: 9, h: 11, fixe: true }, { x0: 147, y0: 34, w: 9, h: 11, fixe: true });
+    g.anims.bannieres.push({ x0: 44, y0: 22, ...VERM }, { x0: 202, y0: 22, ...VERM });
+  };
+  ANIM['noces-vermillon'] = (a, t, an) => {
+    lueur(a, t, 112, 40, 32, 28, '255,214,150', 0.07, 0.04);
+    particules(a, t, 46, ['#c8202a', '#f4f0e8', '#e8a0b0', '#d4af5a', '#f4f0e8'], 0.15, 0.4, 0, 80);
+    oiseaux(a, t, 64, 8, '#f8f8f4'); oiseaux(a, t + 30, 76, 16, '#ecece6');
+    // les cloches dans les abat-son
+    [97, 144].forEach((x, i) => { const s = Math.round(Math.sin(t / 2 + i * 1.5) * 1.5); a.rect(x + 6 + s, 18, 3, 3, '#d4af5a'); a.set(x + 7 + s, 21, '#8a6a2a'); });
+    if (t % 16 < 2) a.rect(96, 0, 64, 1, 'rgba(255,240,200,0.4)');
+    // les bras levés, les chapeaux lancés
+    (an.bras || []).forEach(([x, y], i) => { const p = (t + i * 7) % 18; if (p < 5) { a.set(x + (i % 2 ? 2 : -1), y - 1 - (p % 2), '#d2b8a0'); a.set(x + (i % 2 ? 2 : -1), y, '#d2b8a0'); } if (i % 9 === 0 && p < 9) a.rect(x, y - 3 - p, 3, 1, '#2a2a2e'); });
+    // les lampions des guirlandes
+    for (let k = 0; k < 14; k++) { const x = k < 7 ? 6 + k * 13 : 164 + (k - 7) * 13, x0 = k < 7 ? 0 : 158, x1 = k < 7 ? 96 : 256, y0 = k < 7 ? 24 : 22, u = (x - x0) / (x1 - x0); if ((t + k * 3) % 10 < 6) a.set(x, y0 + Math.round(Math.sin(u * Math.PI) * 6) + 3, '#ffd870'); }
+  };
+
+  /* --- les fermes : les terres partagées, le blé des colons, les enfants du pays au bord du champ --- */
+  DECORS['fermes-colons'] = function (g) {
+    degrade(g, 0, 24, ['#4a80c4', '#7aa6d6', '#bcd4e6', '#dce6ea']);
+    for (let x = 0; x < W; x++) { const h = 16 + Math.round(Math.sin(x / 31) * 3 + Math.sin(x / 11 + 2)); for (let y = h; y < 24; y++) g.set(x, y, y < h + 2 ? '#8aa4b0' : '#7a9a94'); }
+    for (let x = 0; x < W; x++) { const h = 21 - (hash(x >> 1, 3) % 3); for (let y = h; y < 24; y++) g.set(x, y, hash(x, y) % 3 ? '#4a6a48' : '#3e5e3e'); }
+    // les champs en lanières, qui fuient vers l'horizon
+    const bords = [24, 26, 29, 33, 38, 45, 52];
+    const CH = [['#d8b850', '#c8a840'], ['#cdb47c', '#bca46c'], ['#7a9a48', '#6a8a40'], ['#5e7e3c', '#4a6a30'], ['#8a6a48', '#7a5a3e'], ['#e0bc4c', '#d0ac40']];
+    for (let b = 0; b < bords.length - 1; b++) for (let y = bords[b]; y < bords[b + 1]; y++) {
+      let sPrec = null;
+      for (let x = 0; x < W; x++) {
+        const s = Math.floor((x - 128) / (y - 6) * 2.4 + 50), type = hash(b, s) % CH.length, [c1, c2] = CH[type];
+        let c = hash(x, y) % 4 ? c1 : c2;
+        if (type === 3) c = Math.round((x - 128) / (y - 6) * 14) % 2 ? c1 : c2;
+        if (type === 4) c = y % 2 ? c1 : c2;
+        if ((sPrec !== null && s !== sPrec) || y === bords[b]) c = '#4e6a36';
+        sPrec = s; g.set(x, y, c);
+      }
+    }
+    // la ferme collective : granges, silos, l'étable longue, le mât
+    grange(g, 14, 37, 24, 8); grange(g, 44, 35, 20, 7);
+    g.rect(14, 39, 38, 4, '#d8d0c0'); for (let x = 16; x < 50; x += 3) g.set(x, 40, '#4a5a6a'); g.rect(13, 38, 40, 1, '#6a5a50');
+    silo(g, 68, 37, 15); silo(g, 75, 37, 17); silo(g, 82, 37, 13);
+    g.rect(94, 22, 1, 15, '#5a5a5a'); g.anims.drapeaux.push({ x0: 95, y0: 22, w: 7, h: 5 });
+    // les rangées de maisons familiales, toutes pareilles
+    for (let x = 144; x < 252; x += 11) maisonColon(g, x, 29, 6, 3, '#b04a30');
+    for (let x = 136; x < 256; x += 15) maisonColon(g, x, 35, 9, 5, x % 2 ? '#a8442e' : '#b85a3a');
+    for (let x = 150; x < 256; x += 20) { g.rect(x - 2, 36, 16, 1, '#5e7e3c'); for (let k = 0; k < 16; k += 2) g.set(x - 2 + k, 37, '#8a7a5a'); }
+    // la route, et ses poteaux télégraphiques
+    for (let y = 24; y < H; y++) { const cx = 176 + (y - 24) * 1.5, w = 1 + (y - 24) * 0.16; for (let x = Math.round(cx - w); x <= Math.round(cx + w); x++) g.set(x, y, hash(x, y) % 4 ? '#b0aa98' : '#a09a88'); g.set(Math.round(cx + w) + 1, y, '#8a8a6a'); }
+    [[30, 4], [38, 6], [49, 9], [64, 13]].forEach(([y, h]) => { const x = Math.round(176 + (y - 24) * 1.5 - 3 - (y - 24) * 0.2); g.rect(x, y - h, 1, h, '#4a3a2a'); g.rect(x - 1, y - h + 1, 3, 1, '#4a3a2a'); });
+    // le chemin de bordure, les gerbes en moyettes, les tas de cailloux
+    for (let y = 52; y < 57; y++) for (let x = 0; x < W; x++) if (Math.abs(x - 176 - (y - 24) * 1.5) > 1 + (y - 24) * 0.16) g.set(x, y, y === 52 ? '#6a7a40' : (hash(x, y) % 4 ? '#a88e66' : '#987e58'));
+    for (let x = 8; x < 150; x += 17) { for (let k = 0; k < 5; k++) g.rect(x + k, 52 - (k < 3 ? k : 4 - k) - 2, 1, 3 + (k < 3 ? k : 4 - k), k % 2 ? '#c8a040' : '#d8b450'); }
+    [[30, 56], [96, 55], [132, 56]].forEach(([x, y]) => { g.rect(x, y - 1, 4, 1, '#8a8478'); g.rect(x + 1, y - 2, 2, 1, '#9a948a'); });
+    // le blé au premier plan
+    for (let y = 57; y < H; y++) for (let x = 0; x < W; x++) {
+      const c0 = g.px[y][x]; if (c0 === '#b0aa98' || c0 === '#a09a88' || c0 === '#8a8a6a') continue;
+      g.set(x, y, hash(x, y) % 6 === 0 ? '#f0d878' : (hash(x >> 1, y) % 5 === 0 ? '#b89838' : (y % 2 ? '#d8b850' : '#ccac44')));
+    }
+    arbre(g, 246, 46, 8, '#4a3626', ['#4a6a30', '#5a7a3a', '#3e5e2a']);
+  };
+  ANIM['fermes-colons'] = (a, t) => {
+    nuages(a, t, 2, 3, '#f4f6f8', 0.25); oiseaux(a, t, 96, 10, '#3a3a40');
+    // le vent dans le blé
+    for (let k = 0; k < 3; k++) { const x0 = ((t * 2 + k * 97) % (W + 60)) - 30; for (let y = 58; y < H; y += 2) for (let dx = 0; dx < 12; dx += 2) { const x = Math.round(x0 + dx + (y - 58) * 0.5); if (hash(x, y) % 3 === 0) a.set(x, y, '#f4dc88'); } }
+    // le tracteur et sa lieuse, sur la lanière du milieu
+    tracteur(a, ((t * 0.7) % (W + 70)) - 30, 44, t);
+    // les enfants des colons qui courent dans le blé ; l'un tient un cerf-volant
+    const HAB = ['#f0ece4', '#8ab0d8', '#c84a4a', '#f0ece4', '#e8c8d8'];
+    for (let i = 0; i < 5; i++) {
+      const v = 1.1 + (i % 3) * 0.35, x = ((t * v + i * 61) % (W + 30)) - 15, base = 64 + (i * 5) % 12 + (Math.floor(t / 2 + i) % 2 ? 0 : -1);
+      enfant(a, x, base, 8 + (i % 2), i === 3 ? '#c8a060' : '#ecd070', HAB[i], Math.floor(t / 2) + i, true);
+      for (let k = -1; k < 4; k++) if (hash(Math.round(x) + k, t >> 2) % 2) a.set(x + k, base - 1, '#d8b850');
+      if (i === 0) { const kx = x + 26 + Math.sin(t / 7) * 3, ky = 16 + Math.sin(t / 5) * 2; for (let k = 1; k < 9; k++) a.set(x + 2 + (kx - x - 2) * k / 9, base - 7 + (ky - base + 7) * k / 9 + Math.sin(k / 3) * 1.5, '#e8e8e0'); a.set(kx, ky - 1, '#c8202a'); a.rect(kx - 1, ky, 3, 1, '#c8202a'); a.set(kx, ky + 1, '#f0ece0'); a.set(kx + 1, ky + 2, '#2e5a3e'); a.set(kx, ky + 3, '#c8202a'); }
+    }
+    // les enfants du pays, sur le bord : les gerbes sur le dos, les cailloux ramassés
+    for (let i = 0; i < 4; i++) {
+      const u = ((t * 0.006 + i * 0.27) % 2), aller = u < 1, x = 12 + (aller ? u : 2 - u) * 120, base = 56, f = Math.floor(t / 3) + i;
+      a.rect(x, base - 6, 2, 3, '#5a4a3a'); a.rect(x, base - 7, 2, 1, '#2a1e16'); a.set(aller ? x + 1 : x, base - 6, '#b8906c');
+      a.rect(x, base - 3, 2, 3, '#4a3e32'); if (f % 2) { a.set(x - 1, base - 1, '#4a3e32'); a.set(x + 2, base - 1, '#4a3e32'); }
+      if (aller) { a.rect(x + (i % 2 ? -3 : 2), base - 9, 3, 4, '#d8b450'); a.set(x + (i % 2 ? -2 : 3), base - 10, '#c8a040'); }
+    }
+    [[40, 56], [104, 56]].forEach(([x, base], i) => { const b = Math.floor((t + i * 7) / 6) % 2; a.rect(x, base - 5 + b, 2, 3, '#6a5a44'); a.set(x + 2, base - 5 + b, '#2a1e16'); a.set(x + 2, base - 3 + b, '#b8906c'); a.rect(x, base - 2, 2, 2, '#4a3e32'); });
+    // la patrouille sur la route
+    const u0 = (t * 0.0035) % 1;
+    for (let i = 0; i < 3; i++) { const u = (u0 + i * 0.025) % 1, y = 78 - u * 50, x = 176 + (y - 24) * 1.5 - 1; bonhomme(a, x, y, Math.max(3, Math.round(3 + (y - 28) / 7)), PCOL, (Math.floor(t / 3) + i) % 3, true); }
+  };
+
+  /* --- les routes, l'eau, le courant : l'autoroute, le barrage, la ligne haute tension --- */
+  DECORS['autobahn'] = function (g) {
+    degrade(g, 0, 30, ['#5a90cc', '#8ab0da', '#c4d6e4', '#dce6ea']);
+    montagnes(g, 24, 12, '#8a98a8', '#7a8898', 2, 5);
+    for (let y = 28; y < 50; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 5 ? (y < 36 ? '#7a9a5a' : '#6e9050') : '#64864a');
+    // le lac de retenue et le barrage, entre deux collines
+    for (let y = 22; y < 29; y++) for (let x = 14; x < 78; x++) g.set(x, y, (x + y * 3) % 13 === 0 ? '#9ab8d0' : '#5a7a9a');
+    for (let x = 18; x < 74; x++) { const top = 27 + Math.round(Math.pow((x - 46) / 28, 2) * 3); for (let y = top; y < 42; y++) g.set(x, y, y === top ? '#e8e4dc' : (x > 60 ? '#a8a49a' : ((x + y) % 9 === 0 ? '#b4b0a6' : '#c8c4b8'))); }
+    for (let k = 0; k < 4; k++) g.rect(38 + k * 5, 30, 3, 2, '#5a5a60');
+    for (let x = 0; x < 20; x++) for (let y = 20 + Math.round(x * 0.3); y < 42; y++) g.set(x, y, hash(x, y) % 3 ? '#5a7a48' : '#4e6e40');
+    for (let x = 72; x < 96; x++) for (let y = 22 + Math.round((95 - x) * 0.2); y < 42; y++) g.set(x, y, hash(x, y) % 3 ? '#5a7a48' : '#4e6e40');
+    g.rect(84, 38, 8, 4, '#d8d4c8'); g.rect(84, 37, 8, 1, '#8a8a8a');                                       // la centrale
+    // la rivière qui sort du barrage, passe sous l'autoroute
+    for (let y = 42; y < H; y++) { const cx = 46 + (y - 42) * 2.6 + Math.sin(y / 4) * 4, w = 2 + (y - 42) * 0.12; for (let x = Math.round(cx - w); x <= Math.round(cx + w); x++) g.set(x, y, (x + y) % 7 === 0 ? '#9ab8d0' : '#6a8aa8'); }
+    // le village neuf, le château d'eau
+    for (let x = 104; x < 190; x += 12) maisonColon(g, x + (x % 3), 46 - (x % 2), 7, 4, x % 2 ? '#a8442e' : '#b85a3a');
+    for (let k = 0; k < 4; k++) g.rect(200 + k * 3, 28, 1, 18, '#7a766e');
+    for (let y = 28; y < 44; y += 4) g.rect(200, y, 10, 1, '#7a766e');
+    for (let y = 16; y < 28; y++) { const w = y < 19 ? 5 + (y - 16) * 2 : 11; g.rect(205 - Math.floor(w / 2), y, w, 1, y < 19 ? '#8a5a44' : (y % 4 === 0 ? '#a8a49a' : '#c8c4b8')); }
+    // les pylônes et les câbles
+    const pts = [pylone(g, 96, 46, 30), pylone(g, 160, 50, 34), pylone(g, 228, 48, 32)];
+    for (let c = 0; c < 4; c++) {
+      cable(g, 0, pts[0][c][1] + 3, pts[0][c][0], pts[0][c][1], 2, '#2a2c30');
+      cable(g, pts[0][c][0], pts[0][c][1], pts[1][c][0], pts[1][c][1], 4, '#2a2c30');
+      cable(g, pts[1][c][0], pts[1][c][1], pts[2][c][0], pts[2][c][1], 4, '#2a2c30');
+      cable(g, pts[2][c][0], pts[2][c][1], 255, pts[2][c][1] + 3, 2, '#2a2c30');
+    }
+    // l'autoroute sur son remblai : deux chaussées, le terre-plein, le pont sur la rivière
+    for (let y = 48; y < 66; y++) for (let x = 0; x < W; x++) {
+      let c;
+      if (y === 48 || y === 50) c = '#5a7a3a'; else if (y === 49 || y === 63) c = '#d8d8d0';
+      else if (y >= 51 && y <= 55) c = y === 53 && x % 10 < 5 ? '#ecece4' : (hash(x, y) % 6 ? '#8a8a86' : '#7e7e7a');
+      else if (y === 56 || y === 57) c = y === 56 ? (x % 6 === 0 ? '#d8d8d0' : '#4a6a34') : '#5a7a3a';
+      else if (y <= 62) c = y === 60 && x % 10 < 5 ? '#ecece4' : (hash(x, y) % 6 ? '#8e8e8a' : '#828280');
+      else c = hash(x, y) % 3 ? '#5a7a40' : '#4e6e38';
+      g.set(x, y, c);
+    }
+    const pont = [120, 176];
+    for (let y = 64; y < 74; y++) for (let x = pont[0]; x < pont[1]; x++) { const cx = 46 + (y - 42) * 2.6 + Math.sin(y / 4) * 4; g.set(x, y, Math.abs(x - cx) < 6 + (y - 42) * 0.12 ? '#6a8aa8' : '#5a7a40'); }
+    g.rect(pont[0], 63, pont[1] - pont[0], 2, '#c8c4b8'); for (let x = pont[0] + 6; x < pont[1]; x += 16) g.rect(x, 65, 4, 9, '#b8b4a8');
+    // le premier plan : le pré, les fleurs, le panneau bleu
+    for (let y = 66; y < H; y++) for (let x = 0; x < W; x++) { if (x >= pont[0] && x < pont[1] && y < 74) continue; if (g.px[y][x] === '#6a8aa8' || g.px[y][x] === '#9ab8d0') continue; g.set(x, y, hash(x, y) % 29 === 0 ? (x % 2 ? '#f0e060' : '#f4f4ec') : (hash(x, y) % 4 ? '#5e8a44' : '#52783c')); }
+    g.rect(24, 66, 1, 12, '#5a5a5e'); g.rect(48, 66, 1, 12, '#5a5a5e'); g.rect(20, 66, 32, 8, '#2a4a8a'); g.rect(21, 67, 30, 6, '#3060a8');
+    for (let k = 0; k < 5; k++) g.rect(23 + k * 6, 68, 4, 1, '#f0f0f0'); g.rect(23, 70, 10, 1, '#f0f0f0'); g.rect(40, 70, 8, 1, '#f0f0f0'); g.set(45, 69, '#f0f0f0');
+  };
+  ANIM['autobahn'] = (a, t) => {
+    nuages(a, t, 3, 4, '#f4f6f8', 0.3); oiseaux(a, t, 110, 12, '#3a3a40');
+    // le déversoir du barrage
+    for (let y = 32; y < 42; y++) for (let k = 0; k < 4; k++) if ((y + t + k) % 3) a.set(39 + k * 5 + (y + t) % 2, y, (y + t) % 4 ? '#e8f0f8' : '#b8d0e4');
+    particules(a, t, 10, ['#f4f8fc', '#d8e4f0'], 0.1, -0.3, 40, 46, 34, 60);
+    // les reflets sur les câbles
+    if (t % 12 < 2) a.set(110 + (t * 3) % 40, 27 + (t % 3), '#ffffff');
+    // la circulation : vers la gauche sur la chaussée du haut, vers la droite sur celle du bas
+    [[0.9, 0, 'v', '#8a2a24'], [0.6, 90, 'c', '#5a5e4a'], [1.1, 170, 'v', '#2a3a5a'], [0.7, 220, 'c', '#6a5a3a']].forEach(([v, d, type, c]) => {
+      const x = W + 10 - ((t * v + d) % (W + 40)); if (type === 'v') voiture(a, x, 55, c, false); else poidsLourd(a, x, 55, c, false);
+    });
+    [[1.0, 0, 'v', '#e8e4d8'], [0.55, 60, 'c', '#4a4e3c'], [1.2, 140, 'v', '#1e1e22'], [0.65, 200, 'c', '#7a3a2a'], [0.95, 260, 'v', '#3a5a3a']].forEach(([v, d, type, c]) => {
+      const x = ((t * v + d) % (W + 40)) - 30; if (type === 'v') voiture(a, x, 62, c, true); else poidsLourd(a, x, 62, c, true);
+    });
+    // le courant qui file : un éclat sur les isolateurs
+    [[90, 21], [102, 21], [154, 21], [166, 21], [222, 21], [234, 21]].forEach(([x, y], i) => { if ((t + i * 5) % 30 < 2) a.set(x, y, '#e8f4ff'); });
+    for (let k = 0; k < 4; k++) { const y = 70 + ((t + k * 5) % 10); a.set(146 + Math.sin((t + k) / 2) * 2, y, '#b8d0e4'); }
+  };
+
+  /* --- la ville de la Colonie au crépuscule : réverbères, cinéma, patrouilles, le barrage de contrôle --- */
+  const LETTRES = { K: ['X..X', 'X.X.', 'XX..', 'X.X.', 'X..X'], I: ['X', 'X', 'X', 'X', 'X'], N: ['X..X', 'XX.X', 'X.XX', 'X..X', 'X..X'], O: ['.XX.', 'X..X', 'X..X', 'X..X', '.XX.'] };
+  function ecrire(g, x, y, mot, c) { for (const l of mot) { const m = LETTRES[l]; m.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === 'X') g.set(x + i, y + j, c); })); x += m[0].length + 1; } }
+  DECORS['ville-colonie'] = function (g) {
+    degrade(g, 0, 40, ['#1a2040', '#2e3456', '#6a4a66', '#b86a5a', '#e08a5a']);
+    for (let i = 0; i < 30; i++) g.set(hash(i, 3) % W, hash(i, 5) % 12, '#d8dce8');
+    // la vieille ville, en ombre : toits, tours, les flèches de Trières
+    for (let x = 0; x < W; x++) { const h = 28 + Math.round(Math.abs(Math.sin(x / 7)) * 4 + (hash(x >> 3, 1) % 5)); for (let y = h; y < 44; y++) g.set(x, y, '#2a2434'); }
+    [[36, 8], [58, 14], [196, 10], [228, 16]].forEach(([x, top]) => { g.rect(x, top + 6, 6, 30, '#2a2434'); for (let k = 0; k < 6; k++) g.rect(x + Math.floor(k / 2), top + k, 6 - 2 * Math.floor(k / 2), 1, '#2a2434'); });
+    for (let i = 0; i < 26; i++) { const x = hash(i, 11) % W, y = 32 + hash(i, 13) % 10; if (g.px[y][x] === '#2a2434') g.set(x, y, '#e8b860'); }
+    // les immeubles neufs : quatre étages, des fenêtres partout
+    const bloc = (x, w, top, mur) => {
+      g.rect(x, top, w, 62 - top, mur); g.rect(x, top, w, 1, melange(mur, '#ffffff', 0.2)); g.rect(x + w - 1, top, 1, 62 - top, melange(mur, '#000000', 0.25));
+      for (let y = top + 3; y < 54; y += 6) for (let xx = x + 2; xx < x + w - 3; xx += 5) { const on = hash(xx, y) % 5 > 1; g.rect(xx, y, 3, 3, on ? (hash(y, xx) % 3 ? '#f0c870' : '#f8e0a0') : '#2a2a3a'); if (on) g.set(xx + 1, y + 1, '#ffe8b0'); }
+      g.rect(x + 2, 55, w - 4, 6, '#3a3440'); for (let xx = x + 3; xx < x + w - 4; xx += 7) g.rect(xx, 56, 5, 4, '#e0b060');
+    };
+    bloc(0, 30, 26, '#7a6a6a'); bloc(30, 38, 20, '#6a6070'); bloc(68, 30, 28, '#806a62'); bloc(98, 46, 22, '#6e6474');
+    // le cinéma
+    g.rect(146, 24, 52, 38, '#8a7a6a'); g.rect(146, 24, 52, 2, '#a8988a'); g.rect(196, 24, 2, 38, '#5a4e48');
+    g.rect(150, 28, 44, 8, '#2a1e24'); ecrire(g, 162, 29, 'KINO', '#ff5a5a');
+    g.rect(148, 40, 48, 6, '#3a2a2a'); g.rect(148, 46, 48, 1, '#1a1214');
+    [[152, 48], [176, 48]].forEach(([x, y]) => { g.rect(x, y, 14, 12, '#2a2430'); g.rect(x + 1, y + 1, 12, 10, '#c8b898'); g.rect(x + 4, y + 3, 6, 7, '#3a3040'); g.rect(x + 5, y + 2, 4, 2, '#e8c8b0'); });
+    g.rect(168, 52, 6, 10, '#f0d090');
+    // le barrage de contrôle : sacs, guérite rayée, barrière, projecteur
+    sacs(g, 206, 232, 64, 3);
+    for (let y = 44; y < 64; y++) for (let x = 234; x < 244; x++) g.set(x, y, (Math.floor((x + y) / 3) % 3) === 0 ? '#e8e2d6' : (Math.floor((x + y) / 3) % 3 === 1 ? '#1a1a1a' : '#9a1b1f'));
+    g.rect(233, 42, 12, 2, '#3a3a3a'); g.rect(236, 48, 6, 4, '#f0c870');
+    for (let x = 196; x < 234; x++) g.set(x, 60, Math.floor(x / 4) % 2 ? '#e8e2d6' : '#c8202a'); g.rect(232, 58, 3, 5, '#3a3a3a');
+    g.rect(250, 16, 2, 46, '#2a2a2e'); g.rect(247, 14, 7, 3, '#3a3a40'); g.set(249, 15, '#fff8d8');
+    // la rue : trottoir, pavés, les rails du tramway
+    for (let y = 62; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, y < 65 ? (x % 8 === 0 ? '#4a4a54' : '#5a5a64') : (y === 71 || y === 76 ? '#8a8a96' : ((x + (y % 2) * 2) % 4 === 0 ? '#2e2e38' : (hash(x, y) % 3 ? '#3a3a46' : '#42424e'))));
+    // les réverbères
+    g.anims.lampes = [16, 72, 128, 204];
+    g.anims.lampes.forEach(x => { g.rect(x, 40, 1, 24, '#1a1a20'); g.rect(x - 2, 64, 5, 1, '#1a1a20'); g.rect(x - 2, 38, 5, 2, '#2a2a30'); g.rect(x - 1, 40, 3, 2, '#fff0c0'); });
+    // l'automitrailleuse garée, la file des gens du pays qui montrent leurs papiers
+    vehicule(g, -6, 79, true);
+    foule(g, 206, 232, 72, 6, ['#5a4a3a', '#4a4038', '#6a5a48', '#3e3a34']);
+    bonhomme(g, 238, 72, 10, PCOL, 0, true); bonhomme(g, 226, 71, 9, PCOL, 0, false);
+    g.anims.drapeaux.push({ x0: 120, y0: 6, w: 10, h: 8 }); g.rect(119, 6, 1, 16, '#3a3a3a');
+  };
+  ANIM['ville-colonie'] = (a, t, an) => {
+    (an.lampes || []).forEach((x, i) => { lueur(a, t, x - 10, 40, 21, 28, '255,214,150', 0.1, 0.03, i); a.rect(x - 1, 40, 3, 2, '#fff6d0'); });
+    // les ampoules de la marquise qui courent, le néon qui grésille
+    for (let k = 0; k < 24; k++) a.set(149 + k * 2, 46, (k + t) % 4 === 0 ? '#fff4b0' : '#8a6a3a');
+    if (t % 47 < 2) a.rect(162, 29, 20, 5, '#2a1e24');
+    // le faisceau du projecteur qui balaie le ciel
+    const ang = -Math.PI / 2 + Math.sin(t / 30) * 0.9;
+    for (let k = 4; k < 60; k++) { const x = 250 + Math.cos(ang) * k, y = 15 + Math.sin(ang) * k; if (y < 0) break; a.rect(Math.round(x) - 1, Math.round(y), 3, 1, 'rgba(255,250,220,' + (0.25 - k / 300).toFixed(2) + ')'); }
+    // les familles qui se promènent
+    for (let i = 0; i < 3; i++) {
+      const x = ((t * 0.5 + i * 90) % (W + 40)) - 20, f = Math.floor(t / 3) + i;
+      bonhomme(a, x, 66, 10, { u: ['#8a6a5a', '#5a6a8a', '#6a5a4a'][i], c: '#3a2a22', p: '#e0c0a8', d: '#2a2420' }, f % 3, false);
+      bonhomme(a, x + 4, 66, 9, { u: ['#a85a5a', '#c8b898', '#5a7a5a'][i], c: '#c8a060', p: '#e8c8b0', d: '#2a2420' }, (f + 1) % 3, false);
+      enfant(a, x + 8, 66, 6, '#e8d070', '#f0ece4', f, false);
+    }
+    // la patrouille et son chien
+    const xp = W + 20 - ((t * 0.7) % (W + 60));
+    for (let i = 0; i < 3; i++) bonhomme(a, xp + i * 6, 78, 11, PCOL, (Math.floor(t / 2) + i) % 3, true);
+    const xc = xp - 7, pc = Math.floor(t / 2) % 2; a.rect(xc, 74, 5, 2, '#5a4a30'); a.rect(xc - 1, 72, 2, 2, '#3a2e20'); a.set(xc - 2, 73, '#2a2218'); a.set(xc + 5, 73, '#3a2e20');
+    a.set(xc + pc, 76, '#3a2e20'); a.set(xc + 4 - pc, 76, '#3a2e20'); a.set(xc, 77, '#3a2e20'); a.set(xc + 4, 77, '#3a2e20');
+    // les fenêtres qui s'allument et s'éteignent
+    for (let k = 0; k < 6; k++) { const x = 4 + hash(k, Math.floor(t / 40)) % 136, y = 30 + hash(Math.floor(t / 40), k) % 20; if (k % 2) a.rect(x - x % 5 + 2, y - y % 6 + 3, 3, 3, '#f8e0a0'); }
+  };
+
+  /* --- Vermhen : le château électrifié, l'école, l'usine, le viaduc, le train --- */
+  DECORS['vermhen-essor'] = function (g) {
+    degrade(g, 0, 28, ['#5a8ec4', '#94b6d8', '#d8dcd0', '#ecdcb8']);
+    montagnes(g, 22, 8, '#8a9aa8', '#7a8a98', 1, 40);
+    for (let y = 26; y < 56; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 5 ? (y < 40 ? '#7a9a58' : '#6a8a4c') : '#5e7e44');
+    // la butte et le château, ses fenêtres qui brillent, l'antenne de la radio
+    for (let y = 26; y < 48; y++) { const w = 10 + (y - 26) * 1.6; for (let x = Math.round(42 - w); x <= 42 + w; x++) g.set(x, y, hash(x, y) % 4 ? '#6a7a4a' : '#5a6a42'); }
+    const PC = ['#b8ac98', '#a89c88', '#8a7e6c'];
+    g.rect(20, 18, 44, 12, PC[0]); g.rect(20, 18, 44, 1, PC[2]); for (let x = 20; x < 64; x += 3) g.rect(x, 16, 2, 2, PC[0]);
+    [[18, 10], [60, 10]].forEach(([x, top]) => { g.rect(x, top, 7, 20, PC[1]); for (let k = 0; k < 4; k++) g.rect(x - 1 + k, top - k - 1, 9 - 2 * k, 1, '#6a4a3e'); });
+    g.rect(34, 4, 12, 26, PC[0]); g.rect(44, 4, 2, 26, PC[2]); for (let x = 34; x < 46; x += 3) g.rect(x, 2, 2, 2, PC[0]);
+    [[37, 8], [41, 8], [37, 14], [41, 14], [37, 20], [24, 22], [28, 22], [52, 22], [56, 22], [20, 14], [62, 14]].forEach(([x, y]) => { g.rect(x, y, 2, 3, '#f0d880'); });
+    g.rect(48, 0, 1, 18, '#4a4a50'); for (let y = 2; y < 18; y += 3) { g.set(47, y, '#4a4a50'); g.set(49, y, '#4a4a50'); }
+    // la ville neuve sous le château : maisons, l'école et son horloge, l'usine et ses cheminées
+    for (let x = 4; x < 72; x += 9) maisonColon(g, x, 46 + (x % 3), 7, 5, x % 2 ? '#8a3a2e' : '#a8442e', '#e0d4bc');
+    g.rect(74, 38, 34, 12, '#e8dcc0'); g.rect(74, 37, 34, 1, '#8a4a3a'); for (let x = 76; x < 106; x += 4) { g.rect(x, 40, 2, 3, '#7a98b0'); g.rect(x, 45, 2, 3, '#7a98b0'); }
+    g.rect(88, 28, 6, 10, '#e0d4b8'); g.rect(87, 27, 8, 1, '#8a4a3a'); g.set(90, 31, '#2a2a2a'); g.set(91, 30, '#2a2a2a'); g.rect(89, 30, 4, 3, '#f4f0e4'); g.set(91, 31, '#2a2a2a'); g.set(90, 31, '#2a2a2a');
+    g.rect(90, 20, 1, 7, '#4a4a4a');
+    g.rect(112, 36, 40, 14, '#9a5a44'); for (let x = 112; x < 152; x += 8) for (let k = 0; k < 8; k++) g.set(x + k, 35 - Math.min(k, 3), k < 4 ? '#5a5a5e' : '#8ab0c8');
+    for (let x = 114; x < 150; x += 5) g.rect(x, 42, 3, 4, '#3a3036');
+    g.rect(118, 16, 3, 20, '#8a4a3a'); g.rect(140, 20, 3, 16, '#8a4a3a'); g.rect(117, 16, 5, 1, '#5a3a2e'); g.rect(139, 20, 5, 1, '#5a3a2e');
+    // la Sorne
+    for (let y = 54; y < 62; y++) for (let x = 0; x < W; x++) g.set(x, y, (x + y * 5) % 17 === 0 ? '#b8d0e0' : (y < 56 ? '#4a6a84' : '#5a7a94'));
+    // le viaduc du chemin de fer
+    for (let x = 150; x < W; x++) { g.set(x, 42, '#5a5a5e'); g.rect(x, 43, 1, 3, x % 4 ? '#b8ac98' : '#a89c88'); }
+    for (let p = 156; p < W + 16; p += 18) {
+      for (let x = p - 9; x < p + 9; x++) { const ar = Math.round(Math.sqrt(Math.max(0, 49 - (x - p) * (x - p))) * 1.1); for (let y = 46; y < 62 - ar - 8 + 8; y++) if (Math.abs(x - p) > 6 || y < 46 + (8 - ar)) g.set(x, y, (x + y) % 5 ? '#b0a490' : '#9a8e7c'); }
+      g.rect(p - 9, 46, 3, 16, '#a89c88'); g.rect(p + 7, 46, 2, 16, '#a89c88');
+    }
+    // les vergers et les champs du premier plan, la route, la charrette
+    for (let y = 62; y < H; y++) for (let x = 0; x < W; x++) g.set(x, y, hash(x, y) % 5 ? (y % 3 ? '#7a8a48' : '#6e7e40') : '#8a9a50');
+    for (let r = 0; r < 2; r++) for (let x = 8 + r * 7; x < 130; x += 15) {   // le verger, en rangs
+      const b = 70 + r * 8; g.rect(x, b - 4, 1, 4, '#4a3626');
+      for (let y = b - 10; y < b - 3; y++) for (let xx = x - 4; xx <= x + 4; xx++) { const d = ((xx - x) / 4.5) ** 2 + ((y - b + 7) / 3.6) ** 2; if (d < 1) g.set(xx, y, hash(xx, y) % 13 === 0 ? '#c83a2a' : (y < b - 7 ? '#6a8a40' : (hash(xx, y) % 3 ? '#4a6a30' : '#3e5e2a'))); }
+    }
+    for (let y = 62; y < H; y++) for (let x = 150 + Math.round((y - 62) * 0.8); x < 162 + Math.round((y - 62) * 1.4); x++) g.set(x, y, hash(x, y) % 3 ? '#b0a48a' : '#a0947a');
+    foule(g, 190, 250, 76, 7, ['#6a5a40', '#7a6a4a', '#5a4a38']);
+    g.anims.drapeauxV = [[35, 0], [66, 6]];
+  };
+  ANIM['vermhen-essor'] = (a, t, an) => {
+    nuages(a, t, 2, 3, '#f4f2ec', 0.25); oiseaux(a, t, 90, 14, '#3a3a40');
+    (an.drapeauxV || []).forEach(([x, y], i) => { a.rect(x - 1, y, 1, 7, '#3a3a3a'); fanion(a, t, x, y, 7, 4, VERM.c1, VERM.or, i); });
+    if (t % 10 < 5) a.set(48, 0, '#ff3a3a');
+    fumeeLourde(a, t, 119, 16, 14, 5, ['#8a8a8e', '#9a9a9e', '#aaaaae'], -0.5, 0.6);
+    fumeeLourde(a, t + 9, 141, 20, 12, 4, ['#8a8a8e', '#9a9a9e', '#aaaaae'], -0.5, 0.6);
+    // le train sur le viaduc : la locomotive, son panache, cinq voitures vertes
+    const xt0 = W + 30 - ((t * 1.3) % (W + 220));
+    // le train ne se voit que sur le viaduc : il passe derrière l'usine
+    const ac = { set: (x, y, c) => { if (x >= 152) a.set(x, y, c); }, rect: (x, y, w, h, c) => { const x0 = Math.max(x, 152); if (x + w > x0) a.rect(x0, y, x + w - x0, h, c); } };
+    if (xt0 < W + 10) { const xt = xt0, a = ac;
+      a.rect(xt, 36, 14, 5, '#1e1e22'); a.rect(xt + 10, 33, 5, 8, '#2a2a30'); a.rect(xt + 2, 34, 2, 2, '#2a2a30'); a.set(xt, 38, '#f8f0c8');
+      [2, 6, 10].forEach(k => { a.rect(xt + k, 41, 2, 1, (t + k) % 2 ? '#8a1e1e' : '#5a1414'); });
+      for (let c = 0; c < 5; c++) { const x = xt + 16 + c * 17; a.rect(x, 35, 16, 6, '#2e5a3e'); a.rect(x, 35, 16, 1, '#3e6a4e'); for (let k = 2; k < 15; k += 3) a.rect(x + k, 37, 2, 2, '#f0e0a8'); a.rect(x + 2, 41, 2, 1, '#1a1a1a'); a.rect(x + 12, 41, 2, 1, '#1a1a1a'); }
+      if (xt > 150) fumeeLourde(a, t, xt + 3, 33, 12, 4, ['#d8d8dc', '#c8c8cc', '#e8e8ec'], 0.9, 1);
+    }
+    for (let k = 0; k < 8; k++) { const x = (hash(k, 3) % W + t * (k % 3 + 1) * 0.5) % W; if ((t + k * 3) % 8 < 4) a.set(x, 56 + (k % 5), '#d8e8f4'); }
+    // la charrette qui monte la route
+    const u = (t * 0.004) % 1, yc = 78 - u * 16, xc = 156 + (yc - 62) * 1.1;
+    a.rect(xc, yc - 4, 6, 3, '#6a4a2a'); a.set(xc + 1, yc - 1, '#2a1e14'); a.set(xc + 5, yc - 1, '#2a1e14'); a.rect(xc + 6, yc - 5, 4, 3, '#5a4030'); a.set(xc + 10, yc - 6, '#5a4030');
+  };
+
+  /* --- les retrouvailles : l'esplanade du portail au printemps, le père et ses enfants --- */
+  function retrouvailles(g, seule) {
+    DECORS['portail'](g);
+    const R = { '#4a5468': '#7aa0c8', '#7a8498': '#a8c0d8', '#4a5240': '#5e7e40', '#545c48': '#6a8a48', '#6a7080': '#7a8a90' };
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const c = R[g.px[y][x]]; if (c) g.set(x, y, c); }
+    for (let y = 42; y < H; y++) for (let x = 0; x < W; x++) if ((g.px[y][x] === '#5e7e40' || g.px[y][x] === '#6a8a48') && hash(x, y) % 19 === 0) g.set(x, y, ['#e8d050', '#f4f4ec', '#d86a8a', '#e8d050'][hash(y, x) % 4]);
+    foule(g, 176, 206, 66, 8, ['#6a5a4a', '#8a6a5a', '#4a4e5a', '#c8b898', '#5a6a8a']);
+    for (let x = 178; x < 206; x += 7) { g.rect(x, 64, 4, 3, '#7a5a3a'); g.set(x + 1, 63, '#4a3424'); }
+    // la valise, le chapeau tombé, la canne lâchée dans l'herbe
+    g.rect(98, 70, 10, 8, '#7a5a3a'); g.rect(98, 70, 10, 1, '#8a6a44'); g.rect(102, 68, 3, 2, '#4a3424'); g.rect(100, 72, 3, 2, '#e8e2d0'); g.rect(98, 74, 10, 1, '#5a4028');
+    g.rect(56, 77, 7, 2, '#2e2a26'); g.rect(57, 75, 5, 2, '#3a342e'); g.rect(57, 76, 5, 1, '#5a4e40');
+    for (let k = 0; k < 14; k++) g.set(78 + k, 79 - Math.round(k * 0.3), '#6a4a2e'); g.set(92, 74, '#6a4a2e'); g.set(93, 75, '#6a4a2e');
+    // le père : le long manteau brun, les cheveux gris, le dos voûté
+    const pere = seule ? 76 : 72;
+    const MA = '#5a4a3c', MAs = '#4a3c30', PEAU = '#d8b8a0', GRIS = '#b8b4ac';
+    g.rect(pere - 5, 66, 3, 12, '#3a342e'); g.rect(pere + 1, 66, 3, 12, '#3a342e'); g.rect(pere - 6, 78, 4, 2, '#1e1a16'); g.rect(pere + 1, 78, 4, 2, '#1e1a16');
+    for (let y = 43; y < 70; y++) { const w = 7 + Math.floor((y - 43) / 12); for (let x = pere - w; x <= pere + w; x++) g.set(x, y, x > pere + w - 3 ? MAs : (x === pere && y % 5 === 2 ? '#2a2018' : MA)); }
+    g.rect(pere - 3, 42, 7, 2, MAs);
+    ell2(g, pere, 37, 3, 4, PEAU); for (let x = pere - 3; x <= pere + 3; x++) { g.set(x, 33, GRIS); if (Math.abs(x - pere) === 3) { g.set(x, 34, GRIS); g.set(x, 35, GRIS); } }
+    g.set(pere - 1, 36, '#5a4030'); g.set(pere + 1, 36, '#5a4030'); g.rect(pere - 1, 39, 3, 1, '#9a9690'); g.set(pere, 40, '#a8706a');
+    g.anims.larme = [[pere + 2, 37]];
+    // Adel, du côté gauche : la capote feldgrau, le chignon noir, la casquette dans la main
+    const ax = seule ? 62 : 58, CA = '#5a6052', CAs = '#4a5044';
+    g.rect(ax - 4, 72, 3, 8, '#1e1e1e'); g.rect(ax + 1, 72, 3, 8, '#1e1e1e');
+    for (let y = 43; y < 73; y++) { const w = 5 + Math.floor((y - 43) / 10); for (let x = ax - w; x <= ax + w; x++) if (g.px[y][x] !== MA || x < pere - 6) g.set(x, y, x < ax - w + 2 ? CAs : CA); }
+    ell2(g, ax + 2, 37, 3, 4, '#e8c8b0'); for (let y = 33; y < 40; y++) for (let x = ax - 2; x <= ax + 1; x++) if (x < ax + 1 || y < 35) g.set(x, y, '#1a1c2a');
+    g.rect(ax - 4, 35, 3, 4, '#1a1c2a'); g.set(ax - 4, 34, '#2a2e44'); g.set(ax + 3, 36, '#2a1e2e');
+    g.rect(ax - 9, 56, 4, 2, '#4a5040'); g.rect(ax - 10, 58, 5, 1, '#1a1a1a'); g.set(ax - 6, 55, '#e8c8b0');
+    for (let x = ax - 2; x <= pere - 2; x++) g.rect(x, 55 + Math.round((x - ax) * 0.1), 1, 2, CA); g.rect(pere - 2, 55, 2, 2, '#e8c8b0');
+    for (let x = pere - 6; x > ax - 6; x--) g.rect(x, 44 + Math.round((pere - 6 - x) * 0.15), 1, 2, MA); g.rect(ax - 6, 45, 2, 2, PEAU);
+    if (!seule) {
+      // Licht, à droite : la veste noire des tankistes, un peu plus grand que son père
+      const lx = 87, CL = '#1e1e24', CLs = '#141418';
+      g.rect(lx - 3, 62, 3, 16, '#1a1a1e'); g.rect(lx + 1, 62, 3, 16, '#1a1a1e'); g.rect(lx - 4, 78, 4, 2, '#0e0e10'); g.rect(lx + 1, 78, 4, 2, '#0e0e10');
+      for (let y = 42; y < 63; y++) { const w = 5; for (let x = lx - w; x <= lx + w; x++) if (x > pere + 6) g.set(x, y, x > lx + w - 2 ? CLs : CL); }
+      g.rect(lx + 4, 44, 1, 10, '#c88a9a');
+      ell2(g, lx - 2, 35, 3, 4, '#e8c8b0'); for (let y = 31; y < 38; y++) for (let x = lx - 1; x <= lx + 2; x++) if (x > lx - 1 || y < 33) g.set(x, y, '#121019');
+      g.set(lx - 4, 35, '#2a1e2e');
+      for (let x = lx - 2; x >= pere - 1; x--) g.rect(x, 51 + Math.round((lx - 2 - x) * 0.08), 1, 2, CL); g.rect(pere - 2, 51, 2, 2, '#e8c8b0');
+      for (let x = pere + 6; x < lx + 5; x++) g.rect(x, 43 + Math.round((x - pere - 6) * 0.15), 1, 2, MA); g.rect(lx + 5, 45, 2, 2, PEAU);
+    }
+    g.anims.drapeaux.push({ x0: 211, y0: 0, w: 9, h: 7 });
+  }
+  DECORS['retrouvailles'] = g => retrouvailles(g, false);
+  DECORS['retrouvailles-seule'] = g => retrouvailles(g, true);
+  const animRetrouvailles = (a, t, an) => {
+    for (let k = 0; k < 12; k++) { const x = 100 + ((t * 3 + k * 29) % 72), y = 6 + ((k * 17 + t) % 58); a.set(x, y, k % 3 ? '#ffffff' : '#c8e0ff'); }
+    nuages(a, t, 2, 3, '#e8eef4', 0.2); oiseaux(a, t, 80, 10, '#3a3a40');
+    particules(a, t, 18, ['#f8f4d8', '#f4f4ec', '#e8d050'], 0.3, 0.12, 20, 78);
+    // les familles qui sortent du portail, valises à la main
+    [[{ u: '#6a5a4a', c: '#3a2a22', p: '#e0c0a8', d: '#2a2420' }, 0], [{ u: '#8a6a5a', c: '#c8a060', p: '#e8c8b0', d: '#2a2420' }, 0.33], [{ u: '#4a4e5a', c: '#2a2420', p: '#e0c0a8', d: '#2a2420' }, 0.66]].forEach(([P, d0], i) => {
+      const u = (t * 0.005 + d0) % 1, x = 150 + u * 110, y = 64 + u * 12;
+      bonhomme(a, x, y, Math.round(7 + u * 4), P, (Math.floor(t / 3) + i) % 3, false); a.rect(x + 2, y - 4, 2, 2, '#7a5a3a');
+      enfant(a, x - 4, y, Math.round(5 + u * 2), '#e8d070', '#f0ece4', Math.floor(t / 3) + i, false);
+    });
+    (an.larme || []).forEach(([x, y]) => { const p = t % 24; if (p < 12) a.set(x, y + Math.floor(p / 4), '#c8e0f4'); });
+  };
+  ANIM['retrouvailles'] = animRetrouvailles;
+  ANIM['retrouvailles-seule'] = animRetrouvailles;
+
+  /* --- le dernier tableau : Adel et Alexandra sur le chemin de ronde de Vermillon, au soleil couchant --- */
+  function tableauFinal(g, gouverneure) {
+    const e = LC.etat || {}, dr = e.drapeaux || {}, roy = !!dr.vermhen, proche = ((e.jauges || {}).alexandra || 0) >= 65;
+    degrade(g, 0, 44, ['#1e2048', '#4a3a66', '#9a4a5a', '#e07a4a', '#f6b860']);
+    for (let i = 0; i < 18; i++) g.set(hash(i, 21) % W, hash(i, 23) % 8, '#c8c8dc');
+    for (let y = 30; y < 44; y++) for (let x = 182; x < 212; x++) { const d = Math.hypot(x - 197, (y - 40) * 1.1); if (d < 9) g.set(x, y, d < 6 ? '#fff4c8' : '#ffd890'); else if (d < 12 && BAYER[(y % 4) * 4 + (x % 4)] < 8) g.set(x, y, '#f8c878'); }
+    // le pays au loin, déjà dans l'ombre : collines, plaine, la rivière qui prend le soleil
+    for (let x = 0; x < W; x++) { const h = 40 + Math.round(Math.sin(x / 19) * 2 + Math.sin(x / 7) * 1); for (let y = h; y < 46; y++) g.set(x, y, '#4a3a5e'); }
+    for (let y = 44; y < 64; y++) for (let x = 0; x < W; x++) g.set(x, y, melange('#5a4660', '#3a2e44', (y - 44) / 20));
+    for (let y = 44; y < 64; y++) { const cx = 197 - (y - 44) * 3.2 + Math.sin(y / 3) * 6, w = 1 + (y - 44) * 0.25; for (let x = Math.round(cx - w); x <= Math.round(cx + w); x++) g.set(x, y, (x + y) % 3 ? '#f0a868' : '#f8d090'); }
+    // les villes, les fermes et les routes, en points de lumière
+    g.anims.villes = [];
+    [[30, 50, 14, 5], [88, 47, 8, 3], [140, 54, 18, 6], [226, 49, 10, 3], [60, 58, 10, 4], [180, 60, 12, 4]].forEach(([cx, cy, rx, ry]) => {
+      for (let k = 0; k < rx * ry / 2; k++) { const x = cx + (hash(k, cx) % (2 * rx)) - rx, y = cy + (hash(cy, k) % (2 * ry)) - ry; g.set(x, y, hash(x, y) % 3 ? '#f8d890' : '#ffeec0'); g.anims.villes.push([x, y]); }
+    });
+    for (let x = 0; x < W; x++) if (x % 3 === 0) g.set(x, 52 + Math.round(Math.sin(x / 40) * 3), '#c88a5a');
+    for (let x = 6; x < W; x += 46) { g.rect(x, 41, 1, 6, '#2a2238'); g.rect(x - 2, 42, 5, 1, '#2a2238'); }
+    // le parapet et les merlons, à contre-jour, la lumière sur les arêtes
+    for (let y = 62; y < H; y++) for (let x = 0; x < W; x++) {
+      const merlon = Math.floor((x + 8) / 24) % 2 === 0;
+      if (y < 68 && !merlon) continue;
+      const top = merlon ? 62 : 68, joint = (y - top) % 5 === 4 || (x + (Math.floor((y - top) / 5) % 2) * 6) % 12 === 11;
+      g.set(x, y, y === top ? '#e8986a' : (joint ? '#1e1820' : (hash(x >> 2, y >> 2) % 3 ? '#3a3038' : '#433840')));
+    }
+    // les deux figures, de dos
+    const ax = proche ? 110 : 98, lx = proche ? 140 : 152;
+    const BORD = '#e89a6a';
+    // Adel : la capote longue, la casquette ; gouverneure : col de fourrure et pattes d'épaule dorées
+    const capote = gouverneure ? '#33362f' : '#454a3c', capoteS = gouverneure ? '#262822' : '#363a2f';
+    for (let y = 31; y < H; y++) { const w = y < 34 ? 7 + (y - 31) : 10 + Math.floor((y - 34) / 9); for (let x = ax - w; x <= ax + w; x++) g.set(x, y, x >= ax + w - 1 ? BORD : (x < ax - w + 3 ? capoteS : ((x - ax) % 7 === 0 && y > 50 ? capoteS : capote))); }
+    g.rect(ax - 1, 48, 3, 30, capoteS); g.rect(ax - 6, 50, 12, 2, capoteS); g.set(ax - 3, 50, '#8a8a80'); g.set(ax + 3, 50, '#8a8a80');
+    if (gouverneure) { for (let x = ax - 7; x <= ax + 7; x++) g.rect(x, 30 + (Math.abs(x - ax) > 5 ? 1 : 0), 1, 3, hash(x, 30) % 2 ? '#5a5048' : '#6a6058'); g.rect(ax - 10, 33, 3, 1, '#d4af5a'); g.rect(ax + 8, 33, 3, 1, '#d4af5a'); }
+    else { g.rect(ax - 10, 33, 3, 1, '#a8a8a0'); g.rect(ax + 8, 33, 3, 1, '#a8a8a0'); g.rect(ax + 6, 40, 1, 20, '#2a2218'); g.rect(ax + 5, 58, 5, 7, '#3a2a1e'); g.rect(ax + 5, 58, 5, 1, '#4a3a2a'); }
+    g.rect(ax - 1, 29, 3, 3, '#b89482');                                                           // la nuque
+    ell2(g, ax, 24, 4, 5, '#1a1c2a'); for (let y = 21; y < 28; y++) g.set(ax + 4 - (y < 23 || y > 26 ? 1 : 0), y, '#5a4a5a');
+    ell2(g, ax, 28, 3, 2, '#262a3e'); g.set(ax - 1, 27, '#3a4058'); g.set(ax + 1, 28, '#3a4058'); g.set(ax, 29, '#14161f'); g.set(ax + 3, 28, BORD);
+    g.set(ax - 4, 25, '#c8a898'); g.set(ax + 4, 25, BORD);
+    if (gouverneure) { g.rect(ax - 5, 18, 11, 3, '#33362f'); g.rect(ax - 4, 21, 9, 2, '#1a1a1a'); g.rect(ax - 4, 20, 9, 1, '#b8b8b0'); g.set(ax + 5, 18, BORD); }
+    else { g.rect(ax - 4, 19, 9, 4, '#454a3c'); g.rect(ax - 4, 19, 9, 1, '#555a4a'); g.set(ax + 4, 19, BORD); }
+    // Alexandra : la cape de la reine (vermillon, hermine) ou de la duchesse (vert, galon d'or), les cheveux bruns, la couronne
+    const ay = 30, cape = roy ? '#9a1b1f' : '#2e4a3a', capeS = roy ? '#7a1418' : '#22382c';
+    const capeW = y => y < ay + 8 ? 4 + Math.round((y - ay - 4) * 1.4) : 10 + Math.floor((y - ay - 8) / 7);
+    for (let y = ay + 4; y < H; y++) { const w = capeW(y); for (let x = lx - w; x <= lx + w; x++) g.set(x, y, x >= lx + w - 1 ? BORD : (x < lx - w + 2 || ((x - lx + 40) % 7 === 0 && y > ay + 14) ? capeS : cape)); }
+    if (roy) { g.rect(lx - 9, ay + 8, 19, 2, '#f4f0e8'); for (let x = lx - 9; x < lx + 10; x += 3) g.set(x, ay + 9, '#1a1a1a'); }
+    else g.rect(lx - 9, ay + 8, 19, 1, '#d4af5a');
+    if (roy) for (let x = lx - 18; x <= lx + 18; x++) for (let y = 76; y < H; y++) if (g.px[y][x] === cape || g.px[y][x] === capeS) g.set(x, y, (x + y) % 5 === 0 ? '#1a1a1a' : '#f4f0e8');
+    else for (let x = lx - 18; x <= lx + 18; x++) if (g.px[77][x] === cape || g.px[77][x] === capeS) g.set(x, 77, '#d4af5a');
+    const tilt = proche ? -1 : 0;
+    ell2(g, lx + tilt, ay - 1, 4, 5, '#55392a');
+    for (let y = ay - 2; y < ay + 22; y++) { const w = 4 + Math.min(2, Math.floor((y - ay) / 5)) + (Math.sin(y / 2.6) > 0.3 ? 1 : 0) - (y > ay + 18 ? y - ay - 18 : 0); for (let x = lx + tilt - w; x <= lx + tilt + w; x++) { const r = x - lx - tilt; g.set(x, y, r === w ? BORD : (Math.abs(r) > w - 1 ? '#6d4a31' : ((r + 9) % 3 === 0 && (y + r) % 4 < 2 ? '#7a5238' : '#4a3022'))); } }
+    g.set(lx + tilt + 5, ay - 1, BORD);
+    if (roy) { g.rect(lx + tilt - 4, ay - 6, 9, 2, '#d4af5a'); [-4, -2, 0, 2, 4].forEach(k => g.set(lx + tilt + k, ay - 7 - (k === 0 ? 1 : 0), '#e8c050')); g.set(lx + tilt, ay - 5, '#c8202a'); g.set(lx + tilt - 3, ay - 5, '#2e6ab0'); g.set(lx + tilt + 3, ay - 5, '#2e6ab0'); }
+    else { g.rect(lx + tilt - 4, ay - 5, 9, 1, '#d4af5a'); [-3, 0, 3].forEach(k => g.set(lx + tilt + k, ay - 6, '#d4af5a')); }
+    // les bras : main dans la main si Alexandra lui fait confiance, sinon chacune les siens le long du corps
+    if (proche) {
+      for (let x = ax + 8; x <= lx - 7; x++) { const y = 46 + Math.round(Math.abs(x - (ax + lx) / 2) * 0.35); g.rect(x, y, 1, 3, x < (ax + lx) / 2 ? capote : cape); }
+      g.rect(Math.round((ax + lx) / 2) - 1, 47, 3, 2, '#e8c8b0');
+    }
+    g.anims.fin = { ax, lx, ay, cape, roy, proche };
+    g.rect(232, 30, 1, 32, '#2a2228'); g.anims.drapeaux.push({ x0: 233, y0: 30, w: 10, h: 7 });
+  }
+  DECORS['final-gouverneure'] = g => tableauFinal(g, true);
+  DECORS['final-commandante'] = g => tableauFinal(g, false);
+  const animFinal = (a, t, an) => {
+    lueur(a, t, 176, 22, 44, 28, '255,200,130', 0.08, 0.04);
+    (an.villes || []).forEach(([x, y], i) => { if ((t + i * 7) % 23 < 2) a.set(x, y, '#2a2238'); else if ((t + i * 5) % 31 === 0) a.set(x, y, '#ffffff'); });
+    for (let k = 0; k < 4; k++) { const x = ((t * (0.6 + k * 0.2) + k * 70) % (W + 20)) - 10; a.set(x, 52 + Math.round(Math.sin(x / 40) * 3) - 1, k % 2 ? '#fff4c0' : '#ff8060'); }
+    for (let k = 0; k < 10; k++) { const y = 46 + (k * 7) % 17; const x = 197 - (y - 44) * 3.2 + Math.sin(y / 3) * 6 + Math.sin(t / 3 + k) * 2; if ((t + k) % 6 < 3) a.set(x, y, '#fff4d0'); }
+    oiseaux(a, t, 120, 24, '#2a2030');
+    const f = an.fin; if (!f) return;
+    // le vent dans la cape et dans les cheveux
+    for (let y = 60; y < H; y++) { const w = 10 + Math.floor((y - f.ay - 8) / 7), dx = Math.round(Math.sin(t / 4 + y / 5) * 1.2); if (dx > 0) a.set(f.lx + w + dx, y, f.cape); }
+    for (let k = 0; k < 4; k++) { const y = f.ay + 8 + k * 4, dx = Math.round(Math.sin(t / 3 + k) * 1.5); a.set(f.lx + 6 + Math.max(0, dx) + (f.proche ? -1 : 0), y, '#6d4a31'); }
+    for (let y = 66; y < H; y++) { const dx = Math.round(Math.sin(t / 4 + y / 4)); if (dx > 0) a.set(f.ax + 11 + Math.floor((y - 34) / 9), y, '#3a3e36'); }
+  };
+  ANIM['final-gouverneure'] = animFinal;
+  ANIM['final-commandante'] = animFinal;
+
   LC.LIEUX_DECORS = Object.keys(DECORS);
   const boucles = new WeakMap();
   const enRGB = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];

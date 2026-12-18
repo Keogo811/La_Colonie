@@ -35,7 +35,6 @@
     l.push("La Direktorin est repartie par le portail le 2 décembre.");
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
     l.push(`Tentatives : ${e.tentatives || 1}.`);
-    l.push("Fin de la route radicale.");
     return l.filter(Boolean);
   };
 })();
