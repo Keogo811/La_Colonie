@@ -31,7 +31,7 @@
         A("neutre", "Il n'y en a pas d'autre.")
       ] },
       { t: "Elle reste. Vermillon a besoin de sa duchesse plus que Trières.", tag: "Elle reste", verrou: e => e.jauges.alexandra >= 30, raison: "Elle ne t'écoutera pas.", effets: { alexandra: -3, fn: et(f("def", 1), e => { F(e).alexVient = false; }) }, suite: [
-        A("neutre", "Tu restes. Si tu viens, et qu'il t'arrive quelque chose, la Ligue n'existe plus le lendemain. Et Ferrand a quatre mille hommes à trois kilomètres d'ici. Je prends la levée. Tu me donnes ton meilleur capitaine."),
+        A("neutre", e => "Tu restes. Si tu viens, et qu'il t'arrive quelque chose, la Ligue n'existe plus le lendemain." + (F(e).gisement === "perdu" ? " Et Ferrand a quatre mille hommes à trois kilomètres d'ici." : "") + " Je prends la levée. Tu me donnes ton meilleur capitaine."),
         D("alexandra", "froide", "Je te donne mon meilleur capitaine. Tu me le ramènes."),
         N("Elle reste sur les marches pendant que la colonne sort. Elle ne lève pas la main. La levée, en passant sous la porte, se retourne vers elle, rang par rang.")
       ] }
@@ -195,7 +195,7 @@
     ]),
     SI(e => F(e).dernierVol === "bombes", [
       SI(e => F(e).score >= SEUIL - 1, [N("Brauer s'est posé sur le ventre dans un champ de seigle, à six kilomètres au sud. On le retrouve le soir, assis sur l'aile, avec une jambe cassée, en train d'écrire son carnet de vol."), EFFETS({ fn: e => { F(e).brauer = "blesse"; F(e).avion = "perdu"; } })],
-        [N("Brauer ne rentre pas. On retrouve l'avion trois jours plus tard, dans un bois au sud de la ville, à l'envers, les ailes arrachées par les arbres. Il est dans le cockpit. Son carnet de vol est dans sa poche de poitrine, à jour. La dernière ligne est : « Vol n° 52. Départ 2 h 05. »"), EFFETS({ fn: et(mort("brauerMort", "Leutnant Brauer"), e => { F(e).brauer = "mort"; F(e).avion = "perdu"; }) })])
+        [N("Brauer ne rentre pas. On retrouve l'avion trois jours plus tard, dans un bois au sud de la ville, à l'envers, les ailes arrachées par les arbres. Il est dans le cockpit. Son carnet de vol est dans sa poche de poitrine, à jour. La dernière ligne est : « Vol n° 21. Départ 2 h 05. »"), EFFETS({ fn: et(mort("brauerMort", "Leutnant Brauer"), e => { F(e).brauer = "mort"; F(e).avion = "perdu"; }) })])
     ]),
     ALLER("c15f_juillet")
   ]);
@@ -203,6 +203,8 @@
   S("c15f_juillet", { acte: 77, titre: "Juillet", lieu: e => F(e).score >= SEUIL ? "toits" : "trieres-guerre", nomLieu: "Trières, du 17 juin au 18 juillet", garde: "faible", presents: [] }, [
     SI(e => F(e).score >= SEUIL, [
       EFFETS({ fn: e => { e.drapeaux.fin15f = "partiel"; } }),
+      SI(e => F(e).cible === "ferrand", [N("La mine de Romen saute le 23 juin à l'aube. Elle s'arrête à quarante mètres de la tour : les mineurs ont manqué de temps, ou de bois. Elle ouvre une brèche dans le rempart est, pas sous le portail. La légion monte à l'assaut de la brèche deux fois dans la journée. Kessler l'a fait garnir de sacs de sable et de deux mitrailleuses pendant la nuit. La légion redescend.")]),
+      SI(e => F(e).cible === "marcian", [N("Pendant ces deux jours, les mineurs de Romen arrêtent de creuser. Personne ne leur a dit de continuer. Quand on leur en donne l'ordre, c'est pour reboucher la galerie.")]),
       N(e => F(e).cible === "marcian" ? "Romen ne donne pas d'assaut, ni le 18, ni le 19. Le 21, un héraut demande une trêve pour ramasser les morts. Le 24, l'armée de Romen commence à remonter vers le col, en ordre, avec ses bagages, sa légion de la mine et le brancard de Marcian." : "Romen donne encore deux assauts, le 19 et le 25 juin, sur le rempart est. Ils échouent. Le 30, un héraut demande une trêve pour ramasser les morts. Le 3 juillet, l'armée de Romen commence à remonter vers le col, en ordre, avec ses bagages."),
       N("Le Légat Severan reste. Il entre dans Trières le 4 juillet, à cheval, sous un drapeau blanc, avec son secrétaire. Il demande à voir le Gouverneur. On le conduit au lit de Vahl."),
       ENTRE("vahl", "fatigue"),
@@ -232,7 +234,7 @@
       N("La mine de Romen saute le 23 juin à l'aube, sous le rempart est. Une brèche de quarante mètres. La légion entre dans la ville basse par la brèche, et Ferrand par la porte nord, qu'il a fait sauter le même matin avec sa dernière poudre."),
       N("On se bat dans les rues pendant six jours. Kessler fait reculer tout le monde vers la citadelle et la tour du portail, rue par rue, en faisant sauter les maisons derrière eux. Le 29 juin, la Colonie tient la citadelle, la tour, la plaine du portail entre les deux, l'usine, et rien d'autre."),
       N("Romen ne donne plus d'assaut. Il n'en a pas besoin. Il tire sur la plaine avec les bombardes de Ferrand, et il attend que les cartouches finissent. Les cartouches finissent le 11 juillet. Après, on tire au coup par coup, avec les fusils des morts, et on met des baïonnettes au bout des manches de pioche."),
-      SI(e => F(e).radicaux === "prison", [N("Le 12 juillet, Kessler fait sortir de prison les trois cent douze radicaux, et leur donne ce qui reste d'armes. Ils prennent les postes les plus exposés sans discuter. Ils savent ce qu'ils attendent, et ce qu'elle trouvera en arrivant.")]),
+      SI(e => F(e).radicaux === "prison" || F(e).radicaux === "vahl", [N(e => "Le 12 juillet, Kessler fait sortir de prison les " + (F(e).radicaux === "vahl" ? "deux cent soixante-douze radicaux qui y restaient" : "trois cent douze radicaux") + ", et leur donne ce qui reste d'armes. Ils prennent les postes les plus exposés sans discuter. Ils savent ce qu'ils attendent, et ce qu'elle trouvera en arrivant.")]),
       N("Vahl ne quitte plus son lit. Le 14 juillet, il fait appeler l'Oberleutnant Stein, et il lui donne une enveloppe."),
       ENTRE("vahl", "fatigue"),
       D("vahl", "fatigue", "C'est mon rapport. Tout ce que j'ai fait depuis l'insurrection, avec les dates. Le commissaire a le sien. Je voudrais qu'il y en ait au moins un des deux qui soit lu par quelqu'un d'autre qu'elle."),
@@ -247,12 +249,12 @@
     finSuite: "Épilogue" }, [
     SI(e => d(e).fin15f !== "echec", [
       N("Le portail s'ouvre le 19 juillet, à cinq heures vingt, cent un jours après la date du printemps. Rehberg avait dit entre six et quatorze semaines. C'est quatorze semaines et demie. Il le note dans son registre, avec la mention : deuxième point de mesure."),
-      N("Il sort neuf cents hommes, des camions, des munitions, des médecins, des sacs de courrier de quatre mois, et une voiture noire avec trois civils et un général de la Wehrmacht. La Direktorin ne sort pas. Elle a écrit."),
+      N("Il sort neuf cents hommes, des camions, des munitions, des médecins, des sacs de courrier de neuf mois, et une voiture noire avec trois civils et un général de la Wehrmacht. La Direktorin ne sort pas. Elle a écrit."),
       ENTRE("commissaire", "neutre"),
-      D("commissaire", "neutre", "Berlin envoie une commission. Ils ont mes rapports d'octobre à mars. Ils auront les autres ce soir. Elle a écrit au Gouverneur, et à vous. C'est la même lettre."),
+      D("commissaire", "neutre", "Berlin envoie une commission. Berlin n'a rien reçu de nous depuis le convoi d'octobre. Ils auront tous mes rapports ce soir. Elle a écrit au Gouverneur, et à vous. C'est la même lettre."),
       EFFET("lettre"),
-      V("La lettre de la Direktorin", "Vahl. Stein. Berlin m'a gardée parce que la Chancellerie voulait voir ce que deviendrait la Colonie sans moi. Elle l'a vu. Vous avez tenu, mal, en perdant beaucoup, sans rien conquérir. C'est plus que ce qu'on pariait ici. La cour martiale est suspendue. Je viendrai à l'automne. Je lirai tout. Achenhaus."),
-      D("commissaire", "neutre", "« Plus que ce qu'on pariait. » Moi, j'avais parié moins. Je le note."),
+      V("La lettre de la Direktorin", "Vahl. Stein. Berlin m'a gardée parce que la Chancellerie voulait voir ce que deviendrait la Colonie sans moi. Je n'ai aucune nouvelle de vous depuis octobre. Si vous êtes en vie pour lire ceci, vous avez tenu sans moi. Je n'y comptais pas. La cour martiale est suspendue jusqu'à mon arrivée, à l'automne. Je lirai tout. Achenhaus."),
+      D("commissaire", "neutre", "« Si vous êtes en vie. » Moi, j'avais parié que non. Je le note."),
       SORT("commissaire"),
       ALLER("c15f_reformes")
     ]),
@@ -279,8 +281,8 @@
   };
   const optReforme = (k, n) => ({ t: REFORMES[k].t, tag: REFORMES[k].tag, si: e => !(F(e).reformes || []).includes(k), effets: { fn: e => { (F(e).reformes = F(e).reformes || []).push(k); } } });
 
-  S("c15f_reformes", { acte: 79, titre: "Les Réformes", lieu: "bureau-gouverneur", nomLieu: "Trières, le bureau du Gouverneur, le 24 juillet", garde: "forte", presents: [], finSuite: "Épilogue" }, [
-    N("La commission de Berlin reste huit jours. Elle visite la ville basse, la brèche du rempart est, l'hôpital, l'école, les dépôts vides. Elle interroge quarante personnes. Le général pose des questions militaires. Les trois civils posent des questions sur l'argent."),
+  S("c15f_reformes", { acte: 79, titre: "Les Réformes", lieu: "bureau-gouverneur", nomLieu: "Trières, le bureau du Gouverneur, le 27 juillet", garde: "forte", presents: [], finSuite: "Épilogue" }, [
+    N(e => "La commission de Berlin reste huit jours. Elle visite la ville basse, " + (F(e).cible === "ferrand" ? "la brèche du rempart est" : "le rempart est, entamé par les bombardes") + ", l'hôpital, l'école, les dépôts vides. Elle interroge quarante personnes. Le général pose des questions militaires. Les trois civils posent des questions sur l'argent."),
     N("Le dernier jour, Vahl présente ses réformes au conseil, en présence de la commission. Il a fait installer son lit dans la salle. Il a dit à l'Oberleutnant Stein, la veille, qu'il n'en ferait passer que deux. Les commissions n'en acceptent jamais plus que deux, et il veut qu'elle choisisse lesquelles."),
     ENTRE("vahl", "fatigue"),
     D("vahl", "fatigue", "Vous avez fait la guerre avec ces gens, Stein. Moi, je l'ai faite depuis un lit. Choisissez."),

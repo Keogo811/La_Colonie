@@ -9,6 +9,7 @@
   const S = (id, o, l) => LC.scene(id, Object.assign({ tenue: "colonie" }, o), l);
   const debut = e => F(e).ultimatum === "negocier" ? "14 mars" : "1er mars";
   const lichtSud = e => lichtLa(e) && F(e).lichtOu !== "trieres";
+  const charLa = e => !(R12(e).intervention === "ligue" && R12(e).reyonSauvee === false);
   const emp = e => e.traits.empathie, dis = e => e.traits.discipline, luc = e => e.traits.lucidite;
 
   S("c14f_debut", { debutChapitre: 14, acte: 65, titre: "Le Portail éteint", carte: ["Chapitre XIV", "Le Portail éteint"], lieu: "station-radio", nomLieu: e => "Vermillon, la tour est, le " + debut(e), garde: "faible", presents: [] }, [
@@ -17,6 +18,7 @@
     N("La radio de Trières appelle à vingt et une heures. Ce n'est pas Vahl, c'est Kessler. Elle lit un texte préparé, d'une voix plate, en s'arrêtant aux virgules, parce que la liaison est mauvaise."),
     V("La Leutnant Kessler, à la radio", "Ordre du Gouverneur à tous les districts. Les forces de la Colonie se regroupent sur deux points : Trières, et le gisement de Vermillon. Les postes isolés, les écoles, les bureaux du cadastre sont évacués sous quarante-huit heures. Le bourg de Vermillon n'est pas défendu. La Ligue de l'Est est informée que la Colonie ne peut pas garantir ses frontières. Fin du texte."),
     V("La Leutnant Kessler, à la radio", "Stein, c'est mon plan. Le Gouverneur l'a signé à six heures. On ne peut pas tout tenir avec six mille hommes. On tient ce qui compte pour Berlin, et on attend le 9 avril."),
+    SI(e => F(e).base === "trieres", [N("Brauer est au pré de Vermillon depuis la fin de février. Vahl l'y a envoyé quand les éclaireurs de Romen sont apparus sur les collines du nord : le terrain derrière la caserne est à portée de leurs bombardes. Ses fûts ont suivi sur deux camions.")]),
     N("Adelheid regarde la carte épinglée au mur. Le gisement est à trois kilomètres du château. Entre les deux, il y a le bourg, l'école, le pré de Brauer, et quatre mille personnes."),
     P(e => "Ce qui compte pour Berlin : les puits. Ce qui compte pour Alexandra : tout le reste. " + (R12(e).promesse === "protection" ? "Et c'est moi qui ai promis la protection de la Colonie à la Diète, l'an dernier." : "Et les ducs de la Ligue ont signé parce qu'on leur avait dit que la Colonie tenait ses promesses.")),
     CHOIX([
@@ -34,9 +36,9 @@
         V("La Leutnant Kessler, à la radio", "C'est noté. Le commissaire est à côté de moi. Il l'a noté aussi."),
         N("Le lendemain, la garnison prend position au bourg et au château. La levée d'Alexandra part pour l'est avec quarante soldats allemands, deux mitrailleuses et le Feldwebel Haas, qui confie le gisement à son adjoint en jurant.")
       ] },
-      { t: "Partager : envoyer le char et soixante hommes à Trières, garder le reste à Vermillon avec la levée.", tag: "Partager", effets: { alexandra: 1, fn: et(f("def", 1), e => { F(e).plan = "partage"; if (lichtLa(e)) F(e).lichtOu = "trieres"; }) }, suite: [
-        A("neutre", "Kessler, je vous envoie le Panzer et soixante hommes. Le reste reste à Vermillon. Trières a besoin de chars, moi de gens qui connaissent le pays."),
-        V("La Leutnant Kessler, à la radio", "C'est un compromis. Le Gouverneur aime les compromis. Moi, je les compte. Envoyez le char."),
+      { t: e => charLa(e) ? "Partager : envoyer le char et soixante hommes à Trières, garder le reste à Vermillon avec la levée." : "Partager : envoyer soixante hommes à Trières, garder le reste à Vermillon avec la levée.", tag: "Partager", effets: { alexandra: 1, fn: et(f("def", 1), e => { F(e).plan = "partage"; if (lichtLa(e)) F(e).lichtOu = "trieres"; }) }, suite: [
+        A("neutre", e => charLa(e) ? "Kessler, je vous envoie le Panzer et soixante hommes. Le reste reste à Vermillon. Trières a besoin de chars, moi de gens qui connaissent le pays." : "Kessler, je vous envoie soixante hommes. Le reste reste à Vermillon. Trières a besoin de fusils, moi de gens qui connaissent le pays."),
+        V("La Leutnant Kessler, à la radio", e => charLa(e) ? "C'est un compromis. Le Gouverneur aime les compromis. Moi, je les compte. Envoyez le char." : "C'est un compromis. Le Gouverneur aime les compromis. Moi, je les compte. Envoyez-les."),
         SI(e => lichtLa(e), [
           ENTRE("licht", "neutre"),
           D("licht", "neutre", "C'est mon char."),
@@ -51,8 +53,8 @@
   ]);
 
   S("c14f_ligue", { acte: 66, titre: "Le Gué", lieu: "colline-bataille", nomLieu: "L'est, le gué de la Sorne, fin mars", garde: "faible", presents: [], pointReprise: true }, [
-    N("L'armée de Ferrand passe la Sorne au gué de Hautbois, puis tourne vers l'est, vers les bourgs de la Ligue, au lieu de marcher sur Vermillon. Ferrand ne veut pas se casser les dents sur un château. Il veut d'abord ce qui ne se défend pas."),
-    N(e => F(e).alexSeule ? "Alexandra l'attend au second gué, à onze kilomètres en aval, avec sa levée, les hommes des ducs et pas un Allemand. Adelheid la rejoint quand même, la deuxième nuit, à cheval, avec Haas et quatre hommes. Sans ordre. Ça fait sept Allemands." : "Alexandra l'attend au second gué, à onze kilomètres en aval, avec sa levée, les hommes des ducs, les deux mitrailleuses de Haas et les quarante Allemands. Adelheid est avec eux."),
+    N("L'armée de Ferrand passe la Sorne au gué de Hautbois, puis elle se coupe en deux. Le gros remonte vers le nord, vers Trières, avec Ferrand. Une colonne de sept à huit mille hommes tourne vers l'est, vers les bourgs de la Ligue, sous son connétable. Ferrand ne veut pas se casser les dents sur un château. Il veut d'abord ce qui ne se défend pas."),
+    N(e => F(e).alexSeule ? "Alexandra l'attend au second gué, à onze kilomètres en aval, avec sa levée, les hommes des ducs et pas un Allemand. Adelheid la rejoint quand même, la deuxième nuit, à cheval, avec Haas et quatre hommes. Sans ordre. Ça fait six Allemands." : "Alexandra l'attend au second gué, à onze kilomètres en aval, avec sa levée, les hommes des ducs, les deux mitrailleuses de Haas et les quarante Allemands. Adelheid est avec eux."),
     N("Il y a, de l'autre côté, sept ou huit mille hommes. Il y en a deux mille de ce côté-ci, en comptant les garçons qui tiennent les chevaux."),
     ENTRE("alexandra", "determination"),
     D("alexandra", "determination", "Ils passeront demain à l'aube, quand l'eau aura baissé. Le gué fait quarante mètres de large. J'ai mis les piques au milieu, les arcs sur la berge haute, et les fusils derrière les arbres, là."),
@@ -82,13 +84,13 @@
     N("À l'aube, l'armée de Germie descend vers le gué. Les premiers rangs entrent dans l'eau jusqu'à la taille. Les arcs tirent, puis les fusils. Les fourches à tubes répondent depuis l'autre berge, dans une fumée blanche qui couvre tout."),
     SI(e => F(e).ligue + (F(e).gue === "mitraille" ? 1 : 0) + pal(e.traits.discipline) + (F(e).alexSeule ? -1 : 1) >= 5, [
       N("Ils passent trois fois. Trois fois, ils repartent. À la troisième, les piques de la levée entrent dans l'eau derrière eux et les poussent dans le courant. Le gué se remplit de chevaux morts."),
-      N("À midi, Ferrand fait sonner la retraite. Il remonte la Sorne vers le nord, pour rejoindre Romen devant Trières. Il laisse l'est. Il laisse aussi environ neuf cents morts dans la rivière et sur la berge."),
+      N("À midi, le connétable fait sonner la retraite. Il remonte la Sorne vers le nord, pour rejoindre Ferrand. Il laisse l'est. Il laisse aussi environ neuf cents morts dans la rivière et sur la berge."),
       EFFETS({ alexandra: 5, fn: et(f("ligue", 2), f("pertesL", 260), e => { F(e).gueTenu = true; }) }),
       D("alexandra", "fatigue", e => "On a tenu, " + appel(e) + ". On a tenu sans eux."),
       SI(e => F(e).alexSeule, [P("Sans nous. C'est ce qu'elle veut dire. Elle a raison de le dire.")])
     ], [
       N("Ils passent à la troisième fois. La levée tient la berge une heure de plus, au corps à corps, puis elle se défait. Alexandra fait sonner le repli à temps. On ramène les blessés sur des portes arrachées."),
-      N("Ferrand prend trois bourgs de la Ligue, dont celui du doyen. Il les fait brûler. Puis il remonte la Sorne vers le nord, pour rejoindre Romen devant Trières, en laissant des garnisons derrière lui. Le doyen signe avec lui quatre jours plus tard."),
+      N("Le connétable prend trois bourgs de la Ligue, dont celui du doyen. Il les fait brûler. Puis il remonte la Sorne vers le nord, pour rejoindre Ferrand, en laissant des garnisons derrière lui. Le doyen signe avec lui quatre jours plus tard."),
       EFFETS({ alexandra: -2, fn: et(f("ligue", -2), f("pertesL", 620), f("ennemi", 1), e => { F(e).gueTenu = false; }) }),
       D("alexandra", "fatigue", "Six cents. On en a perdu six cents. Je les connaissais presque tous de vue.")
     ]),
@@ -96,7 +98,7 @@
     ALLER("c14f_garnison")
   ]);
 
-  S("c14f_garnison", { acte: 67, titre: "Ceux qui veulent rentrer", lieu: "cour-hiver", nomLieu: "Vermillon, la cour du château, le 4 avril", garde: "faible", presents: [] }, [
+  S("c14f_garnison", { acte: 67, titre: "Ceux qui veulent rentrer", lieu: "cour-hiver", nomLieu: e => F(e).plan === "obeir" ? "Vermillon, le camp du gisement, le 4 avril" : "Vermillon, la cour du château, le 4 avril", garde: "faible", presents: [] }, [
     N("Le 2 avril, la radio de Trières annonce que Romen a passé le col et que son avant-garde est à vingt kilomètres de la ville. Le 3, il n'y a plus de liaison téléphonique avec Trières. Le 4, à l'appel du matin, trente-deux soldats de la garnison de Vermillon ne se mettent pas en rang."),
     N("Ils sont dans la cour, avec leurs paquetages. Ils ont un porte-parole, un Unteroffizier de Leipzig qui a dix ans de service et une main bandée."),
     V("L'Unteroffizier", e => "Oberleutnant, on ne déserte pas. On veut rejoindre Trières, avec nos armes. Le 9, le portail s'ouvre, la Direktorin arrive avec des chars. Elle sera à Trières, pas ici. Ici, on attend d'être encerclés par des paysans" + (F(e).radicaux === "liberes" ? ". Et à Trières, les nôtres sont sortis de prison, ils se battent. On veut se battre avec des gens qui savent faire." : ".")),
@@ -175,11 +177,11 @@
     N("Ferrand revient le 14 avril. Il n'a pas rejoint Romen, finalement : Aurèle lui a fait savoir qu'il voulait Trières seul. Ferrand veut le puits. Il revient avec ce qui lui reste, quatorze mille hommes, des tubes de bronze sur des charrettes, et des Allemands."),
     N("Des Allemands : quatre déserteurs de l'été, dont le Gefreiter marié à Malbec. Ils lui ont appris à creuser des tranchées en zigzag, et à attaquer de nuit. On les reconnaît aux casques."),
     SI(e => R12(e).reyon === "fusils" && !R12(e).controle, [N("Et ses arquebusiers ont des Mauser. Cent douze, d'après les douilles qu'on ramasse. Les fusils de Reyon, ceux qu'on avait donnés sans les compter, il y a un an.")]),
-    N("Le gisement, ce sont quatorze puits, deux réservoirs, une raffinerie de campagne et six cents mètres de clôture. Le château domine la vallée à trois kilomètres. Entre les deux, le bourg, et le pré de Brauer."),
+    N("Le gisement, ce sont six puits, deux réservoirs, une raffinerie de campagne et six cents mètres de clôture. Le château domine la vallée à trois kilomètres. Entre les deux, le bourg, et le pré de Brauer."),
     SI(e => F(e).verite === "mensonge", [N("Le 20, un caporal demande à l'Oberleutnant, devant les autres, à quel jour on en est, pour le retard du portail. Elle répond « le onzième ». Il ne dit rien. Le soir, deux hommes quittent leur poste au réservoir et passent chez Ferrand."), EFFETS({ fn: et(f("moral", -2), f("def", -1)) })]),
     N("Le 22 avril, les tranchées de Germie arrivent à deux cents mètres de la clôture nord du gisement. L'ingénieur du gisement vient voir Adelheid avec un plan, et une question qu'il n'ose pas poser."),
     ENTRE("ingenieur", "neutre"),
-    D("ingenieur", "neutre", "Oberleutnant. Si la clôture nord tombe, ils sont aux puits un à six en dix minutes. Je peux préparer les têtes de puits. Une charge par tête, un fil jusqu'au poste. Si on les fait sauter, le pétrole brûle pendant des mois. Ferrand n'a rien. Berlin non plus, pendant un an ou deux."),
+    D("ingenieur", "neutre", "Oberleutnant. Si la clôture nord tombe, ils sont aux puits un à trois en dix minutes. Je peux préparer les têtes de puits. Une charge par tête, un fil jusqu'au poste. Si on les fait sauter, le pétrole brûle pendant des mois. Ferrand n'a rien. Berlin non plus, pendant un an ou deux."),
     CHOIX([
       { t: "Préparer les charges. Si la clôture tombe, on fait sauter.", tag: "Les charges", effets: { fn: et(f("def", 1), e => { F(e).puits = "charges"; }) }, suite: [
         A("neutre", "Préparez les charges. Le fil jusqu'au poste du réservoir. Personne ne touche au détonateur sans mon ordre, ou celui du Feldwebel Haas si je suis morte."),
@@ -190,8 +192,8 @@
         A("neutre", "Non. On les défend. Sans le pétrole, Berlin n'a plus de raison de nous garder ici. Mettez les deux mitrailleuses lourdes au réservoir est. Je veux des sacs de sable autour de chaque tête de puits."),
         N("On les met. Ça coûte trois jours de travail et dix-huit hommes tués par les arquebusiers de Ferrand pendant qu'ils remplissent les sacs.")
       ] },
-      { t: "Céder les puits extérieurs, un à six. Tenir les autres et le château. Ferrand saura qu'il ne peut pas les exploiter.", tag: "Céder", effets: { fn: et(f("def", 1), f("ennemi", -1), e => { F(e).puits = "ceder"; }) }, suite: [
-        A("neutre", "On recule derrière la deuxième clôture. Les puits un à six, il les prendra. Il ne sait pas les faire marcher, et on aura les autres sous nos mitrailleuses. Il dépensera ses hommes à garder des trous."),
+      { t: "Céder les puits extérieurs, un à trois. Tenir les autres et le château. Ferrand saura qu'il ne peut pas les exploiter.", tag: "Céder", effets: { fn: et(f("def", 1), f("ennemi", -1), e => { F(e).puits = "ceder"; }) }, suite: [
+        A("neutre", "On recule derrière la deuxième clôture. Les puits un à trois, il les prendra. Il ne sait pas les faire marcher, et on aura les autres sous nos mitrailleuses. Il dépensera ses hommes à garder des trous."),
         D("ingenieur", "neutre", "Ils vont casser les pompes."),
         A("neutre", "Vous en referez.")
       ] }
@@ -226,12 +228,12 @@
       EFFETS({ fn: et(f("pertes", 22), f("def", 1), e => { F(e).gisement = "tenu"; }) })
     ], [
       SI(e => F(e).puits === "charges", [
-        N("Ils coupent la clôture nord, puis la deuxième. À trois heures, ils sont aux puits un à six. Le Feldwebel Haas tourne la manivelle du détonateur sans attendre l'ordre, parce que l'Oberleutnant est de l'autre côté du réservoir."),
-        N("Les six têtes de puits sautent l'une après l'autre. Le pétrole sort de terre en colonnes de feu de trente mètres. On les voit de Malbec, de la Sorne, de partout. Les hommes de Ferrand qui étaient entre les puits meurent dans le feu. Les autres s'enfuient."),
-        N("Les puits sept à quatorze sont intacts. Le gisement brûlera jusqu'en juillet. Ferrand lève le siège le 30 avril, et remonte vers Trières."),
+        N("Ils coupent la clôture nord, puis la deuxième. À trois heures, ils sont aux puits un à trois. Le Feldwebel Haas tourne la manivelle du détonateur sans attendre l'ordre, parce que l'Oberleutnant est de l'autre côté du réservoir."),
+        N("Les trois têtes de puits sautent l'une après l'autre. Le pétrole sort de terre en colonnes de feu de trente mètres. On les voit de Malbec, de la Sorne, de partout. Les hommes de Ferrand qui étaient entre les puits meurent dans le feu. Les autres s'enfuient."),
+        N("Les puits quatre à six sont intacts. Le gisement brûlera jusqu'en juillet. Ferrand lève le siège le 30 avril, et remonte vers Trières."),
         EFFETS({ fn: et(f("pertes", 31), e => { F(e).gisement = "brule"; }) })
       ], [
-        N("Ils coupent la clôture nord, puis la deuxième. À l'aube, ils tiennent les puits un à neuf et la raffinerie. La garnison se replie au château avec les blessés, les ingénieurs et ce qu'on a pu charger. Ferrand hisse sa bannière verte sur le grand réservoir."),
+        N("Ils coupent la clôture nord, puis la deuxième. À l'aube, ils tiennent les six puits et la raffinerie. La garnison se replie au château avec les blessés, les ingénieurs et ce qu'on a pu charger. Ferrand hisse sa bannière verte sur le grand réservoir."),
         N("Il ne sait pas faire marcher les pompes. Il le saura peut-être. Le 30 avril, il laisse quatre mille hommes au gisement et remonte vers Trières avec le reste."),
         EFFETS({ fn: et(f("pertes", 46), f("def", -1), f("moral", -1), e => { F(e).gisement = "perdu"; }) })
       ])
@@ -243,7 +245,7 @@
     SI(e => F(e).vols <= 0, [N("Brauer n'a plus d'essence d'aviation depuis le 28 avril. Le mécanicien et l'ingénieur du gisement ont distillé, dans un alambic de la raffinerie, deux fûts d'un carburant qui sent le vernis. Brauer dit que le moteur le supportera une heure. Il décolle le 3 mai avec.")]),
     EFFETS({ fn: vol(1) }),
     N("Le 3 mai, Brauer décolle pour un vol que personne ne lui a demandé. Ferrand remonte vers Trières avec son parc de poudre : quarante chariots, d'après les éclaireurs. S'ils arrivent devant Trières, les tubes de Germie tireront sur la ville tout l'été."),
-    V("Le carnet de vol de Brauer", "Vol n° 41. Départ 6 h 10, Vermillon. Objectif : la colonne de Germie sur la route de la Sorne, le parc de poudre. Je n'ai pas demandé l'autorisation. Je préviens l'Oberleutnant par la radio en vol. Elle ne pourra pas dire non à temps."),
+    V("Le carnet de vol de Brauer", "Vol n° 19. Départ 6 h 10, Vermillon. Objectif : la colonne de Germie sur la route de la Sorne, le parc de poudre. Je n'ai pas demandé l'autorisation. Je préviens l'Oberleutnant par la radio en vol. Elle ne pourra pas dire non à temps."),
     N("Il trouve la colonne à six heures quarante, au nord de Malbec, sur la route qui longe la rivière. Il descend. Premier passage : deux chariots sautent. Deuxième passage : quatre. Au troisième, il vole si bas qu'il voit le visage des conducteurs."),
     N("Au troisième passage, les arquebusiers de l'escorte tirent tous en même temps. Une balle de plomb entre dans le radiateur, sous le nez. L'aiguille de la température monte. Une fumée blanche sort du capot, puis grise."),
     V("Le Leutnant Brauer, à la radio", "Hier ist Falke. Touché. Radiateur. Je ne rentrerai pas. Je me pose. Champ au sud de la route, à côté d'une ferme avec un toit rouge, douze kilomètres au nord de Malbec. Douze à peu près. Fin."),

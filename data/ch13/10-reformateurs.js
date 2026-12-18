@@ -81,13 +81,14 @@
     V("Le capitaine Rehberg", "Herr Gouverneur, je le note pour la forme. L'an dernier, on a vu qu'il s'ouvrait plus tôt quand on y faisait passer moins de choses. Si la règle marche dans un sens, elle doit marcher dans l'autre. Je ne sais pas de combien. Je n'ai qu'un point de mesure."),
     D("vahl", "neutre", "Notez-le, capitaine. On verra en avril."),
     P("Il a eu ce qu'il voulait : des livres, des tracteurs, un avion. Personne n'a fait le calcul jusqu'au bout. Moi non plus."),
+    D("vahl", "neutre", "Les cent soixante hommes à pied, Stein, j'en garde quarante. Les cent vingt autres sont pour le sud. Le ministère veut le gisement gardé par des Allemands, et vous n'en avez que quinze. Vous aurez aussi le Feldwebel Haas, qui les connaît."),
     N("Il reste à décider où l'avion passera l'hiver. Brauer a écouté sans rien dire. Il attend."),
     CHOIX([
       { t: "À Vermillon. Le sud est le plus loin de Trières, c'est là qu'il faut des yeux. Et il y a le pré sous le château.", tag: "Vermillon", effets: { fn: e => { F(e).base = "vermillon"; } }, suite: [
         A("neutre", "À Vermillon. Il y a un pré de neuf cents mètres sous le château, entre la route et la rivière. Les vaches, je m'en occupe."),
         D("vahl", "mefiance", "Trières sera aveugle."),
         A("neutre", "Trières a les remparts, la radio et deux mille hommes. Vermillon a une duchesse, cent quarante soldats et le gisement. S'il arrive quelque chose, c'est au sud qu'on aura besoin de le savoir tôt."),
-        D("pilote", "neutre", "Neuf cents mètres, ça me va. Je viendrai voir Trières une fois par semaine, si vous me donnez l'essence pour."),
+        D("pilote", "neutre", "Neuf cents mètres, ça me va. Je viendrai voir Trières une fois par mois, si vous me donnez l'essence pour."),
         D("vahl", "neutre", "Va pour Vermillon.")
       ] },
       { t: "À Trières, près du Gouverneur. Il décidera de ses vols.", tag: "Trières", effets: { fn: e => { F(e).base = "trieres"; f("def", 1)(e); } }, suite: [
@@ -106,7 +107,7 @@
   S("c13f_conseil", { acte: 58, titre: "Ce qui reste", lieu: "bureau-gouverneur", nomLieu: "Trières, l'aile ouest, le 14 octobre", garde: "forte", presents: [] }, [
     N("Trois jours plus tard, Vahl réunit les quatre chefs de district, l'intendance, le Stabsarzt Brenner, la Leutnant Kessler, qui fait office de chef d'état-major depuis l'insurrection, et l'Oberleutnant Stein pour le sud. Le commissaire est assis près de la porte, son carnet sur les genoux."),
     ENTRE("vahl", "neutre"),
-    D("vahl", "neutre", "Je veux savoir ce qu'on a. Pas ce qu'on avait en mars, quand elle est passée. Ce qu'on a aujourd'hui."),
+    D("vahl", "neutre", "Je veux savoir ce qu'on a. Pas ce qu'on avait en avril, quand elle est passée. Ce qu'on a aujourd'hui."),
     ENTRE("kessler", "neutre"),
     D("kessler", "neutre", "Sept mille neuf cents hommes sur les registres. Mille cent malades ou blessés, dont quatre cents qui ne reprendront pas de service. Trois cent douze en détention en attendant la cour martiale : les officiers et les sous-officiers radicaux, et ceux qui ont tiré sur nous à la station radio. Deux cent dix détachés aux écoles, au cadastre et aux dispensaires. Il reste un peu plus de six mille hommes en état de porter une arme."),
     D("kessler", "neutre", "Onze chars. Six qui roulent. Les cinq autres attendent des pièces depuis juin ; elles étaient dans le convoi, sauf les chenilles. Munitions : six semaines de combat, au rythme de l'insurrection. Après, on compte."),
@@ -210,7 +211,7 @@
     SI(e => R12(e).romen === "officiel" || !R12(e).romen, [D("legat", "neutre", "Oberleutnant. Au printemps, vous m'avez renvoyé vers Trières. J'y suis allé. On m'y a offert du café et des formulaires.")]),
     ENTRE("alexandra", "neutre"),
     D("legat", "neutre", "Votre Grâce. L'empereur Aurèle a lu les traités de votre Ligue. Il les trouve bien faits. Il a demandé qui les avait écrits. On lui a dit : la duchesse de Vermillon, avec sa préceptrice allemande."),
-    D("legat", "neutre", "Je vais être direct, puisque vous ne recevez personne seule. Au printemps, Romen et ses alliés vont demander aux Allemands de repasser leur miroir. Germie, Calden, Ostrelle, Valdris. Pas pour prendre leur Trières. Pour qu'il n'y ait plus de Trières."),
+    D("legat", "neutre", "Je vais être direct, puisque vous ne recevez personne seule. Au printemps, Romen et ses alliés vont demander aux Allemands de repasser leur miroir. Germie, Calden, Ostrelle, et le prince de Valdris, qui n'a plus de principauté depuis quatre ans. Pas pour prendre leur Trières. Pour qu'il n'y ait plus de Trières."),
     D("legat", "neutre", "L'empereur vous offre ceci. Si Vermillon ferme le puits, renvoie la garnison allemande et se tient à l'écart, Romen garantit votre duché contre Ferrand pour vingt ans. Et votre Ligue devient un royaume de l'Est, sous la protection de l'empereur, avec vous pour reine. La couronne est déjà faite. Je l'ai vue."),
     N("Il pose la lettre scellée sur la table, devant Alexandra. Le sceau est rouge, large comme une paume."),
     P("Le même marché que tout le monde lui propose depuis ses quatorze ans. Une couronne contre quelqu'un d'autre."),
@@ -247,6 +248,7 @@
   ]);
 
   S("c13f_noel", { acte: 61, titre: "L'Hiver", lieu: "cour-hiver", nomLieu: "Vermillon, décembre", garde: "faible", presents: [] }, [
+    N("Le 9 décembre, le portail ne s'ouvre pas. Il s'ouvre en décembre depuis trois ans. À Trières, le capitaine Rehberg attend sur la plaine jusqu'à midi, puis il écrit une ligne dans son registre. Le courrier de Noël ne viendra pas. La mère de Brauer ne lui enverra pas de partitions."),
     N("En décembre, il neige sur Vermillon, puis il gèle. Les cent quarante soldats de la garnison font leur service selon le décret de Vahl : huit heures de garde, deux après-midi par semaine à l'école allemande du bourg, où ils apprennent l'allemand aux enfants et le calcul aux adultes. Fräulein Haller tient l'école. Elle a fait un emploi du temps sur une feuille quadrillée, avec un caporal par case."),
     N("Les instituteurs en uniforme sont plutôt bons. Un Gefreiter de Brême fait chanter les enfants en canon. Un autre apprend aux adultes à compter en kilos et en mètres. Le marché de décembre est le plus calme depuis trois ans : personne ne triche sur les poids, parce que tout le monde sait maintenant les vérifier."),
     N("Mais les deux après-midi d'école, ce sont deux après-midi sans exercice. Le Feldwebel Haas, qui commande la section du gisement, vient en parler à l'Oberleutnant, la casquette à la main."),
@@ -325,7 +327,7 @@
     ]),
     N("Le soir, le rapport de vol de Brauer arrive avec le reste du courrier. Il n'y parle pas du tonneau. Il a fait un détour par Germie, au retour, en prenant sur ses réserves."),
     SORT("alexandra"),
-    V("Le carnet de vol de Brauer", "Vol n° 14. Durée 2 h 20. Vermillon (passage bas, à la demande du pilote), puis Germie, Valcourt, retour par la Sorne."),
+    V("Le carnet de vol de Brauer", "Vol n° 6. Durée 2 h 20. Vermillon (passage bas, à la demande du pilote), puis Germie, Valcourt, retour par la Sorne."),
     V("Le carnet de vol de Brauer", "Valcourt : des camps autour de la ville, sur trois côtés. Fumées. Je compte 30 à 40 feux par camp. Dans la plaine au sud, des hommes à l'exercice, en carrés. Plusieurs milliers. Un groupe s'exerce avec des tubes posés sur des fourches. Je suis descendu pour voir : ils tirent. Des balles de plomb, je suppose. Fumée blanche, comme au col."),
     V("Le carnet de vol de Brauer", "Je n'ai vu aucune bannière de Romen à Valcourt. Les bannières sont vertes, celles de Ferrand. Je vous signale quand même que Ferrand n'a jamais rassemblé autant d'hommes en hiver, d'après les gens du gisement."),
     P("Ferrand en janvier, Romen au col en octobre. Ils ne se parlaient pas, il y a un an. Ils ont trouvé quelque chose à se dire."),
@@ -333,19 +335,19 @@
   ]);
 
   S("c13f_ultimatum", { acte: 63, titre: "L'Ultimatum", lieu: "bureau-gouverneur", nomLieu: "Trières, le 20 février", garde: "forte", presents: [] }, [
-    N("Le 18 février, un héraut de Romen se présente à la porte nord de Trières, avec un parchemin et le sceau de cinq couronnes : Romen, Germie, Calden, Ostrelle, Valdris. Il le lit à voix haute devant la porte, en latin, puis dans la langue d'Argoos, puis il le cloue sur le portail de la douane et repart."),
+    N("Le 18 février, un héraut de Romen se présente à la porte nord de Trières, avec un parchemin et quatre sceaux de couronne, Romen, Germie, Calden, Ostrelle, et un cinquième sans couronne, celui du prince de Valdris en exil. Il le lit à voix haute devant la porte, en latin, puis dans la langue d'Argoos, puis il le cloue sur le portail de la douane et repart."),
     V("L'ultimatum de Castel-Aure", "Les princes d'Argoos, assemblés à Castel-Aure sous la présidence de l'empereur Aurèle, constatent que les étrangers du miroir ont violé les terres, armé les sujets contre leurs seigneurs, et pris l'huile de la terre sans droit. Ils leur donnent jusqu'au premier jour de mars pour se retirer derrière le miroir, avec leurs armes, leurs biens et leurs gens. Passé ce jour, ils seront chassés."),
     N("Vahl convoque le conseil le 20. Adelheid fait la route de nuit. Quand elle entre, le parchemin est sur la table, et tout le monde le regarde comme si on pouvait encore y lire autre chose."),
     ENTRE("vahl", "neutre"),
     ENTRE("kessler", "neutre"),
-    D("kessler", "neutre", e => "Les chiffres, avec ceux du Leutnant Brauer. Romen : au col, on pense entre quarante et cinquante mille hommes à la fonte des neiges, dont six légions. Germie : vingt à vingt-cinq mille à Valcourt. Calden, Ostrelle, Valdris : trente mille, peut-être plus, mais lents. En face : six mille hommes, " + (F(e).radicaux === "liberes" ? "plus les détenus libérés, " : "") + "six chars, " + F(e).mun + " semaines de munitions, et " + ligueNom(e) + "."),
-    D("kessler", "neutre", "Le portail ne s'ouvre pas avant le 9 avril. Avec lui, s'il vient, il y a la Direktorin et ce qu'elle amène. Quarante jours entre le premier mars et le neuf avril."),
-    D("vahl", "neutre", "Je vais vous dire ce que je pense, et puis vous me direz ce que vous pensez, et puis je déciderai. Je pense qu'on peut gagner quarante jours en parlant. Ils ne sont pas d'accord entre eux. Ferrand veut le puits. Aurèle veut le miroir. Calden veut qu'on lui rende ses fils. On peut leur parler à chacun."),
+    D("kessler", "neutre", e => "Les chiffres, avec ceux du Leutnant Brauer. Romen : au col, on pense entre quarante et cinquante mille hommes à la fonte des neiges, dont six légions. Germie : vingt à vingt-cinq mille à Valcourt. Calden, Ostrelle, et les exilés de Valdris : trente mille, peut-être plus, mais lents. En face : six mille hommes, " + (F(e).radicaux === "liberes" ? "plus les détenus libérés, " : "") + "six chars, " + F(e).mun + " semaines de munitions, et " + ligueNom(e) + "."),
+    D("kessler", "neutre", "Le portail ne s'ouvre pas avant le 9 avril. Il ne s'est pas ouvert en décembre : Rehberg dit que c'est le convoi d'octobre, et qu'il compte sur avril sans en être sûr. Avec le portail, s'il vient, il y a la Direktorin et ce qu'elle amène. Trente-neuf jours entre le premier mars et le neuf avril."),
+    D("vahl", "neutre", "Je vais vous dire ce que je pense, et puis vous me direz ce que vous pensez, et puis je déciderai. Je pense qu'on peut gagner quarante jours en parlant. Ils ne sont pas d'accord entre eux. Ferrand veut le puits. Aurèle veut le miroir. Calden veut la Haute-Marche, qui était à son cousin. On peut leur parler à chacun."),
     D("commissaire", "mepris", "Parler à des gens qui vous donnent dix jours pour partir. C'est une méthode."),
     D("vahl", "neutre", "Oui, monsieur le commissaire. C'en est une. Stein ?"),
     CHOIX([
       { t: "Négocier. Gagner chaque jour jusqu'au 9 avril. Chaque jour qu'on gagne, c'est un jour où l'on ne meurt pas.", tag: "Négocier", effets: { fn: et(f("ligue", 1), e => { F(e).ultimatum = "negocier"; }) }, suite: [
-        A("neutre", "Négocier. Pas pour obtenir quelque chose : pour que ça dure. On envoie un émissaire à chacun, séparément. On propose à Calden de lui rendre ses prisonniers de l'an dernier, à Ferrand de parler du puits. Ils devront se consulter. Ça prend du temps de se consulter, à cinq."),
+        A("neutre", "Négocier. Pas pour obtenir quelque chose : pour que ça dure. On envoie un émissaire à chacun, séparément. On propose à Calden de parler de la Haute-Marche, à Ferrand de parler du puits. Ils devront se consulter. Ça prend du temps de se consulter, à cinq."),
         D("vahl", "neutre", "C'est ce que je voulais faire."),
         N("Les émissaires partent le 22. Calden répond par une lettre aimable de trois pages. Ferrand ne répond pas. Romen fait savoir que l'empereur ne parle qu'à ceux qui repassent le miroir."),
         N("La coalition ne bouge pas le premier mars. Elle bouge le 14, quand la dernière neige a fondu sur le col. Ça fait deux semaines de plus. Kessler les emploie à creuser.")

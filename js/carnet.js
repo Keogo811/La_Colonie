@@ -188,19 +188,19 @@
     // route réformatrice, chapitres XIII à XV : la guerre de défense, sans la Direktorin
     if (rt === 'reformateur' && ch >= 13 && f.rf) {
       const r = f.rf;
-      if (ch === 13) notes.push('Romen prépare une route et des camps au nord du col. L\'ultimatum de Castel-Aure : Romen, Germie, Calden, Ostrelle et Valdris.');
+      if (ch === 13) notes.push('Romen prépare une route et des camps au nord du col. L\'ultimatum de Castel-Aure : Romen, Germie, Calden, Ostrelle et le prince de Valdris en exil.');
       m('col', 'col', r.ultimatum === 'ceder' || r.paix === 'col' ? 'le col (Romen)' : 'le col de la frontière');
       if (ch >= 14) {
-        ['calden', 'ostrelle', 'valdris'].forEach(k => { suzerain[k] = 'coalition'; });
+        ['calden', 'ostrelle'].forEach(k => { suzerain[k] = 'coalition'; });
         marques.push({ x: 120, y: 104, type: 'siege', nom: 'Trières' });
         notes.push('La coalition marche sur Trières. Le 9 avril, le portail ne s\'ouvre pas.');
         if (r.gisement === 'perdu') { suzerain.vermillon = 'germie'; notes.push('Ferrand tient le gisement de Vermillon.'); }
-        if (r.gisement === 'brule') notes.push('Six puits du gisement brûlent.');
-        notes.push(r.gueTenu ? 'La Ligue a tenu le gué de la Sorne.' : 'Ferrand a brûlé trois bourgs de la Ligue.');
+        if (r.gisement === 'brule') notes.push('Trois puits du gisement brûlent.');
+        notes.push(r.gueTenu ? 'La Ligue a tenu le gué de la Sorne.' : 'Le connétable de Ferrand a brûlé trois bourgs de la Ligue.');
       }
       if (ch >= 15) {
         if (f.fin15f === 'echec') notes.push('La ville basse de Trières est tombée. Le 19 juillet, la Direktorin passe le portail avec ses chars.');
-        else if (f.fin15f === 'partiel') { ['calden', 'ostrelle', 'valdris'].forEach(k => { delete suzerain[k]; }); notes.push('Romen a levé le siège de Trières. Le traité est signé le 9 juillet. Le portail s\'ouvre le 19.'); }
+        else if (f.fin15f === 'partiel') { ['calden', 'ostrelle'].forEach(k => { delete suzerain[k]; }); notes.push('Romen a levé le siège de Trières. Le traité est signé le 9 juillet. Le portail s\'ouvre le 19.'); }
       }
     }
     return { proprio, suzerain, marques, notes, noms, route: rt };

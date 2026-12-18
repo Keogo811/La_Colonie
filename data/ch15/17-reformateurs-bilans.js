@@ -24,19 +24,19 @@
     l.push({ net: "Alexandra a refusé la couronne de l'empereur Aurèle.", doute: "Alexandra a gardé la lettre de l'empereur. Tu ne sais pas ce qu'elle a répondu.", adel: "Tu as répondu au Légat à la place d'Alexandra." }[r.alexRefus] || "");
     if (r.offre === "arrete") l.push("Tu as fait arrêter le Légat de Romen. Vahl l'a fait relâcher.");
     l.push({ ecole: "Les soldats de Vermillon ont continué de faire l'école.", exercice: "L'école a été suspendue pour l'exercice.", levee: "Les soldats de Vermillon ont appris le tir à la levée d'Alexandra." }[r.hiver] || "");
-    l.push({ negocier: "Vahl a négocié. La coalition est partie le 14 mars.", frapper: "Brauer a brûlé le camp du col avant la guerre. Vahl t'a infligé un blâme.", ceder: "La Colonie a proposé le col à Romen." }[r.ultimatum] || "");
+    l.push({ negocier: "Vahl a négocié. La coalition n'a bougé que le 14 mars.", frapper: "Brauer a brûlé le camp du col avant la guerre. Vahl t'a infligé un blâme.", ceder: "La Colonie a proposé le col à Romen." }[r.ultimatum] || "");
     l.push(`Sorties du 109 qui restent : ${r.vols}. Munitions : ${r.mun} semaines de combat.`);
     l.push("À suivre.");
     return commun(e, l);
   };
   const B14 = e => {
     const r = F(e), l = [];
-    l.push({ obeir: "Tu as obéi au plan de Kessler. Alexandra est partie seule défendre la Ligue.", ligue: "Tu as gardé ta garnison à Vermillon pour défendre la Ligue.", partage: "Tu as envoyé le char et soixante hommes à Trières." }[r.plan] || "");
+    l.push({ obeir: "Tu as obéi au plan de Kessler. Alexandra est partie seule défendre la Ligue.", ligue: "Tu as gardé ta garnison à Vermillon pour défendre la Ligue.", partage: (LC.cR.R12(e).intervention === "ligue" && LC.cR.R12(e).reyonSauvee === false ? "Tu as envoyé soixante hommes à Trières." : "Tu as envoyé le char et soixante hommes à Trières.") }[r.plan] || "");
     l.push(r.gueTenu ? "La Ligue a tenu le gué de la Sorne contre Ferrand." : "Ferrand a passé le gué de la Sorne. Le doyen a signé avec lui.");
     l.push({ parle: "Tu as convaincu la garnison de rester.", menace: "Tu as menacé la garnison de la cour martiale. Elle est restée.", partis: "Trente-deux soldats sont partis vers Trières. Six sont revenus.", laisses: "Tu as laissé partir trente-deux soldats. Six sont revenus." }[r.garnison] || "");
     l.push("Le 9 avril, le portail ne s'est pas ouvert.");
     l.push({ verite: "Tu as dit la vérité à la garnison.", mensonge: "Tu as dit à la garnison que la Direktorin arrivait.", silence: "Tu n'as rien dit à la garnison." }[r.verite] || "");
-    l.push({ tenu: "Le gisement a tenu.", brule: "Les puits un à six ont sauté. Le gisement brûle.", perdu: "Ferrand tient le gisement." }[r.gisement] || "");
+    l.push({ tenu: "Le gisement a tenu.", brule: "Les puits un à trois ont sauté. Le gisement brûle.", perdu: "Ferrand tient le gisement." }[r.gisement] || "");
     l.push({ blesse: "Brauer a été abattu au nord de Malbec. Il est vivant.", prisonnier: "Brauer a été abattu au nord de Malbec. Ferrand le garde." }[r.brauer] || "");
     if (r.avion === "repare") l.push("Le 109 a été ramené par des bœufs, et réparé.");
     else if (r.brauer !== "prisonnier") l.push("Le 109 a brûlé dans un champ.");

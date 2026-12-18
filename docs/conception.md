@@ -625,7 +625,7 @@ Consigne de Keogo : une route à part, plus difficile, qui met le pilote en avan
 
 **Brauer, le pilote, est au centre de la route.**
 - Il arrive avec le convoi d'octobre. C'est Vahl qui l'a choisi, à la place des chars.
-- Ses observations passent par son carnet de vol, en chiffres : il compte les tentes, les fours et les chevaux. Vahl en épingle les pages au mur.
+- Ses observations passent par son carnet de vol, en chiffres : il compte les tentes, les fours et les chevaux. Une copie va à Vermillon, une autre à Trières.
 - Il fait un tonneau au-dessus du château pour les dix-sept ans d'Alexandra, et joue du Schubert à Noël.
 - Il est abattu le 3 mai. On peut aller le chercher avec des bœufs et l'aide d'une fermière. Alexandra peut envoyer ses cavaliers. Ou on le laisse, et il finit prisonnier de Ferrand, dans une cage.
 - Son dernier vol, la nuit du 16 juin, consiste à lâcher des bombes sur la cible ou à survoler la ville. Il peut en mourir.
@@ -972,6 +972,21 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - sur la route, les réfugiés morts dans les fossés qu'on n'enterre pas, les puits comblés, la section qui boit à un ruisseau et perd onze hommes sur vingt-deux ;
   - devant Romen, Brenner compte entre 800 et 1 200 morts par jour dans la ville, puis les charrettes qui n'atteignent plus les carrières ;
   - le 6 octobre, Romen fait sortir trois ou quatre cents malades par une poterne et referme derrière eux.
+
+**Relecture de cohérence de la route réformatrice (v15.10).** Faits fixés :
+- la garnison de Vermillon : 15 hommes à la fin du chapitre XII ; Vahl en envoie 120 au sud en novembre, avec le Feldwebel Haas (d'où les 140 de Noël) ;
+- le gisement a six puits (chapitre XII) ; les puits un à trois sautent dans le cas « brûlé » ;
+- Valdris n'est plus une principauté depuis le chapitre IV : c'est son prince en exil qui signe l'ultimatum ;
+- Calden ne s'est jamais battu contre la Colonie sur cette route : il veut la Haute-Marche, qui était à son cousin ;
+- le portail ne s'ouvre ni en décembre ni le 9 avril ; Berlin ne reçoit rien entre le convoi d'octobre et le 19 juillet (courrier de neuf mois) ; la lettre de la Direktorin ne peut donc pas connaître l'issue du siège ;
+- Kessler situe le dernier passage de la Direktorin en avril (pas en mars) ; dans l'épilogue, « un an à l'essai » compte depuis sa visite d'octobre : la scène du lac, en juin, est à quatre mois de l'échéance ;
+- numérotation du carnet de vol de Brauer : vol 6 (anniversaire), 19 (3 mai), 21 (dernier vol) ;
+- base « Trières » : Brauer descend au pré de Vermillon fin février ;
+- au gué, Ferrand coupe son armée : le connétable prend l'est, Ferrand remonte vers Trières ;
+- le char de Licht n'existe plus si Reyon a été perdu au chapitre XII ;
+- la mine de Romen ne saute (brèche du rempart est) que si la sortie a visé Ferrand ;
+- le major Brandt peut avoir été fusillé au chapitre IX : ses répliques sont conditionnelles ;
+- les prisonniers de Romen attendent l'échange du traité ; le monument porte 900 noms plus les pertes du siège.
 
 **La route réformatrice jusqu'au bout (v15.9).** Les chapitres XIII à XV et l'épilogue de la route réformatrice, décrits plus haut dans « Chapitres XIII à XV et épilogue : la guerre de défense ». Le chapitre XII réformateur mène maintenant à `c13f_debut` au lieu de finir le jeu.
 
