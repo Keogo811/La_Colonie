@@ -112,9 +112,9 @@
         ]); },
       mort: e => { const d = dr(e); if (d.camp !== 'reformateurs' || (chap(e) < 10 && !d.karlFin && !d.fin9)) return '';
         return { seul: 'Mort seul, à son heure, au parc des blindés.', adel: 'Tué par toi, au parc des blindés. Bien tiré, comme à l\'école.', alexandra: 'Alexandra l\'a laissé mourir à son heure, au parc des blindés.' }[d.karlFin] || 'Mort au parc des blindés.'; } },
-    { g: 'colonie', des: 4, nom: e => dr(e).nomLudovic ? 'Ludovic' : 'L\'aide de Karl', role: 'ordonnance de Karl',
+    { g: 'colonie', des: 4, nom: e => dr(e).nomLudovic ? 'Ludovic' : 'L\'aide de Karl', role: 'ordonnance de Karl, conscrit de Valdris',
       texte: e => phrases(['Il est toujours à deux pas derrière Karl.', dr(e).paroleLudovic ? 'Tu lui as promis d\'écrire à sa femme, s\'il mourait.' : '']),
-      mort: e => dr(e).ludovicMort15 ? 'Une cave piégée de Saint-Rémi-des-Bornes, en criant aux trois autres de sortir. Il n\'a jamais vu son fils.' : dr(e).ludovicMort ? 'Un coup de hache, au corps à corps, à côté de Karl, pendant la guerre contre Germie. Il avait vingt-deux ans.' : '' },
+      mort: e => dr(e).ludovicMort15 ? 'Une cave piégée de Saint-Rémi-des-Bornes, en criant aux trois autres de sortir. Il n\'a jamais vu son fils.' : dr(e).ludovicMort ? 'Un coup de hache, au corps à corps, à côté de Karl, pendant la guerre contre Germie. Il avait trente et un ans.' : '' },
     { g: 'colonie', des: 3, nom: e => dr(e).agentNomme || chap(e) >= 10 ? 'Konrad Vogel' : 'Le verrier', role: 'agent du QG à Vermillon',
       texte: e => { const d = dr(e), rt = LC.carnet.route(e);
         return phrases([

@@ -104,7 +104,7 @@
     SI(e => B(e).place === "poste" || d(e).karlRole === "etat-major", [
       N("Ludovic, l'ordonnance de Karl, se bat à côté de lui avec une pelle de tranchée. Un chevalier lui fend l'épaule d'un coup de hache. La pelle tombe. Ludovic s'assoit dans la boue et regarde son bras, qui ne tient plus à rien, avec l'air de chercher à comprendre ce que c'est."),
       EFFET("decoupe"), EFFET("mort"),
-      N("Karl tue le chevalier d'un coup de baïonnette dans la cuisse puis un autre au visage quand l'homme tombe. Il se met à genoux à côté de Ludovic. Ludovic a vingt-deux ans. Il est mort avant que Karl ait fini de lui dire quelque chose."),
+      N("Karl tue le chevalier d'un coup de baïonnette dans la cuisse puis un autre au visage quand l'homme tombe. Il se met à genoux à côté de Ludovic. Ludovic a trente et un ans. Il est mort avant que Karl ait fini de lui dire quelque chose."),
       EFFETS({ fn: mourir("ludovicMort", "Ludovic") })
     ], [
       N("Haas se bat comme un homme qui a appris à le faire à vingt ans et qui n'a jamais rien appris d'autre depuis : sans un mot, au plus près, avec le couteau plus souvent qu'avec la baïonnette. Il reçoit un coup de masse sur l'épaule, se relève, et continue."),

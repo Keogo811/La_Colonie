@@ -879,12 +879,18 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - devant Romen, Brenner compte entre 800 et 1 200 morts par jour dans la ville, puis les charrettes qui n'atteignent plus les carrières ;
   - le 6 octobre, Romen fait sortir trois ou quatre cents malades par une poterne et referme derrière eux.
 
+**Ludovic est un homme du pays (v15.8).** C'est un conscrit de Valdris, une principauté rasée, devenu l'ordonnance de Karl : un collabo. Sa femme et ses enfants sont gardés dans un camp de relogement de la Colonie « tant qu'il sert fidèlement » (chapitre IV). Ce qui le contredisait est corrigé :
+- chapitre VIII : son fils n'est plus « à Brême », il est au camp ;
+- chapitre XIV : sa femme apprend ce que disent les journaux d'Allemagne par la gazette qu'on lit au camp ;
+- chapitre XII et carnet : il meurt à trente et un ans, et non vingt-deux, puisqu'il avait un fils de sept ans au chapitre IV ;
+- épilogue : s'il vit, sa famille sort du camp en décembre. Il reçoit vingt hectares, la moitié de la part d'un soldat allemand ; ses voisins le saluent et ne l'invitent pas. S'il est mort, Adel rapporte la photographie à sa veuve, qui touche une demi-pension.
+
 **Relecture de l'épilogue, et le dessin des retrouvailles (v15.7).**
 - **Cohérence avec les chapitres précédents** :
   - Fräulein Haller est une femme. Elle enseigne aux enfants du bourg et à ceux des officiers de la garnison, puisqu'il n'y a pas de colons à Vermhen ;
   - Alexandra a eu dix-sept ans le 23 janvier : elle en a dix-huit aux noces, et vingt et un au dernier tableau ;
   - Licht porte l'uniforme gris de la Colonie, pas un uniforme noir. La danse de la Saint-Jean vient du livre de Vahl, décrite dans une lettre en sept étapes ;
-  - Ludovic est l'aide de Karl, un Allemand : sa femme et son fils arrivent par le portail. S'il est mort, sa veuve reste à Hambourg ;
+  - Ludovic est un homme du pays, un collabo de Valdris conscrit comme aide de Karl (chapitre IV). Sa femme et ses enfants sortent du camp de relogement en décembre (v15.8) ;
   - l'article de Vermhen est signé le 12 novembre, le lendemain du partage, et non « la veille du départ » de la Direktorin ;
   - les maisons de colons ne sont plus sur les plateaux, qu'Alexandra peut gouverner ;
   - le petit-fils de Ferrand est roi de Germie. Il a neuf ans au chapitre XV, donc dix ans, puis onze ;

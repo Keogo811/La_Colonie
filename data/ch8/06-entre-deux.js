@@ -75,7 +75,7 @@
       ] },
       { t: "Ne rien dire. Le chantier n'est pas ta mission.", tag: "Passer", effets: { traits: { discipline: 1 } }, suite: [
         N("Adelheid passe. Derrière elle, le garçon se relève une troisième fois. Ludovic lui prend le panier des mains, sans rien dire, et le porte jusqu'en haut de la pente. Puis il revient à sa place, et il ne siffle toujours pas."),
-        P("Ludovic a un fils de cet âge, à Brême. Il ne me l'a jamais dit. Je l'ai lu dans son dossier.")
+        P("Ludovic a un fils de cet âge, dans un camp de relogement de la Colonie, avec sa mère et ses deux sœurs. Il ne me l'a jamais redit. C'est écrit dans son dossier, à la ligne « garanties ».")
       ] }
     ]),
     SORT("ludovic"),
