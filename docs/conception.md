@@ -865,6 +865,20 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - écran compact : 168 px au lieu de 150.
 - **La bande des choix est plus serrée** (marges et interlignes réduits). Elle garde la même place utile.
 
+**Marcian, et la raison du masque pendant la conquête de Romen (v15.5).**
+- **Le général Marcian** (`marcian`) a son portrait, au lieu d'un chevalier de Romen :
+  - trente-deux ans, un visage jeune que six mois de campagne ont creusé ;
+  - cuirasse de fer cabossée, râpée, sans or ni plumet ; le soleil de Romen gravé dessus est à moitié effacé ;
+  - lanières de cuir noircies par la sueur, écharpe de commandement délavée ;
+  - cheveux noirs coupés court au couteau, quatre jours de barbe, une entaille fraîche à la tempe ;
+  - de la poussière de plâtre prise dans la sueur, sur la joue : il sort de la brèche.
+- **Le masque a une raison qui se voit** dans les actes 81 et 83, au lieu d'être un décor hérité de Haut-Targ :
+  - au conseil de la frontière, Brenner explique que la peste pulmonaire de juin a suivi les réfugiés jusque dans la Marche, et que l'armée avance dedans ;
+  - les chiffres sont donnés : du sulfonamide pour 160 hommes, 410 masques en réserve, des filtres de quatre mois donnés pour cent heures ;
+  - sur la route, les réfugiés morts dans les fossés qu'on n'enterre pas, les puits comblés, la section qui boit à un ruisseau et perd onze hommes sur vingt-deux ;
+  - devant Romen, Brenner compte entre 800 et 1 200 morts par jour dans la ville, puis les charrettes qui n'atteignent plus les carrières ;
+  - le 6 octobre, Romen fait sortir trois ou quatre cents malades par une poterne et referme derrière eux.
+
 ## Relecture de cohérence des chapitres XI à XIII (v13.1)
 
 Keogo a signalé des incohérences majeures dans les trois derniers chapitres. Décisions de canon prises pendant la relecture (à valider) :

@@ -1870,6 +1870,87 @@
     finir(g, canvas);
   }
 
+  /* ================= LE GÉNÉRAL MARCIAN (chapitres XV) =================
+     Trente-deux ans, le petit-fils d'Aurèle. Six mois de campagne : la cuirasse de travail cabossée,
+     râpée aux arêtes, sans or ni plumet, le soleil de Romen à peine lisible dessus. Les cheveux noirs
+     coupés court et mal, une barbe de quatre jours, un visage jeune que la fatigue a creusé. Il regarde
+     comme quelqu'un qui prend des notes. */
+  function marcian(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'grande-salle'), { set, ell } = g, p = PEAU.mat;
+    const F = { D: '#1e2228', S: '#343c46', M: '#4e5862', L: '#6e7a86', R: '#9aa6b2' };     // le fer, terni
+    const R = { D: '#4a0e14', M: '#7a1a20', L: '#a0302e' };                                   // l'écharpe de commandement
+    const U = { D: '#241a12', M: '#3e2e1e', L: '#584228' };                                   // le cuir des lanières, noirci par la sueur
+    const O = { D: '#8a6c2c', M: '#c0a048' };                                                  // le bronze, sale
+    const C = { D: '#120f10', M: '#241d1e', L: '#3e3334' };                                   // les cheveux noirs
+    ell(48, 42, 18, 15, () => C.D);
+    // la cuirasse : une coque de fer, arête centrale, sans ornement ; les bosses prennent la lumière de travers
+    const hwB = y => 13 + Math.min(1, (y - 74) / 10) * 22;
+    for (let y = 74; y < 96; y++) { const w = hwB(y); for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+      const e = (x - 48) / w;
+      let c = e < -0.6 ? F.D : (e < -0.1 ? F.S : (e < 0.3 ? F.M : (e < 0.66 ? F.L : F.S)));
+      if (Math.abs(x - 48) <= 0) c = F.L;
+      if (y < 78 && Math.abs(x - 48) > w - 2) c = F.D;                                        // l'arête du bord supérieur
+      set(x, y, c);
+    } }
+    for (let x = 36; x <= 60; x++) { const y = 77 + Math.round(Math.pow((x - 48) / 12, 2) * 3); set(x, y, F.D); set(x, y + 1, F.R); }   // l'échancrure du cou
+    // les bosses et les éraflures : des coups qu'on n'a pas fait redresser
+    [[32, 87, 5, 3], [60, 91, 6, 2], [42, 94, 4, 2], [66, 85, 3, 3]].forEach(([cx, cy, rx, ry]) => {
+      ell(cx, cy, rx, ry, (x, y, nx, ny) => { if (nx * nx + ny * ny > 1) return null; return ny < -0.2 ? F.D : (ny > 0.4 ? F.R : F.S); });
+    });
+    for (let k = 0; k < 8; k++) { const x = 28 + k * 6, y = 89 + (k % 3); set(x, y, F.D); set(x + 1, y, F.R); }
+    for (let k = 0; k < 6; k++) { set(52 + k, 85 + k, F.D); set(53 + k, 85 + k, F.R); }        // une entaille en biais, profonde
+    // le soleil de Romen gravé sur la poitrine, usé : il ne reste que la moitié des rayons
+    for (let k = 0; k < 8; k++) { if (k === 2 || k === 5 || k === 6) continue; const a = k * Math.PI / 4; for (let r = 2; r <= 5; r++) set(Math.round(48 + Math.cos(a) * r), Math.round(89 + Math.sin(a) * r), r > 3 ? O.D : O.M); }
+    ell(48, 89, 1.8, 1.8, (x, y, nx, ny) => nx + ny < 0 ? '#d8bc68' : O.M);
+    // les lanières de cuir aux épaules, raides de sueur sèche, avec leurs boucles de bronze
+    [-1, 1].forEach(sd => {
+      for (let k = 0; k < 3; k++) {
+        const x0 = 48 + sd * (16 + k * 5);
+        for (let y = 76; y <= 96; y++) {
+          const w = hwB(y); if (Math.abs(x0 - 48) > w - 2) continue;
+          if (y > 84 + k * 2) break;
+          for (let d = 0; d <= 4; d++) { const x = x0 + sd * d; if (Math.abs(x - 48) > w - 1) continue; set(x, y, d === 0 ? U.L : ((x + y) % 4 === 0 ? U.D : (d === 4 ? U.D : U.M))); }
+        }
+        const yb = 80 + k * 2; set(x0 + sd, yb, O.M); set(x0 + sd * 2, yb, O.D); set(x0 + sd, yb + 1, O.D);
+      }
+    });
+    // l'écharpe de commandement, nouée en travers, délavée et tachée
+    for (let y = 84; y < 96; y++) { const x0 = 22 + (y - 84) * 1.5; for (let x = Math.round(x0); x <= Math.round(x0) + 7; x++) {
+      if (Math.abs(x - 48) > hwB(y) - 1) continue;
+      let c = (x + y) % 5 === 0 ? R.L : R.M;
+      if ((x * 3 + y * 7) % 11 === 0) c = R.D;
+      if (x <= Math.round(x0) || x >= Math.round(x0) + 7) c = R.D;
+      set(x, y, c);
+    } }
+    for (let k = 0; k < 5; k++) set(29 + k, 92 + Math.round(k * 0.4), R.D);                     // un pli de l'écharpe, qui retombe
+    // le cou, les épaules hautes, le visage
+    cou(g, p, 42, 54, 67, 77);
+    for (let y = 70; y <= 76; y++) { set(44, y, p.S); set(52, y, p.S); }
+    const hw = tete(g, { peau: p, top: 31, chin: 70, cheekY: 50, largeur: 15.5, forme: 'carre', menton: 7, oreilles: true });
+    for (let y = 53; y <= 62; y++) { set(Math.ceil(48 - hw(y)) + 3, y, p.S); set(Math.floor(47.99 + hw(y)) - 3, y, p.S); }   // les joues creusées
+    yeux(g, { y: 47, ecart: 7.5, couleur: 'noisette', taille: 'normal', homme: true, reflets: 1, cerne: true, sourcils: { couleur: C.D, forme: 'droit', epais: true } }, p);
+    for (let x = 44; x <= 52; x++) if (x % 3 !== 0) set(x, 40, p.S);                            // le pli entre les sourcils, creusé à force
+    set(43, 53, p.S); set(44, 54, p.S); set(53, 53, p.S); set(52, 54, p.S);                      // les cernes qui descendent sur la pommette
+    nezDroit(g, 50, 57, p);
+    bouche(g, { y: 63, l: 3, D: '#7a4238', M: '#9c5e4e', levre: false, mince: true }, p);
+    barbeNaissante(g, hw, 58, 70, '#2a2220');                                                    // quatre jours de barbe
+    for (let x = 42; x <= 54; x++) if (x % 2) set(x, 61, '#2a2220');
+    // la cicatrice fraîche sur la tempe droite, encore rouge, mal refermée
+    for (let k = 0; k < 8; k++) { const x = 61 - Math.round(k * 0.4), y = 41 + k; set(x, y, '#8e4436'); set(x + 1, y, '#b8705c'); if (k % 2 === 0) set(x - 1, y, '#6e3228'); }
+    // la poussière de plâtre sur la joue gauche et la tempe, prise dans la sueur
+    for (let y = 44; y <= 58; y++) for (let x = 33; x <= 41; x++) { if ((x * 7 + y * 5) % 9 > 1) continue; if (Math.abs(x - 48) > hw(y) - 1) continue; set(x, y, (x + y) % 2 ? '#cdc3b4' : '#b3a898'); }
+    // les cheveux noirs, coupés court au couteau : inégaux, collés au front par la sueur
+    for (let x = 32; x <= 64; x++) for (let y = 25; y <= 40; y++) {
+      if (Math.pow((x - 48) / 16.5, 2) + Math.pow((y - 40) / 15, 2) > 1) continue;
+      if (y > 35 && Math.abs(x - 48) < 12.5) continue;
+      const h = (x * 5 + y * 3) % 7;
+      set(x, y, h === 0 ? C.L : (h < 3 ? C.M : C.D));
+    }
+    for (let x = 36; x <= 60; x += 2) { const y = 35 + ((x * 29) % 3) - 1; for (let k = 0; k < 2; k++) set(x + k * (x < 48 ? -1 : 1), y + k, C.M); }   // les mèches sur le front
+    for (let x = 40; x <= 56; x += 5) { set(x, 34, C.L); set(x + 1, 35, C.L); }                  // les mèches collées, qui luisent
+    finir(g, canvas, '#070708');
+  }
+
   /* ================= NOBLES ================= */
   const VAR_NOBLE_H = [
     { nom: 'Bordeaux', M: '#6e1f2a', S: '#4e141c', L: '#8a2d38', motif: 'losanges', c1: '#d4af5a', c2: '#f0d88a', chapeau: '#3a1015', plume: '#e8e0d0', barbe: 'courte', cheveux: '#5a3a22', peau: 'mat' },
@@ -2138,6 +2219,7 @@
     pilote:    { nom: 'Leutnant Brauer, pilote', groupe: 'Personnages', speciales: ['regard', 'plisse', 'reflet'], variantes: ['Casque de vol, lunettes relevées', 'Tête nue'], expressions: ['neutre', 'joie', 'severe', 'fatigue', 'surprise', 'inquiet', 'determination', 'mefiance', 'triste'], dessiner: avec(pilote) },
     'emp-targ': { nom: 'L\'empereur des Targaiens', groupe: 'Personnages', speciales: ['regard', 'moqueur', 'respiration'], expressions: ['neutre', 'rireMoqueur', 'mepris', 'severe', 'colereFroide', 'fatigue', 'surprise', 'mefiance'], dessiner: avec(empereurTarg) },
     aurele:    { nom: 'L\'empereur Aurèle', groupe: 'Personnages', speciales: ['regardCoin', 'plisse', 'soupir'], expressions: ['neutre', 'mepris', 'colereFroide', 'sourireCruel', 'froide', 'peur', 'surprise'], dessiner: avec(aurele) },
+    marcian:   { nom: 'Le général Marcian', groupe: 'Personnages', speciales: ['regard', 'plisse', 'soupir'], expressions: ['neutre', 'severe', 'fatigue', 'triste', 'determination', 'mefiance', 'surprise', 'froide'], dessiner: avec(marcian) },
     nourrice:  { nom: 'La nourrice', groupe: 'Personnages', speciales: ['sourire', 'regard', 'baisse'], expressions: ['neutre', 'joie', 'inquiet', 'triste', 'severe'], dessiner: avec(nourrice) },
     'noble-homme':  { nom: 'Noble', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_H.map(v => v.nom), dessiner: avec(nobleHomme) },
     'noble-femme':  { nom: 'Noble dame', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_F.map(v => v.nom), dessiner: avec(nobleFemme) },
