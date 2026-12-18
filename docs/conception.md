@@ -834,6 +834,18 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - l'explosion et l'obus ont un écho et des retombées ;
   - « on entend le moteur » ne joue plus un bruit de camion quand c'est l'avion qui arrive.
 
+**Décors du chapitre XV en guerre totale (v15.3).** Les treize décors animés du chapitre XV radical ont été redessinés, plus denses, en gardant la taille de 256 × 80 px.
+- **Des aides partagées** en tête du bloc :
+  - fixes : bancs de fumée, panaches, cratères (certains pleins d'eau), barbelés, soldats debout et tombés, chevaux et cavaliers, camions, souches, caisses ;
+  - animées : explosions avec débris, obus qui tombent par cycles, éclairs d'artillerie à l'horizon, flammes, fumée lourde poussée par le vent, nappes de gaz, traçantes, coups de canon, flèches, colonnes en marche, escadrilles, fusées éclairantes.
+- **Les lueurs d'incendie** sont des taches ovales qui s'éteignent vers les bords, jamais des rectangles.
+- **Les feux sont fixés dans le décor** (`g.anims.feux`), pour que flammes et fumée partent toujours des mêmes maisons.
+- **Repères visuels :**
+  - le névé du défilé suit la falaise, avec la trace des bêtes ;
+  - Haut-Targ est une citadelle crevée sur son rocher, avec des sapes en zigzag ;
+  - au palais de Romen, la cinquième colonne est tombée en tambours devant son moignon.
+- **Coût :** au plus environ 3 500 `fillRect` par image (Ville Blanche), sans tâche longue à 8 images par seconde.
+
 ## Relecture de cohérence des chapitres XI à XIII (v13.1)
 
 Keogo a signalé des incohérences majeures dans les trois derniers chapitres. Décisions de canon prises pendant la relecture (à valider) :
