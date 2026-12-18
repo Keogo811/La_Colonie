@@ -973,6 +973,20 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - devant Romen, Brenner compte entre 800 et 1 200 morts par jour dans la ville, puis les charrettes qui n'atteignent plus les carrières ;
   - le 6 octobre, Romen fait sortir trois ou quatre cents malades par une poterne et referme derrière eux.
 
+**Décors réformateurs, lettre finale, écran titre (v15.11).**
+- Les neuf décors de la route réformatrice reçoivent une couche de plus (fonction `enrichir` dans `js/decors.js`), sans toucher à leur dessin de base :
+  - le pré : le bourg et son clocher sous le château, les vaches, les meules, le camion des fûts, le pilote, le T de la piste, un chien ;
+  - le vol : la chaîne du nord, le soleil, des villages et des bois dans le paysage qui défile, des villages qui brûlent, l'ombre de l'avion ;
+  - le portail éteint : l'échafaudage contre le miroir, les câbles, les feux de Romen sur les collines, la table de Rehberg ;
+  - Vermillon assiégé : six tours de forage (comme les six puits), le bourg et une maison qui brûle, les sacs et les barbelés de la Colonie, les bombardes et les chevaux de Germie ;
+  - le champ de Malbec : peupliers, haie, meules, puits, la fermière à sa porte, les feux de Germie et une patrouille à torches ;
+  - Trières assiégée : la citadelle, les clochers, le glacis (une bande noire en moins), les camions de la colonne, des cavaliers de Romen ;
+  - la purge : ruines qui fument, fusils plantés sur les tombes, le fanion de la voiture ;
+  - Trières en paix : arbres d'automne, marché devant l'école, guirlande, réverbères, cheval de la charrette ;
+  - le lac : le village de l'autre rive et son moulin, roseaux, fleurs, le cheval d'Alexandra, le pêcheur, des canards.
+- Fin « réussite partielle » : au soir de la scène du lac, une lettre de la Direktorin arrive par le portail du 2 juin. Elle fait les comptes (morts, ce qu'on a cédé à Romen, pas un arpent gagné) et conclut : « J'espère que ces réformes en valaient vraiment le coup. Je ne pense pas. »
+- Écran titre : les quatre routes principales (médiévale, indépendance, Colonie réformatrice, Colonie radicale, « la préférée de l'auteur ») et « des dizaines de déviations ». Le crédit annonce les chapitres I à XV et les épilogues.
+
 **Relecture de cohérence de la route réformatrice (v15.10).** Faits fixés :
 - la garnison de Vermillon : 15 hommes à la fin du chapitre XII ; Vahl en envoie 120 au sud en novembre, avec le Feldwebel Haas (d'où les 140 de Noël) ;
 - le gisement a six puits (chapitre XII) ; les puits un à trois sautent dans le cas « brûlé » ;

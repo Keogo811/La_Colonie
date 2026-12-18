@@ -111,6 +111,8 @@
       N("Il n'y a pas d'avion sur la Sorne. Il n'y en a plus. Sur la rive, il y a deux femmes assises dans l'herbe. Elles se sont baignées. Elles ont mangé du pain et du fromage."),
       N("Le fils du meunier de Hautbois a fait, l'hiver dernier, un avion en bois de deux mètres, avec une croix peinte sous chaque aile. Il le fait voler au bout d'une corde, au-dessus de l'eau, pour les enfants. Les deux femmes le regardent faire.")
     ]),
+    N(e => "Le soir, à Vermillon, il y a du courrier. Le portail s'est ouvert le 2 juin, pour la deuxième fois de l'année, et " + (brauerVit(e) ? "Brauer a monté le sac de Trières dans l'après-midi" : "l'estafette a monté le sac de Trières dans l'après-midi") + ". Dedans, une enveloppe pour le Gouverneur, au cachet de la Chancellerie. Vahl l'a lue à son conseil. Il en a fait faire une copie pour Stein, où qu'elle soit. Cinq lignes."),
+    V("La lettre de la Direktorin", e => "Vahl. J'ai lu vos comptes de l'hiver, et ceux du siège. Neuf mois sans nouvelles, " + LC.cR.nb(900 + F(e).pertes) + " morts allemands, et ceux d'ici, que vous comptez aussi, " + ({ huile: "un dixième du pétrole donné à Romen", col: "le col et la Haute-Marche laissés à Romen", ligue: "une Ligue neutre qui commerce avec Romen" }[F(e).paix] || "un traité signé sur un lit") + ", et pas un arpent de plus qu'à l'automne d'avant. Nous avons perdu du temps, et des hommes, pour des terres que nous n'avons toujours pas. Vos écoles coûtent ce que coûtait une division. J'espère que ces réformes en valaient vraiment le coup. Je ne pense pas. Achenhaus."),
     P("Elle a dit : dans un an. Il reste quatre mois. Personne ne compte. Tout le monde sait."),
     FIN()
   ]);

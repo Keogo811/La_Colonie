@@ -141,6 +141,25 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 #titre h1 { font-family: var(--texte); font-weight: normal; font-size: 72px; letter-spacing: .28em; margin: 0 0 10px; text-shadow: 0 2px 12px #000; }
 .sous-titre { color: var(--gris); font-style: italic; font-size: 21px; margin: 0 0 30px; }
 .credit { color: var(--pale); font-size: 17px; margin-top: 26px; }
+/* les quatre routes, sous le sous-titre */
+#titre .sous-titre { margin-bottom: 14px; }
+.routes { margin: 0 auto 18px; width: 640px; }
+.routes-tete { margin: 0 0 8px; font-size: 17px; color: var(--gris); letter-spacing: .04em; }
+.routes-tete b { font-family: var(--pixel); color: #e8dcc0; font-size: 20px; font-weight: normal; }
+.routes-tete span { color: #5a5468; margin: 0 4px; }
+.routes ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; justify-content: center; }
+.routes li { --c: #8a8a8a; position: relative; flex: 1 1 0; padding: 6px 4px 6px 16px; font-size: 16px; line-height: 1.1; color: #d8d2c4; background: linear-gradient(180deg, rgba(26,23,35,.92), rgba(14,12,18,.92)); border: 1px solid #3c3648; border-top: 2px solid var(--c); white-space: nowrap; }
+.routes li::before { content: ''; position: absolute; left: 6px; top: 50%; width: 5px; height: 5px; margin-top: -3px; background: var(--c); box-shadow: 0 0 6px var(--c); }
+.routes .r-med { --c: #c83a3a; }
+.routes .r-ind { --c: #6aa0c8; }
+.routes .r-ref { --c: #8ab06a; }
+.routes .r-rad { --c: #d4af5a; border-color: #6a5a34; border-top-color: var(--c); }
+.routes .r-rad small { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 3px); font-size: 13px; color: #d4af5a; white-space: nowrap; font-style: italic; animation: preferee 3.2s ease-in-out infinite; }
+@keyframes preferee { 0%, 100% { opacity: .65; } 50% { opacity: 1; text-shadow: 0 0 8px rgba(212,175,90,.6); } }
+#ecran.compact .routes { width: 760px; }
+#ecran.compact .routes-tete { font-size: 22px; }
+#ecran.compact .routes li { font-size: 21px; }
+#ecran.compact .routes .r-rad small { font-size: 17px; }
 
 #historique-liste { font-size: 20px; line-height: 1.45; }
 #historique-liste p { margin: 0 0 3px; }
@@ -357,3 +376,8 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 #ecran.compact .cn-chrono { grid-template-columns: 260px 1fr; }
 #ecran.compact .cn-chrono dt { font-size: 25px; }
 .cn-chrono dd > p { margin: 2px 0 4px; }
+#ecran.compact #titre .sous-titre { margin-bottom: 4px; }
+#ecran.compact .routes { margin-bottom: 16px; }
+#ecran.compact .routes-tete { margin-bottom: 4px; }
+#ecran.compact .routes li { padding: 3px 4px 3px 16px; }
+#ecran.compact .titre-contenu .credit { margin-top: 10px; }
