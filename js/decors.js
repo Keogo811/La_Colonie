@@ -2943,38 +2943,77 @@
     foule(g, 176, 206, 66, 8, ['#6a5a4a', '#8a6a5a', '#4a4e5a', '#c8b898', '#5a6a8a']);
     for (let x = 178; x < 206; x += 7) { g.rect(x, 64, 4, 3, '#7a5a3a'); g.set(x + 1, 63, '#4a3424'); }
     // la valise, le chapeau tombé, la canne lâchée dans l'herbe
-    g.rect(98, 70, 10, 8, '#7a5a3a'); g.rect(98, 70, 10, 1, '#8a6a44'); g.rect(102, 68, 3, 2, '#4a3424'); g.rect(100, 72, 3, 2, '#e8e2d0'); g.rect(98, 74, 10, 1, '#5a4028');
-    g.rect(56, 77, 7, 2, '#2e2a26'); g.rect(57, 75, 5, 2, '#3a342e'); g.rect(57, 76, 5, 1, '#5a4e40');
-    for (let k = 0; k < 14; k++) g.set(78 + k, 79 - Math.round(k * 0.3), '#6a4a2e'); g.set(92, 74, '#6a4a2e'); g.set(93, 75, '#6a4a2e');
-    // le père : le long manteau brun, les cheveux gris, le dos voûté
-    const pere = seule ? 76 : 72;
-    const MA = '#5a4a3c', MAs = '#4a3c30', PEAU = '#d8b8a0', GRIS = '#b8b4ac';
-    g.rect(pere - 5, 66, 3, 12, '#3a342e'); g.rect(pere + 1, 66, 3, 12, '#3a342e'); g.rect(pere - 6, 78, 4, 2, '#1e1a16'); g.rect(pere + 1, 78, 4, 2, '#1e1a16');
-    for (let y = 43; y < 70; y++) { const w = 7 + Math.floor((y - 43) / 12); for (let x = pere - w; x <= pere + w; x++) g.set(x, y, x > pere + w - 3 ? MAs : (x === pere && y % 5 === 2 ? '#2a2018' : MA)); }
-    g.rect(pere - 3, 42, 7, 2, MAs);
-    ell2(g, pere, 37, 3, 4, PEAU); for (let x = pere - 3; x <= pere + 3; x++) { g.set(x, 33, GRIS); if (Math.abs(x - pere) === 3) { g.set(x, 34, GRIS); g.set(x, 35, GRIS); } }
-    g.set(pere - 1, 36, '#5a4030'); g.set(pere + 1, 36, '#5a4030'); g.rect(pere - 1, 39, 3, 1, '#9a9690'); g.set(pere, 40, '#a8706a');
-    g.anims.larme = [[pere + 2, 37]];
-    // Adel, du côté gauche : la capote feldgrau, le chignon noir, la casquette dans la main
-    const ax = seule ? 62 : 58, CA = '#5a6052', CAs = '#4a5044';
-    g.rect(ax - 4, 72, 3, 8, '#1e1e1e'); g.rect(ax + 1, 72, 3, 8, '#1e1e1e');
-    for (let y = 43; y < 73; y++) { const w = 5 + Math.floor((y - 43) / 10); for (let x = ax - w; x <= ax + w; x++) if (g.px[y][x] !== MA || x < pere - 6) g.set(x, y, x < ax - w + 2 ? CAs : CA); }
-    ell2(g, ax + 2, 37, 3, 4, '#e8c8b0'); for (let y = 33; y < 40; y++) for (let x = ax - 2; x <= ax + 1; x++) if (x < ax + 1 || y < 35) g.set(x, y, '#1a1c2a');
-    g.rect(ax - 4, 35, 3, 4, '#1a1c2a'); g.set(ax - 4, 34, '#2a2e44'); g.set(ax + 3, 36, '#2a1e2e');
-    g.rect(ax - 9, 56, 4, 2, '#4a5040'); g.rect(ax - 10, 58, 5, 1, '#1a1a1a'); g.set(ax - 6, 55, '#e8c8b0');
-    for (let x = ax - 2; x <= pere - 2; x++) g.rect(x, 55 + Math.round((x - ax) * 0.1), 1, 2, CA); g.rect(pere - 2, 55, 2, 2, '#e8c8b0');
-    for (let x = pere - 6; x > ax - 6; x--) g.rect(x, 44 + Math.round((pere - 6 - x) * 0.15), 1, 2, MA); g.rect(ax - 6, 45, 2, 2, PEAU);
-    if (!seule) {
-      // Licht, à droite : la veste noire des tankistes, un peu plus grand que son père
-      const lx = 87, CL = '#1e1e24', CLs = '#141418';
-      g.rect(lx - 3, 62, 3, 16, '#1a1a1e'); g.rect(lx + 1, 62, 3, 16, '#1a1a1e'); g.rect(lx - 4, 78, 4, 2, '#0e0e10'); g.rect(lx + 1, 78, 4, 2, '#0e0e10');
-      for (let y = 42; y < 63; y++) { const w = 5; for (let x = lx - w; x <= lx + w; x++) if (x > pere + 6) g.set(x, y, x > lx + w - 2 ? CLs : CL); }
-      g.rect(lx + 4, 44, 1, 10, '#c88a9a');
-      ell2(g, lx - 2, 35, 3, 4, '#e8c8b0'); for (let y = 31; y < 38; y++) for (let x = lx - 1; x <= lx + 2; x++) if (x > lx - 1 || y < 33) g.set(x, y, '#121019');
-      g.set(lx - 4, 35, '#2a1e2e');
-      for (let x = lx - 2; x >= pere - 1; x--) g.rect(x, 51 + Math.round((lx - 2 - x) * 0.08), 1, 2, CL); g.rect(pere - 2, 51, 2, 2, '#e8c8b0');
-      for (let x = pere + 6; x < lx + 5; x++) g.rect(x, 43 + Math.round((x - pere - 6) * 0.15), 1, 2, MA); g.rect(lx + 5, 45, 2, 2, PEAU);
+    g.rect(104, 71, 10, 8, '#7a5a3a'); g.rect(104, 71, 10, 1, '#8a6a44'); g.rect(108, 69, 3, 2, '#4a3424'); g.rect(106, 73, 3, 2, '#e8e2d0'); g.rect(104, 75, 10, 1, '#5a4028');
+    g.rect(30, 77, 8, 2, '#2e2a26'); g.rect(31, 75, 6, 2, '#3a342e'); g.rect(31, 76, 6, 1, '#5a4e40');
+    for (let k = 0; k < 15; k++) g.set(36 + k, 79 - Math.round(k * 0.25), '#6a4a2e'); g.set(51, 75, '#6a4a2e'); g.set(52, 76, '#6a4a2e');
+    // le père, de face : il serre ses enfants contre lui, les yeux fermés
+    const px = seule ? 80 : 76;
+    const MA = '#5a4a3c', MAs = '#46382c', MAl = '#6e5c4a', PEAU = '#dcbca4', PEAUs = '#c4a088', GRIS = '#c0bcb4', GRISs = '#9a968e';
+    g.rect(px - 4, 68, 3, 10, '#3a342e'); g.rect(px + 1, 68, 3, 10, '#3a342e'); g.rect(px - 5, 78, 4, 2, '#1e1a16'); g.rect(px + 1, 78, 4, 2, '#1e1a16');
+    for (let y = 41; y < 70; y++) {
+      const w = (y === 41 ? 5 : y === 42 ? 6 : 7) + (y > 56 ? 1 : 0);
+      for (let x = px - w; x <= px + w; x++) {
+        let c = x >= px + w - 1 ? MAs : (x <= px - w + 1 ? MAl : MA);
+        if (y < 48 && Math.abs(x - px) < (48 - y) * 0.6) c = x === px ? '#6a2a2a' : '#e8e0d0';            // le col ouvert, la chemise, la cravate
+        else if (y < 49 && Math.abs(x - px) === Math.round((48 - y) * 0.6)) c = MAs;                     // les revers
+        if (x === px + 1 && y > 49 && y % 5 === 2) c = '#2a2018';                                        // les boutons
+        g.set(x, y, c);
+      }
     }
+    // Adel, de trois quarts dos, la tête contre l'épaule gauche de son père : le carré noir, l'uniforme de la Colonie
+    const ax = px - 11, hax = ax + 3, CA = '#363442', CAs = '#24222c', CAl = '#4a4858';
+    g.rect(ax - 3, 75, 3, 5, '#101014'); g.rect(ax + 1, 75, 3, 5, '#101014');
+    for (let y = 43; y < 76; y++) {
+      const w = (y === 43 ? 4 : 5) + Math.floor((y - 43) / 14);
+      for (let x = ax - w; x <= ax + w; x++) g.set(x, y, x <= ax - w + 1 ? CAs : (x >= ax + w ? CAl : ((x === ax - 1 && y > 58) ? CAs : CA)));
+    }
+    g.rect(ax - 5, 57, 11, 1, '#141218'); g.set(ax - 3, 57, '#8a8a90');                                  // le ceinturon
+    g.rect(ax - 4, 44, 2, 1, '#6a6a74'); g.rect(ax + 3, 44, 2, 1, '#6a6a74');                            // les pattes d'épaule
+    g.rect(ax - 7, 45, 2, 15, CAs); g.rect(ax - 7, 60, 2, 2, '#e8c8b0');                                // le bras qui pend, la casquette à la main
+    g.rect(ax - 10, 62, 6, 2, '#2a2834'); g.rect(ax - 10, 64, 7, 1, '#0e0d13'); g.rect(ax - 9, 62, 4, 1, '#8a8a90');
+    // son bras par-dessus l'épaule du père
+    for (let k = 0; k <= 6; k++) g.rect(hax + 2 + k, 44 - Math.round(k * 0.55), 1, 2, k < 6 ? CA : CAs);
+    // la tête : la nuque, l'oreille, le carré qui tombe droit
+    g.rect(hax - 1, 40, 3, 2, '#d9bbae');
+    for (let y = 31; y < 41; y++) {
+      const w = y < 33 ? 2 + (y - 31) : (y < 39 ? 4 : 3);
+      for (let x = hax - w; x <= hax + w; x++) g.set(x, y, (x === hax - 1 && y < 37) || (x === hax && y === 32) ? '#2f3650' : (x === hax - 2 && y > 33 && y < 38 ? '#1d2030' : '#121019'));
+    }
+    g.rect(hax + 2, 36, 3, 3, '#f0dcd1'); g.set(hax + 2, 36, '#121019'); g.rect(hax + 3, 36, 2, 1, '#121019'); g.set(hax + 4, 37, '#5a4740'); g.set(hax + 2, 38, '#d9bbae'); g.set(hax - 3, 33, '#4d5779');   // la joue contre l'épaule, l'œil fermé
+    if (!seule) {
+      // Licht, de trois quarts dos, la tête contre l'épaule droite : plus grand que son père, l'uniforme gris, les gants de coton
+      const lx = px + 11, hlx = lx - 3, CL = '#3d4048', CLs = '#2a2c34', CLl = '#4e525c';
+      g.rect(lx - 3, 62, 3, 15, '#24262c'); g.rect(lx + 1, 62, 3, 15, '#24262c'); g.rect(lx - 4, 77, 4, 3, '#0e0e10'); g.rect(lx + 1, 77, 4, 3, '#0e0e10');
+      for (let y = 42; y < 63; y++) { const w = y === 42 ? 4 : 5; for (let x = lx - w; x <= lx + w; x++) g.set(x, y, x >= lx + w - 1 ? CLs : (x <= lx - w ? CLl : CL)); }
+      g.rect(lx - 5, 60, 11, 1, '#141218'); g.rect(lx - 3, 43, 2, 1, '#6a6a74'); g.rect(lx + 3, 43, 2, 1, '#6a6a74');
+      g.rect(lx + 6, 44, 2, 14, CLs); g.rect(lx + 6, 58, 2, 2, '#f0ece4');                               // le bras qui pend, le gant blanc
+      for (let k = 0; k <= 6; k++) g.rect(hlx - 2 - k, 43 - Math.round(k * 0.55), 1, 2, k < 6 ? CL : CLs);
+      g.set(hlx - 8, 39, '#f0ece4'); g.set(hlx - 8, 40, '#f0ece4');
+      g.rect(hlx - 1, 38, 3, 2, '#e4d0c4');
+      for (let y = 29; y < 39; y++) {
+        const w = y < 31 ? 2 + (y - 29) : 4;
+        for (let x = hlx - w; x <= hlx + w; x++) g.set(x, y, (x === hlx + 1 && y < 35) || (x === hlx && y === 30) ? '#2f3650' : '#121019');
+      }
+      g.rect(hlx - 4, 34, 3, 3, '#f0dcd1'); g.rect(hlx - 4, 34, 2, 1, '#121019'); g.set(hlx - 2, 34, '#121019'); g.set(hlx - 4, 35, '#5a4740'); g.set(hlx - 2, 36, '#d9bbae'); g.set(hlx + 3, 31, '#4d5779');
+      // la main droite du père dans le dos de Licht
+      for (let x = px + 6; x <= lx + 1; x++) g.rect(x, 49 - Math.round((x - px - 6) * 0.12), 1, 2, x > lx - 1 ? MAs : MA);
+      g.rect(lx + 2, 47, 2, 3, PEAU); g.set(lx + 4, 48, PEAUs);
+    } else {
+      g.rect(px + 8, 43, 2, 17, MAs); g.rect(px + 8, 60, 2, 2, PEAU);                                     // le bras droit qui pend, la main ouverte
+    }
+    // la main gauche du père dans le dos d'Adel
+    for (let x = px - 6; x >= ax - 1; x--) g.rect(x, 50 - Math.round((px - 6 - x) * 0.12), 1, 2, x < ax + 1 ? MAs : MA);
+    g.rect(ax - 3, 48, 2, 3, PEAU); g.set(ax - 4, 49, PEAUs);
+    // le cou et la tête du père, qui recouvrent les bras de ses enfants
+    g.rect(px - 1, 39, 3, 2, PEAUs);
+    ell2(g, px, 35, 3, 4, PEAU); for (let y = 32; y < 39; y++) g.set(px + 3, y, PEAUs);
+    g.rect(px - 2, 31, 5, 1, GRIS); g.rect(px - 3, 32, 7, 1, GRIS); [33, 34, 35].forEach(y => { g.set(px - 3, y, GRIS); g.set(px + 3, y, GRISs); });
+    g.set(px - 4, 35, PEAUs); g.set(px + 4, 35, PEAUs);
+    g.rect(px - 2, 35, 2, 1, '#5a4030'); g.rect(px + 1, 35, 2, 1, '#5a4030');                            // les yeux fermés
+    g.set(px - 2, 34, GRISs); g.set(px + 2, 34, GRISs);
+    g.rect(px - 2, 37, 5, 1, GRISs); g.set(px - 1, 38, '#a86a62'); g.set(px, 38, '#b87a70'); g.set(px + 1, 38, '#a86a62');   // la moustache, le sourire
+    g.set(px - 2, 38, PEAUs); g.set(px + 2, 38, PEAUs);
+    g.anims.larme = [[px + 2, 36]];
     g.anims.drapeaux.push({ x0: 211, y0: 0, w: 9, h: 7 });
   }
   DECORS['retrouvailles'] = g => retrouvailles(g, false);
@@ -3022,17 +3061,28 @@
     const ax = proche ? 110 : 98, lx = proche ? 140 : 152;
     const BORD = '#e89a6a';
     // Adel : la capote longue, la casquette ; gouverneure : col de fourrure et pattes d'épaule dorées
-    const capote = gouverneure ? '#33362f' : '#454a3c', capoteS = gouverneure ? '#262822' : '#363a2f';
+    const capote = gouverneure ? '#2e2c38' : '#3d4048', capoteS = gouverneure ? '#201e28' : '#2a2c34';
     for (let y = 31; y < H; y++) { const w = y < 34 ? 7 + (y - 31) : 10 + Math.floor((y - 34) / 9); for (let x = ax - w; x <= ax + w; x++) g.set(x, y, x >= ax + w - 1 ? BORD : (x < ax - w + 3 ? capoteS : ((x - ax) % 7 === 0 && y > 50 ? capoteS : capote))); }
     g.rect(ax - 1, 48, 3, 30, capoteS); g.rect(ax - 6, 50, 12, 2, capoteS); g.set(ax - 3, 50, '#8a8a80'); g.set(ax + 3, 50, '#8a8a80');
     if (gouverneure) { for (let x = ax - 7; x <= ax + 7; x++) g.rect(x, 30 + (Math.abs(x - ax) > 5 ? 1 : 0), 1, 3, hash(x, 30) % 2 ? '#5a5048' : '#6a6058'); g.rect(ax - 10, 33, 3, 1, '#d4af5a'); g.rect(ax + 8, 33, 3, 1, '#d4af5a'); }
     else { g.rect(ax - 10, 33, 3, 1, '#a8a8a0'); g.rect(ax + 8, 33, 3, 1, '#a8a8a0'); g.rect(ax + 6, 40, 1, 20, '#2a2218'); g.rect(ax + 5, 58, 5, 7, '#3a2a1e'); g.rect(ax + 5, 58, 5, 1, '#4a3a2a'); }
-    g.rect(ax - 1, 29, 3, 3, '#b89482');                                                           // la nuque
-    ell2(g, ax, 24, 4, 5, '#1a1c2a'); for (let y = 21; y < 28; y++) g.set(ax + 4 - (y < 23 || y > 26 ? 1 : 0), y, '#5a4a5a');
-    ell2(g, ax, 28, 3, 2, '#262a3e'); g.set(ax - 1, 27, '#3a4058'); g.set(ax + 1, 28, '#3a4058'); g.set(ax, 29, '#14161f'); g.set(ax + 3, 28, BORD);
-    g.set(ax - 4, 25, '#c8a898'); g.set(ax + 4, 25, BORD);
-    if (gouverneure) { g.rect(ax - 5, 18, 11, 3, '#33362f'); g.rect(ax - 4, 21, 9, 2, '#1a1a1a'); g.rect(ax - 4, 20, 9, 1, '#b8b8b0'); g.set(ax + 5, 18, BORD); }
-    else { g.rect(ax - 4, 19, 9, 4, '#454a3c'); g.rect(ax - 4, 19, 9, 1, '#555a4a'); g.set(ax + 4, 19, BORD); }
+    g.rect(ax - 1, 30, 3, 2, '#b89482');                                                           // la nuque
+    // le carré noir, coupé droit à la hauteur de la mâchoire
+    for (let y = 20; y < 30; y++) {
+      const w = y < 21 ? 3 : (y < 27 ? 4 : 5);
+      for (let x = ax - w; x <= ax + w; x++) {
+        const r = x - ax;
+        let c = '#141220';
+        if (r === w) c = BORD; else if (r === w - 1 && y > 22) c = '#5a3a44';
+        else if (r <= -w + 1 && y > 23) c = '#0c0a12';
+        else if ((r === -2 && y > 21 && y < 25) || (r === -1 && y > 22 && y < 26) || (r === 0 && y > 23 && y < 27)) c = '#2a3048';
+        if (y === 29 && (x & 1)) c = '#1d2030';
+        g.set(x, y, c);
+      }
+    }
+    g.set(ax - 6, 27, '#c8a898');
+    if (gouverneure) { g.rect(ax - 5, 18, 11, 3, '#2e2c38'); g.rect(ax - 4, 21, 9, 2, '#1a1a1a'); g.rect(ax - 4, 20, 9, 1, '#b8b8b0'); g.set(ax + 5, 18, BORD); }
+    else { g.rect(ax - 4, 19, 9, 3, '#3d4048'); g.rect(ax - 4, 19, 9, 1, '#4e525c'); g.set(ax + 4, 19, BORD); }
     // Alexandra : la cape de la reine (vermillon, hermine) ou de la duchesse (vert, galon d'or), les cheveux bruns, la couronne
     const ay = 30, cape = roy ? '#9a1b1f' : '#2e4a3a', capeS = roy ? '#7a1418' : '#22382c';
     const capeW = y => y < ay + 8 ? 4 + Math.round((y - ay - 4) * 1.4) : 10 + Math.floor((y - ay - 8) / 7);
@@ -3067,7 +3117,7 @@
     // le vent dans la cape et dans les cheveux
     for (let y = 60; y < H; y++) { const w = 10 + Math.floor((y - f.ay - 8) / 7), dx = Math.round(Math.sin(t / 4 + y / 5) * 1.2); if (dx > 0) a.set(f.lx + w + dx, y, f.cape); }
     for (let k = 0; k < 4; k++) { const y = f.ay + 8 + k * 4, dx = Math.round(Math.sin(t / 3 + k) * 1.5); a.set(f.lx + 6 + Math.max(0, dx) + (f.proche ? -1 : 0), y, '#6d4a31'); }
-    for (let y = 66; y < H; y++) { const dx = Math.round(Math.sin(t / 4 + y / 4)); if (dx > 0) a.set(f.ax + 11 + Math.floor((y - 34) / 9), y, '#3a3e36'); }
+    for (let y = 66; y < H; y++) { const dx = Math.round(Math.sin(t / 4 + y / 4)); if (dx > 0) a.set(f.ax + 11 + Math.floor((y - 34) / 9), y, '#2a2c34'); }
   };
   ANIM['final-gouverneure'] = animFinal;
   ANIM['final-commandante'] = animFinal;

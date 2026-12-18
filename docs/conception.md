@@ -879,6 +879,26 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - devant Romen, Brenner compte entre 800 et 1 200 morts par jour dans la ville, puis les charrettes qui n'atteignent plus les carrières ;
   - le 6 octobre, Romen fait sortir trois ou quatre cents malades par une poterne et referme derrière eux.
 
+**Relecture de l'épilogue, et le dessin des retrouvailles (v15.7).**
+- **Cohérence avec les chapitres précédents** :
+  - Fräulein Haller est une femme. Elle enseigne aux enfants du bourg et à ceux des officiers de la garnison, puisqu'il n'y a pas de colons à Vermhen ;
+  - Alexandra a eu dix-sept ans le 23 janvier : elle en a dix-huit aux noces, et vingt et un au dernier tableau ;
+  - Licht porte l'uniforme gris de la Colonie, pas un uniforme noir. La danse de la Saint-Jean vient du livre de Vahl, décrite dans une lettre en sept étapes ;
+  - Ludovic est l'aide de Karl, un Allemand : sa femme et son fils arrivent par le portail. S'il est mort, sa veuve reste à Hambourg ;
+  - l'article de Vermhen est signé le 12 novembre, le lendemain du partage, et non « la veille du départ » de la Direktorin ;
+  - les maisons de colons ne sont plus sur les plateaux, qu'Alexandra peut gouverner ;
+  - le petit-fils de Ferrand est roi de Germie. Il a neuf ans au chapitre XV, donc dix ans, puis onze ;
+  - Clovis a dix-sept ans, puis dix-huit. L'âge du capitaine n'est plus donné ;
+  - la nourrice coud une robe de baptême, et non une robe de mariée.
+- **Fins ajoutées** : Licht vivant et pas marié ; le père, qui loue deux pièces à Vermillon et joue aux échecs avec le duc.
+- **Adel porte les cheveux au carré et l'uniforme sombre de la Colonie**, comme sur son portrait, dans les retrouvailles et dans le dernier tableau.
+- **Les retrouvailles redessinées** :
+  - le père est de face, les yeux fermés, la moustache grise, une larme ;
+  - Adel et Licht sont de trois quarts dos, la joue contre ses épaules, un bras passé par-dessus ;
+  - les mains du père sont posées dans leurs dos ;
+  - Adel tient sa casquette, Licht a ses gants de coton ;
+  - la canne et le chapeau sont tombés dans l'herbe.
+
 **La joie d'Alexandra, et l'épilogue de la route radicale (v15.6).**
 - **Alexandra apprend qu'Adel est Gouverneure** (`c15r_alexandra_fin`). Si la jauge d'Alexandra est à 65 ou plus, elle saute de la voiture, se jette dans ses bras et pleure en riant :
   - pour elle, c'est fini : les pendus à l'aube, les villages rasés, la Direktorin ;
