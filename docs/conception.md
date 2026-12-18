@@ -846,6 +846,25 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - au palais de Romen, la cinquième colonne est tombée en tambours devant son moignon.
 - **Coût :** au plus environ 3 500 `fillRect` par image (Ville Blanche), sans tâche longue à 8 images par seconde.
 
+**Les deux empereurs, zone de lecture plus haute (v15.4).**
+- **L'empereur des Targaiens** (`emp-targ`), d'après la reddition de Haut-Targ :
+  - quarante ans, visage large et tanné, le nez cassé autrefois ;
+  - barbe teinte au henné, longue et carrée, avec un anneau d'argent ; la racine grise se voit le long des joues ;
+  - cheveux noirs tirés en arrière, deux tresses aux tempes avec des anneaux d'argent et un fil rouge au bout ;
+  - manteau de feutre rouge croisé, bordé de cornes de bélier brodées ;
+  - peau de loup sur les épaules, avec le museau sur l'épaule droite ;
+  - le bras gauche en écharpe, dans un lin sale taché de sang sec ; deux bagues à la main qui dépasse.
+- **L'empereur Aurèle** (`aurele`), grand-père de Marcian :
+  - plus de soixante-dix ans, maigre, rasé, la peau pâle de quelqu'un qui ne sort pas ;
+  - nez busqué, yeux pâles cernés, plis amers aux coins de la bouche, bajoues, taches de vieillesse ;
+  - cheveux blancs rares, peignés en frange courte ;
+  - couronne de laurier d'or aux feuilles par paires, nouée sur le front ;
+  - toge blanche à large bande pourpre filetée d'or, agrafée sur l'épaule par le soleil de Romen ; tunique rouge laque dessous.
+- **La bande de texte descend** :
+  - écran normal : 181 px au lieu de 165 ;
+  - écran compact : 168 px au lieu de 150.
+- **La bande des choix est plus serrée** (marges et interlignes réduits). Elle garde la même place utile.
+
 ## Relecture de cohérence des chapitres XI à XIII (v13.1)
 
 Keogo a signalé des incohérences majeures dans les trois derniers chapitres. Décisions de canon prises pendant la relecture (à valider) :

@@ -75,7 +75,7 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 
 /* ================= BANDE DU MILIEU ================= */
 #milieu {
-  position: absolute; left: 0; top: 400px; width: 100%; height: 165px; cursor: pointer; z-index: 13;   /* au-dessus des portraits : l'étiquette du nom déborde sur la bande du haut */
+  position: absolute; left: 0; top: 400px; width: 100%; height: 181px; cursor: pointer; z-index: 13;   /* au-dessus des portraits : l'étiquette du nom déborde sur la bande du haut */
   background: linear-gradient(180deg, #121019 0%, #0d0c12 100%); border-top: 2px solid var(--bord); border-bottom: 2px solid var(--bord);
   padding: 22px 120px 18px 120px;
 }
@@ -99,15 +99,15 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 @keyframes clignote { 50% { visibility: hidden; } }
 
 /* ================= BANDE DU BAS ================= */
-#bas { position: absolute; left: 0; top: 565px; width: 100%; height: 155px; background: #09080c; padding: 12px 120px; }
-#choix { height: 131px; grid-auto-rows: min-content; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-content: start; scrollbar-width: thin; scrollbar-color: #4f4860 transparent; }
-#choix:empty::before { content: ''; grid-column: 1 / -1; height: 1px; margin-top: 56px; background: linear-gradient(90deg, transparent, #2a2633, transparent); }
+#bas { position: absolute; left: 0; top: 581px; width: 100%; height: 139px; background: #09080c; padding: 7px 120px 6px; }
+#choix { height: 126px; grid-auto-rows: min-content; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-content: start; scrollbar-width: thin; scrollbar-color: #4f4860 transparent; }
+#choix:empty::before { content: ''; grid-column: 1 / -1; height: 1px; margin-top: 60px; background: linear-gradient(90deg, transparent, #2a2633, transparent); }
 #choix.un { grid-template-columns: 1fr; }
 .option {
-  text-align: left; font-family: var(--texte); font-size: 19px; line-height: 1.25; padding: 8px 14px 8px 34px; position: relative; height: auto; overflow: visible;
-  background: #15131c; border: 1px solid #343041; color: #e8e2ee; animation: apparait .35s ease both; min-height: 50px;
+  text-align: left; font-family: var(--texte); font-size: 19px; line-height: 1.2; padding: 6px 14px 6px 34px; position: relative; height: auto; overflow: visible;
+  background: #15131c; border: 1px solid #343041; color: #e8e2ee; animation: apparait .35s ease both; min-height: 46px;
 }
-.option::before { content: '◆'; position: absolute; left: 12px; top: 11px; font-size: 12px; color: #5d5670; }
+.option::before { content: '◆'; position: absolute; left: 12px; top: 9px; font-size: 12px; color: #5d5670; }
 .option:hover, .option:focus-visible { border-color: var(--violet); background: #1d1a27; outline: none; }
 .option:hover::before { color: var(--violet); }
 .option .tag { font-family: var(--pixel); font-size: 16px; color: var(--violet); margin-right: 6px; letter-spacing: .04em; }
@@ -173,13 +173,13 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 #ecran.compact #nom { left: 40px; top: -24px; font-size: 27px; padding: 4px 20px; }
 #ecran.compact #suite { right: 26px; font-size: 24px; }
 #ecran.compact #milieu.texte-suite #suite::before { font-size: 20px; }
-#ecran.compact #bas { padding: 10px 60px; }
-#ecran.compact #milieu { height: 150px; }
-#ecran.compact #bas { top: 550px; height: 170px; }
-#ecran.compact #choix { height: 150px; gap: 8px 10px; }
-#ecran.compact .option { font-size: 27px; line-height: 1.18; padding: 8px 14px 8px 36px; }
+#ecran.compact #bas { padding: 6px 60px; }
+#ecran.compact #milieu { height: 168px; }
+#ecran.compact #bas { top: 568px; height: 152px; }
+#ecran.compact #choix { height: 140px; gap: 8px 10px; }
+#ecran.compact .option { font-size: 27px; line-height: 1.14; padding: 5px 14px 5px 36px; }
 #ecran.compact .option .tag { font-size: 22px; }
-#ecran.compact .option::before { top: 14px; font-size: 13px; }
+#ecran.compact .option::before { top: 12px; font-size: 13px; }
 #ecran.compact #boutons { gap: 5px; }
 #ecran.compact #boutons button { font-size: 27px; padding: 6px 9px; }
 #ecran.compact #lieu-acte { font-size: 26px; }

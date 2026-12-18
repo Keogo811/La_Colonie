@@ -1674,6 +1674,202 @@
     finir(g, canvas);
   }
 
+  /* ================= L'EMPEREUR DES TARGAIENS (chapitre XV) =================
+     Quarante ans, une barbe teinte au henné, un manteau de feutre rouge brodé, un bras en écharpe.
+     Les cheveux noirs tirés en arrière, deux tresses aux tempes avec des anneaux d'argent, une peau de loup
+     sur les épaules. Le nez cassé autrefois. Sous le henné, la racine grise de la barbe. */
+  function empereurTarg(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'exterieur'), { set, ell } = g, p = PEAU.burine;
+    const F = { D: '#3a0c0e', S: '#5e1418', M: '#86201e', L: '#a4342a', R: '#c4523a' };      // le feutre rouge
+    const B = { D: '#5a3e14', M: '#b8902e', L: '#e8c868', N: '#1a1410' };                  // la broderie
+    const P = { D: '#2a241e', S: '#4a4036', M: '#6e6252', L: '#948876', R: '#bcb2a0' };      // la peau de loup
+    const H = { D: '#4a1a0a', M: '#9a3c14', L: '#c45a1e', R: '#e07a30' };                  // le henné
+    const C = { D: '#100c0a', M: '#221a16', L: '#3c302a' };                                  // les cheveux noirs
+    const A = { D: '#6a6e74', M: '#b4b8be', L: '#eef0f2' };                                  // l'argent
+    const T = { D: '#8a8070', S: '#b0a690', M: '#d2c8b2', L: '#e8e0cc' };                    // le lin de l'écharpe
+    // les cheveux, longs, tirés en arrière, qui tombent derrière les épaules
+    ell(48, 46, 20, 24, (x, y) => (x * 3 + y) % 7 === 0 ? C.L : C.M);
+    // le manteau de feutre, croisé de droite à gauche, épais
+    const hwB = buste(g, { cou: 14, epaules: 35, M: F.M, S: F.S, L: F.L, y0: 77 });
+    for (let y = 80; y < 96; y++) { const hw = hwB(y); for (let x = Math.ceil(48 - hw) + 3; x <= Math.floor(47.99 + hw) - 3; x++) if ((x * 7 + y * 5) % 19 === 0) set(x, y, F.S); }   // le grain du feutre
+    const bord = y => 36 + (y - 78) * 1.15;                                                 // le bord du pan croisé
+    for (let y = 80; y < 96; y++) {
+      const xb = Math.round(bord(y));
+      for (let k = -1; k <= 4; k++) {
+        const x = xb + k;
+        let c = k === -1 ? F.D : (k === 0 || k === 4 ? B.D : B.M);
+        if (k >= 1 && k <= 3) {                                                             // les cornes de bélier brodées, en volutes
+          const u = (y + k * 2) % 6;
+          c = u === 0 || (u === 3 && k === 2) ? B.N : (u === 1 && k !== 2 ? B.L : B.M);
+        }
+        set(x, y, c);
+      }
+      if (y > 84) set(xb + 6, y, F.L);                                                       // le pli du pan
+    }
+    // la peau de loup sur les épaules : poils en mèches, plus clairs au bout, la tête vide sur l'épaule droite
+    for (let y = 72; y <= 86; y++) for (let x = 12; x <= 84; x++) {
+      const dx = (x - 48) / 34, dy = (y - 79) / 7.5;
+      if (dx * dx + dy * dy > 1) continue;
+      if (Math.hypot((x - 48) / 13, (y - 74) / 7) < 1) continue;
+      const brin = (x * 37) % 5, m = (brin + Math.floor((y + (x % 3)) / 3)) % 6;
+      let c = m < 2 ? P.M : (m < 4 ? P.L : (m < 5 ? P.S : P.R));
+      if ((x * 11 + y) % 13 === 0) c = P.D;
+      if (y > 83 && (x % 3) === 0) c = P.D;
+      if (Math.abs(dx) > 0.86) c = (x + y) % 2 ? P.D : P.S;
+      set(x, y, c);
+    }
+    for (let x = 14; x <= 82; x += 2) { const y = 79 + Math.round(Math.sqrt(Math.max(0, 1 - Math.pow((x - 48) / 34, 2))) * 7.5); set(x, y, P.L); set(x, y + 1, (x % 4) ? P.S : null); }   // les mèches qui pendent
+    // le museau du loup sur l'épaule droite (à gauche de l'image) : l'oreille, l'œil vide cousu, la truffe
+    ell(22, 77, 6, 4, (x, y, nx, ny) => ny < -0.3 ? P.L : (nx < -0.5 ? P.D : P.M));
+    set(17, 73, P.D); set(18, 72, P.M); set(19, 73, P.D); set(16, 78, '#0e0c0a'); set(17, 78, '#0e0c0a'); set(23, 76, '#0e0c0a'); set(24, 76, P.D);
+    for (let x = 19; x <= 26; x++) if (x % 2) set(x, 80, P.R);                              // les crocs, usés
+    // le bras gauche en écharpe : l'avant-bras plié en travers de la poitrine, dans un lin sale noué derrière le cou
+    for (let y = 84; y < 96; y++) for (let x = 46; x <= 78; x++) {
+      const haut = 84 + Math.max(0, (x - 66) * 0.25);
+      if (y < haut || x > 78 - (y - 84) * 0.2) continue;
+      let c = T.M;
+      if (y === Math.ceil(haut)) c = T.L;
+      if ((x + y * 2) % 9 === 0 || (x - y + 99) % 11 === 0) c = T.S;                          // les plis
+      if (y > 93) c = T.S;
+      if (x > 74) c = T.D;
+      set(x, y, c);
+    }
+    for (let x = 50; x <= 70; x += 6) for (let y = 86; y < 93; y++) if ((y + x) % 3 === 0) set(x, y, '#7a3a2a');   // le sang sec qui a traversé
+    // la main qui sort de l'écharpe : de gros doigts, les jointures, deux bagues d'argent
+    for (let y = 83; y <= 90; y++) for (let x = 38; x <= 46; x++) {
+      if (Math.hypot((x - 43) / 5, (y - 86.5) / 4) > 1) continue;
+      set(x, y, x < 40 ? p.D : (y < 85 ? p.L : p.M));
+    }
+    for (let y = 84; y <= 89; y += 2) set(38, y, p.D);
+    set(40, 85, A.M); set(40, 86, A.D); set(40, 87, A.L); set(41, 88, A.M);
+    // la sangle de l'écharpe, qui monte vers le cou des deux côtés
+    for (let k = 0; k <= 10; k++) { const x = 44 - Math.round(k * 0.3), y = 83 - k; set(x, y, T.S); set(x + 1, y, T.M); set(x + 2, y, T.D); }
+    for (let k = 0; k <= 14; k++) { const x = 74 - Math.round(k * 1.2), y = 84 - Math.round(k * 0.8); set(x, y, T.M); set(x, y + 1, T.S); }
+    // le cou, épais, puis le visage large et tanné
+    cou(g, p, 41, 55, 66, 76);
+    const hw = tete(g, { peau: p, top: 30, chin: 69, cheekY: 50, largeur: 16.5, forme: 'carre', menton: 9, oreilles: false });
+    for (let y = 40; y <= 45; y++) set(Math.floor(47.99 + hw(y)) - 1, y, p.S);
+    yeux(g, { y: 46, ecart: 7.5, couleur: 'brun', taille: 'normal', homme: true, reflets: 1, rides: true, sourcils: { couleur: C.D, forme: 'bas', epais: true } }, p);
+    for (let x = 42; x <= 54; x++) if (x < 46 || x > 50) set(x, 42, p.S);                    // le pli du front, au-dessus des sourcils
+    // le nez cassé : l'arête qui dévie, la bosse
+    nezDroit(g, 50, 57, p); set(49, 52, p.L); set(50, 52, p.S); set(50, 53, p.S); set(48, 53, p.M); set(47, 54, p.S);
+    // la barbe teinte, longue, carrée, et la moustache tombante
+    const barbeH = { D: H.D, M: H.M, L: H.L };
+    barbe(g, { mouthY: 62, chin: 69, type: 'carree', couleur: barbeH }, hw);
+    for (let y = 70; y <= 81; y++) {
+      const w = 10 - Math.max(0, y - 74) * 0.8;
+      for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) {
+        let c = (x * 3 + y) % 5 === 0 ? H.L : H.M;
+        if ((x + y * 2) % 7 === 0) c = H.R;
+        if (x < 48 - w + 2) c = H.D;
+        if (y > 79 && (x + y) % 2) c = H.D;
+        set(x, y, c);
+      }
+    }
+    for (let y = 70; y <= 79; y += 3) set(48, y, H.D);                                       // la raie qui partage la barbe
+    // la racine grise, sous le henné, le long des joues
+    [[35, 57], [36, 59], [60, 57], [61, 59], [37, 61], [59, 61], [34, 55], [62, 55]].forEach(([x, y]) => set(x, y, (x + y) % 2 ? '#8a847a' : '#a8a296'));
+    // les anneaux d'argent tressés dans la barbe
+    for (let x = 45; x <= 51; x++) { set(x, 76, A.M); set(x, 77, A.D); } set(46, 76, A.L);
+    for (let x = 43; x <= 53; x++) { set(x, 61, x % 2 ? H.D : H.M); set(x, 62, (x > 44 && x < 52) ? H.M : H.D); }
+    set(42, 63, H.D); set(42, 64, H.D); set(54, 63, H.D); set(54, 64, H.D); set(41, 65, H.M); set(55, 65, H.M);
+    bouche(g, { y: 63, l: 3, D: '#5e2a20', M: '#8a4a3a', levre: false, mince: true }, p);
+    // les cheveux : front dégagé, tirés en arrière, une ligne nette
+    for (let x = 30; x <= 66; x++) for (let y = 22; y <= 38; y++) {
+      if (Math.pow((x - 48) / 18, 2) + Math.pow((y - 38) / 16, 2) > 1) continue;
+      if (y > 33 && Math.abs(x - 48) < 13 - (y - 33) * 0.4) continue;
+      set(x, y, (x * 2 + y * 3) % 7 === 0 ? C.L : ((x + y) % 5 === 0 ? C.D : C.M));
+    }
+    for (let x = 36; x <= 60; x += 3) for (let y = 24; y <= 32; y++) if ((y + x) % 4 === 0) set(x + Math.round((y - 24) * (x < 48 ? -0.2 : 0.2)), y, C.L);   // le peigne
+    // les deux tresses aux tempes, avec des anneaux d'argent
+    [[31, -1], [65, 1]].forEach(([x0, s]) => {
+      for (let y = 38; y <= 80; y++) {
+        const x = x0 + s * Math.round(Math.max(0, y - 66) * 0.25);
+        const alt = Math.floor(y / 2) % 2;
+        set(x - 1, y, alt ? C.L : C.M); set(x, y, alt ? C.M : C.L); set(x + 1, y, C.D);
+        if (y === 52 || y === 60 || y === 68) { set(x - 1, y, A.M); set(x, y, A.L); set(x + 1, y, A.D); set(x - 1, y + 1, A.D); set(x, y + 1, A.M); set(x + 1, y + 1, A.D); }
+      }
+      set(x0 + s * 4, 81, '#7a1f24'); set(x0 + s * 4 - 1, 81, '#7a1f24'); set(x0 + s * 4, 82, '#4a1216');   // le fil rouge au bout
+    });
+    finir(g, canvas);
+  }
+
+  /* ================= L'EMPEREUR AURÈLE (chapitre XV) =================
+     Le grand-père de Marcian : soixante-dix ans passés. Maigre, rasé, le nez busqué, les yeux pâles sous des
+     paupières lourdes. Cheveux blancs coupés court, peignés en frange sur le front, la couronne de laurier d'or.
+     Toge blanche à large bande pourpre, agrafée sur l'épaule par le soleil de Romen ; tunique rouge laque dessous. */
+  function aurele(canvas, lieu) {
+    const g = preparer(canvas, lieu || 'grande-salle'), { set, ell } = g;
+    const p = { L: '#f2e4da', M: '#e0cabd', S: '#c2a89a', D: '#94786c' };                   // une peau qui ne sort pas
+    const W = { D: '#9a9284', S: '#bcb4a4', M: '#dcd6c8', L: '#f0ece2' };                    // la laine de la toge
+    const PO = { D: '#2e0814', M: '#5a1028', L: '#7a1e3a' };                                  // la bande pourpre
+    const R = { D: '#3a0a10', S: '#5a1018', M: '#7e1a24', L: '#a02a32' };                     // la tunique
+    const O = { D: '#7a5a20', M: '#c8a048', L: '#f4dc8a', N: '#3a2a0c' };                    // l'or
+    const C = { D: '#a8a49e', M: '#d6d4d0', L: '#f4f4f2' };                                  // les cheveux blancs
+    // la tunique : épaules étroites et tombantes
+    const hwB = y => 13 + Math.min(1, (y - 75) / 11) * 20;
+    for (let y = 75; y < 96; y++) { const w = hwB(y); for (let x = Math.ceil(48 - w); x <= Math.floor(47.99 + w); x++) set(x, y, x < 48 - w + 4 ? R.S : (x > 47 + w - 4 ? R.L : R.M)); }
+    // la toge : jetée sur l'épaule gauche, elle descend en travers de la poitrine ; plis en diagonale
+    const bordT = y => 64 - (y - 75) * 2.1;
+    for (let y = 73; y < 96; y++) { const w = hwB(Math.max(75, y)) + 1; for (let x = Math.ceil(bordT(y)); x <= Math.floor(47.99 + w); x++) {
+      if (y < 75 && x < 58) continue;
+      const d = x - bordT(y);
+      let c = W.M;
+      const pli = (x + y * 2.1) % 7;
+      if (pli < 1.2) c = W.S; else if (pli < 2) c = W.D; else if (pli > 5.2) c = W.L;
+      if (d < 4) c = d < 1 ? PO.D : (d < 3 ? PO.M : PO.L);                                     // la bande pourpre
+      if (d >= 1.4 && d < 1.9 + 0) c = O.M;                                                    // le filet d'or tissé dedans
+      if (x > 47 + w - 2) c = W.S;
+      set(x, y, c);
+    } }
+    // l'encolure ronde de la tunique, avec son galon d'or
+    for (let x = 38; x <= 58; x++) { const y = 75 + Math.round(Math.pow((x - 48) / 10, 2) * -2 + 2); if (x < bordT(y)) { set(x, y, O.D); set(x, y + 1, (x % 2) ? O.M : O.D); } }
+    // le soleil de Romen qui agrafe la toge sur l'épaule
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + 0.39; for (let r = 3; r <= 5; r++) set(Math.round(65 + Math.cos(a) * r), Math.round(78 + Math.sin(a) * r), r === 5 ? O.D : O.M); }
+    ell(65, 78, 2.4, 2.4, (x, y, nx, ny) => nx + ny < -0.4 ? O.L : O.M); set(65, 78, O.N);
+    // le cou maigre, les tendons, la pomme d'Adam
+    cou(g, p, 43, 53, 66, 76);
+    for (let y = 68; y <= 75; y++) { set(45, y, p.S); set(51, y, p.S); }
+    set(48, 72, p.L); set(48, 73, p.S); set(49, 73, p.L);
+    for (let x = 44; x <= 52; x++) if (x % 3 === 0) set(x, 75, p.S);
+    // le visage : long, creusé, la mâchoire qui s'affaisse
+    const hw = tete(g, { peau: p, top: 30, chin: 70, cheekY: 49, largeur: 15, forme: 'ovale', menton: 6, oreilles: true });
+    for (let y = 52; y <= 61; y++) { set(Math.ceil(48 - hw(y)) + 3, y, p.S); set(Math.floor(47.99 + hw(y)) - 3, y, p.S); }   // les joues creuses
+    for (let y = 62; y <= 69; y++) { set(Math.ceil(48 - hw(y)) + 1, y, p.D); set(Math.floor(47.99 + hw(y)) - 1, y, p.S); }  // les bajoues
+    yeux(g, { y: 47, ecart: 7, couleur: 'glace', taille: 'normal', homme: true, reflets: 1, rides: true, cerne: true, sourcils: { couleur: '#a8a29a', forme: 'droit', epais: true, couleur2: '#d4d0ca' } }, p);
+    for (let x = 38; x <= 58; x++) { if (x % 3 !== 1) set(x, 37, p.S); if (x % 4 === 2 && Math.abs(x - 48) < 7) set(x, 39, p.S); }   // les rides du front
+    // le nez busqué, long
+    for (let y = 49; y <= 58; y++) { set(48, y, p.L); set(49, y, p.S); }
+    set(50, 52, p.S); set(50, 53, p.S); set(49, 52, p.M); set(50, 54, p.S);                    // la bosse
+    set(48, 59, p.S); set(49, 59, p.D); set(47, 59, p.D); set(50, 59, p.D); set(47, 58, p.S); set(50, 58, p.S);
+    // les plis amers de la bouche, la bouche fine qui tombe aux coins
+    for (let k = 0; k <= 5; k++) { set(42 - Math.round(k * 0.3), 57 + k, p.S); set(54 + Math.round(k * 0.3), 57 + k, p.S); }
+    bouche(g, { y: 63, l: 3, D: '#8a5a56', M: '#a87872', levre: false, mince: true }, p);
+    set(44, 64, p.D); set(52, 64, p.D);
+    // les taches de vieillesse sur la tempe et la joue
+    [[38, 41], [39, 42], [57, 54], [60, 42]].forEach(([x, y]) => set(x, y, '#b89884'));
+    // les cheveux blancs, rares, peignés en avant en frange courte
+    for (let x = 31; x <= 65; x++) for (let y = 26; y <= 38; y++) {
+      if (Math.pow((x - 48) / 17, 2) + Math.pow((y - 38) / 12, 2) > 1) continue;
+      if (y > 34 && Math.abs(x - 48) < 14) continue;
+      const peigne = (x + Math.floor(y * 0.6)) % 3;
+      set(x, y, peigne === 0 ? C.D : (peigne === 1 ? C.M : (y < 30 ? C.L : C.M)));
+    }
+    for (let x = 36; x <= 60; x++) if ((x * 7) % 5 < 3) set(x, 35, (x % 2) ? C.M : C.D);        // la frange, en mèches
+    for (let y = 38; y <= 46; y++) { set(Math.ceil(48 - hw(y)), y, C.D); set(Math.floor(47.99 + hw(y)), y, C.M); }
+    // la couronne de laurier d'or : deux branches qui se rejoignent sur le front, feuilles par paires
+    const yc = x => 33 + Math.round(Math.pow((x - 48) / 17, 2) * 4);
+    for (let x = 30; x <= 66; x++) set(x, yc(x), O.D);
+    for (let x = 31; x <= 65; x += 3) {
+      if (Math.abs(x - 48) < 2) continue;
+      const s = x < 48 ? 1 : -1, y = yc(x);                                                  // les feuilles pointent vers le front
+      set(x, y - 1, O.M); set(x + s, y - 2, O.L); set(x + 2 * s, y - 2, O.M);
+      set(x, y + 1, O.D); set(x + s, y + 1, O.M); set(x + 2 * s, y + 2, O.D);
+    }
+    set(47, 31, O.L); set(48, 31, O.M); set(49, 31, O.L); set(48, 30, O.L);                   // le nœud de devant
+    finir(g, canvas);
+  }
+
   /* ================= NOBLES ================= */
   const VAR_NOBLE_H = [
     { nom: 'Bordeaux', M: '#6e1f2a', S: '#4e141c', L: '#8a2d38', motif: 'losanges', c1: '#d4af5a', c2: '#f0d88a', chapeau: '#3a1015', plume: '#e8e0d0', barbe: 'courte', cheveux: '#5a3a22', peau: 'mat' },
@@ -1940,6 +2136,8 @@
     romen:     { nom: 'Chevaliers de Romen', groupe: 'Personnages', speciales: ['reflet', 'respiration', 'regard'], variantes: VAR_ROMEN.map(v => v.nom), expressions: ['neutre', 'severe', 'mefiance', 'joie', 'surprise', 'mepris'], dessiner: avec(romen) },
     ludovic:   { nom: 'Ludovic', groupe: 'Personnages', speciales: ['regard', 'plisse', 'soupir'], expressions: ['neutre', 'mefiance', 'joie', 'inquiet', 'colere', 'peur'], dessiner: avec(ludovic) },
     pilote:    { nom: 'Leutnant Brauer, pilote', groupe: 'Personnages', speciales: ['regard', 'plisse', 'reflet'], variantes: ['Casque de vol, lunettes relevées', 'Tête nue'], expressions: ['neutre', 'joie', 'severe', 'fatigue', 'surprise', 'inquiet', 'determination', 'mefiance', 'triste'], dessiner: avec(pilote) },
+    'emp-targ': { nom: 'L\'empereur des Targaiens', groupe: 'Personnages', speciales: ['regard', 'moqueur', 'respiration'], expressions: ['neutre', 'rireMoqueur', 'mepris', 'severe', 'colereFroide', 'fatigue', 'surprise', 'mefiance'], dessiner: avec(empereurTarg) },
+    aurele:    { nom: 'L\'empereur Aurèle', groupe: 'Personnages', speciales: ['regardCoin', 'plisse', 'soupir'], expressions: ['neutre', 'mepris', 'colereFroide', 'sourireCruel', 'froide', 'peur', 'surprise'], dessiner: avec(aurele) },
     nourrice:  { nom: 'La nourrice', groupe: 'Personnages', speciales: ['sourire', 'regard', 'baisse'], expressions: ['neutre', 'joie', 'inquiet', 'triste', 'severe'], dessiner: avec(nourrice) },
     'noble-homme':  { nom: 'Noble', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_H.map(v => v.nom), dessiner: avec(nobleHomme) },
     'noble-femme':  { nom: 'Noble dame', groupe: 'Figurants', speciales: ['vent', 'respiration'], variantes: VAR_NOBLE_F.map(v => v.nom), dessiner: avec(nobleFemme) },
