@@ -1,17 +1,24 @@
 /* Chapitre IX — La Fracture. Actes 36 et 37 (route Colonie) : l'été, Alexandra qui grandit, Fiedler, la conférence de Trières.
-   Le choix de la route se fait à la première scène : Colonie > 60, pas vassal de Germie, révélation complète à la rivière,
-   Alexandra ≥ 50. Sinon, la route médiévale (fichier 06). */
+   Le choix de la route se fait à la première scène (v15.13) :
+     Colonie > 60 et Alexandra ≥ 50, pas vassal de Germie → route Colonie (ce fichier) ;
+     Colonie > 60 seulement (ou vassal de Germie)          → route médiévale (fichier 11) ;
+     Alexandra ≥ 50 seulement                               → route de l'indépendance, en attente (fichier 05, l'ancienne route médiévale) ;
+     les deux basses                                         → fin rapide : Adelheid dégradée et retirée de la mission (fichier 11). */
 (function () {
   const LC = window.LA_COLONIE;
   const { d, appel, Appel, rom, ducMort } = LC.c8;
   const col = e => e.jauges.colonie;
   const lichtDuche = e => !!d(e).lichtVient;
-  const routeColonie = e => col(e) > 60 && d(e).vassal !== "germie" && d(e).revele === "tout" && e.jauges.alexandra >= 50;
-  LC.c9 = { d, appel, Appel, rom, ducMort, col, lichtDuche, routeColonie, camp: e => d(e).camp, vivantLicht: e => !d(e).lichtMort };
+  const routeColonie = e => col(e) > 60 && d(e).vassal !== "germie" && e.jauges.alexandra >= 50;
+  const route9 = e => routeColonie(e) ? "colonie" : col(e) > 60 ? "medieval" : e.jauges.alexandra >= 50 ? "independance" : "disgrace";
+  LC.c9 = { d, appel, Appel, rom, ducMort, col, lichtDuche, routeColonie, route9, camp: e => d(e).camp, vivantLicht: e => !d(e).lichtMort };
 
   LC.scene("c9_ete", { debutChapitre: 9, acte: 36, titre: "L'Été de Vermillon", carte: ["Chapitre IX", "La Fracture"], lieu: "jardin", nomLieu: "Le jardin du château, juillet", tenue: "colonie", garde: "faible", presents: [] }, [
-    EFFETS({ soupcons: -6, fn: e => { e.drapeaux.route9 = routeColonie(e) ? "colonie" : "medieval"; } }),
-    SI(e => d(e).route9 === "medieval", [ALLER("c9m_ete")]),
+    EFFETS({ fn: e => { e.drapeaux.route9 = route9(e); } }),
+    SI(e => d(e).route9 === "medieval", [ALLER("c9md_ete")]),
+    SI(e => d(e).route9 === "independance", [ALLER("c9m_ete")]),
+    SI(e => d(e).route9 === "disgrace", [ALLER("c9dg_lettre")]),
+    EFFETS({ soupcons: -6 }),
     N("Juillet. Les tilleuls du jardin sont en fleur, et leur odeur monte jusqu'aux fenêtres de l'étude."), N("Le duché a eu une moisson. Une vraie, la première depuis des années sans collecteurs de Reyon pour en prendre la moitié."),
     N("Alexandra a quatorze ans et demi. C'est la Duchesse qui le remarque la première, un matin, en lui faisant essayer la robe de la Saint-Jean pour la fête des moissons."),
     ENTRE("duchesse", "surprise"),
@@ -36,6 +43,12 @@
     ]),
     N("Ce jour-là, pour la première fois, quand elles marchent côte à côte dans l'allée des tilleuls, le haut de la tête d'Alexandra arrive à l'épaule de sa préceptrice. Pas au-dessus. Pas encore."),
     P("À l'épaule. L'an dernier, au coude."),
+    // à la rivière, Adelheid n'avait pas tout dit : elle finit cet été-là, sur le banc des tilleuls
+    SI(e => d(e).revele !== "tout", [
+      N(e => d(e).revele === "moitie" ? "À la rivière, elle avait dit la Colonie, et gardé le reste. Le soir, sur le banc des tilleuls, elle dit le reste. Le Reich, de l'autre côté du portail. Les cent millions. Les plans pour le sud." : "À la rivière, elle n'avait rien dit. Le soir, sur le banc des tilleuls, elle dit tout, dans l'ordre, sans se presser. Le Reich, de l'autre côté du portail. Les cent millions. Les plans pour le sud."),
+      N("Ça prend une heure. Alexandra pose deux questions, sur le portail et sur les familles, et ne dit rien d'autre. Elle rentre au château avant que la cloche sonne."),
+      EFFETS({ soupcons: 3, drapeaux: { revele: "tout", reveleEte: true } })
+    ]),
     SORT("alexandra"),
     ALLER("c9_lettre_pere")
   ]);
@@ -82,7 +95,7 @@
     N("Elle porte ses cheveux relevés, maintenant. La Duchesse a cédé en août : une héritière de quinze ans ne laisse plus ses cheveux tomber dans le dos comme une fillette."), N("Son visage a perdu ses joues rondes, pas encore sa malice."),
     D("alexandra", "neutre", e => "Fiedler est venu me voir, " + appel(e) + ". Il m'a demandé ce que je pensais de la Colonie. Pas de toi, pas du Gouverneur. De la Colonie. Personne ne me demande jamais ça."),
     D("alexandra", "neutre", "Je lui ai répondu que je connaissais la vérité. Le Reich, le portail, les cent millions. Que je savais pourquoi vous étiez là. Il n'a pas eu l'air surpris. Il a eu l'air content."),
-    P("Elle sait tout depuis la rivière. Ils viennent lui demander ce qu'elle en fait."),
+    P(e => d(e).reveleEte ? "Elle sait tout depuis juillet, depuis le banc des tilleuls. Ils viennent lui demander ce qu'elle en fait." : "Elle sait tout depuis la rivière. Ils viennent lui demander ce qu'elle en fait."),
     D("alexandra", "determination", "Il y a deux Colonies, n'est-ce pas ? Celle de Vahl et celle du Gouverneur. Et elles ne veulent pas la même chose de moi."),
     CHOIX([
       { t: "« Il n'y a qu'une Colonie. Elle a deux têtes, en ce moment. Ça ne dure jamais. »", tag: "Une Colonie", effets: { colonie: 2, traits: { lucidite: 1 } }, suite: [

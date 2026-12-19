@@ -26,7 +26,7 @@
       l.push(d.dornCache ? "Tu as caché Dorn dans les écuries." : "Tu as envoyé Dorn à Varenne, chez Germie.");
       l.push("La Direktorin Achenhaus te convoque au portail, seule, le premier du mois.");
     }
-    if (d.fin10 !== "medieval") l.push(d.lichtMort ? "Licht repose dans la plaine de Trières." : "Licht est vivant. Alexandra et lui se parlent plus souvent.");
+    if (d.fin10 !== "medieval" && d.fin10 !== "independance") l.push(d.lichtMort ? "Licht repose dans la plaine de Trières." : "Licht est vivant. Alexandra et lui se parlent plus souvent.");
     const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
     l.push(`Tentatives : ${e.tentatives || 1}.`);
     l.push("À suivre.");

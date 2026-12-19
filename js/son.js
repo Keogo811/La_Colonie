@@ -416,20 +416,20 @@
     medieval: 'salle-conseil chambre etude grande-salle bureau couloir appartements salle-a-manger cour cour-hiver jardin jardin-automne halle cuisine tente-duc examen pre-levee pre-vermillon',
     folk: 'plateau-targaien telepherique piste-avion village village-sud fete bourg-reyon champs-secs montagne-ski auberge chantier-route trieres-paix lac-avion champ-avion',
     colonie: 'portail parc-blindes station-radio bureau-gouverneur salon-gouverneur trieres-ville gouvernement-hall poste-trieres route-controle baraque-garnison armurerie cour-defile cour-recrues entrepot petrole chantier-petrole cour-auto atelier-verrier trieres-defile ballon ciel-vol',
-    guerre: 'defile-loup haut-targ valcourt plaine-bataille ville-blanche poste-commandement foret-germie trieres-guerre camp-germie remparts-hiver muraille-nuit colline-bataille armee toits colonne-nuit frontiere-romen vermillon-siege trieres-siege',
+    guerre: 'defile-loup haut-targ valcourt plaine-bataille ville-blanche poste-commandement foret-germie trieres-guerre camp-germie remparts-hiver muraille-nuit colline-bataille armee toits colonne-nuit frontiere-romen vermillon-siege trieres-siege chateau-assaut gisement-siege route-repli trieres-ligne',
     oppression: 'geole bureau-eva cave-abri egouts film-prison film-noir camp-travail portail-purge',
-    nuit: 'greniers-varenne clairiere-nuit camp-nuit jardin-nuit riviere-nuit clairiere-pluie foret route route-sud rue-hiver film-foret film-fuite film-lune film-plaine portail-eteint',
+    nuit: 'greniers-varenne clairiere-nuit camp-nuit jardin-nuit riviere-nuit clairiere-pluie foret route route-sud rue-hiver film-foret film-fuite film-lune film-plaine portail-eteint pavillon-chasse',
     deuil: 'camp-refugies village-brule camp-peste marche-brulee palais-romen'
   };
   const FONDS_LIEUX = {
-    vent: 'plateau-targaien defile-loup telepherique piste-avion plaine-bataille poste-commandement palais-romen ballon camp-travail remparts-hiver muraille-nuit cour-hiver route route-sud route-controle montagne-ski rue-hiver frontiere-romen colline-bataille champs-secs portail film-plaine ciel-vol portail-eteint',
-    feu: 'haut-targ camp-peste foret-germie valcourt marche-brulee ville-blanche auberge camp-germie camp-nuit camp-refugies village-brule trieres-guerre armee colonne-nuit vermillon-siege trieres-siege cuisine grande-salle tente-duc atelier-verrier',
+    vent: 'plateau-targaien defile-loup telepherique piste-avion plaine-bataille poste-commandement palais-romen ballon camp-travail remparts-hiver muraille-nuit cour-hiver route route-sud route-controle montagne-ski rue-hiver frontiere-romen colline-bataille champs-secs portail film-plaine ciel-vol portail-eteint trieres-ligne route-repli',
+    feu: 'haut-targ camp-peste foret-germie valcourt marche-brulee ville-blanche auberge camp-germie camp-nuit camp-refugies village-brule trieres-guerre armee colonne-nuit vermillon-siege trieres-siege chateau-assaut gisement-siege cuisine grande-salle tente-duc atelier-verrier',
     foule: 'trieres-defile pre-levee village fete halle bourg-reyon cour-defile trieres-ville village-sud trieres-paix',
     radio: 'station-radio',
     machine: 'petrole chantier-petrole parc-blindes chantier-route',
     pluie: 'clairiere-pluie',
     eau: 'greniers-varenne riviere-nuit egouts lac-avion',
-    nuit: 'clairiere-nuit jardin-nuit foret film-foret film-lune champ-avion'
+    nuit: 'pavillon-chasse clairiere-nuit jardin-nuit foret film-foret film-lune champ-avion'
   };
   const table = src => { const m = {}; Object.keys(src).forEach(k => src[k].split(' ').forEach(l => { m[l] = k; })); return m; };
   const MUS = table(LIEUX), AMB = table(FONDS_LIEUX);

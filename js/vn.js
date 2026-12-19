@@ -72,20 +72,24 @@
       if (typeof fx[j] === 'number' && fx[j]) {
         if (fige && j === 'colonie') { variations.colonie = fx[j]; return; }
         if (fige && j === 'soupcons') return;
+        // route médiévale : après la rupture avec Vermillon, Alexandra et les soupçons ne comptent plus
+        if (e.drapeaux.rupture && (j === 'alexandra' || j === 'soupcons')) return;
         let d = fx[j];
         if (d > 0 && (LC.ECHELLE_GAINS[j] || echelleChap(j) !== 1)) d = Math.max(1, Math.round(d * (LC.ECHELLE_GAINS[j] || 1) * echelleChap(j)));
         const av = e.jauges[j]; e.jauges[j] = borne(av + d, 0, 100); if (e.jauges[j] !== av) variations[j] = e.jauges[j] - av; }
     });
-    if (fx.traits) TRAITS.forEach(t => { const d0 = fx.traits[t]; if (typeof d0 === 'number' && d0) { const d = d0 > 0 ? d0 * LC.ECHELLE_TRAITS * echelleChap('traits') : d0; e.traits[t] = Math.round(borne(e.traits[t] + d, 0, LC.TRAIT_MAX) * 10) / 10; variations['trait:' + t] = d0; } });
+    if (fx.traits && !e.drapeaux.rupture) TRAITS.forEach(   // les traits sont ceux d'Alexandra : après la rupture, Adelheid ne l'élève plus
+      t => { const d0 = fx.traits[t]; if (typeof d0 === 'number' && d0) { const d = d0 > 0 ? d0 * LC.ECHELLE_TRAITS * echelleChap('traits') : d0; e.traits[t] = Math.round(borne(e.traits[t] + d, 0, LC.TRAIT_MAX) * 10) / 10; variations['trait:' + t] = d0; } });
     if (fx.rel) Object.keys(fx.rel).forEach(p => { e.rel[p] = borne((e.rel[p] || 0) + fx.rel[p], -5, 5); });
     if (fx.drapeaux) Object.assign(e.drapeaux, fx.drapeaux);
     if (fx.fn) fx.fn(e);
     if (e.drapeaux.colonieFigee) { e.jauges.colonie = 100; e.jauges.soupcons = 0; }
+    if (e.drapeaux.rupture) e.jauges.soupcons = 0;
     return variations;
   };
   LC.jaugesTouchees = function (fx) {
     if (typeof fx === 'function') { try { fx = fx(copie(LC.etat)); } catch (er) { return []; } }
-    return fx ? JAUGES.filter(j => typeof fx[j] === 'number' && fx[j] && !(j === 'soupcons' && LC.etat.drapeaux.colonieFigee)) : [];
+    return fx ? JAUGES.filter(j => typeof fx[j] === 'number' && fx[j] && !(j === 'soupcons' && LC.etat.drapeaux.colonieFigee) && !(LC.etat.drapeaux.rupture && j !== 'colonie')) : [];
   };
 
   /* ---------- échecs ---------- */
@@ -115,9 +119,9 @@
     const e = LC.etat, j = e.jauges, s = LC.scenes[e.scene] || {};
     const garde = typeof s.garde === 'function' ? s.garde(e) : (s.garde || 'forte');
     const perso = cle => (s.echecs && s.echecs[cle]) || ECHECS[cle];
-    if (j.soupcons >= 100) return Object.assign({ type: 'demasquee' }, perso('demasquee_' + garde));
+    if (j.soupcons >= 100 && !e.drapeaux.rupture) return Object.assign({ type: 'demasquee' }, perso('demasquee_' + garde));
     if (j.colonie <= 0) return Object.assign({ type: 'rappel' }, perso('rappel'));
-    if (j.alexandra <= 0 && !e.drapeaux.revelation) return Object.assign({ type: 'alexandra' }, perso('alexandra'));
+    if (j.alexandra <= 0 && !e.drapeaux.revelation && !e.drapeaux.rupture) return Object.assign({ type: 'alexandra' }, perso('alexandra'));
     return null;
   };
 

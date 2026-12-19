@@ -9,6 +9,9 @@
   const b12 = e => (chap(e) >= 12 && dr(e).b12) || null;
   const c13 = e => (chap(e) >= 13 && dr(e).c13) || null;
   const phrases = l => l.filter(Boolean).join(' ');
+  // routes sans guerre civile à Trières : la médiévale (v15.13) et l'indépendance (ancienne médiévale, en attente)
+  const horsColonie = e => ['medieval', 'independance'].includes(LC.carnet.route(e));
+  const md9 = e => (dr(e).route9 === 'medieval' && dr(e).md9) || null;
 
   /* ---------- personnages ---------- */
   // g : groupe · des : chapitre de la première rencontre · si : condition de plus · nom, role, texte : chaînes ou fonctions (e, rt)
@@ -30,7 +33,8 @@
           chap(e) >= 12 && d.vermhen ? 'Proclamée reine de Vermhen le 1er mai.' : chap(e) >= 12 && b12(e) && b12(e).paix === 'reyon' ? 'Duchesse de Vermillon et de Reyon.' : '',
           d.c15 ? 'Elle commande l\'armée du nord : les troupes de métier de tous les pays alliés de la Colonie. Les coalisés l\'appellent la chienne de Trières.' : '',
           d.c15 && d.c15.blessure === 'joue' ? 'Onze points sur la joue gauche, depuis la route du Loup.' : '',
-          d.c15 && d.c15.choixBornes ? 'Ceux qui l\'ont suivie aux Bornes l\'appellent la borne.' : ''
+          d.c15 && d.c15.choixBornes ? 'Ceux qui l\'ont suivie aux Bornes l\'appellent la borne.' : '',
+          d.alexRupture ? 'La nuit du 9 août, elle t\'a demandé pardon, et de rester. Tu as refusé. Elle est de l\'autre côté.' : ''
         ]); } },
     { g: 'vermillon', des: 1, portrait: 'duc', nom: 'Claude von Bergmann', role: 'duc de Vermillon',
       texte: e => { const d = dr(e);
@@ -98,22 +102,28 @@
         'Pyjama de soie, cognac, et sa tasse de thé levée vers le portrait d\'Io.',
         dr(e).gouvDefie ? 'Tu lui as refusé un doigt. Il s\'en est souvenu.' : dr(e).guideSauve ? 'Tu as sauvé un voleur de cuivre devant lui, pour un doigt.' : '',
         dr(e).garantieSignee ? 'Il a signé la garantie pour Alexandra.' : '',
-        dr(e).confidence === 'eva' ? 'Il a peur de la Direktorin Achenhaus. Il te l\'a dit sous les étoiles.' : ''
+        dr(e).confidence === 'eva' ? 'Il a peur de la Direktorin Achenhaus. Il te l\'a dit sous les étoiles.' : '',
+        md9(e) && md9(e).rapport ? '« La main douce est finie. » Il est passé seul par le portail le 21 août, et revenu le 30 octobre avec la guerre ouverte.' : '',
+        dr(e).fin9 === 'forteresse' ? 'Son plan : une zone de guerre de douze kilomètres, trois lignes, forteresse sur forteresse.' : '',
+        dr(e).route9 === 'disgrace' ? 'Il t\'a fait dégrader devant une compagnie. « Je ne fusille pas les incapables. »' : ''
       ]),
-      mort: e => (chap(e) >= 10 || dr(e).fin9) && dr(e).route9 !== 'medieval' && dr(e).fin9 !== 'medieval' ? 'Mort à la radio, le premier jour de l\'insurrection, à sept heures quatorze. « Heil Io. »' : '' },
+      mort: e => (chap(e) >= 10 || dr(e).fin9) && !horsColonie(e) && dr(e).route9 !== 'disgrace' ? 'Mort à la radio, le premier jour de l\'insurrection, à sept heures quatorze. « Heil Io. »' : '' },
     { g: 'colonie', des: 4, portrait: 'karl', nom: 'Karl Strategger', role: e => chap(e) >= 10 && LC.carnet.route(e) === 'radical' ? 'Oberleutnant, ton égal en grade' : 'Oberleutnant, sénéchal de Vermillon pour la Colonie',
       texte: e => { const d = dr(e);
         return phrases([
           'Soixante ans, un œil de verre, aucune patience. Le Gouverneur l\'a choisi pour Vermillon.',
           d.bagarre === 'parole' || d.bagarre === 'refus' || d.bagarre === 'brutale' ? 'Au village des déportations, c\'est lui qui a tiré.' : '',
-          LC.carnet.route(e) === 'medieval' && chap(e) >= 9 && d.fin9 ? 'Parti seul à Trières pendant l\'insurrection.' + (d.resteDuche ? ' Tu as refusé de le suivre.' : '') : '',
+          LC.carnet.route(e) === 'independance' && chap(e) >= 9 && d.fin9 ? 'Parti seul à Trières pendant l\'insurrection.' + (d.resteDuche ? ' Tu as refusé de le suivre.' : '') : '',
+          md9(e) ? 'La nuit de la cloche, il a tenu la baraque en chemise, puis ramené ses hommes au gisement et à Trières.' : '',
           { troupes: 'Il commande les troupes ; tu décides où elles vont.', 'etat-major': 'Ton chef d\'état-major.', gisement: 'Il tient le gisement, à part.' }[d.karlRole] || '',
           d.c15 && d.c15.fin === 'karl' ? 'Major, Gouverneur de la Colonie depuis le 2 décembre.' : d.c15 && d.c15.fin === 'gouverneure' ? 'Ton adjoint pour les affaires militaires. Il l\'a demandé avant de savoir que ce serait toi.' : ''
         ]); },
       mort: e => { const d = dr(e); if (d.camp !== 'reformateurs' || (chap(e) < 10 && !d.karlFin && !d.fin9)) return '';
         return { seul: 'Mort seul, à son heure, au parc des blindés.', adel: 'Tué par toi, au parc des blindés. Bien tiré, comme à l\'école.', alexandra: 'Alexandra l\'a laissé mourir à son heure, au parc des blindés.' }[d.karlFin] || 'Mort au parc des blindés.'; } },
     { g: 'colonie', des: 4, portrait: 'ludovic', nom: e => dr(e).nomLudovic ? 'Ludovic' : 'L\'aide de Karl', role: 'ordonnance de Karl, conscrit de Valdris',
-      texte: e => phrases(['Il est toujours à deux pas derrière Karl.', dr(e).paroleLudovic ? 'Tu lui as promis d\'écrire à sa femme, s\'il mourait.' : '']),
+      texte: e => phrases(['Il est toujours à deux pas derrière Karl.', dr(e).paroleLudovic ? 'Tu lui as promis d\'écrire à sa femme, s\'il mourait.' : '',
+        md9(e) ? 'Il a conduit le camion sous les carreaux, la nuit de la cloche.' : '',
+        md9(e) && md9(e).ludovic ? (md9(e).ludovic === 'famille' ? 'Désarmé par l\'ordre n° 1, il a rejoint sa famille au camp de Hohlweg. Tu l\'as demandé.' : 'Désarmé par l\'ordre n° 1, il est parti vers les camps du nord. Tu n\'as rien dit.') : '']),
       mort: e => dr(e).ludovicMort15 ? 'Une cave piégée de Saint-Rémi-des-Bornes, en criant aux trois autres de sortir. Il n\'a jamais vu son fils.' : dr(e).ludovicMort ? 'Un coup de hache, au corps à corps, à côté de Karl, pendant la guerre contre Germie. Il avait trente et un ans.' : '' },
     { g: 'colonie', des: 3, portrait: 'agent', nom: e => dr(e).agentNomme || chap(e) >= 10 ? 'Konrad Vogel' : 'Le verrier', role: 'agent du QG à Vermillon',
       texte: e => { const d = dr(e), rt = LC.carnet.route(e);
@@ -144,23 +154,24 @@
           'Ce qu\'elle décide, Berlin l\'a décidé.',
           rt === 'radical' && (chap(e) >= 10 || d.fin9) ? 'Sortie du portail à la fin de l\'insurrection, dix-neuf jours trop tôt. Il n\'y a plus de Gouverneur : elle commande Trières.' : '',
           rt === 'reformateur' && chap(e) >= 10 ? 'Elle a une copie de la lettre de Berlin.' + (chap(e) >= 11 ? ' Elle a inspecté la Colonie au printemps.' : ' Elle inspectera la Colonie au printemps.') : '',
-          rt === 'medieval' && chap(e) >= 10 ? 'Elle t\'a convoquée au portail, seule, le premier du mois.' : '',
+          rt === 'independance' && chap(e) >= 10 ? 'Elle t\'a convoquée au portail, seule, le premier du mois.' : '',
           c && c.note != null ? `Son examen d'Alexandra : ${c.note} point${c.note > 1 ? 's' : ''}.` : '',
           d.c15 ? 'Elle a conduit la guerre contre la seconde Coalition, de la convocation d\'avril à la ville blanche.' : '',
           d.c15 && d.c15.fin ? 'Repartie par le portail le 2 décembre. D\'autres sujets l\'attendent au Reich.' : ''
         ]); } },
-    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', portrait: 'kessler', nom: 'Leutnant Marga Kessler', role: 'Administration civile',
+    { g: 'colonie', des: 9, si: e => !horsColonie(e) && dr(e).route9 !== 'disgrace', portrait: 'kessler', nom: 'Leutnant Marga Kessler', role: 'Administration civile',
       texte: e => { const rt = LC.carnet.route(e);
         return phrases([
           'Elle t\'a conduite chez Vahl, en civil, un soir de l\'été.',
-          rt !== 'medieval' && (chap(e) >= 10 || dr(e).camp) ? 'Le premier matin de l\'insurrection, elle portait le brassard blanc des réformateurs.' : '',
+          rt !== 'medieval' && rt !== 'independance' && (chap(e) >= 10 || dr(e).camp) ? 'Le premier matin de l\'insurrection, elle portait le brassard blanc des réformateurs.' : '',
           rt === 'radical' && chap(e) >= 10 ? 'Prisonnière après la reprise de Trières. Emmenée avec les autres. Tu ne l\'as pas revue.' : '',
           rt === 'reformateur' && dr(e).brandtFusille ? 'Elle a fait fusiller le major Brandt, sur ton silence.' : ''
         ]); } },
-    { g: 'colonie', des: 13, si: e => !!(dr(e).rf || dr(e).c15), portrait: 'pilote', nom: 'Leutnant Brauer', role: 'pilote du 109',
+    { g: 'colonie', des: 9, si: e => !!(dr(e).rf || dr(e).c15 || dr(e).fin9 === 'forteresse'), portrait: 'pilote', nom: 'Leutnant Brauer', role: 'pilote du 109',
       texte: e => { const d = dr(e), r = d.rf;
         return phrases([
           'Vingt-quatre ans. Petit, sec, des mains de pianiste, les pommettes brûlées par le vent. Il parle peu, et en chiffres.',
+          d.fin9 === 'forteresse' ? 'Sorti du portail le 30 octobre, à côté des six caisses de son avion. Il vole pour voir, pas pour bombarder.' : '',
           r ? 'Venu par le convoi d\'octobre, avec son avion en caisses. Vahl l\'a choisi à la place d\'une compagnie de chars.' : '',
           r && r.base ? (r.base === 'trieres' ? 'Basé à Trières, sur le terrain de manœuvre derrière la caserne, puis à Vermillon pendant le siège.' : 'Basé à Vermillon, sur le pré sous le château.') : '',
           r ? 'Il a fait un tonneau au-dessus du château pour les dix-sept ans d\'Alexandra. À Noël, il a joué du Schubert sur l\'épinette.' : '',
@@ -171,14 +182,14 @@
           r && r.avion !== 'perdu' && r.brauer !== 'mort' && r.brauer !== 'prisonnier' && r.vols != null ? `Essence restante : ${r.vols} sortie${r.vols > 1 ? 's' : ''}.` : ''
         ]); },
       mort: e => dr(e).brauerMort ? 'Tombé dans un bois au sud de Trières, la nuit du 16 juin. On a retrouvé l\'avion trois jours plus tard, à l\'envers. Son carnet était à jour.' : '' },
-    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', portrait: 'fiedler', nom: 'Hauptmann Reinhold Fiedler', role: 'Administration civile',
+    { g: 'colonie', des: 9, si: e => !horsColonie(e) && dr(e).route9 !== 'disgrace', portrait: 'fiedler', nom: 'Hauptmann Reinhold Fiedler', role: 'Administration civile',
       texte: 'Trente-cinq ans, une alliance, des lunettes de lecture. Il est venu à Vermillon avec le plan des chantiers de la route. Sur la caisse qui lui sert de bureau, la photo d\'une femme et de deux enfants.',
       mort: e => dr(e).camp === 'reformateurs' ? 'Tué à la station radio, le premier matin, par les hommes du Gouverneur. Sa femme et ses enfants devaient passer le portail en décembre.' : '' },
-    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval' || dr(e).fin10 === 'medieval', portrait: 'kroger', nom: 'Kröger, Pfeiffer et Dorn', role: 'la section de Fiedler',
+    { g: 'colonie', des: 9, si: e => (!horsColonie(e) && dr(e).route9 !== 'disgrace') || dr(e).fin10 === 'medieval' || dr(e).fin10 === 'independance', portrait: 'kroger', nom: 'Kröger, Pfeiffer et Dorn', role: 'la section de Fiedler',
       texte: e => phrases([
         'Trois soldats de la Colonie à Vermillon.',
         dr(e).sectionSort === 'dorn-ecrit' ? 'Tu as épargné Dorn, et tu l\'as écrit dans ton rapport.' : dr(e).sectionSort === 'dorn-cache' ? 'Tu as caché Dorn. La Direktorin l\'a retrouvé à Varenne.' : '',
-        dr(e).fin10 === 'medieval' ? (dr(e).dornCache ? 'Dorn a déserté. Tu l\'as caché dans les écuries.' : 'Dorn a déserté. Tu l\'as envoyé à Varenne.') : ''
+        dr(e).fin10 === 'medieval' || dr(e).fin10 === 'independance' ? (dr(e).dornCache ? 'Dorn a déserté. Tu l\'as caché dans les écuries.' : 'Dorn a déserté. Tu l\'as envoyé à Varenne.') : ''
       ]),
       mort: e => dr(e).sectionSort === 'trois' ? 'Fusillés tous les trois au fossé est.' : dr(e).sectionSort ? 'Kröger et Pfeiffer, fusillés au fossé est.' : '' },
     { g: 'colonie', des: 9, portrait: 'haller', nom: 'Fräulein Haller', role: 'institutrice allemande à Vermillon',
@@ -186,7 +197,7 @@
       mort: e => dr(e).hallerSort === 'tuee' ? 'Morte, l\'hiver de la reprise de Trières.' : '' },
     { g: 'colonie', des: 8, portrait: 'brenner', nom: 'Stabsarzt Brenner', role: 'médecin de la Colonie',
       texte: 'Il vient de Trières au dispensaire de Vermillon le mardi et le vendredi, avec une sacoche et une infirmière silencieuse.' },
-    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', portrait: 'brandt', nom: 'Major Brandt', role: 'troisième bataillon',
+    { g: 'colonie', des: 9, si: e => !horsColonie(e) && dr(e).route9 !== 'disgrace', portrait: 'brandt', nom: 'Major Brandt', role: 'troisième bataillon',
       texte: e => phrases(['Un major radical, blessé pendant l\'insurrection. Comptable avant la guerre ; il ne se trompe pas dans ses calculs.', c13(e) ? 'Il t\'a fait visiter la ville basse de Trières après le siège.' : '']),
       mort: e => dr(e).brandtFusille ? 'Fusillé contre les sacs de sable du parc des blindés, après sa reddition.' : '' },
     { g: 'colonie', des: 10, si: e => dr(e).fin10 === 'eva', portrait: 'soldat-colonie', nom: 'Caporal Heller', role: 'bataillon de travail',
@@ -240,6 +251,7 @@
         return phrases([
           'Il a absorbé le royaume de Reyon.',
           d.vassal === 'germie' ? 'Vermillon lui a prêté hommage, sur ton conseil.' : '',
+          d.fin9 === 'forteresse' ? 'Il est venu en personne à Roncel, une nuit de juillet, en manteau de laine, pour chasser la Colonie du duché.' : '',
           d.fin11 === 'radical' ? 'Il a marché sur le duché, à part de la coalition.' : '',
           b ? ({ tenu: 'Son armée est repartie en ordre par le col.', deroute: 'Son armée s\'est débandée.', ecrase: 'Son armée a été détruite.' }[LC.c12 && LC.c12.issue ? LC.c12.issue(e) : ''] || '') : '',
           b ? ({ treve: 'Trêve d\'un an.', indemnite: 'Il a payé trente mille écus.', vallee: 'Il a cédé la vallée haute de la Sorne.', rachat: 'Il a racheté Varenne.', reyon: 'Il a cédé Reyon pour récupérer Varenne.' }[b.paix] || '') : '',
@@ -250,6 +262,7 @@
         return phrases([
           'Il s\'est d\'abord présenté comme un marchand de Germie. Il renseignait Vogel.',
           d.carteGermie ? 'Il t\'a donné une carte de Varenne, fausse exprès.' : '',
+          md9(e) ? 'Il a compté pour Ferrand les trois cent quarante Allemands du duché, et les fusils égarés.' : '',
           d.prepAction === 'anselme' ? 'Il a porté à Germie les mensonges que tu lui as dictés.' : '',
           b && b.anselme === 'prevot' ? (b.paix === 'rachat' || b.paix === 'reyon' ? 'Prévôt de Varenne jusqu\'à la paix.' : 'Prévôt de Varenne pour la Colonie.') : ''
         ]); } },
@@ -411,7 +424,7 @@
     6: () => 'La guerre d\'indépendance contre Reyon. Le massacre du conseil.',
     7: () => 'L\'hiver et le siège. Le roi de Reyon prisonnier. Germie absorbe Reyon.',
     8: () => 'D\'avril à la Saint-Jean. Le plan de tutelle de Vahl, l\'hommage à Germie, la frontière de Romen.',
-    9: rt => rt === 'medieval' ? 'L\'été et l\'automne au duché. Alexandra a quinze ans. Trières brûle pendant quatre jours ; la radio se tait.' : 'L\'été et l\'automne. Alexandra a quinze ans. L\'insurrection de Trières : quatre jours.',
+    9: rt => rt === 'independance' ? 'L\'été et l\'automne au duché. Alexandra a quinze ans. Trières brûle pendant quatre jours ; la radio se tait.' : rt === 'medieval' ? 'L\'entrevue de Roncel, la nuit de la cloche, le gisement abandonné. Le Gouverneur revient de Berlin avec la guerre ouverte. Forteresse sur forteresse.' : 'L\'été et l\'automne. Alexandra a quinze ans. L\'insurrection de Trières : quatre jours.',
     10: rt => rt === 'radical' ? 'L\'hiver. La Direktorin reprend Trières.' : rt === 'reformateur' ? 'L\'hiver. Vahl gouverne Trières.' : 'L\'hiver au duché, sans nouvelles.',
     11: rt => rt === 'radical' ? 'De janvier au 5 avril. La Coalition marche sur Trières ; le duché se prépare contre Germie.' : 'De janvier à avril. L\'inspection de la Direktorin.',
     12: (rt, e) => rt === 'radical' ? 'Du 6 au 15 avril, la guerre contre Germie. Puis la paix' + (dr(e).vermhen ? ', et le 1er mai, Vermhen.' : '.') : 'D\'avril au 1er septembre : le sud, Reyon, la Ligue, la Diète.',
@@ -466,7 +479,7 @@
     if (d.garconMort) add(4, 'Un enfant', 'Laissé sans soins, pour ta couverture.');
     if (d.malvernMort) add(6, 'Le comte de Malvern', 'Le massacre du conseil.');
     if (d.adelLaisse) add(7, 'Claude von Bergmann, duc de Vermillon', 'Le siège.');
-    if ((n >= 10 || d.fin9) && rt !== 'medieval') add(9, 'Le Gouverneur', 'À la radio, le premier jour, sept heures quatorze.');
+    if ((n >= 10 || d.fin9) && rt !== 'medieval' && rt !== 'independance') add(9, 'Le Gouverneur', 'À la radio, le premier jour, sept heures quatorze.');
     if (d.lichtMort && !d.lichtMort12 && !d.lichtMort14 && !d.lichtMort15) add(9, 'Licht Stein', { entrepot: 'L\'entrepôt de l\'intendance.', egouts: 'La galerie 9.', char: 'Dans son char, la trappe fermée.' }[d.lichtMortOu] || 'L\'insurrection.');
     if (d.camp === 'reformateurs' && (d.karlFin || n >= 10)) add(9, 'Karl Strategger', 'Le parc des blindés.');
     if (d.camp === 'reformateurs' && (n >= 10 || d.fin9)) add(9, 'Hauptmann Fiedler', 'La station radio, le premier matin.');

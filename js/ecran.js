@@ -120,7 +120,7 @@
   /* ---------- jauges ---------- */
   function dessinerJauges() {
     const j = LC.etat.jauges;
-    $('jauges').innerHTML = LC.JAUGES.filter(k => !(k === 'soupcons' && LC.etat.drapeaux.colonieFigee) && !(k === 'colonie' && LC.etat.drapeaux.colonieCachee)).map(k => {
+    $('jauges').innerHTML = LC.JAUGES.filter(k => !(k === 'soupcons' && LC.etat.drapeaux.colonieFigee) && !(k === 'colonie' && LC.etat.drapeaux.colonieCachee) && !(k !== 'colonie' && LC.etat.drapeaux.rupture)).map(k => {
       const danger = k === 'soupcons' ? j[k] >= 75 : j[k] <= 20;
       return `<div class="jauge ${k}${danger ? ' danger' : ''}" data-j="${k}">${NOMS_JAUGES[k]}<b><i style="width:${j[k]}%"></i></b></div>`;
     }).join('');

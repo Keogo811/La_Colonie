@@ -1,4 +1,4 @@
-/* Chapitre X — route médiévale : un chapitre court au duché. L'hiver, Germie, les nouvelles de Trières qui arrivent tard. */
+/* Chapitre X — route de l'indépendance (en attente ; ancienne route médiévale) : un chapitre court au duché. L'hiver, Germie, les nouvelles de Trières qui arrivent tard. */
 (function () {
   const LC = window.LA_COLONIE;
   const { d, appel, ducMort } = LC.c10;
@@ -59,7 +59,7 @@
     D("alexandra", "neutre", "Alors on va réfléchir. Toi et moi. Il nous reste trois semaines. C'est plus de temps qu'on n'en a jamais eu."),
     P("Elle dit « on ». Elle a raison. C'est la première fois que c'est elle qui me le dit."),
     SORT("alexandra"),
-    EFFETS({ drapeaux: { fin10: "medieval" } }),
+    EFFETS({ drapeaux: { fin10: "independance" } }),
     FIN()
   ]);
 })();

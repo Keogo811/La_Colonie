@@ -460,11 +460,7 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
   - le Gouverneur choisit la guerre ouverte ; Berlin approuve et envoie son soutien ;
   - un chapitre plus tard, une révolution monte peu à peu : Alexandra rassemble ses troupes et ses fidèles et, avec le soutien de Germie, veut chasser la Colonie de ses terres par la force ;
   - le ton : nostalgie, trahison, fracture avec Alexandra, tout du long.
-- Ce que le jeu fait aujourd'hui, et qui devra changer quand on écrira la route :
-  - la bascule (`routeColonie` dans `data/ch9/01-grandir.js`) envoie en médiévale toute partie qui manque une des quatre conditions (Colonie > 60, pas vassal de Germie, tout avoué à la rivière, Alexandra ≥ 50). Il n'y a ni distinction Alexandra basse ou Colonie basse, ni route d'indépendance ;
-  - la route médiévale écrite (`data/ch9/05-medieval.js`, `data/ch10/05-medieval.js`, environ 250 lignes) raconte l'inverse : Adel reste à Vermillon aux côtés d'Alexandra, la garnison part à Trières, la guerre civile a lieu, le Gouverneur meurt à la radio, la Direktorin sort du portail. Elle ressemble plutôt à l'amorce de la route d'indépendance ;
-  - le carnet et la carte suivent cette version (`route9 === 'medieval'`, `fin10 === 'medieval'`).
-- Question ouverte : où va une partie où Alexandra et la Colonie sont toutes les deux basses ?
+- **Fait en v15.13** (voir la section « Chapitre IX, route médiévale » en fin de document) : la bascule à quatre issues, la rupture des jauges, le chapitre IX médiéval, la fin rapide de la disgrâce. L'ancienne route médiévale est gardée comme amorce de la route d'indépendance.
 - Pas de nouveaux personnages importants. On en est à environ 65 % du jeu sur les routes de la Colonie.
 
 **Route radicale.**
@@ -1124,3 +1120,68 @@ Bouton **Carnet** dans la barre du haut (touche C), et sur l'écran de fin de ch
 **Correction de cohérence (v14)**. Au chapitre XIII radical, la visite de la ville basse était guidée par un « Leutnant Kessler » masculin et radical ; or Marga Kessler est une réformatrice, prisonnière de la Direktorin au chapitre X. Le guide est désormais le **major Brandt**, l'officier radical (comptable avant la guerre) du parc des blindés au chapitre IX, vivant sur cette route. Attention : un autre Brandt, simple soldat (le voleur de cuivre des chapitres IV et V), est mort au chapitre V.
 
 **Décors animés du chapitre XIII radical (v14.1)**. Cinq décors de ce chapitre n'avaient pas d'animation et sont désormais animés : le pré de la levée (bannières qui ondulent, éclats sur les piques, herbe au vent, fumée de la tour), le défilé de Trières (bras aux fenêtres, chapeaux levés, pétales et papiers qui tombent, chaîne des prisonniers qui bouge, échappement du blindé), le camp de travail (fumée des baraques, files de détenus sur les gradins de la carrière, sentinelle dans le mirador, bruine, rides dans les flaques), le ballon (nuages, oiseaux, torchères des derricks, nacelle qui se balance) et le chantier de la route (miroitement de la rivière, poussière des casseurs de pierre, charge de la grue qui oscille, poussière derrière la charrette).
+
+## Chapitre IX, route médiévale (v15.13, consignes de Keogo du 19 décembre 2026)
+
+**La bascule** (`route9` dans `data/ch9/01-grandir.js`, à la première scène du chapitre) :
+- Colonie > 60, Alexandra ≥ 50 et pas vassal de Germie : route Colonie (radicale ou réformatrice, comme avant).
+  - La condition « tout avoué à la rivière » est retirée.
+  - Si Adelheid n'avait pas tout dit, elle finit de le dire à Alexandra en juillet, sur le banc des tilleuls (`reveleEte`).
+- Colonie > 60 seulement, ou vassal de Germie : route médiévale (`data/ch9/11-medieval.js`, scènes `c9md_*`).
+- Alexandra ≥ 50 seulement : route de l'indépendance, en attente.
+  - Elle reprend l'ancienne route médiévale (`c9m_*`, `c10m_*`).
+  - Ses drapeaux sont devenus `route9`, `fin9` et `fin10` « independance ». Les vieilles sauvegardes en « medieval » sont reconnues.
+- Les deux basses : fin rapide `c9dg_*`.
+  - Adelheid est convoquée, dégradée devant une compagnie de la garnison et affectée au registre des sacs de farine.
+  - Écran de fin « Dégradée ».
+
+**La rupture des jauges** (drapeau `rupture`, `js/vn.js` et `js/ecran.js`) :
+- À la fin de la nuit de la cloche, quand Adelheid refuse, les jauges Alexandra et Soupçons disparaissent du HUD.
+- Elles ne bougent plus et ne font plus échouer la partie.
+- Les traits (qui sont ceux d'Alexandra) ne bougent plus non plus.
+- Il ne reste que la Colonie.
+
+**Le chapitre** (actes 36 à 40) :
+- L'été : le cadastre, les puits numérotés, les quatorze camions-citernes par jour. Les trois « plumes » : Anselme, le tour de garde, la chasse sans chiens. Le choix de doubler la barrière du gué (`md9.gue`).
+- L'entrevue de Roncel, la nuit du 25 juillet.
+  - Adelheid est absente : elle en lira la transcription à Trières en octobre.
+  - Ferrand vient en personne. Anselme compte 340 Allemands : 46 à la baraque, 22 gendarmes, 190 au gisement avec deux chars, 82 ingénieurs et chauffeurs.
+  - Germie a 9 000 hommes à trois jours, Vermillon 2 400, plus 300 fusils de Varenne copiés sur un fusil allemand.
+  - Alexandra pose deux conditions : on ne touche pas sa préceptrice, et ceux qui se rendent vivront.
+- La nuit du 9 au 10 août.
+  - Alexandra vient à 2 h 30. Elle demande pardon (pour le silence, pas pour l'assaut) et demande à Adelheid de rester. Adelheid refuse (`md9.refus` : patrie, pardon, bottes).
+  - La poterne (Guérin : crosse, tir, parole).
+  - Le verger (Bastien, l'élève de l'école de la cour).
+  - La baraque en feu : les fusils de Varenne à un coup, le blessé Ostermann (`md9.blesses`), Ludovic au volant.
+- Le gisement, du 10 au 13 août.
+  - 280 ou 288 Allemands, face à 4 000, puis 7 000, puis 14 000 hommes.
+  - La tranchée en corps à corps (`md9.tranchee`) et le char de Licht (`md9.lichtChar`).
+  - L'ordre de Trières : abandonner intact. Les six magnétos (`md9.magnetos`).
+- Le repli. Le gué de la Brise et les cavaliers de Germie (`md9.gueFin`). Les arrivants sont calculés : 280 ou 288, moins `md9.pertes`.
+- Trières, le 14 août.
+  - Le rapport et le discours du Gouverneur : « La main douce est finie », le fusil de Varenne, « Ne leur laissons pas le temps ».
+  - L'ordre n° 1 : il n'y aura pas de collaborateurs. Ludovic est désarmé (`md9.ludovic`).
+- Le portail.
+  - Le Gouverneur passe seul le 21 août, par une ouverture précoce (le portail s'ouvre plus tôt quand on y fait passer presque rien).
+  - Il revient le 30 octobre avec le oui de Berlin : 1 800 hommes, six Panzer IV, huit obusiers de 10,5 cm, 400 tonnes de carburant, et Brauer avec son 109 en caisses.
+- L'état-major, le 2 novembre.
+  - Colonie : 31 800 personnes, 13 200 combattants. En face : environ 70 000 au printemps.
+  - Le gisement fournissait 82 % du carburant. Les réserves durent onze mois.
+  - Le plan du Gouverneur :
+    - une zone de guerre de 12 km, en trois lignes ;
+    - chaque ferme est un fortin, Trières la forteresse des forteresses ;
+    - les chars restent en réserve, Brauer vole pour voir ;
+    - des groupes d'escarmouche de vingt hommes derrière les lignes ;
+    - on attaque une fois, quand l'ennemi a saigné.
+  - Adelheid ira dans le premier groupe, au rang.
+- La première ligne, le 11 novembre : 6 000 mines, les souches de pommiers, la photo du gisement prise par Brauer. Fin (`fin9: "forteresse"`), sans chapitre suivant pour l'instant.
+
+**Nouveaux décors** : `pavillon-chasse`, `chateau-assaut`, `gisement-siege`, `route-repli`, `trieres-ligne`, et le petit char vu de loin `charLoin`.
+
+**Inventions de Claude (à valider)** :
+- Guérin, Bastien et le Gefreiter Ostermann (des figurants) ;
+- le Hauptmann Rössler, qui commande le gisement ;
+- le camp de Hohlweg, où vit la famille de Ludovic ;
+- l'ordre n° 1 ;
+- le poinçon de Varenne (une tour et trois épis).
+

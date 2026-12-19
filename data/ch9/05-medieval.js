@@ -1,4 +1,4 @@
-/* Chapitre IX — route médiévale (actes 36 à 40) : le duché sous Germie (vassal) ou seul, Germie pour voisin.
+/* Chapitre IX — route de l'indépendance (en attente, v15.13 : ancienne route médiévale ; Alexandra haute, Colonie basse). Actes 36 à 40 : le duché sous Germie (vassal) ou seul, Germie pour voisin.
    Alexandra grandit ; la Colonie se tait ; au loin, une guerre dont on ne sait rien. Plus court que la route Colonie. */
 (function () {
   const LC = window.LA_COLONIE;
@@ -181,7 +181,7 @@
     N("Le soir, Adelheid monte seule sur le rempart. La route de Trières, sous la neige, vide jusqu'à l'horizon. Pas une lumière. Pas un projecteur. Personne, à Trières, pour appuyer sur un bouton."),
     P("Une officière de la Colonie, sans nouvelles de la Colonie. Une préceptrice dont l'élève décide seule."), P("Une sœur sans nouvelles de son frère. Il me reste Sophie."),
     SORT("alexandra"), SI(e => !ducMort(e), [SORT("duc")]),
-    EFFETS({ drapeaux: { fin9: "medieval" } }),
+    EFFETS({ drapeaux: { fin9: "independance" } }),
     FIN("c10_debut")
   ]);
 

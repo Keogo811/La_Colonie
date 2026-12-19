@@ -6,7 +6,20 @@
   LC.bilans[9] = function (e) {
     const l = [], d = e.drapeaux;
     if (d.route9 === "medieval") {
-      l.push(d.vassal === "germie" ? "Route médiévale : le duché sous Germie, la cour de Varenne." : "Route médiévale : le duché seul, Germie pour voisin.");
+      const m = d.md9 || {};
+      l.push(d.vassal === "germie" ? "Route médiévale : Ferrand, ton suzerain, et Vermillon ont chassé la Colonie du duché." : "Route médiévale : Vermillon et Germie ont chassé la Colonie du duché.");
+      l.push("Alexandra t'a demandé pardon, et de rester. " + ({ patrie: "Tu lui as répondu que tu ne choisissais pas ton pays.", pardon: "Tu lui as refusé le pardon.", bottes: "Tu as lacé tes bottes sans répondre." }[m.refus] || "Tu as refusé."));
+      l.push({ crosse: "Dans l'escalier de la tour, tu as assommé Guérin.", tir: "Dans l'escalier de la tour, tu as tué Guérin. Il venait t'ouvrir.", parole: "Guérin t'a ouvert la poterne du chemin de ronde." }[m.poterne] || "");
+      l.push(m.blesses ? "Tu es retournée chercher Ostermann sous le feu. Il a vécu." : "Tu as laissé le blessé contre le mur de la baraque.");
+      if (d.lichtVient) l.push(m.lichtChar === "adel" ? "Tu as couru jusqu'au char de Licht. Il t'a traitée de folle." : "Tu as fait tirer le mortier sur le char de Licht. Le blindage a tenu.");
+      l.push("Le gisement est abandonné intact, sur ordre." + (m.magnetos ? " Ses six magnétos sont dans ton sac." : ""));
+      l.push(((m.gue ? 288 : 280) - (m.pertes || 0)) + " Allemands sur 340 sont rentrés à Trières.");
+      l.push(m.ludovic === "famille" ? "Ludovic a rejoint sa famille au camp de Hohlweg." : "Ludovic est parti vers les camps du nord. Tu n'as rien dit.");
+      l.push("Le Gouverneur est revenu de Berlin avec la guerre ouverte, 1 800 hommes, six chars, huit obusiers et Brauer.");
+      l.push("La Colonie sera une forteresse sur forteresse. Tu pars avec le premier groupe d'escarmouche, au rang.");
+      l.push("Les jauges Alexandra et Soupçons se sont retirées. Il ne reste que la Colonie.");
+    } else if (d.route9 === "independance" || d.fin9 === "independance" || d.fin9 === "medieval") {
+      l.push(d.vassal === "germie" ? "Route de l'indépendance (en attente) : le duché sous Germie, la cour de Varenne." : "Route de l'indépendance (en attente) : le duché seul, Germie pour voisin.");
       l.push("Alexandra a quinze ans. Elle a ta taille, désormais.");
       l.push("La radio s'est tue après le dernier message du Gouverneur. La garnison est partie. Les canons se sont tus au quatrième jour.");
       l.push(d.resteDuche ? "Tu as refusé de suivre Karl à Trières. Ta mission est finie ; tu es restée quand même." : "Karl est parti seul à Trières, avec tes salutations au Gouverneur.");

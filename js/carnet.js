@@ -10,11 +10,13 @@
   LC.ROMAINS = LC.ROMAINS || ROMAINS;
 
   /* ---------- la route suivie ---------- */
-  // 'colonie' jusqu'au chapitre VIII, puis 'radical', 'reformateur' ou 'medieval'
+  // 'colonie' jusqu'au chapitre VIII, puis 'radical', 'reformateur', 'medieval' ou 'independance'
+  // (v15.13 : l'ancienne route médiévale, fin9 « medieval », est devenue la route de l'indépendance, en attente)
   const route = (e, ch) => {
     const f = d(e);
     if (ch < 9) return 'colonie';
-    if (f.route9 === 'medieval' || f.fin9 === 'medieval') return 'medieval';
+    if (f.route9 === 'independance' || f.fin9 === 'independance' || f.fin9 === 'medieval') return 'independance';
+    if (f.route9 === 'medieval' || f.route9 === 'disgrace') return 'medieval';
     if (f.fin9 === 'eva' || f.fin10 === 'eva' || f.fin11 === 'radical') return 'radical';
     if (f.fin9 === 'vahl' || f.fin10 === 'vahl' || f.fin11 === 'reformateurs') return 'reformateur';
     if (f.camp === 'radicaux') return 'radical';
@@ -102,15 +104,24 @@
       m('reyon', 'ville', 'Reyon');
       if (ch <= 11) notes.push('Reyon n\'existe plus : Germie l\'a absorbé, villes, maisons nobles et institutions.');
       if (f.vassal === 'germie') { suzerain.vermillon = 'germie'; notes.push('Vermillon a prêté hommage à Ferrand II : le duché est vassal de Germie.'); }
-      else if (rt !== 'medieval') { suzerain.vermillon = 'colonie'; if (!(ch >= 12 && f.vermhen)) notes.push('Vermillon est sous la tutelle de la Colonie : cadastre, recensement, route pavée, école allemande.'); }
+      else if (rt !== 'medieval' && rt !== 'independance') { suzerain.vermillon = 'colonie'; if (!(ch >= 12 && f.vermhen)) notes.push('Vermillon est sous la tutelle de la Colonie : cadastre, recensement, route pavée, école allemande.'); }
       if (ch === 8) m('col', 'col', 'le col de la frontière');
     }
     if (ch >= 9 && rt === 'medieval') {
       if (f.vassal === 'germie') suzerain.vermillon = 'germie'; else delete suzerain.vermillon;
+      if (f.route9 === 'disgrace') notes.push('Adelheid Stein a été retirée de la mission de Vermillon.');
+      else {
+        marques.push({ x: 92, y: 152, type: 'bataille', nom: '' });
+        notes.push('Après une entrevue secrète, Vermillon et Germie ont chassé la Colonie du duché. Le gisement est perdu.');
+        notes.push('La Colonie se retranche autour de Trières : une zone de guerre, forteresse sur forteresse.');
+      }
+    }
+    if (ch >= 9 && rt === 'independance') {
+      if (f.vassal === 'germie') suzerain.vermillon = 'germie'; else delete suzerain.vermillon;
       if (f.fin9m === 'germie') notes.push('Une petite garnison de Germie s\'est installée au château.');
       if (ch === 9) notes.push('De Trières, on n\'entend que la radio du Gouverneur, puis les canons.');
     }
-    if (ch === 9 && rt !== 'medieval') { marques.push({ x: 121, y: 108, type: 'bataille', nom: '' }); notes.push('Guerre civile à Trières, entre radicaux et réformateurs.'); }
+    if (ch === 9 && rt !== 'medieval' && rt !== 'independance') { marques.push({ x: 121, y: 108, type: 'bataille', nom: '' }); notes.push('Guerre civile à Trières, entre radicaux et réformateurs.'); }
     if (ch >= 10 && rt === 'radical') notes.push('La Direktorin Achenhaus tient la Colonie. Il n\'y a plus de Gouverneur.');
     if (ch >= 10 && rt === 'reformateur') notes.push('L\'Oberst Vahl gouverne la Colonie depuis Trières.');
 

@@ -9,7 +9,7 @@
 
   LC.scene("c10_debut", { debutChapitre: 10, acte: 41, titre: "Les Comptes", carte: ["Chapitre X", "Les Comptes"], lieu: "portail", nomLieu: "Le portail", tenue: "colonie", garde: "forte", presents: [] }, [
     SI(e => d(e).fin9 === "vahl", [ALLER("c10f_proces")]),
-    SI(e => d(e).route9 === "medieval", [ALLER("c10m_hiver")]),
+    SI(e => d(e).route9 === "independance" || d(e).fin9 === "independance" || d(e).fin9 === "medieval", [ALLER("c10m_hiver")]),
     ALLER("c10r_portail")
   ]);
 
