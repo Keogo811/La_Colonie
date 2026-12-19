@@ -355,6 +355,12 @@ canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: bloc
 .cn-fiche .cn-role { color: var(--gris); font-style: italic; font-size: 17px; margin-left: 6px; }
 .cn-fiche.mort b { color: #b9b2c3; text-decoration: line-through; text-decoration-color: #7d4a4a; }
 .cn-fiche p { margin: 2px 0 0; }
+.cn-fiche.avec-portrait { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: start; }
+.cn-portrait { width: 76px; height: 76px; image-rendering: pixelated; background: radial-gradient(circle at 50% 40%, #2e2938, #15121b 70%); border: 1px solid #3c3648; box-shadow: inset 0 0 0 1px #0b0a0f; }
+.cn-fiche.mort .cn-portrait { filter: grayscale(1) brightness(.75) contrast(.95); border-color: #4a3434; }
+.cn-memorial .cn-fiche.avec-portrait { display: block; }
+#ecran.compact .cn-fiche.avec-portrait { grid-template-columns: 96px 1fr; }
+#ecran.compact .cn-portrait { width: 96px; height: 96px; }
 .cn-chrono { display: grid; grid-template-columns: 210px 1fr; gap: 4px 16px; font-size: 18px; line-height: 1.4; }
 .cn-chrono dt { color: var(--violet); font-family: var(--pixel); font-size: 18px; text-align: right; padding-top: 2px; }
 .cn-chrono dd { margin: 0 0 6px; }

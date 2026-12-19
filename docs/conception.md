@@ -447,6 +447,24 @@ Les actes 31 à 35 vont au-delà du livre, à la demande de Keogo. L'ancienne r�
 - Route radicale : il n'y a plus de Gouverneur. Berlin dirige directement, au nom de la Direktorin. C'est la route la plus avantageuse pour la Colonie à long terme, et la Colonie doit gagner à la fin du jeu.
 - Route réformatrice : la fin peut être une victoire de la Colonie ou une défaite face aux médiévaux. Elle reste toujours du côté de la Colonie.
 - Les routes médiévales sont mises de côté. Elles seront reprises quand les routes de la Colonie seront finies. La route médiévale s'arrête toujours au chapitre X.
+
+**Route médiévale : le fil voulu par Keogo (19 décembre 2026, pour la suite ; aucun chapitre écrit).**
+- Les quatre routes, selon les jauges à l'entrée du chapitre IX :
+  - **Colonie** (radicale ou réformatrice) : Alexandra haute et Colonie haute.
+  - **Médiévale** : Alexandra basse, Colonie suffisamment haute. Adel reste du côté de la Colonie, Alexandra se retourne contre elle.
+  - **Indépendance** : Alexandra haute, Colonie basse. Adel trahit la Colonie pour rester avec Alexandra.
+- Sur la route médiévale :
+  - la confrontation entre l'élève et sa tutrice : Alexandra devient une ennemie d'Adel et de la Colonie, puis une figure de la Coalition qui fait face à la Colonie ;
+  - la mission d'Adel a échoué : elle ne commande plus. C'est une route de combat de près pour elle, pas de commandement ;
+  - le Gouverneur ne meurt pas. Il n'y a pas de guerre civile. Les réformateurs n'ont plus de poids, puisque la méthode de Vermillon n'a pas marché ;
+  - le Gouverneur choisit la guerre ouverte ; Berlin approuve et envoie son soutien ;
+  - un chapitre plus tard, une révolution monte peu à peu : Alexandra rassemble ses troupes et ses fidèles et, avec le soutien de Germie, veut chasser la Colonie de ses terres par la force ;
+  - le ton : nostalgie, trahison, fracture avec Alexandra, tout du long.
+- Ce que le jeu fait aujourd'hui, et qui devra changer quand on écrira la route :
+  - la bascule (`routeColonie` dans `data/ch9/01-grandir.js`) envoie en médiévale toute partie qui manque une des quatre conditions (Colonie > 60, pas vassal de Germie, tout avoué à la rivière, Alexandra ≥ 50). Il n'y a ni distinction Alexandra basse ou Colonie basse, ni route d'indépendance ;
+  - la route médiévale écrite (`data/ch9/05-medieval.js`, `data/ch10/05-medieval.js`, environ 250 lignes) raconte l'inverse : Adel reste à Vermillon aux côtés d'Alexandra, la garnison part à Trières, la guerre civile a lieu, le Gouverneur meurt à la radio, la Direktorin sort du portail. Elle ressemble plutôt à l'amorce de la route d'indépendance ;
+  - le carnet et la carte suivent cette version (`route9 === 'medieval'`, `fin10 === 'medieval'`).
+- Question ouverte : où va une partie où Alexandra et la Colonie sont toutes les deux basses ?
 - Pas de nouveaux personnages importants. On en est à environ 65 % du jeu sur les routes de la Colonie.
 
 **Route radicale.**
@@ -972,6 +990,8 @@ D'avril à décembre. Alexandra a 17 ans tout le chapitre. Adel est promue Haupt
   - sur la route, les réfugiés morts dans les fossés qu'on n'enterre pas, les puits comblés, la section qui boit à un ruisseau et perd onze hommes sur vingt-deux ;
   - devant Romen, Brenner compte entre 800 et 1 200 morts par jour dans la ville, puis les charrettes qui n'atteignent plus les carrières ;
   - le 6 octobre, Romen fait sortir trois ou quatre cents malades par une poterne et referme derrière eux.
+
+**Portraits dans le carnet (v15.12).** Chaque fiche du carnet porte le portrait que la scène montrerait au même moment : même entrée de `LC.DISTRIBUTION`, même variante (l'âge et la tenue d'Alexandra, Clovis enfant ou adolescent…). Les morts sont en gris. Le père et la mère d'Adel, qui n'ont pas de portrait, ont une silhouette. Les personnages sans portrait propre (Fiedler, Kessler, Haller, Brenner, Brandt, Haas, Anselme…) ont celui qu'on voit en scène. Code : `portrait` dans les fiches de `js/carnet-textes.js`, `LC.portraitCarnet`.
 
 **Décors réformateurs, lettre finale, écran titre (v15.11).**
 - Les neuf décors de la route réformatrice reçoivent une couche de plus (fonction `enrichir` dans `js/decors.js`), sans toucher à leur dessin de base :

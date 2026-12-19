@@ -402,6 +402,7 @@
     const T = LC.CARNET_TEXTES;
     if (!T) { $('cn-contenu').innerHTML = '<p class="note">Rien encore.</p>'; return; }
     $('cn-contenu').innerHTML = T.rendre(onglet, e, { echapper, route, titreChapitre });
+    $('cn-contenu').querySelectorAll('canvas[data-portrait]').forEach(c => LC.portraitCarnet(c, c.dataset.portrait, e));
     $('cn-contenu').scrollTop = 0;
   }
 

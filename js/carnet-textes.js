@@ -17,7 +17,7 @@
 
   const PERSOS = [
     /* --- Vermillon --- */
-    { g: 'vermillon', des: 1, nom: 'Alexandra Sophie von Bergmann',
+    { g: 'vermillon', des: 1, portrait: 'alexandra', nom: 'Alexandra Sophie von Bergmann',
       role: e => dr(e).vermhen && chap(e) >= 12 ? 'reine de Vermhen' : dr(e).ducMort ? 'duchesse de Vermillon' : 'héritière de Vermillon',
       texte: e => { const d = dr(e), a = d.ageAlex || ({ 1: 9, 2: 9, 3: 10, 4: 10, 9: 15 }[chap(e)] || (chap(e) >= 10 ? 16 : 14));
         return phrases([
@@ -32,7 +32,7 @@
           d.c15 && d.c15.blessure === 'joue' ? 'Onze points sur la joue gauche, depuis la route du Loup.' : '',
           d.c15 && d.c15.choixBornes ? 'Ceux qui l\'ont suivie aux Bornes l\'appellent la borne.' : ''
         ]); } },
-    { g: 'vermillon', des: 1, nom: 'Claude von Bergmann', role: 'duc de Vermillon',
+    { g: 'vermillon', des: 1, portrait: 'duc', nom: 'Claude von Bergmann', role: 'duc de Vermillon',
       texte: e => { const d = dr(e);
         return phrases([
           'Le père d\'Alexandra. Il joue aux échecs, comme son père avant lui.',
@@ -41,30 +41,30 @@
           d.ducAvoue ? 'Il a gardé cinq ans la lettre de Reyon sans rien dire.' : ''
         ]); },
       mort: e => dr(e).ducMort12 ? 'Mort au pont de Hautbois, le 7 avril, pendant la guerre contre Germie.' : dr(e).adelLaisse ? 'Mort pendant le siège. Tu n\'as pas bougé.' : dr(e).ducMort ? 'Mort.' : '' },
-    { g: 'vermillon', des: 1, nom: 'La Duchesse', role: e => chap(e) >= 11 ? 'la duchesse mère' : 'épouse du Duc',
+    { g: 'vermillon', des: 1, portrait: 'duchesse', nom: 'La Duchesse', role: e => chap(e) >= 11 ? 'la duchesse mère' : 'épouse du Duc',
       texte: e => { const d = dr(e);
         return phrases([
           'La mère d\'Alexandra et de Clovis. Elle trouve qu\'on forme sa fille comme un garçon.',
           d.duchesseEnnemie || d.duchesseDenoncee ? 'Elle est devenue ton ennemie' + (d.duchesseDenoncee ? ', et la Colonie connaît son nom.' : '.') : d.confidenceDuchesse2 ? 'Elle te croit à moitié.' : '',
           d.promesseClovis ? 'Tu lui as promis que personne ne toucherait Clovis.' : ''
         ]); } },
-    { g: 'vermillon', des: 1, nom: 'Clovis', role: 'le petit frère d\'Alexandra',
+    { g: 'vermillon', des: 1, portrait: 'clovis', nom: 'Clovis', role: 'le petit frère d\'Alexandra',
       texte: e => phrases([
         dr(e).clovisEspion ? 'Il a trouvé pour toi deux gardes qui parlaient de Reyon.' : '',
         dr(e).clovisParti === 'aubin' ? 'Tu l\'as fait sortir du château, vers Saint-Aubin, pendant la guerre contre Reyon.' : '',
         dr(e).c14 && dr(e).c14.clovis === 'avec' ? 'À quinze ans, il voulait partir avec la levée. Tu l\'as emmené au col à la place.' : dr(e).c14 && dr(e).c14.clovis === 'reste' ? 'À quinze ans, il voulait partir avec la levée. Il est resté au château.' : ''
       ]) },
-    { g: 'vermillon', des: 1, nom: 'Le sénéchal', role: 'premier officier du Duc',
+    { g: 'vermillon', des: 1, portrait: 'senechal', nom: 'Le sénéchal', role: 'premier officier du Duc',
       texte: 'Il tenait les comptes du duché, et la taille à six setiers. Il préparait la chute du Duc avec le roi de Reyon.',
       mort: e => { const d = dr(e); if (!d.senechalMort && chap(e) < 3) return '';
         return d.revirement ? 'Mort la nuit où tu as tout avoué au Duc.' : d.refusSenechal ? 'Tué par le capitaine, après ton refus.' : d.fuite ? 'Mort dans la clairière. Tu avais fui.' : 'Tué de ta main, dans la forêt de l\'est.'; } },
-    { g: 'vermillon', des: 1, nom: 'Le capitaine', role: 'le vieux capitaine',
+    { g: 'vermillon', des: 1, portrait: 'capitaine', nom: 'Le capitaine', role: 'le vieux capitaine',
       texte: e => phrases([
         'Il a fait le travail du sénéchal pendant quatre ans, sans le titre.',
         dr(e).sabotageCapitaine ? 'Tu as vendu sa route aux déserteurs.' : ''
       ]),
       mort: e => dr(e).capitaineMort15 ? 'Mort sur la route du Loup, entre Alexandra et un pot à feu. Il avait soixante et un ans.' : dr(e).capitaineMort12 ? 'Mort dans l\'escalier de la tour, pendant le coup de Sorel.' : dr(e).capitaineMort ? 'Mort pendant la guerre contre Germie, l\'épée à la main.' : '' },
-    { g: 'vermillon', des: 2, nom: e => dr(e).nomLothar || chap(e) >= 3 ? 'Lothar de Malvau' : 'Le jeune homme d\'armes', role: 'homme d\'armes du Duc',
+    { g: 'vermillon', des: 2, portrait: 'lothar', nom: e => dr(e).nomLothar || chap(e) >= 3 ? 'Lothar de Malvau' : 'Le jeune homme d\'armes', role: 'homme d\'armes du Duc',
       texte: e => { const d = dr(e);
         return phrases([
           'Né à Malvau, où vit encore sa mère.',
@@ -74,12 +74,12 @@
         ]); },
       mort: e => { const d = dr(e);
         return d.lotharTueAgent ? 'Le verrier s\'en est occupé. Tu l\'as laissé faire.' : d.lotharTue ? 'Tué de ta main, parce qu\'il avait trop vu.' : d.lotharMort ? 'Mort dans la forêt de l\'est.' : ''; } },
-    { g: 'vermillon', des: 1, nom: e => dr(e).nomErudit ? 'Maître Aubrac' : 'L\'érudit de Reyon', role: 'savant de Reyon',
+    { g: 'vermillon', des: 1, portrait: 'erudit', nom: e => dr(e).nomErudit ? 'Maître Aubrac' : 'L\'érudit de Reyon', role: 'savant de Reyon',
       texte: e => phrases(['Un des savants du duché, en robe bleue. Il parle longtemps des devoirs du suzerain.', dr(e).eruditEnnemi || dr(e).eruditMenace ? 'Il est ton ennemi.' : '']) },
-    { g: 'vermillon', des: 6, si: e => dr(e).massacre, nom: 'Le comte de Malvern', role: 'membre du conseil',
+    { g: 'vermillon', des: 6, si: e => dr(e).massacre, portrait: 'malvern', nom: 'Le comte de Malvern', role: 'membre du conseil',
       texte: 'Un des seigneurs du conseil. Il était sur ta liste.',
       mort: e => dr(e).malvernMort ? 'Tué de ta main au massacre du conseil, une balle sous l\'œil.' : '' },
-    { g: 'vermillon', des: 6, si: e => dr(e).massacre || chap(e) >= 11, nom: 'Le baron de Sorel', role: 'membre du conseil',
+    { g: 'vermillon', des: 6, si: e => dr(e).massacre || chap(e) >= 11, portrait: 'conseiller2', nom: 'Le baron de Sorel', role: 'membre du conseil',
       texte: e => { const d = dr(e), p = d.prepAlex, b = b12(e), r = d.ref12;
         return phrases([
           dr(e).massacre === 'liste' ? 'Il était sur ta liste. Au massacre du conseil, il s\'est jeté sous la table.' : 'Un des seigneurs du conseil.',
@@ -88,12 +88,12 @@
           r && r.sorel === 'pris' ? 'Pris pendant la Diète.' : r && r.sorel === 'fui' ? 'Enfui en Germie.' : r && r.sorel === 'coup' ? 'Son coup, pendant la Diète, a failli réussir.' : '',
           c13(e) && c13(e).ostrelle === 'installes' ? 'Ses terres ont été données aux réfugiés d\'Ostrelle.' : ''
         ]); } },
-    { g: 'vermillon', des: 13, si: e => c13(e) && (c13(e).brecySort || c13(e).brecyFui), nom: 'Le sire de Brécy', role: 'seigneur du duché',
+    { g: 'vermillon', des: 13, si: e => c13(e) && (c13(e).brecySort || c13(e).brecyFui), portrait: 'brecy', nom: 'Le sire de Brécy', role: 'seigneur du duché',
       texte: e => { const c = c13(e); return phrases(['Il écrivait à Romen, par un marchand de sel de Varenne.', c.brecySort === 'trieres' ? 'Livré à Trières.' + (dr(e).c14 ? ' Mort en prison, le 19 janvier.' : '') : c.brecySort === 'retourne' ? 'Il écrit maintenant à Romen sous ta dictée.' : c.brecyFui ? 'Enfui à Romen.' : '']); },
       mort: e => c13(e) && c13(e).brecySort === 'juge' ? 'Décapité à la foire.' : c13(e) && c13(e).brecySort === 'trieres' && dr(e).c14 ? 'Une « pneumonie », dans la prison de la caserne Nord.' : '' },
 
     /* --- La Colonie --- */
-    { g: 'colonie', des: 4, nom: 'Le Gouverneur', role: 'gouverneur de la Colonie, à Trières',
+    { g: 'colonie', des: 4, portrait: 'gouverneur', nom: 'Le Gouverneur', role: 'gouverneur de la Colonie, à Trières',
       texte: e => phrases([
         'Pyjama de soie, cognac, et sa tasse de thé levée vers le portrait d\'Io.',
         dr(e).gouvDefie ? 'Tu lui as refusé un doigt. Il s\'en est souvenu.' : dr(e).guideSauve ? 'Tu as sauvé un voleur de cuivre devant lui, pour un doigt.' : '',
@@ -101,7 +101,7 @@
         dr(e).confidence === 'eva' ? 'Il a peur de la Direktorin Achenhaus. Il te l\'a dit sous les étoiles.' : ''
       ]),
       mort: e => (chap(e) >= 10 || dr(e).fin9) && dr(e).route9 !== 'medieval' && dr(e).fin9 !== 'medieval' ? 'Mort à la radio, le premier jour de l\'insurrection, à sept heures quatorze. « Heil Io. »' : '' },
-    { g: 'colonie', des: 4, nom: 'Karl Strategger', role: e => chap(e) >= 10 && LC.carnet.route(e) === 'radical' ? 'Oberleutnant, ton égal en grade' : 'Oberleutnant, sénéchal de Vermillon pour la Colonie',
+    { g: 'colonie', des: 4, portrait: 'karl', nom: 'Karl Strategger', role: e => chap(e) >= 10 && LC.carnet.route(e) === 'radical' ? 'Oberleutnant, ton égal en grade' : 'Oberleutnant, sénéchal de Vermillon pour la Colonie',
       texte: e => { const d = dr(e);
         return phrases([
           'Soixante ans, un œil de verre, aucune patience. Le Gouverneur l\'a choisi pour Vermillon.',
@@ -112,10 +112,10 @@
         ]); },
       mort: e => { const d = dr(e); if (d.camp !== 'reformateurs' || (chap(e) < 10 && !d.karlFin && !d.fin9)) return '';
         return { seul: 'Mort seul, à son heure, au parc des blindés.', adel: 'Tué par toi, au parc des blindés. Bien tiré, comme à l\'école.', alexandra: 'Alexandra l\'a laissé mourir à son heure, au parc des blindés.' }[d.karlFin] || 'Mort au parc des blindés.'; } },
-    { g: 'colonie', des: 4, nom: e => dr(e).nomLudovic ? 'Ludovic' : 'L\'aide de Karl', role: 'ordonnance de Karl, conscrit de Valdris',
+    { g: 'colonie', des: 4, portrait: 'ludovic', nom: e => dr(e).nomLudovic ? 'Ludovic' : 'L\'aide de Karl', role: 'ordonnance de Karl, conscrit de Valdris',
       texte: e => phrases(['Il est toujours à deux pas derrière Karl.', dr(e).paroleLudovic ? 'Tu lui as promis d\'écrire à sa femme, s\'il mourait.' : '']),
       mort: e => dr(e).ludovicMort15 ? 'Une cave piégée de Saint-Rémi-des-Bornes, en criant aux trois autres de sortir. Il n\'a jamais vu son fils.' : dr(e).ludovicMort ? 'Un coup de hache, au corps à corps, à côté de Karl, pendant la guerre contre Germie. Il avait trente et un ans.' : '' },
-    { g: 'colonie', des: 3, nom: e => dr(e).agentNomme || chap(e) >= 10 ? 'Konrad Vogel' : 'Le verrier', role: 'agent du QG à Vermillon',
+    { g: 'colonie', des: 3, portrait: 'agent', nom: e => dr(e).agentNomme || chap(e) >= 10 ? 'Konrad Vogel' : 'Le verrier', role: 'agent du QG à Vermillon',
       texte: e => { const d = dr(e), rt = LC.carnet.route(e);
         return phrases([
           'Verrier de son état, et l\'homme du QG à Vermillon.',
@@ -123,7 +123,7 @@
           rt === 'reformateur' && chap(e) >= 10 ? 'Il était le correspondant de Vahl à Vermillon. Il t\'a évaluée pendant quatre ans.' : ''
         ]); },
       mort: e => dr(e).fin10 === 'eva' ? 'Mort dans son atelier, l\'hiver de la reprise de Trières.' + ({ brulee: ' Tu as brûlé sa lettre sans la lire.', remise: ' Tu as remis sa lettre à la Direktorin.', lue: ' Tu as lu sa lettre, puis tu l\'as brûlée.' }[dr(e).lettreVogel] || '') : '' },
-    { g: 'colonie', des: 7, si: e => chap(e) >= 8 || dr(e).vahlNom || dr(e).penchantVahl, nom: 'Oberst Vahl', role: e => dr(e).camp === 'reformateurs' && chap(e) >= 10 ? 'gouverneur de Trières' : 'Administration civile',
+    { g: 'colonie', des: 7, si: e => chap(e) >= 8 || dr(e).vahlNom || dr(e).penchantVahl, portrait: 'vahl', nom: 'Oberst Vahl', role: e => dr(e).camp === 'reformateurs' && chap(e) >= 10 ? 'gouverneur de Trières' : 'Administration civile',
       texte: e => { const d = dr(e);
         return phrases([
           'Le chef des réformateurs de Trières.',
@@ -137,7 +137,7 @@
           d.rf && d.fin15f === 'partiel' ? 'Il a tenu Trières jusqu\'au 19 juillet, depuis un lit.' : ''
         ]); },
       mort: e => dr(e).vahlFusille15 ? 'Fusillé contre le mur du manège, le 21 juillet. On l\'a porté sur une chaise.' : dr(e).fin10 === 'eva' ? ({ eva: 'Exécuté par la Direktorin elle-même.', adel: 'Exécuté par toi. Il t\'a demandé de bien viser.', alexandra: 'Exécuté par Alexandra.' }[dr(e).vahlTireur] || 'Exécuté.') : '' },
-    { g: 'colonie', des: 8, si: e => chap(e) >= 9 || dr(e).confidence === 'eva', nom: 'La Direktorin Achenhaus', role: 'directrice générale de la Gestapo',
+    { g: 'colonie', des: 8, si: e => chap(e) >= 9 || dr(e).confidence === 'eva', portrait: 'eva', nom: 'La Direktorin Achenhaus', role: 'directrice générale de la Gestapo',
       texte: e => { const d = dr(e), rt = LC.carnet.route(e), c = c13(e);
         return phrases([
           'La pupille du Leader. Elle a vingt ans depuis vingt ans, dit-on. Des yeux blanc-gris, sans reflet.',
@@ -149,7 +149,7 @@
           d.c15 ? 'Elle a conduit la guerre contre la seconde Coalition, de la convocation d\'avril à la ville blanche.' : '',
           d.c15 && d.c15.fin ? 'Repartie par le portail le 2 décembre. D\'autres sujets l\'attendent au Reich.' : ''
         ]); } },
-    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', nom: 'Leutnant Marga Kessler', role: 'Administration civile',
+    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', portrait: 'kessler', nom: 'Leutnant Marga Kessler', role: 'Administration civile',
       texte: e => { const rt = LC.carnet.route(e);
         return phrases([
           'Elle t\'a conduite chez Vahl, en civil, un soir de l\'été.',
@@ -157,7 +157,7 @@
           rt === 'radical' && chap(e) >= 10 ? 'Prisonnière après la reprise de Trières. Emmenée avec les autres. Tu ne l\'as pas revue.' : '',
           rt === 'reformateur' && dr(e).brandtFusille ? 'Elle a fait fusiller le major Brandt, sur ton silence.' : ''
         ]); } },
-    { g: 'colonie', des: 13, si: e => !!(dr(e).rf || dr(e).c15), nom: 'Leutnant Brauer', role: 'pilote du 109',
+    { g: 'colonie', des: 13, si: e => !!(dr(e).rf || dr(e).c15), portrait: 'pilote', nom: 'Leutnant Brauer', role: 'pilote du 109',
       texte: e => { const d = dr(e), r = d.rf;
         return phrases([
           'Vingt-quatre ans. Petit, sec, des mains de pianiste, les pommettes brûlées par le vent. Il parle peu, et en chiffres.',
@@ -171,37 +171,37 @@
           r && r.avion !== 'perdu' && r.brauer !== 'mort' && r.brauer !== 'prisonnier' && r.vols != null ? `Essence restante : ${r.vols} sortie${r.vols > 1 ? 's' : ''}.` : ''
         ]); },
       mort: e => dr(e).brauerMort ? 'Tombé dans un bois au sud de Trières, la nuit du 16 juin. On a retrouvé l\'avion trois jours plus tard, à l\'envers. Son carnet était à jour.' : '' },
-    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', nom: 'Hauptmann Reinhold Fiedler', role: 'Administration civile',
+    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', portrait: 'fiedler', nom: 'Hauptmann Reinhold Fiedler', role: 'Administration civile',
       texte: 'Trente-cinq ans, une alliance, des lunettes de lecture. Il est venu à Vermillon avec le plan des chantiers de la route. Sur la caisse qui lui sert de bureau, la photo d\'une femme et de deux enfants.',
       mort: e => dr(e).camp === 'reformateurs' ? 'Tué à la station radio, le premier matin, par les hommes du Gouverneur. Sa femme et ses enfants devaient passer le portail en décembre.' : '' },
-    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval' || dr(e).fin10 === 'medieval', nom: 'Kröger, Pfeiffer et Dorn', role: 'la section de Fiedler',
+    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval' || dr(e).fin10 === 'medieval', portrait: 'kroger', nom: 'Kröger, Pfeiffer et Dorn', role: 'la section de Fiedler',
       texte: e => phrases([
         'Trois soldats de la Colonie à Vermillon.',
         dr(e).sectionSort === 'dorn-ecrit' ? 'Tu as épargné Dorn, et tu l\'as écrit dans ton rapport.' : dr(e).sectionSort === 'dorn-cache' ? 'Tu as caché Dorn. La Direktorin l\'a retrouvé à Varenne.' : '',
         dr(e).fin10 === 'medieval' ? (dr(e).dornCache ? 'Dorn a déserté. Tu l\'as caché dans les écuries.' : 'Dorn a déserté. Tu l\'as envoyé à Varenne.') : ''
       ]),
       mort: e => dr(e).sectionSort === 'trois' ? 'Fusillés tous les trois au fossé est.' : dr(e).sectionSort ? 'Kröger et Pfeiffer, fusillés au fossé est.' : '' },
-    { g: 'colonie', des: 9, nom: 'Fräulein Haller', role: 'institutrice allemande à Vermillon',
+    { g: 'colonie', des: 9, portrait: 'haller', nom: 'Fräulein Haller', role: 'institutrice allemande à Vermillon',
       texte: e => phrases(['Vingt-cinq ans. Elle apprend l\'allemand aux enfants du duché. Elle parle la langue d\'Argoos avec un accent si appliqué qu\'elle en devient presque compréhensible.', { signalee: 'La Direktorin l\'a laissée enseigner.', omise: 'Tu as retiré son nom de la liste. La Direktorin l\'avait déjà.' }[dr(e).hallerSort] || '']),
       mort: e => dr(e).hallerSort === 'tuee' ? 'Morte, l\'hiver de la reprise de Trières.' : '' },
-    { g: 'colonie', des: 8, nom: 'Stabsarzt Brenner', role: 'médecin de la Colonie',
+    { g: 'colonie', des: 8, portrait: 'brenner', nom: 'Stabsarzt Brenner', role: 'médecin de la Colonie',
       texte: 'Il vient de Trières au dispensaire de Vermillon le mardi et le vendredi, avec une sacoche et une infirmière silencieuse.' },
-    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', nom: 'Major Brandt', role: 'troisième bataillon',
+    { g: 'colonie', des: 9, si: e => LC.carnet.route(e) !== 'medieval', portrait: 'brandt', nom: 'Major Brandt', role: 'troisième bataillon',
       texte: e => phrases(['Un major radical, blessé pendant l\'insurrection. Comptable avant la guerre ; il ne se trompe pas dans ses calculs.', c13(e) ? 'Il t\'a fait visiter la ville basse de Trières après le siège.' : '']),
       mort: e => dr(e).brandtFusille ? 'Fusillé contre les sacs de sable du parc des blindés, après sa reddition.' : '' },
-    { g: 'colonie', des: 10, si: e => dr(e).fin10 === 'eva', nom: 'Caporal Heller', role: 'bataillon de travail',
+    { g: 'colonie', des: 10, si: e => dr(e).fin10 === 'eva', portrait: 'soldat-colonie', nom: 'Caporal Heller', role: 'bataillon de travail',
       texte: 'Il n\'était pas sur la liste du mur.', mort: () => 'Il a tenté de passer chez les médiévaux. La Direktorin l\'a interrogé, puis exécuté elle-même.' },
-    { g: 'colonie', des: 10, si: e => dr(e).fin10 === 'vahl', nom: 'Hüttner', role: 'sergent de Karl',
+    { g: 'colonie', des: 10, si: e => dr(e).fin10 === 'vahl', portrait: 'soldat-rad', nom: 'Hüttner', role: 'sergent de Karl',
       texte: e => phrases(['Il avait enterré des armes sous le plancher du moulin de Pierremont, pour parler à Berlin au prochain portail.', { reddition: 'Il s\'est rendu.', assaut: 'Pris dans l\'assaut du moulin.', alexandra: 'Alexandra l\'a fait sortir du moulin sans un coup de feu.' }[dr(e).moulin] || '', { bataillon: 'Il est au bataillon de travail.', direktorin: 'Tu l\'as remis à la Direktorin.' }[dr(e).huttner] || '']),
       mort: e => dr(e).huttner === 'fusille' ? 'Fusillé.' : '' },
-    { g: 'colonie', des: 11, si: e => dr(e).prepAction === 'raid' && dr(e).raidResultat === 'complet', nom: 'Brückner', role: 'soldat de la Colonie',
+    { g: 'colonie', des: 11, si: e => dr(e).prepAction === 'raid' && dr(e).raidResultat === 'complet', portrait: 'soldat-eva', nom: 'Brückner', role: 'soldat de la Colonie',
       texte: 'Il était du raid sur les greniers de Germie.', mort: () => 'Rattrapé par deux cavaliers, à dix mètres du camion.' },
-    { g: 'colonie', des: 12, si: e => !!b12(e), nom: 'Feldwebel Haas', role: 'la colonne',
+    { g: 'colonie', des: 12, si: e => !!b12(e), portrait: 'haas', nom: 'Feldwebel Haas', role: 'la colonne',
       texte: e => b12(e).tonneaux === 'sortie' ? 'C\'est lui qui est allé chercher les tonneaux de Germie dans le fossé.' : 'Un sous-officier de la colonne.',
       mort: e => dr(e).haasMort ? 'Mort pendant la guerre contre Germie.' : '' },
 
     /* --- Les tiens --- */
-    { g: 'tiens', des: 4, si: e => chap(e) >= 5 || dr(e).lichtVient, nom: 'Licht Stein', role: 'ton petit frère, « Lili »',
+    { g: 'tiens', des: 4, si: e => chap(e) >= 5 || dr(e).lichtVient, portrait: 'licht', nom: 'Licht Stein', role: 'ton petit frère, « Lili »',
       texte: e => { const d = dr(e);
         return phrases([
           'Tu l\'as élevé. Fähnrich dans les blindés, chargeur dans un Panzer IV. Il n\'a jamais su garder un secret.',
@@ -217,13 +217,13 @@
         if (d.lichtMort15) return 'Mort devant Trières, la nuit du 16 juin.';
         if (d.lichtMort) return { entrepot: 'Mort dans l\'entrepôt de l\'intendance, en courant pour vous.', egouts: 'Mort dans la galerie 9, en retenant le lance-flammes.', char: 'Mort dans son char, la trappe fermée, comme il l\'avait promis.' }[d.lichtMortOu] || 'Mort pendant l\'insurrection.';
         return ''; } },
-    { g: 'tiens', des: 5, nom: 'Ton père', role: 'de l\'autre côté du portail',
+    { g: 'tiens', des: 5, portrait: 'sil:capitaine', nom: 'Ton père', role: 'de l\'autre côté du portail',
       texte: e => chap(e) >= 8 ? 'Resté au Reich. Une jambe qui lui fait mal quand il pleut, une petite médaille pour vingt ans de service, accrochée dans la cuisine. Licht lui écrit toutes les semaines ; toi, tous les six mois. Il comprend toujours, tard.' : 'Resté au Reich.' },
-    { g: 'tiens', des: 2, nom: 'Ta mère', role: '',
+    { g: 'tiens', des: 2, portrait: 'sil:servante', nom: 'Ta mère', role: '',
       texte: 'Elle chantait une valse. C\'est tout ce qui te reste d\'elle.' },
 
     /* --- Argoos --- */
-    { g: 'argoos', des: 1, nom: 'Le roi de Reyon', role: e => chap(e) >= 7 ? 'roi déchu' : 'suzerain de Vermillon',
+    { g: 'argoos', des: 1, portrait: 'roi', nom: 'Le roi de Reyon', role: e => chap(e) >= 7 ? 'roi déchu' : 'suzerain de Vermillon',
       texte: e => { const d = dr(e);
         return phrases([
           'Il voulait le duché par le sénéchal.',
@@ -231,11 +231,11 @@
           { cortege: 'Prisonnier, il a traversé le bourg sous les pierres.', germie: 'Prisonnier, tu l\'as fait offrir à Germie.', chambre: 'Prisonnier, il a eu sa chambre.' }[d.roiSort] || '',
           chap(e) >= 8 ? 'Germie a absorbé son royaume.' : ''
         ]); } },
-    { g: 'argoos', des: 2, nom: e => dr(e).nomGeneral ? 'Aldric de Montclair' : 'Le général de Reyon', role: 'général de Reyon',
+    { g: 'argoos', des: 2, portrait: 'general', nom: e => dr(e).nomGeneral ? 'Aldric de Montclair' : 'Le général de Reyon', role: 'général de Reyon',
       texte: 'Il commandait les trois mille hommes de Reyon.' },
-    { g: 'argoos', des: 3, nom: e => chap(e) >= 7 ? 'Le cadet d\'Aubrecourt' : 'Le garçon de Germie', role: 'fils d\'un seigneur de Germie',
+    { g: 'argoos', des: 3, portrait: 'garcon', nom: e => chap(e) >= 7 ? 'Le cadet d\'Aubrecourt' : 'Le garçon de Germie', role: 'fils d\'un seigneur de Germie',
       texte: e => { const rg = dr(e).romGermie || 0; return phrases(['« Mon père a trois châteaux et un ours. »', rg >= 1 ? 'Il écrit à Alexandra, des lettres à la cire verte.' : '', rg >= 2.5 && chap(e) >= 9 ? 'Mal orthographiées.' : '', dr(e).cadetVenu ? 'Il est venu avec l\'ambassade de Germie, après le siège.' : '']); } },
-    { g: 'argoos', des: 8, nom: 'Ferrand II', role: 'roi de Germie',
+    { g: 'argoos', des: 8, portrait: 'roi-germie', nom: 'Ferrand II', role: 'roi de Germie',
       texte: e => { const d = dr(e), b = b12(e), r = d.ref12;
         return phrases([
           'Il a absorbé le royaume de Reyon.',
@@ -245,7 +245,7 @@
           b ? ({ treve: 'Trêve d\'un an.', indemnite: 'Il a payé trente mille écus.', vallee: 'Il a cédé la vallée haute de la Sorne.', rachat: 'Il a racheté Varenne.', reyon: 'Il a cédé Reyon pour récupérer Varenne.' }[b.paix] || '') : '',
           r ? (r.reyonSauvee ? 'Reyon lui a tenu tête.' : r.reyon === 'charte' ? 'Il a accordé une charte à Reyon.' : 'Il a repris Reyon.') : ''
         ]); } },
-    { g: 'argoos', des: 8, nom: 'Anselme', role: 'cartographe de Ferrand',
+    { g: 'argoos', des: 8, portrait: 'marchandGermie', nom: 'Anselme', role: 'cartographe de Ferrand',
       texte: e => { const d = dr(e), b = b12(e);
         return phrases([
           'Il s\'est d\'abord présenté comme un marchand de Germie. Il renseignait Vogel.',
@@ -253,7 +253,7 @@
           d.prepAction === 'anselme' ? 'Il a porté à Germie les mensonges que tu lui as dictés.' : '',
           b && b.anselme === 'prevot' ? (b.paix === 'rachat' || b.paix === 'reyon' ? 'Prévôt de Varenne jusqu\'à la paix.' : 'Prévôt de Varenne pour la Colonie.') : ''
         ]); } },
-    { g: 'argoos', des: 8, nom: 'Octave Severan', role: 'légat de Romen',
+    { g: 'argoos', des: 8, portrait: 'legat', nom: 'Octave Severan', role: 'légat de Romen',
       texte: e => { const d = dr(e), r = d.ref12, c = c13(e);
         return phrases([
           'Légat de la Marche orientale, par la volonté de l\'Empereur. Il parle la langue d\'Argoos.',
@@ -280,11 +280,24 @@
         let texte = '';
         try { texte = val(p.texte, e) || ''; } catch (x) { texte = ''; }
         const role = val(p.role, e);
-        html += `<div class="cn-fiche${mort ? ' mort' : ''}"><b>${E(val(p.nom, e))}</b>${role ? `<span class="cn-role">${E(role)}</span>` : ''}<p>${E(texte)}${mort ? ' ' + E(mort) : ''}</p></div>`;
+        const portrait = p.portrait ? `<canvas class="cn-portrait" width="80" height="80" data-portrait="${E(p.portrait)}" aria-hidden="true"></canvas>` : '';
+        html += `<div class="cn-fiche${mort ? ' mort' : ''}${portrait ? ' avec-portrait' : ''}">${portrait}<div><b>${E(val(p.nom, e))}</b>${role ? `<span class="cn-role">${E(role)}</span>` : ''}<p>${E(texte)}${mort ? ' ' + E(mort) : ''}</p></div></div>`;
       });
     });
     return html;
   }
+
+  // le portrait d'une fiche : celui que la scène montrerait aujourd'hui (même distribution, même variante), sans décor
+  LC.portraitCarnet = function (canvas, cle, e) {
+    try {
+      if (cle.startsWith('sil:')) return LC.dessinerSilhouette(canvas, cle.slice(4), 'transparent');
+      const d = LC.DISTRIBUTION[cle]; if (!d) return;
+      const perso = typeof d.perso === 'function' ? d.perso(e) : d.perso;
+      const variante = typeof d.variante === 'function' ? d.variante(e) : (d.variante || 0);
+      const P = LC.PERSONNAGES[perso]; if (!P) return;
+      P.dessiner(canvas, 'transparent', variante, 'neutre', { souffle: 0, cligne: 0, regard: 0 });
+    } catch (x) { /* un portrait manqué ne doit pas vider le carnet */ }
+  };
 
   /* ---------- lexique ---------- */
   // des : chapitre à partir duquel le mot a été entendu
