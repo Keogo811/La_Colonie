@@ -1174,7 +1174,7 @@ Bouton **Carnet** dans la barre du haut (touche C), et sur l'écran de fin de ch
     - des groupes d'escarmouche de vingt hommes derrière les lignes ;
     - on attaque une fois, quand l'ennemi a saigné.
   - Adelheid ira dans le premier groupe, au rang.
-- La première ligne, le 11 novembre : 6 000 mines, les souches de pommiers, la photo du gisement prise par Brauer. Fin (`fin9: "forteresse"`), sans chapitre suivant pour l'instant.
+- La première ligne, le 11 novembre : 6 000 mines, les souches de pommiers, la photo du gisement prise par Brauer. Fin (`fin9: "forteresse"`), qui mène au chapitre X (`c10md_debut`).
 
 **Nouveaux décors** : `pavillon-chasse`, `chateau-assaut`, `gisement-siege`, `route-repli`, `trieres-ligne`, et le petit char vu de loin `charLoin`.
 
@@ -1185,3 +1185,32 @@ Bouton **Carnet** dans la barre du haut (touche C), et sur l'écran de fin de ch
 - l'ordre n° 1 ;
 - le poinçon de Varenne (une tour et trois épis).
 
+## Chapitre X, route médiévale « Les Lignes » (v15.14, consignes de Keogo du 19 décembre 2026)
+
+Fichier `data/ch10/07-medieval.js`, actes 41 à 45. Les drapeaux sont dans `drapeaux.md10`. Fin : `fin10: "lignes"`, sans chapitre suivant pour l'instant.
+
+**Les lignes** (novembre et décembre) :
+- Le départ du groupe d'escarmouche est repoussé ; Adelheid passe aux pionniers, secteur Sud-3, sous Rössler.
+- Trois lignes de tranchées avec traverses. Karl : « on ne meurt pas pour une tranchée. On la loue. Cher. »
+- Les mines S, les entonnoirs dans les barbelés qui poussent l'assaillant vers les feux croisés, le registre des mines (`plan`), un sapeur blessé.
+- Le béton coulé en hiver sur des angles de tir partagés. Vahl s'étonne d'un plan qui économise les vies allemandes ; le Gouverneur : « Je suis un militaire, Vahl. Le sang, c'est mon métier. Le leur, de préférence. Vous, vous êtes l'administrateur civil. […] Alors construisez bien. » (`vahl`).
+- Le travail des internés ; Ludovic, matricule 87 (`ludovic`).
+- Le quadrillage : les photos de Brauer, des carrés de 200 m, Q-47 = le gué (`noms`). Noël avec Licht s'il vit (`licht`), qui donne ses gants.
+- L'exercice de défense élastique : fusées vertes (on recule), rouges (contre-attaque à la grenade, au lance-flammes, à la pelle). Ostermann s'il a été sauvé (`ostermann`).
+
+**L'éclairage** (janvier) :
+- Le commando de Rössler : vingt hommes, Adelheid et Haas. Le fort de Germie sur la Brise, le cerf blanc de Calden.
+- Le 17 janvier, Alexandra vue à 600 m. Haas veut tirer, Rössler l'interdit (`nommee`).
+- Roncel de nuit (`chemin`, `sentinelle` avec minuteur), l'enlèvement de Gaspard de Moreuil, commandant du secteur de Germie, et de son page Mathieu (`page`).
+- La Brise gelée (`glace`) : couvrir coûte le Gefreiter Pohl, ou on appelle l'artillerie sur Q-47.
+- L'interrogatoire à Trières (`methode`) : la Diète de Varenne à la Saint-Martin, Calden, Ostrelle, Aumont, Valdris qui hésite, Romen absent ; 70 000 hommes ; quarante fusils par semaine. Le mot « Coalition » vient d'Alexandra, sur la marche du trône ; Ferrand lui a donné les troupes de Vermillon ; un bal le 23 janvier ; elle a demandé des nouvelles d'Adelheid.
+- Fin : les épingles sur la carte, la casemate 7 le 23 janvier, la lettre au père.
+
+**Nouveaux décors** : `chantier-lignes`, `brise-hiver`, `roncel-nuit`.
+
+**Inventions de Claude (à valider)** :
+- le commando de Rössler, avec Haas repris comme figurant et le Gefreiter Pohl ;
+- Moreuil en commandant du secteur de Germie, et son page Mathieu ;
+- la Diète de Varenne et la date du bal (l'anniversaire d'Alexandra) ;
+- le cerf blanc de Calden ;
+- le secteur Sud-3, la casemate 7, le carré Q-47.

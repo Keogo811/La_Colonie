@@ -45,7 +45,7 @@
     const rl = d.romLicht || 0, rg = d.romGermie || 0;
     if (!d.lichtMort && rl >= 3) l.push("Alexandra et Licht : une danse de la Saint-Jean promise, en sept étapes.");
     if (rg >= 2.5) l.push("Le cadet d'Aubrecourt écrit toujours. Mal orthographié.");
-    const t = e.traits, f = Math.floor; l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
+    const t = e.traits, f = Math.floor; if (!d.rupture) l.push(`Discipline ${f(t.discipline)}/20 · lucidité ${f(t.lucidite)}/20 · empathie ${f(t.empathie)}/20.`);
     l.push(`Tentatives : ${e.tentatives || 1}.`);
     return l.filter(Boolean);
   };

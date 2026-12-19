@@ -114,6 +114,7 @@
         marques.push({ x: 92, y: 152, type: 'bataille', nom: '' });
         notes.push('Après une entrevue secrète, Vermillon et Germie ont chassé la Colonie du duché. Le gisement est perdu.');
         notes.push('La Colonie se retranche autour de Trières : une zone de guerre, forteresse sur forteresse.');
+        if (ch >= 10 && f.fin10 === 'lignes') notes.push('À Varenne, Ferrand a réuni la Coalition : Germie, Calden, Ostrelle, Aumont. Soixante-dix mille hommes au printemps.');
       }
     }
     if (ch >= 9 && rt === 'independance') {

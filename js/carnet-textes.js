@@ -12,6 +12,7 @@
   // routes sans guerre civile à Trières : la médiévale (v15.13) et l'indépendance (ancienne médiévale, en attente)
   const horsColonie = e => ['medieval', 'independance'].includes(LC.carnet.route(e));
   const md9 = e => (dr(e).route9 === 'medieval' && dr(e).md9) || null;
+  const md10 = e => (dr(e).fin9 === 'forteresse' && chap(e) >= 10 && dr(e).md10) || null;
 
   /* ---------- personnages ---------- */
   // g : groupe · des : chapitre de la première rencontre · si : condition de plus · nom, role, texte : chaînes ou fonctions (e, rt)
@@ -34,7 +35,9 @@
           d.c15 ? 'Elle commande l\'armée du nord : les troupes de métier de tous les pays alliés de la Colonie. Les coalisés l\'appellent la chienne de Trières.' : '',
           d.c15 && d.c15.blessure === 'joue' ? 'Onze points sur la joue gauche, depuis la route du Loup.' : '',
           d.c15 && d.c15.choixBornes ? 'Ceux qui l\'ont suivie aux Bornes l\'appellent la borne.' : '',
-          d.alexRupture ? 'La nuit du 9 août, elle t\'a demandé pardon, et de rester. Tu as refusé. Elle est de l\'autre côté.' : ''
+          d.alexRupture ? 'La nuit du 9 août, elle t\'a demandé pardon, et de rester. Tu as refusé. Elle est de l\'autre côté.' : '',
+          d.fin10 === 'lignes' ? 'À la diète de Varenne, elle a parlé debout sur la marche du trône. Le mot « Coalition » vient d\'elle. Ferrand lui a donné les troupes de Vermillon.' : '',
+          md10(e) ? 'Tu l\'as vue à la jumelle, à six cents mètres, le 17 janvier, au bord de la Brise. Elle a regardé les saules.' : ''
         ]); } },
     { g: 'vermillon', des: 1, portrait: 'duc', nom: 'Claude von Bergmann', role: 'duc de Vermillon',
       texte: e => { const d = dr(e);
@@ -105,6 +108,7 @@
         dr(e).confidence === 'eva' ? 'Il a peur de la Direktorin Achenhaus. Il te l\'a dit sous les étoiles.' : '',
         md9(e) && md9(e).rapport ? '« La main douce est finie. » Il est passé seul par le portail le 21 août, et revenu le 30 octobre avec la guerre ouverte.' : '',
         dr(e).fin9 === 'forteresse' ? 'Son plan : une zone de guerre de douze kilomètres, trois lignes, forteresse sur forteresse.' : '',
+        md10(e) ? '« Je suis un militaire, Vahl. Le sang, c\'est mon métier. Le leur, de préférence. Construisez bien. »' : '',
         dr(e).route9 === 'disgrace' ? 'Il t\'a fait dégrader devant une compagnie. « Je ne fusille pas les incapables. »' : ''
       ]),
       mort: e => (chap(e) >= 10 || dr(e).fin9) && !horsColonie(e) && dr(e).route9 !== 'disgrace' ? 'Mort à la radio, le premier jour de l\'insurrection, à sept heures quatorze. « Heil Io. »' : '' },
@@ -123,6 +127,7 @@
     { g: 'colonie', des: 4, portrait: 'ludovic', nom: e => dr(e).nomLudovic ? 'Ludovic' : 'L\'aide de Karl', role: 'ordonnance de Karl, conscrit de Valdris',
       texte: e => phrases(['Il est toujours à deux pas derrière Karl.', dr(e).paroleLudovic ? 'Tu lui as promis d\'écrire à sa femme, s\'il mourait.' : '',
         md9(e) ? 'Il a conduit le camion sous les carreaux, la nuit de la cloche.' : '',
+        md10(e) && md10(e).ludovic ? ({ pain: 'Numéro quatre-vingt-sept derrière la corde du secteur Sud-3. Tu lui as donné ton pain.', creuse: 'Numéro quatre-vingt-sept derrière la corde du secteur Sud-3. Il creuse.', hohlweg: 'Il creuse les coffrages du camp de Hohlweg, à deux kilomètres de sa femme.' }[md10(e).ludovic]) : '',
         md9(e) && md9(e).ludovic ? (md9(e).ludovic === 'famille' ? 'Désarmé par l\'ordre n° 1, il a rejoint sa famille au camp de Hohlweg. Tu l\'as demandé.' : 'Désarmé par l\'ordre n° 1, il est parti vers les camps du nord. Tu n\'as rien dit.') : '']),
       mort: e => dr(e).ludovicMort15 ? 'Une cave piégée de Saint-Rémi-des-Bornes, en criant aux trois autres de sortir. Il n\'a jamais vu son fils.' : dr(e).ludovicMort ? 'Un coup de hache, au corps à corps, à côté de Karl, pendant la guerre contre Germie. Il avait trente et un ans.' : '' },
     { g: 'colonie', des: 3, portrait: 'agent', nom: e => dr(e).agentNomme || chap(e) >= 10 ? 'Konrad Vogel' : 'Le verrier', role: 'agent du QG à Vermillon',
@@ -139,6 +144,7 @@
           'Le chef des réformateurs de Trières.',
           chap(e) >= 8 ? 'Le plan de tutelle de Vermillon, c\'est lui.' : '',
           d.sulfamides ? 'Il t\'a obtenu des sulfamides pour le dispensaire.' : '',
+          md10(e) ? 'Il fournit le ciment des lignes et les travailleurs des camps. Il s\'attendait à des charges ; il a eu du béton, et il en a été surpris.' : '',
           { gouverneur: 'Tu lui as dit que tu servais le Gouverneur.', ecoute: 'Tu l\'as écouté.', denonce: 'Tu l\'as menacé de le dénoncer à Karl.' }[d.penchantVahl] || '',
           d.camp === 'reformateurs' && chap(e) >= 10 ? 'Gouverneur de Trières depuis l\'insurrection. Berlin a dit oui.' : '',
           d.fin11 === 'reformateurs' ? 'Une cour martiale suivra la conquête : il comparaîtra le premier.' : '',
@@ -207,8 +213,8 @@
       mort: e => dr(e).huttner === 'fusille' ? 'Fusillé.' : '' },
     { g: 'colonie', des: 11, si: e => dr(e).prepAction === 'raid' && dr(e).raidResultat === 'complet', portrait: 'soldat-eva', nom: 'Brückner', role: 'soldat de la Colonie',
       texte: 'Il était du raid sur les greniers de Germie.', mort: () => 'Rattrapé par deux cavaliers, à dix mètres du camion.' },
-    { g: 'colonie', des: 12, si: e => !!b12(e), portrait: 'haas', nom: 'Feldwebel Haas', role: 'la colonne',
-      texte: e => b12(e).tonneaux === 'sortie' ? 'C\'est lui qui est allé chercher les tonneaux de Germie dans le fossé.' : 'Un sous-officier de la colonne.',
+    { g: 'colonie', des: 10, si: e => !!b12(e) || !!md10(e), portrait: 'haas', nom: 'Feldwebel Haas', role: e => md10(e) ? 'le commando de Rössler' : 'la colonne',
+      texte: e => md10(e) ? 'Un Bavarois carré qui parle peu. Il tient l\'arrière du commando. À la Brise, il avait Alexandra dans sa lunette.' : b12(e).tonneaux === 'sortie' ? 'C\'est lui qui est allé chercher les tonneaux de Germie dans le fossé.' : 'Un sous-officier de la colonne.',
       mort: e => dr(e).haasMort ? 'Mort pendant la guerre contre Germie.' : '' },
 
     /* --- Les tiens --- */
@@ -425,7 +431,7 @@
     7: () => 'L\'hiver et le siège. Le roi de Reyon prisonnier. Germie absorbe Reyon.',
     8: () => 'D\'avril à la Saint-Jean. Le plan de tutelle de Vahl, l\'hommage à Germie, la frontière de Romen.',
     9: rt => rt === 'independance' ? 'L\'été et l\'automne au duché. Alexandra a quinze ans. Trières brûle pendant quatre jours ; la radio se tait.' : rt === 'medieval' ? 'L\'entrevue de Roncel, la nuit de la cloche, le gisement abandonné. Le Gouverneur revient de Berlin avec la guerre ouverte. Forteresse sur forteresse.' : 'L\'été et l\'automne. Alexandra a quinze ans. L\'insurrection de Trières : quatre jours.',
-    10: rt => rt === 'radical' ? 'L\'hiver. La Direktorin reprend Trières.' : rt === 'reformateur' ? 'L\'hiver. Vahl gouverne Trières.' : 'L\'hiver au duché, sans nouvelles.',
+    10: rt => rt === 'medieval' ? 'L\'hiver sur les lignes : tranchées, mines, béton. Le commando de Rössler à la Brise et à Roncel. La Coalition de Varenne.' : rt === 'radical' ? 'L\'hiver. La Direktorin reprend Trières.' : rt === 'reformateur' ? 'L\'hiver. Vahl gouverne Trières.' : 'L\'hiver au duché, sans nouvelles.',
     11: rt => rt === 'radical' ? 'De janvier au 5 avril. La Coalition marche sur Trières ; le duché se prépare contre Germie.' : 'De janvier à avril. L\'inspection de la Direktorin.',
     12: (rt, e) => rt === 'radical' ? 'Du 6 au 15 avril, la guerre contre Germie. Puis la paix' + (dr(e).vermhen ? ', et le 1er mai, Vermhen.' : '.') : 'D\'avril au 1er septembre : le sud, Reyon, la Ligue, la Diète.',
     13: rt => rt === 'reformateur' ? 'D\'octobre à février. Le convoi d\'octobre, le Leutnant Brauer, l\'offre de Romen à Alexandra, l\'ultimatum de Castel-Aure. Alexandra a dix-sept ans.' : 'Du 14 juin au 1er octobre. Trières délivrée, l\'examen, Hohlstein, la foire.',
@@ -498,6 +504,7 @@
       if (d.ducMort12) add(12, 'Claude von Bergmann, duc de Vermillon', 'Le pont de Hautbois, le 7 avril.');
       if (d.capitaineMort) add(12, 'Le capitaine', 'La guerre contre Germie.');
       if (d.ludovicMort) add(12, 'Ludovic', 'Le corps à corps, à côté de Karl.');
+    if (d.fin10 === 'lignes' && d.md10 && d.md10.glace === 'couvrir') add(10, 'Gefreiter Pohl', 'Sur la glace de la Brise, une flèche dans le cou. On n\'a pas pu le prendre.');
       if (d.haasMort) add(12, 'Le Feldwebel Haas', 'La guerre contre Germie.');
       if (d.chefCharMort) add(12, 'Le chef de char', 'Le pré.');
       if (d.lichtMort12) add(12, 'Licht Stein', 'Dans son char, au milieu du pré.');

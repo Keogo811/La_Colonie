@@ -464,9 +464,9 @@
     N("Il rentre au bout d'une heure. Le soir, il y a une photographie sur la table de la salle des cartes. Le gisement, vu d'en haut. Six tours de forage. Et dans la cour des pompes, une file de charrettes avec des tonneaux."),
     P(e => M(e).magnetos ? "Les balanciers ne bougent pas. Les pompes sont arrêtées. Elles ont toujours leurs magnétos dans mon sac, sous mon lit, à Trières. Ils remplissent les tonneaux au seau, dans les cuves. Ça durera ce que durent les cuves." : "Les balanciers bougent. Les pompes tournent. Ils ont trouvé la manivelle, et ils remplissent les tonneaux. Notre pétrole, dans leurs lampes, comme il l'avait dit."),
     P("Quelque part derrière cette crête, une fille de presque quinze ans signe des ordres à la lumière d'une lampe à pétrole. Je lui ai appris à écrire droit. Elle écrit droit."),
-    N("La pluie continue. Le groupe d'escarmouche part le 17."),
+    N("La pluie continue. Le groupe d'escarmouche doit partir le 17."),
     EFFETS({ drapeaux: { fin9: "forteresse" } }),
-    FIN()
+    FIN("c10md_debut")
   ]);
 
   /* ================= la fin rapide : Colonie et Alexandra basses ================= */

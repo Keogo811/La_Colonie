@@ -152,6 +152,10 @@
     baronGermie:{ perso: 'noble-homme', variante: 3, nom: 'Gaspard de Moreuil' },
     ducAumont:  { perso: 'noble-homme', variante: 2, nom: 'Le duc d\'Aumont' },
     aurele:     { perso: 'aurele', variante: 0, nom: 'L\'empereur Aurèle' },
-    marcian:    { perso: 'marcian', variante: 0, nom: 'Marcian' }
+    marcian:    { perso: 'marcian', variante: 0, nom: 'Marcian' },
+
+    // route médiévale (figurants)
+    rossler:    { perso: 'officier-colonie', variante: 4, nom: 'Hauptmann Rössler' },
+    ostermann:  { perso: 'soldat-colonie', variante: 2, nom: 'Gefreiter Ostermann' }
   };
 })();
