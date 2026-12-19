@@ -1202,8 +1202,8 @@ Fichier `data/ch10/07-medieval.js`, actes 41 à 45. Les drapeaux sont dans `drap
 - Le commando de Rössler : vingt hommes, Adelheid et Haas. Le fort de Germie sur la Brise, le cerf blanc de Calden.
 - Le 17 janvier, Alexandra vue à 600 m. Haas veut tirer, Rössler l'interdit (`nommee`).
 - Roncel de nuit (`chemin`, `sentinelle` avec minuteur), l'enlèvement de Gaspard de Moreuil, commandant du secteur de Germie, et de son page Mathieu (`page`).
-- La Brise gelée (`glace`) : couvrir coûte le Gefreiter Pohl, ou on appelle l'artillerie sur Q-47.
-- L'interrogatoire à Trières (`methode`) : la Diète de Varenne à la Saint-Martin, Calden, Ostrelle, Aumont, Valdris qui hésite, Romen absent ; 70 000 hommes ; quarante fusils par semaine. Le mot « Coalition » vient d'Alexandra, sur la marche du trône ; Ferrand lui a donné les troupes de Vermillon ; un bal le 23 janvier ; elle a demandé des nouvelles d'Adelheid.
+- La Brise gelée (`glace`) : couvrir coûte le Gefreiter Pohl, ou on appelle l'artillerie sur le carré Q-44 (le confluent du ru du Moine, où le commando a passé la rivière).
+- L'interrogatoire à Trières (`methode`) : la Diète de Varenne à la Saint-Martin, Calden, Ostrelle, Aumont, le prince de Valdris en exil, Romen absent ; 70 000 hommes ; quarante fusils par semaine. Le mot « Coalition » vient d'Alexandra, sur la marche du trône ; elle commande les troupes de Vermillon, et Ferrand lui a donné deux bannières de Germie ; un bal le 23 janvier ; elle a demandé des nouvelles d'Adelheid.
 - Fin : les épingles sur la carte, la casemate 7 le 23 janvier, la lettre au père.
 
 **Nouveaux décors** : `chantier-lignes`, `brise-hiver`, `roncel-nuit`.
@@ -1213,4 +1213,4 @@ Fichier `data/ch10/07-medieval.js`, actes 41 à 45. Les drapeaux sont dans `drap
 - Moreuil en commandant du secteur de Germie, et son page Mathieu ;
 - la Diète de Varenne et la date du bal (l'anniversaire d'Alexandra) ;
 - le cerf blanc de Calden ;
-- le secteur Sud-3, la casemate 7, le carré Q-47.
+- le secteur Sud-3, la casemate 7, les carrés Q-44 et Q-47.

@@ -36,7 +36,7 @@
           d.c15 && d.c15.blessure === 'joue' ? 'Onze points sur la joue gauche, depuis la route du Loup.' : '',
           d.c15 && d.c15.choixBornes ? 'Ceux qui l\'ont suivie aux Bornes l\'appellent la borne.' : '',
           d.alexRupture ? 'La nuit du 9 août, elle t\'a demandé pardon, et de rester. Tu as refusé. Elle est de l\'autre côté.' : '',
-          d.fin10 === 'lignes' ? 'À la diète de Varenne, elle a parlé debout sur la marche du trône. Le mot « Coalition » vient d\'elle. Ferrand lui a donné les troupes de Vermillon.' : '',
+          d.fin10 === 'lignes' ? 'À la diète de Varenne, elle a parlé debout sur la marche du trône. Le mot « Coalition » vient d\'elle. Elle commande les troupes de Vermillon, et deux bannières de Germie.' : '',
           md10(e) ? 'Tu l\'as vue à la jumelle, à six cents mètres, le 17 janvier, au bord de la Brise. Elle a regardé les saules.' : ''
         ]); } },
     { g: 'vermillon', des: 1, portrait: 'duc', nom: 'Claude von Bergmann', role: 'duc de Vermillon',

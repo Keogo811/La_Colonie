@@ -13,6 +13,7 @@
   const capitaine = e => !d(e).capitaineMort;
   const ostermann = e => !!m9(e).blesses;
   const et = (...fs) => e => fs.forEach(f => f(e));
+  const duc = e => !!d(e).ducMort;   // le Duc mort (ch. VII), Alexandra est duchesse
   const perte = n => e => { M(e).pertes = (M(e).pertes || 0) + n; };
 
   /* ================= acte 41 : le chantier ================= */
@@ -20,7 +21,7 @@
     EFFETS({ fn: e => { M(e).pertes = 0; } }),
     N("Le groupe d'escarmouche ne part pas le 17."),
     ENTRE("rossler", "neutre"),
-    N("Le Hauptmann Rössler la trouve à la cantine, le 16 au soir, et le lui dit debout, sa gamelle à la main. Il a quarante et un ans, un menton carré, une voix qui ne monte jamais."),
+    N("Le Hauptmann Rössler, qui commandait le gisement en août, la trouve à la cantine, le 16 au soir, et le lui dit debout, sa gamelle à la main. Quarante et un ans, un menton carré, une voix qui n'est montée qu'une fois, au gisement, quand il a lu l'ordre d'abandon."),
     D("rossler", "neutre", "Ordre du Gouverneur. Ceux qui iront derrière leurs lignes construiront d'abord les nôtres. Il dit qu'un homme qui a posé une mine sait où la chercher chez les autres. Il dit aussi que nous n'avons rien d'autre à faire avant la neige."),
     D("rossler", "neutre", "Secteur Sud-3. De la route de la Brise au bois de Hohlweg, trois kilomètres deux cents. Vous êtes à la 2e compagnie de pionniers jusqu'en janvier. Au rang, Stein. Au rang, et avec une pelle."),
     SORT("rossler"),
@@ -100,7 +101,7 @@
         A("neutre", "Je pense que le béton est plus honnête, Herr Oberst. Il ne promet rien à personne."),
         D("vahl", "neutre", "Le béton aussi, il faudra le payer. Et le ciment ne fait pas d'enfants qui se souviennent.")
       ] },
-      { t: "« Je pense à une fille de quinze ans. Je ne pense pas à la méthode. »", tag: "Alexandra", effets: { fn: e => { M(e).vahl = "alexandra"; } }, suite: [
+      { t: "« Je pense à une fille de presque quinze ans. Pas à la méthode. »", tag: "Alexandra", effets: { fn: e => { M(e).vahl = "alexandra"; } }, suite: [
         A("neutre", "Je ne pense pas à la méthode, Herr Oberst. Je pense à une fille qui aura quinze ans en janvier, et qui m'a demandé pardon."),
         N("Vahl la regarde longtemps, à la lueur du brasero. Puis il hoche la tête, comme quelqu'un qui reconnaît une dette, et remonte en voiture sans rien ajouter.")
       ] }
@@ -118,9 +119,9 @@
     D("ludovic", "neutre", "Ce fossé que je creuse. Il est fait pour arrêter les gens de chez nous, c'est ça ?"),
     CHOIX([
       { t: "Lui dire la vérité, et lui donner ton pain de midi.", tag: "Le pain", effets: { colonie: -1, fn: e => { M(e).ludovic = "pain"; } }, suite: [
-        A("neutre", "C'est fait pour arrêter des hommes de Germie et de Vermillon. Les tiens sont à Valdris. Ils ne viendront peut-être pas."),
+        A("neutre", "C'est fait pour arrêter des hommes de Germie et de Vermillon. Valdris n'a plus d'armée, Ludovic. Les tiens ne viendront pas."),
         N("Elle lui tend son pain par-dessus la corde. Le Feldgendarm regarde, ne dit rien, et le note. Le lendemain, Rössler lui fait remarquer, sans hausser la voix, qu'on ne nourrit pas les travailleurs par-dessus la corde. Il y a une ration pour ça."),
-        D("ludovic", "neutre", "Valdris viendra. Tout le monde viendra, mademoiselle. Ils disent tous que vous êtes faibles depuis le gisement.")
+        D("ludovic", "neutre", "Le prince en a gardé une, mademoiselle, de l'autre côté des montagnes. Des exilés. Tout le monde viendra. Ils disent tous que vous êtes faibles depuis le gisement.")
       ] },
       { t: "« Je ne sais pas, Ludovic. Creuse. »", tag: "Creuse", effets: { colonie: 1, fn: e => { M(e).ludovic = "creuse"; } }, suite: [
         A("neutre", "Je ne sais pas qui viendra, Ludovic. Creuse. Ici, on ne demande pas pour qui."),
@@ -139,7 +140,7 @@
     N("Le 109 de Brauer vole une fois par semaine, pas plus. Quatre cents litres par sortie, et Brauer a une ration comme tout le monde."),
     ENTRE("pilote", "neutre"),
     N("Il étale ses photographies sur une caisse, dans le hangar, sous une lampe tempête. Quarante-deux tirages, collés bord à bord. Le secteur Sud-3 et tout ce qu'il y a devant, jusqu'à la Brise, vu de deux mille mètres."),
-    D("pilote", "neutre", "L'artillerie a quadrillé tout ça. Des carrés de deux cents mètres, numérotés. Le Q-47, c'est le gué. Le Q-52, la ferme Ravel. Pour chaque carré, les vingt obusiers ont déjà leurs données de tir dans un cahier : la hausse, la charge, la dérive. On ne calculera rien le jour venu. On appellera un numéro."),
+    D("pilote", "neutre", "L'artillerie a quadrillé tout ça. Des carrés de deux cents mètres, numérotés. Le Q-47, c'est le gué. Le Q-44, le confluent du ru, deux kilomètres en aval. Le Q-52, la ferme Ravel. Pour chaque carré, les vingt obusiers ont déjà leurs données de tir dans un cahier : la hausse, la charge, la dérive. On ne calculera rien le jour venu. On appellera un numéro."),
     D("pilote", "neutre", "Le problème, c'est que mes photos n'ont pas de noms. Les cartes de l'artillerie disent « Gehöft 14 » et « Bach 3 ». Les prisonniers diront « la ferme Ravel » et « le ru du Moine ». Vous connaissez le pays, Leutnant."),
     CHOIX([
       { t: "Passer la nuit à écrire les noms d'ici sur ses photos, carré par carré.", tag: "Les noms", effets: { colonie: 2, fn: e => { M(e).noms = true; } }, suite: [
@@ -153,9 +154,9 @@
     ]),
     SORT("pilote"),
     SI(e => !d(e).lichtMort, [
-      N("Le soir de Noël, il y a une messe dans le hangar des chars. Les Panzer sont rangés de part et d'autre, comme des bancs d'église."),
+      N("Le soir de Noël, il y a une messe dans une grange, derrière la crête, à cent mètres des alvéoles des chars. L'aumônier a posé l'autel sur deux caisses d'obus. On chante bas, pour que la chanson ne passe pas la crête."),
       ENTRE("licht", "neutre"),
-      N("Licht l'attend après, assis sur le garde-boue de son char. Quatre-vingt-dix-sept traits à la craie sur la tourelle, un par jour sans essence. Il a trouvé du chocolat, une demi-tablette, Dieu sait où."),
+      N("Licht l'attend après, assis sur la tourelle de son char, enterré jusqu'à la caisse dans son alvéole. Cent vingt-deux traits à la craie, un par jour sans essence ; il a dû commencer une deuxième rangée. Il a trouvé du chocolat, une demi-tablette, Dieu sait où."),
       D("licht", "neutre", "On dit que tu vas partir de l'autre côté de la Brise. Rössler choisit ses hommes. Il paraît que tu es déjà dedans."),
       D("licht", "inquiet", "Je ne peux pas venir. Un char, ça s'entend à trois kilomètres. Alors je vais rester ici, à compter mes traits."),
       CHOIX([
@@ -206,11 +207,11 @@
 
   /* ================= acte 44 : la Brise ================= */
   LC.scene("c10md_brise", { acte: 44, titre: "La Brise", lieu: "brise-hiver", nomLieu: "La rive nord de la Brise, du 14 au 17 janvier", tenue: "colonie", garde: "aucune", presents: [], pointReprise: true }, [
-    N("Ils partent le 14 janvier à la nuit. Vingt hommes et Adelheid. Des blouses blanches taillées dans des draps de l'hôpital, des MP 40 et des Mauser à lunette, des couteaux, de la corde, quatre jours de vivres froids. Pas de feu. Pas de cigarettes."),
+    N("Ils partent le 14 janvier à la nuit. Vingt hommes et Adelheid. Des blouses blanches taillées dans des draps de l'hôpital, des MP 40 et des Mauser à lunette, des couteaux, de la corde, six jours de vivres froids. Pas de feu. Pas de cigarettes."),
     ENTRE("rossler", "neutre"), ENTRE("haas", "neutre"),
     N("Rössler commande. Le Feldwebel Haas, un Bavarois carré qui parle peu, tient l'arrière. Adelheid marche en tête avec l'éclaireur, parce qu'elle sait où sont les chemins creux et où les chiens aboient."),
     N(e => "Ils passent leurs propres mines par le passage numéro trois" + (M(e).plan === "refait" ? ", balisé de piquets de fer qu'elle a plantés elle-même, à quatre pas les uns des autres." : ", en comptant les pas, l'un derrière l'autre, chacun mettant les pieds dans les traces de celui de devant.")),
-    N("Le 15 à l'aube, ils sont dans les saules de la rive nord, au-dessus du gué. Trois trous dans la neige, recouverts de toile blanche. Ils y restent trois jours. On urine dans une boîte. On ne parle pas."),
+    N("Le 15 à l'aube, ils sont dans les saules de la rive nord, au-dessus du gué. Trois trous dans la neige, recouverts de toile blanche. Ils y resteront quatre jours. On urine dans une boîte. On ne parle pas."),
     N("En face, Germie a bâti. Un fort de rondins sur la butte du vieux bac, une palissade, deux tours de guet. Un pont de bois de quarante mètres, presque fini, à côté du gué. Une forge qui fume jour et nuit. Et, devant le fort, une tranchée en zigzag, maladroite, trop large, sans traverses."),
     D("haas", "neutre", "(à voix basse) Ils nous copient, Herr Hauptmann. Ils ont vu nos lignes, ils creusent pareil."),
     D("rossler", "neutre", "(à voix basse) Mal. Pour l'instant. Comptez-les, Haas."),
@@ -228,8 +229,8 @@
     D("haas", "neutre", "(très bas) Wer ist das ? La gamine en manteau. Tout le monde la salue comme un général. Elle est à six cents mètres. Le Mauser à lunette la prend à six cents."),
     D("rossler", "neutre", "(très bas) Personne ne tire. Nous sommes là pour regarder. Stein, qui est-ce ?"),
     CHOIX([
-      { t: "« Alexandra von Bergmann. L'héritière de Vermillon. »", tag: "La nommer", effets: { colonie: 2, fn: e => { M(e).nommee = true; } }, suite: [
-        A("neutre", "(très bas) Alexandra von Bergmann. L'héritière de Vermillon. C'est elle qui a fait l'entrevue de Roncel."),
+      { t: e => "« Alexandra von Bergmann. " + (duc(e) ? "La duchesse" : "L'héritière") + " de Vermillon. »", tag: "La nommer", effets: { colonie: 2, fn: e => { M(e).nommee = true; } }, suite: [
+        A("neutre", e => "(très bas) Alexandra von Bergmann. " + (duc(e) ? "La duchesse" : "L'héritière") + " de Vermillon. C'est elle qui a fait l'entrevue de Roncel."),
         N("Rössler écrit le nom dans son carnet, avec l'heure, et le mot « commande ». Haas la regarde encore un moment dans la lunette, puis l'abaisse."),
         D("haas", "neutre", "(très bas) Das Mädchen ? Mein Gott.")
       ] },
@@ -304,7 +305,7 @@
     N(e => M(e).page === "attache" ? "Le garçon se libère une heure plus tard. À quatre heures, la cloche de l'église de Roncel sonne. À quatre heures et demie, il y a des torches sur toute la route du gué." : "À quatre heures, une sentinelle de la relève trouve les deux hommes devant la maison. La cloche de l'église de Roncel sonne. À quatre heures et demie, il y a des torches sur toute la route du gué."),
     N("Ils ont deux kilomètres d'avance, six kilomètres à faire, et un prisonnier de cinquante ans qui marche à son pas et pas plus vite."),
     EFFET("alarme"),
-    N("À l'aube, la Brise. La glace grise, deux cents mètres de large à cet endroit. Derrière eux, des chevaux, des chiens, des cris. Sur l'autre rive, les saules, et derrière les saules leurs propres lignes, à trois kilomètres."),
+    N("À l'aube, la Brise, au confluent du ru du Moine, là où ils l'ont passée à l'aller. La glace grise, deux cents mètres de large à cet endroit. Derrière eux, des chevaux, des chiens, des cris. Sur l'autre rive, les saules, et derrière les saules leurs propres lignes, à trois kilomètres."),
     SI(e => M(e).ostermann, [
       N("Au milieu de la rivière, la cuisse d'Ostermann lâche. Il tombe à genoux sur la glace, se relève, retombe. Il ne dit rien. Il essaie de ramper."),
     ]),
@@ -317,13 +318,13 @@
         EFFET("sang"),
         N("Une flèche prend le Gefreiter Pohl dans le cou, à trois mètres d'elle. Il s'assied sur la glace et ne se relève plus. Ils le laissent. Il n'y a pas de manière de le prendre."),
       ] },
-      { t: "Courir, tous, et appeler l'artillerie sur la rive sud : carré Q-47.", tag: "Le Q-47", effets: { colonie: 1, fn: e => { M(e).glace = "artillerie"; } }, suite: [
-        A("neutre", "Funker ! Q-47, Sperrfeuer, sofort !"),
+      { t: "Courir, tous, et appeler l'artillerie sur la rive sud : carré Q-44.", tag: "Le Q-44", effets: { colonie: 1, fn: e => { M(e).glace = "artillerie"; } }, suite: [
+        A("neutre", "Funker ! Q-44, Sperrfeuer, sofort !"),
         N("Le radio crie le numéro dans son micro en courant. Il n'y a rien à calculer. Quarante secondes plus tard, le ciel siffle."),
         EFFET("secousse"),
         N("Les obus de 10,5 tombent sur la rive sud, au bord du bois, exactement dans le carré. Exactement. La neige devient noire. Les chevaux hurlent. Les flèches cessent."),
-        N(e => (M(e).noms ? "Q-47. Le gué de la Brise. Elle a écrit le nom sur la photo de Brauer la nuit du 23 décembre. " : "") + "Ils passent tous, " + (M(e).ostermann ? "Ostermann porté par Haas, " : "") + "Moreuil au milieu, qui se retourne une fois vers le bois qui brûle et fait le signe de croix."),
-        P("Sur la rive sud, il y avait les cavaliers. Et les archers à pied. Et peut-être le garçon de Roncel, parti avec eux pour retrouver son parrain. Je ne le saurai jamais.")
+        N(e => (M(e).noms ? "Q-44. Le confluent du ru du Moine. Elle a écrit le nom sur la photo de Brauer la nuit du 23 décembre. " : "") + "Ils passent tous, " + (M(e).ostermann ? "Ostermann porté par Haas, " : "") + "Moreuil au milieu, qui se retourne une fois vers le bois qui brûle et fait le signe de croix."),
+        P(e => M(e).page === "emmene" ? "Sur la rive sud, il y avait les cavaliers, et les archers à pied. Des hommes de Roncel, sans doute. Le meunier, peut-être. Je ne le saurai jamais." : "Sur la rive sud, il y avait les cavaliers. Et les archers à pied. Et peut-être le garçon de Roncel, parti avec eux pour retrouver son parrain. Je ne le saurai jamais.")
       ] }
     ], { minuteur: 8 }),
     N("Ils repassent leurs mines par le passage numéro trois à huit heures du matin. Les sentinelles de la casemate 7 les comptent."),
@@ -335,7 +336,7 @@
   LC.scene("c10md_interrogatoire", { acte: 45, titre: "La Coalition", lieu: "geole", nomLieu: "La cave du Gouvernement, le 21 janvier", tenue: "colonie", garde: "aucune", presents: [] }, [
     N("La cave du Gouvernement. Une table, deux chaises, une lampe, et un poêle qu'on a allumé pour que le prisonnier ne meure pas de froid avant d'avoir parlé."),
     ENTRE("baronGermie", "neutre"), ENTRE("karl", "neutre"),
-    N("Karl interroge. Adelheid traduit, parce que Moreuil parle la langue d'Argoos et que Karl ne parle que l'allemand et le mépris. Mais c'est elle que Moreuil regarde."),
+    N("Karl interroge en allemand, et Adelheid traduit. Karl parle la langue du pays ; il ne la parle pas à un prisonnier. Il veut que chaque question arrive deux fois, et que l'homme ait le temps d'avoir peur entre les deux. Mais c'est elle que Moreuil regarde."),
     D("baronGermie", "neutre", "Je connais votre nom, mademoiselle. Stein. La préceptrice. On parle beaucoup de vous, à Varenne. Pas en bien. Pas tout à fait en mal non plus."),
     D("karl", "neutre", "Dites-lui que je veux savoir combien ils sont, où ils sont, et quand ils viennent. Et dites-lui qu'il n'y aura pas d'échange s'il ne me le dit pas."),
     CHOIX([
@@ -348,20 +349,20 @@
         D("baronGermie", "neutre", "La fin de la guerre. Votre Oberleutnant est optimiste. Bien. Je vais vous dire ce que tout le monde sait déjà à Varenne. Ça ne vous servira pas."),
       ] }
     ]),
-    D("baronGermie", "neutre", "Le roi a réuni une diète à Varenne, à la Saint-Martin. Tous ceux qui ont peur de vous. Calden, qui a envoyé quatre mille hommes et en promet huit. Ostrelle, mille lances. Le duc d'Aumont, ses archers. Valdris hésite, parce que vous tenez ses hommes dans vos camps. Romen n'a envoyé personne. Romen ne vient jamais aux fêtes des autres."),
+    D("baronGermie", "neutre", "Le roi a réuni une diète à Varenne, à la Saint-Martin. Tous ceux qui ont peur de vous. Calden, qui a envoyé quatre mille hommes et en promet huit. Ostrelle, mille lances. Le duc d'Aumont, ses archers. Le prince de Valdris est venu sans principauté, avec ses exilés, et promet des hommes que vous tenez dans vos camps. Romen n'a envoyé personne. Romen ne vient jamais aux fêtes des autres."),
     D("baronGermie", "neutre", e => "Au printemps, nous serons soixante-dix mille. " + (M(e).methode === "vin" ? "Peut-être quatre-vingt. Les forges de Varenne font maintenant quarante fusils par semaine, à votre façon, et on a fait venir des forgerons jusque d'Ostrelle. Il y en a même un qui a appris à rayer un canon. " : "Les forges font des fusils à votre façon. ") + "On appelle ça la Coalition. Le mot vient d'elle."),
     N("Karl a compris le mot. Il n'a pas besoin de traduction pour « elle »."),
-    D("baronGermie", "neutre", "La petite duchesse. Elle a parlé devant la diète, la deuxième journée. Debout, sur la marche du trône, parce qu'elle n'avait pas de siège. Elle a dit : « Ils ne partiront pas parce qu'on le leur demande. Ils partiront quand ils auront compté leurs morts et qu'ils trouveront que c'est trop. » Le roi de Calden a pleuré. Il pleure facilement, mais tout de même."),
-    D("baronGermie", "neutre", "Ferrand lui a donné le commandement des troupes de Vermillon, et deux bannières de Germie. À quinze ans. Mes chevaliers ont protesté. Ils ont cessé quand ils l'ont vue faire creuser à la Brise."),
+    D("baronGermie", "neutre", e => (duc(e) ? "La petite duchesse." : "La petite héritière.") + " Elle a parlé devant la diète, la deuxième journée. Debout, sur la marche du trône, parce qu'elle n'avait pas de siège. Elle a dit : « Ils ne partiront pas parce qu'on le leur demande. Ils partiront quand ils auront compté leurs morts et qu'ils trouveront que c'est trop. » Le roi de Calden a pleuré. Il pleure facilement, mais tout de même."),
+    D("baronGermie", "neutre", e => (duc(e) ? "Elle commande elle-même les troupes de Vermillon" : "Son père lui a laissé le commandement des troupes de Vermillon") + ", et Ferrand lui a donné deux bannières de Germie. À quinze ans. Mes chevaliers ont protesté. Ils ont cessé quand ils l'ont vue faire creuser à la Brise."),
     D("baronGermie", "neutre", "Le 23, pour ses quinze ans, le roi donne un bal à Varenne. Elle n'y dansera pas. Elle ne danse jamais, m'a-t-on dit. On dit qu'on lui a appris autre chose à la place."),
     N("Il se tourne vers Adelheid. Il a fini son vin, ou il n'en a pas eu."),
-    D("baronGermie", "neutre", "Elle m'a parlé de vous, avant-hier, à la Brise. Elle m'a demandé si on vous avait vue, sur leurs lignes. J'ai dit que non. Elle a dit : « Elle y est. Elle construit. C'est elle qui leur a dit où étaient les chemins creux. »"),
+    D("baronGermie", "neutre", "Elle m'a parlé de vous, le 17, à la Brise. Elle m'a demandé si on vous avait vue, sur leurs lignes. J'ai dit que non. Elle a dit : « Elle y est. Elle construit. C'est elle qui leur a dit où étaient les chemins creux. »"),
     D("baronGermie", "neutre", "Elle avait raison, n'est-ce pas ?"),
     CHOIX([
       { t: "Ne pas répondre. Traduire la suite pour Karl.", tag: "Se taire", effets: { colonie: 1 }, suite: [
         N("Elle ne répond pas. Elle traduit pour Karl les effectifs de Calden, les lances d'Ostrelle, les forges. Pas la dernière phrase. Karl ne demande pas."),
       ] },
-      { t: "« Oui. Elle a toujours raison sur moi. C'est moi qui le lui ai appris. »", tag: "Oui", effets: {}, suite: [
+      { t: "« Oui. C'est moi qui lui ai appris à regarder les gens. »", tag: "Oui", effets: {}, suite: [
         A("neutre", "Oui. Elle a souvent raison sur moi. C'est moi qui lui ai appris à regarder les gens."),
         D("baronGermie", "neutre", "Alors vous êtes deux à vous connaître trop bien. Ça finit mal, d'habitude. Dans les chansons, au moins."),
       ] }
@@ -372,13 +373,14 @@
 
   LC.scene("c10md_fin", { acte: 45, lieu: "trieres-ligne", nomLieu: "La casemate 7, la nuit du 23 janvier", tenue: "colonie", nuit: true, garde: "aucune", presents: [] }, [
     N("Le Gouverneur lit le rapport de Rössler et la transcription de l'interrogatoire dans la nuit du 22. Le matin, il fait planter de nouvelles épingles sur la carte de la salle des cartes. Vertes, bleues, une blanche pour Calden. Il en faut une boîte entière."),
+    N("Le 23, en fin de journée, il fait le tour des casemates du secteur Sud-3, sa flasque à la main. À la 7, il s'arrête."),
     ENTRE("gouverneur", "joie"),
     D("gouverneur", "joie", "Soixante-dix mille, Stein. Peut-être quatre-vingt. Ils viendront au printemps, quand les routes sècheront. Tant mieux. J'ai construit pour eux. Ce serait vexant qu'ils ne viennent pas."),
-    D("gouverneur", "neutre", e => M(e).nommee ? "Rössler me dit que vous avez nommé la petite à la Brise, sans qu'on vous le demande deux fois. Bien. Je mets son nom sur la carte. Une épingle rouge. La seule." : "Rössler me dit qu'il y avait « une dame » à la Brise. Moreuil, lui, dit que c'était la duchesse de Vermillon en personne. Je fais confiance à Rössler pour compter les hommes, et à Moreuil pour reconnaître les dames. Ne me mentez plus, Stein. Pas sur elle."),
+    D("gouverneur", "neutre", e => M(e).nommee ? "Rössler me dit que vous avez nommé la petite à la Brise, sans qu'on vous le demande deux fois. Bien. Je mets son nom sur la carte. Une épingle noire. La seule." : "Rössler me dit qu'il y avait « une dame » à la Brise. Moreuil, lui, dit que c'était " + (duc(e) ? "la duchesse" : "l'héritière") + " de Vermillon en personne. Je fais confiance à Rössler pour compter les hommes, et à Moreuil pour reconnaître les dames. Ne me mentez plus, Stein. Pas sur elle."),
     D("gouverneur", "neutre", "Repos. Vous repartez en février. Il y a d'autres messieurs dans d'autres moulins."),
     SORT("gouverneur"),
-    N("Le 23 janvier, elle est de garde à la casemate 7. Le béton a pris. Il est gris, lisse, froid comme l'eau. Par l'embrasure de gauche, on voit le passage numéro trois, et au-delà, dans la nuit, la neige qui descend vers la Brise."),
-    SI(e => M(e).ostermann === false, [N("Ostermann est à la MG, à côté d'elle. Il ne pose pas de questions sur la Brise. Il a entendu, pour Pohl. Il nettoie le mécanisme de la MG deux fois, alors qu'il était propre.")]),
+    N("La nuit, elle est de garde à la casemate 7. Le béton a pris. Il est gris, lisse, froid comme l'eau. Par l'embrasure de gauche, on voit le passage numéro trois, et au-delà, dans la nuit, la neige qui descend vers la Brise."),
+    SI(e => M(e).ostermann === false, [N(e => "Ostermann est à la MG, à côté d'elle. Il ne pose pas de questions sur la Brise. " + (M(e).glace === "couvrir" ? "Il a entendu, pour Pohl. " : "Il a entendu, pour le Q-44. ") + "Il nettoie le mécanisme de la MG deux fois, alors qu'il était propre.")]),
     P("À Varenne, ce soir, il y a un bal. Des musiciens, des bougies par centaines, des ducs qui comptent leurs lances en buvant. Une fille de quinze ans qui ne danse pas, debout près d'une fenêtre, dans une robe qu'on a refaite trois fois depuis l'été."),
     P("Je lui avais promis un livre. Celui sur les cartes marines."),
     N("Elle écrit à son père, sur ses genoux, à la lueur de la lampe de la casemate. La lettre partira au printemps, à la prochaine ouverture du portail, avec quatre mois de retard. Elle écrit quand même, parce que c'est ce qu'on fait."),

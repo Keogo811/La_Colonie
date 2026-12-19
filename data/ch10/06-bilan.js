@@ -14,7 +14,7 @@
       l.push(m.noms ? "Les photos de Brauer portent les noms d'ici, de ta main." : "Tu as donné à Brauer les vingt noms principaux.");
       l.push(m.nommee ? "À la Brise, tu as nommé Alexandra. Elle a une épingle rouge sur la carte du Gouverneur." : "À la Brise, tu as dit « une dame de la cour ». Le Gouverneur l'a su.");
       l.push("À Roncel, le commando de Rössler a enlevé Gaspard de Moreuil." + (m.page === "emmene" ? " Et son page, Mathieu, douze ans." : ""));
-      l.push(m.glace === "artillerie" ? "Sur la Brise, tu as appelé le Q-47. Tout le monde est rentré." : "Sur la Brise, tu as couvert le passage. Le Gefreiter Pohl est resté sur la glace.");
+      l.push(m.glace === "artillerie" ? "Sur la Brise, tu as appelé le Q-44. Tout le monde est rentré." : "Sur la Brise, tu as couvert le passage. Le Gefreiter Pohl est resté sur la glace.");
       l.push("La Coalition de Varenne : Germie, Calden, Ostrelle, Aumont. Soixante-dix mille hommes au printemps. Le mot vient d'Alexandra.");
       l.push("Alexandra a quinze ans le 23 janvier. Elle commande les troupes de Vermillon.");
     } else if (d.fin10 === "eva") {

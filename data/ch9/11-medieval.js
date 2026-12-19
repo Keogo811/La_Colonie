@@ -121,7 +121,7 @@
     N("Elle se tait. Dehors, un cheval souffle dans la cour. Un seul. Puis le bruit de beaucoup de pas, sur la terre battue, que des gens essaient d'étouffer."),
     CHOIX([
       { t: "« Je suis allemande, Alexandra. Je ne choisis pas mon pays. »", tag: "La patrie", effets: { colonie: 3, traits: { discipline: 1 }, fn: e => { M(e).refus = "patrie"; } }, suite: [
-        A("neutre", "Je suis allemande. Mon père est à Hambourg, avec une jambe qui ne plie plus. Mon frère est dans un char à neuf kilomètres d'ici. Je ne choisis pas mon pays, Alexandra. Personne ne le choisit."),
+        A("neutre", e => "Je suis allemande. Mon père est à Hambourg, avec une jambe qui ne plie plus. Mon frère est dans un char, " + (licht(e) ? "à neuf kilomètres d'ici" : "à Trières") + ". Je ne choisis pas mon pays, Alexandra. Personne ne le choisit."),
         D("alexandra", "neutre", "Moi, je le choisis. Cette nuit.")
       ] },
       { t: "« Tu m'as demandé pardon. Je ne peux pas te le donner. »", tag: "Le pardon", effets: { traits: { lucidite: 1 }, fn: e => { M(e).refus = "pardon"; } }, suite: [
@@ -264,7 +264,7 @@
         EFFET("coup"), EFFET("sang"),
         N("Elle n'a plus le temps de changer de chargeur. La pelle de tranchée est plantée dans le parapet. Elle la prend. Le premier homme a une hache ; elle lui coupe le poignet avec le tranchant de la pelle. Le second a une dague, et il est plus lourd qu'elle."),
         N("Ils tombent ensemble au fond du boyau, dans l'eau. Elle le tue avec sa propre dague, sous le bras, là où il n'y a pas de cuir. Elle a appris ça à l'école des cadettes, sur un mannequin de paille. Le servant de la MG vit."),
-        P("J'ai appris le même geste à Alexandra, dans la cour du gisement, il y a trois ans. Sur un mannequin de paille.")
+        P("J'ai appris le même geste à Alexandra, dans la cour du château, il y a trois ans. Sur un mannequin de paille.")
       ] }
     ], { minuteur: 8 }),
     EFFETS({ fn: perte(19) }),
